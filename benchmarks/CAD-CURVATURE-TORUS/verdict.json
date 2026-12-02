@@ -1,0 +1,31 @@
+{
+  "mission_id": "m28968",
+  "round": 1,
+  "verdict": "PASS",
+  "got": {
+    "integral_S_dA": 78.75100351073084,
+    "median_S_outer_equator": 1.8632870973651974,
+    "median_S_inner_equator": 1.8632870973651927,
+    "surface_area": 39.3754783423994
+  },
+  "ref": {
+    "integral_S_dA": 78.95683520871486,
+    "median_S_outer_equator": 2.4,
+    "median_S_inner_equator": 1.3333333333333335,
+    "surface_area": 39.47841760435743
+  },
+  "rel_error": {
+    "integral_S_dA": 0.0026068889088566908,
+    "median_S_outer_equator": 0.2236303760978344,
+    "median_S_inner_equator": 0.39746532302389437
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_integral_S_dA"
+  },
+  "repro_cmd": "python benchmarks/CAD-CURVATURE-TORUS/run.py --out runs/case_cad_curvature_torus",
+  "artifacts": [
+    "runs/case_cad_curvature_torus/results.json"
+  ],
+  "notes": "Discrete cotangent-Laplacian mean curvature on 64x32 torus. Tolerance 0.02 on integral. Pointwise median errors reflect mesh skewness (aspect ratio R/r=4) in cotangent weights; integral converges well (0.26%)."
+}

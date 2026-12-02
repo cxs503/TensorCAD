@@ -1,0 +1,47 @@
+{
+  "mission_id": "m28993",
+  "audited_mission": "m28968",
+  "verdict": "PASS",
+  "headline": "PASS: m28968 integral claim substantiated (0.26% < 2%); pointwise equator readings found defective (selection mixes v=0 and v=pi)",
+  "rerun_got": {
+    "integral_S_dA": 78.75100351073084,
+    "median_S_outer_equator": 1.8632870973651974,
+    "median_S_inner_equator": 1.8632870973651927,
+    "surface_area": 39.3754783423994
+  },
+  "rel_error": {
+    "integral_S_dA": 0.0026068889088566908,
+    "median_S_outer_equator": 0.2236303760978344,
+    "median_S_inner_equator": 0.39746532302389437
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_integral_S_dA",
+    "gate_met": true
+  },
+  "ref_check": "PASS. All four reference values independently re-derived and match to 1e-9: (1) S(phi=0)=2.4 and S(phi=pi)=1.3333 from the TorusSurface first/second fundamental forms (shape operator k1=e/E, k2=g/G on the orthogonal parametrization; outward-normal sign is negative, magnitude matches the case's sign_convention); (2) closed form (R+2r cos(phi))/(r(R+r cos(phi))) = 1/r + cos(phi)/(R+r cos(phi)) at phi=0/pi; (3) integral S dA = 4*pi^2*R = 78.9568352087 via 400x400 quadrature of S*dA over the closed torus; (4) surface_area = 4*pi^2*R*r = 39.4784176044, independently confirmed by tensorcad.high_order_geometry.TorusSurface.surface_area (in-repo). do Carmo 1976 Sec. 4-2 torus is the standard textbook example; formula is canonical.",
+  "tamper_check": "PASS. git diff origin/main..HEAD (local 'main' is stale at 9f12643d, so origin/main=2de4f1e0 used as base) shows exactly 5 NEW files added by the m28968 branch: benchmarks/CAD-CURVATURE-TORUS/{case.json,run.py,verdict.json}, report_m28968.json, submit_report.py. No existing ref/tolerance/test file modified, no tolerance loosened, no got hardcoded (all values computed at runtime from the cotangent Laplacian; independent rerun reproduces the verdict numbers bit-for-bit).",
+  "material_findings": [
+    {
+      "severity": "medium",
+      "finding": "run.py equator selection (abs(z)<1e-6 then x>0 / x<0) does NOT isolate phi=0 vs phi=pi. On the torus, z=0 contains BOTH the outer circle (v=0, x=2.5*cos(u)) and the inner circle (v=pi, x=1.5*cos(u)); each has 32 vertices with x>0 and 32 with x<0. So the 'outer'/'inner' buckets each contain 32 vertices from v=0 AND 32 from v=pi (verified: v-index counts {0:32, 16:32} in both buckets).",
+      "impact": "The reported 'median |S| outer/inner equator' (1.8633, rel err 22.4%/39.7%) is the median of a MIX of the two equators, not the value at either equator. It does not measure the quantity named in case.json (sum_principal_curvatures_outer_equator / _inner_equator).",
+      "corrected_values": {
+        "true_outer_equator_v0": {"discrete_median_absS": 2.394464, "ref": 2.4, "rel_error": 0.0023067},
+        "true_inner_equator_vpi": {"discrete_median_absS": 1.332110, "ref": 1.3333333333, "rel_error": 0.0009175}
+      },
+      "note": "With the correct selection (poloidal index j=0 / j=16), the discrete cotangent-Laplacian pointwise values are 0.23% (outer) and 0.09% (inner) from the closed form — excellent. The m28968 verdict note attributing the 22%/40% errors to 'mesh skewness' is therefore incorrect; the real cause is the selection bug. This does NOT affect the gated integral (computed over all vertices, no selection), which is correct at 0.26%."
+    }
+  ],
+  "evidence": [
+    "rerun: PYTHONPATH=/root/tp-agent/work/m28993 python benchmarks/CAD-CURVATURE-TORUS/run.py --out runs/case_cad_curvature_torus -> integral 78.7510035107, rel err 0.002607, PASS (bit-identical to m28968 verdict.json)",
+    "independent fundamental-form check: S(phi=0)=-2.4, S(phi=pi)=-1.3333 (magnitude 2.4/1.3333) via TorusSurface shape operator",
+    "independent quadrature: integral S dA = 78.9568352087 (=4*pi^2*R), surface area = 39.4784176044 (=4*pi^2*R*r)",
+    "equator split: true outer (j=0) discrete |S| = 2.394464 uniform (0.23% err); true inner (j=16) = 1.332110 uniform (0.09% err); benchmark x>0/x<0 buckets each contain {v=0:32, v=pi:32}",
+    "tamper: git diff origin/main..HEAD = 5 new files only; no ref/tolerance/test edits; no hardcoded got",
+    "note: suggested repro command fails without PYTHONPATH (run.py inserts benchmarks/ not repo root into sys.path); ran with PYTHONPATH=<worktree root>"
+  ],
+  "repro_cmd_used": "PYTHONPATH=/root/tp-agent/work/m28993 python benchmarks/CAD-CURVATURE-TORUS/run.py --out runs/case_cad_curvature_torus",
+  "disposition": "approve with notes",
+  "recommendation": "Follow-up fix: select equator by poloidal index (j=0 for v=0, j=nv//2 for v=pi) or by |x|==R+r / R-r, not by x sign; then re-report pointwise readings. Gated integral and PASS verdict stand."
+}
