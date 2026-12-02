@@ -1,0 +1,17 @@
+{
+  "verdict_id": 1098,
+  "table": "tensor_maturity_verdicts",
+  "repo": "TensorCAD",
+  "scope": "m17648 GAP-CAD-B3-SOLVER-INTERFACE",
+  "mission_id": 29565,
+  "level": 4,
+  "verdict_by": "board-audit",
+  "gate_state": "pending",
+  "three_piece_set": {
+    "run_artifacts": "PASS - artifacts/solver_interfaces/* committed at 96e0d470; regenerated at same commit 2026-12-02, numbers identical",
+    "benchmark_ref_vs_got": "PASS - FEM fine 0.7239%, BEM fine surge 0.3770%/heave 1.1293%, FVM L2 0.6344%/Linf 0.6754%, all <3%; GAP F1: tensor_benchmark_cases 0 rows for anchor",
+    "repro_cmd": "PASS - python examples/solver_interface/run_three_solvers.py --only fem,bem,fvm (exit=0, ~80s) + pytest tests/test_solver_interface.py (18/18, 0.34s)"
+  },
+  "gaps": ["F1 benchmark table missing for anchor", "F2 no tensor_reports row for m17648", "F3 commit 96e0d470 not in origin/main (ref 33f4623d)", "F4 stale repro path in docs"],
+  "report_id": 26772
+}
