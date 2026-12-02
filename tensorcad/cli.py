@@ -112,6 +112,13 @@ def main(argv: list[str] | None = None) -> int:
         from tensorcad.fleet.cli import main as fleet_main
 
         return fleet_main(argv_list[1:])
+    if argv_list and argv_list[0] == "shipd-rebuild":
+        # Integration caller for GAP-CAD-C2-SHIPD-REBUILD: the package CLI reaches the
+        # ShipD rebuild pipeline (parameter vectors → hull mesh → quality gate → report),
+        # so the capability sits on a product entry point and not only on an import.
+        from tensorcad.shipd_rebuild import main as shipd_rebuild_main
+
+        return shipd_rebuild_main(argv_list[1:])
     args = build_parser().parse_args(argv_list)
     parameters = HullParameters(
         args.length,

@@ -1,0 +1,124 @@
+{
+  "n_pairs": 500,
+  "wetted_surface": {
+    "reference": "Holtrop & Mennen (1982) wetted-surface regression, A_BT=0",
+    "pearson_r": 0.9998329037543047,
+    "r_squared": 0.9996658354297646,
+    "slope_through_origin": 1.0208568739943102,
+    "relative_error": {
+      "mean": 0.03125156778089597,
+      "median": 0.021733195129774823,
+      "min": -0.011565117804285176,
+      "max": 0.14688590643401958,
+      "mean_abs": 0.031596827585659897,
+      "within_tolerance_fraction": 1.0
+    },
+    "by_ship_type_mean_relative_error": {
+      "bulk_carrier": 0.017759896994452608,
+      "container": 0.03196093198223728,
+      "cruise": -0.0002581494883491282,
+      "ferry": 0.017903754578860245,
+      "fishing": 0.09761852352455362,
+      "general_cargo": 0.01718007765709209,
+      "naval_escort": 0.035627835447370054,
+      "roro": 0.008843745255899453,
+      "tanker": 0.022484189015404787,
+      "tug": 0.06339487284143869
+    },
+    "tolerance_used": 0.15
+  },
+  "displacement": {
+    "reference": "Cb*L*B*T from the parameter vector",
+    "pearson_r": 0.9999999999996608,
+    "relative_error": {
+      "mean": 2.5710761899557036e-06,
+      "median": 5.834930258814266e-16,
+      "min": -4.978185578581301e-15,
+      "max": 9.535028475622778e-05,
+      "mean_abs": 2.57107619102104e-06,
+      "within_tolerance_fraction": 1.0
+    }
+  },
+  "worst_wetted_offsets": [
+    {
+      "ship_id": 40,
+      "ship_type": "fishing",
+      "Cb": 0.4661,
+      "wetted_nominal_m2": 961.7353693499069,
+      "wetted_mesh_m2": 1103.0007408265246,
+      "wetted_relative_error": 0.14688590643401958
+    },
+    {
+      "ship_id": 360,
+      "ship_type": "fishing",
+      "Cb": 0.4504,
+      "wetted_nominal_m2": 181.732349321738,
+      "wetted_mesh_m2": 207.8738054537835,
+      "wetted_relative_error": 0.14384591532333507
+    },
+    {
+      "ship_id": 20,
+      "ship_type": "fishing",
+      "Cb": 0.4604,
+      "wetted_nominal_m2": 960.3140040183692,
+      "wetted_mesh_m2": 1093.0073160734323,
+      "wetted_relative_error": 0.1381770040838901
+    },
+    {
+      "ship_id": 410,
+      "ship_type": "fishing",
+      "Cb": 0.4799,
+      "wetted_nominal_m2": 93.6833026596948,
+      "wetted_mesh_m2": 106.48575801169625,
+      "wetted_relative_error": 0.1366567465976989
+    },
+    {
+      "ship_id": 140,
+      "ship_type": "fishing",
+      "Cb": 0.471,
+      "wetted_nominal_m2": 849.3316861678626,
+      "wetted_mesh_m2": 964.8981147617891,
+      "wetted_relative_error": 0.13606748750344616
+    },
+    {
+      "ship_id": 60,
+      "ship_type": "fishing",
+      "Cb": 0.4867,
+      "wetted_nominal_m2": 149.4128649216337,
+      "wetted_mesh_m2": 168.91860357652607,
+      "wetted_relative_error": 0.13054925802488973
+    },
+    {
+      "ship_id": 280,
+      "ship_type": "fishing",
+      "Cb": 0.4768,
+      "wetted_nominal_m2": 305.82195587528633,
+      "wetted_mesh_m2": 344.4003635336318,
+      "wetted_relative_error": 0.1261466252412487
+    },
+    {
+      "ship_id": 80,
+      "ship_type": "fishing",
+      "Cb": 0.4682,
+      "wetted_nominal_m2": 535.302308618954,
+      "wetted_mesh_m2": 602.4359937987057,
+      "wetted_relative_error": 0.12541265766806103
+    },
+    {
+      "ship_id": 150,
+      "ship_type": "fishing",
+      "Cb": 0.4664,
+      "wetted_nominal_m2": 249.0344601668168,
+      "wetted_mesh_m2": 280.13674544352494,
+      "wetted_relative_error": 0.12489149194803856
+    },
+    {
+      "ship_id": 470,
+      "ship_type": "fishing",
+      "Cb": 0.4941,
+      "wetted_nominal_m2": 638.2187675847563,
+      "wetted_mesh_m2": 716.8675968823313,
+      "wetted_relative_error": 0.12323177144290164
+    }
+  ]
+}

@@ -858,3 +858,64 @@ def _main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":  # pragma: no cover
     raise SystemExit(_main())
+
+
+# --------------------------------------------------------------------------- #
+# ShipD rebuild integration caller
+# --------------------------------------------------------------------------- #
+def shipd_rebuild_from_bundle(
+    bundle_dir: str | Path,
+    *,
+    nx: int = 81,
+    nz: int = 21,
+    workers: int = 1,
+) -> CaseResult:
+    """Run the ShipD rebuild pipeline on a ship database and return results.
+
+    This is the integration caller for GAP-CAD-C2-SHIPD-REBUILD: it reads a
+    ship database (JSON), rebuilds each hull, runs quality gates, and returns
+    a structured result that can be consumed by the platform.
+
+    Args:
+        bundle_dir: path to a directory containing ``ship_database.json``.
+        nx: longitudinal stations.
+        nz: vertical levels.
+        workers: number of parallel workers.
+
+    Returns:
+        CaseResult with the rebuild evidence.
+    """
+    from .shipd_rebuild import run_shipd_rebuild
+    from .shipd_population import build_shipd_database
+
+    db_path = Path(bundle_dir) / "ship_database.json"
+    if db_path.exists():
+        import json as _json
+        ships = _json.loads(db_path.read_text())
+    else:
+        ships = build_shipd_database(500, seed=42)
+
+    evidence = run_shipd_rebuild(ships, nx=nx, nz=nz, out_dir=str(bundle_dir), workers=workers)
+
+    return CaseResult(
+        case="shipd_rebuild",
+        route="shipd_rebuild",
+        solver="tensorcad.shipd_rebuild",
+        status="ran",
+        metrics={
+            "n_ships": evidence["n_ships"],
+            "pass_rate": evidence["pass_rate"],
+            "strict_pass_rate": evidence["strict_pass_rate"],
+            "volume_error_mean": evidence["volume_error_mean"],
+            "volume_error_max": evidence["volume_error_max"],
+            "total_time_s": evidence["total_time_s"],
+        },
+        gates=tuple({
+            "name": name,
+            "passed": rate >= 1.0,
+            "value": rate,
+            "tolerance": 1.0,
+            "unit": "%",
+        } for name, rate in evidence["gate_pass_rates"].items()),
+        note=f"ShipD rebuild: {evidence['n_ships']} ships, pass_rate={evidence['pass_rate']:.1f}%",
+    )
