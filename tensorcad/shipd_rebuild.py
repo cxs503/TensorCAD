@@ -49,7 +49,7 @@ from tensorcad.hull import HullParameters, generate_hull
 from tensorcad.series60 import Series60Parameters, build_series60_mesh
 from tensorcad.wigley import WigleyParameters, generate_wigley
 from tensorcad.hydrostatics import compute_hydrostatics
-from tensorcad.shipd_population import correlation_sanity, nominal_performance_fields
+from tensorcad.shipd_population import build_shipd_database, correlation_sanity, nominal_performance_fields
 
 SCHEMA = "tensorcad.shipd_rebuild/1.0"
 
@@ -795,3 +795,69 @@ def run_shipd_rebuild(
     (out_dir / "failure_ledger.json").write_text(json.dumps(failure_ledger, indent=2))
 
     return evidence
+
+
+# --------------------------------------------------------------------------- #
+# CLI entry point
+# --------------------------------------------------------------------------- #
+def main(argv: list[str] | None = None) -> int:
+    """CLI entry point for the ShipD rebuild pipeline.
+
+    Usage::
+
+        tensorcad-hull shipd-rebuild --n-ships 500 --seed 42 --nx 81 --nz 21 --out-dir runs/shipd
+        tensorcad-hull shipd-rebuild --input ships.json --out-dir runs/shipd
+        tensorcad-hull shipd-rebuild --out-dir runs/shipd --workers 4
+
+    The default is to generate the 500-ship synthetic population and rebuild it.
+    """
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        prog="tensorcad-hull shipd-rebuild",
+        description="ShipD rebuild pipeline: parameter vectors → hull mesh → quality gate → report.",
+    )
+    parser.add_argument("--n-ships", type=int, default=500,
+                        help="number of ships to generate (default 500)")
+    parser.add_argument("--seed", type=int, default=42,
+                        help="random seed for the population generator (default 42)")
+    parser.add_argument("--nx", type=int, default=81,
+                        help="longitudinal stations (default 81)")
+    parser.add_argument("--nz", type=int, default=21,
+                        help="vertical levels (default 21)")
+    parser.add_argument("--out-dir", type=str, default="runs/shipd-rebuild",
+                        help="output directory for evidence artefacts")
+    parser.add_argument("--input", type=str, default=None,
+                        help="path to a JSON file with ship parameter vectors (overrides --n-ships)")
+    parser.add_argument("--workers", type=int, default=1,
+                        help="number of parallel workers (default 1)")
+    parser.add_argument("--json", action="store_true",
+                        help="print the evidence summary to stdout")
+    args = parser.parse_args(argv)
+
+    from pathlib import Path
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.input is not None:
+        ships = json.loads(Path(args.input).read_text())
+    else:
+        ships = build_shipd_database(args.n_ships, seed=args.seed)
+
+    evidence = run_shipd_rebuild(
+        ships, nx=args.nx, nz=args.nz, out_dir=str(out_dir), workers=args.workers
+    )
+
+    if args.json:
+        print(json.dumps(evidence, indent=2, sort_keys=True))
+    else:
+        print(f"ShipD rebuild complete: {evidence['n_ships']} ships, "
+              f"pass_rate={evidence['pass_rate']:.1f}%, "
+              f"strict_pass_rate={evidence['strict_pass_rate']:.1f}%, "
+              f"total_time={evidence['total_time_s']:.1f}s")
+        print(f"Artefacts written to {out_dir}/")
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover - module entry point
+    raise SystemExit(main())
