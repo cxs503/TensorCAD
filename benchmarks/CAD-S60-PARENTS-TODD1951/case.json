@@ -1,0 +1,22 @@
+{
+  "schema": "tensor_bench_case/1.0",
+  "code": "CAD-S60-PARENTS-TODD1951",
+  "title": "Series 60 five-Cb parent forms vs the published Todd 1951 coefficient table",
+  "physics": "The parametric Series 60 generator must reproduce the five published parent-form coefficients (Cb, Cm, Cp, Cwp, LCB/L) for Cb = 0.60..0.80 at L=10 m, B=1.5 m, T=0.6 m.",
+  "params": {
+    "B_m": 1.5,
+    "L_m": 10.0,
+    "T_m": 0.6,
+    "grid": [161, 41],
+    "cb_values": [0.6, 0.65, 0.7, 0.75, 0.8],
+    "n_comparisons": 25,
+    "note": "25 = 5 parents x 5 coefficients (Cb, Cm, Cp, Cwp, LCB/L). The m17252 audit (docs/audit_m17252_gap_cad_t2_param_series.md) measured worst deviation +0.38 % (Cm @ Cb=0.80) against this table with the 3 % gate predeclared in tools/series60_family/audit.py (TOLERANCE = 0.03)."
+  },
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "max_abs_rel_error_over_25_published_coefficients"
+  },
+  "reference_source": "docs/data/series60_published_parents.json (Todd 1951, Series 60 methodical series parent-form particulars; sha256 16ac564989a87d2ba9eb8e6791c2e5743efe66563477f0dd6e7a894155635cb7)",
+  "suggested_command": "python benchmarks/CAD-S60-PARENTS-TODD1951/run.py --out runs/case_cad_s60_parents_todd1951",
+  "compute_estimate": "~1 min CPU"
+}
