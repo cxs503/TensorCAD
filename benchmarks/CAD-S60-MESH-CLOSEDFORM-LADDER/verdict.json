@@ -1,0 +1,51 @@
+{
+ "mission_id": "m28967",
+ "round": 1,
+ "verdict": "PASS",
+ "ref": {
+  "displacement_volume": 6.3,
+  "waterplane_area": 10.725,
+  "maximum_section_area": 0.8811188811188809
+ },
+ "got": {
+  "1": {
+   "displacement_volume": 6.153837231190113,
+   "waterplane_area": 10.72303973010594,
+   "maximum_section_area": 0.8608338753860021
+  },
+  "2": {
+   "displacement_volume": 6.228258730288692,
+   "waterplane_area": 10.724509979447667,
+   "maximum_section_area": 0.8711249384201883
+  },
+  "3": {
+   "displacement_volume": 6.264725112797855,
+   "waterplane_area": 10.72487749905856,
+   "maximum_section_area": 0.8761953383636937
+  }
+ },
+ "rel_error": {
+  "1": {
+   "displacement_volume": -0.02320043949363293,
+   "waterplane_area": -0.00018277574769787197,
+   "maximum_section_area": -0.02302187158572755
+  },
+  "2": {
+   "displacement_volume": -0.011387503128779008,
+   "waterplane_area": -4.5689561989026295e-05,
+   "maximum_section_area": -0.011342331792960625
+  },
+  "3": {
+   "displacement_volume": -0.005599188444784908,
+   "waterplane_area": -1.1421999201899347e-05,
+   "maximum_section_area": -0.005587830269776051
+  }
+ },
+ "tolerance": 0.02,
+ "repro_cmd": "python benchmarks/CAD-S60-MESH-CLOSEDFORM-LADDER/run.py --out runs/case_cad_s60_mesh_ladder",
+ "artifacts": [
+  "runs/case_cad_s60_mesh_ladder/results.json",
+  "runs/case_cad_s60_mesh_ladder/convergence.png"
+ ],
+ "notes": "PASS. Monotonic convergence verified. Finest grid (321x81) rel errors: Vol=0.56%, Area=0.56%, both < 2% tolerance."
+}
