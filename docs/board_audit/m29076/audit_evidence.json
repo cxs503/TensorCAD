@@ -1,0 +1,32 @@
+{
+  "anchor": "FEAT-TK-KNOWLEDGE-ENGINE",
+  "audited_mission": 17058,
+  "audited_worktree": "/root/tp-agent/work/m17058（已 pruned，不存在）；交付物在 branch agent/m17058 @ 88adf9bf392a530a9f7b332eaccff91bbab227eb（本单以 /tmp/m17058_audit 重建 worktree 实跑验证）",
+  "impl_files": [
+    "tensorcad/knowledge.py（branch agent/m17058 @ 88adf9bf，825 行）：ContractEntry@183 / XrefResult@222 / DecisionMatrixEntry@249 / DecisionMatrix@265 / ContractRegistry@295 / KnowledgeEngine@340 / query@504 / decision_matrix@538 / xref_check@591 / build_demo@764 —— 真代码：注册四契约→查询→决策矩阵→xref 断言→输出，无硬编码结果",
+    "tests/test_knowledge.py（branch，410 行）：41 个 test_ 函数 @ 26-404（test_from_keywords_*@26-51 / test_register_*@61-115 / test_four_contracts@143 / test_query_*@188-212 / test_*_matrix@230-255 / test_pc6_vs_field@275 / test_field_vs_highorder@284 / test_demo_*@314-331）"
+  ],
+  "entry": "tensorcad/__init__.py（branch）@757-773：__all__ 与 from-import 导出 KnowledgeEngine/ContractCapability/ContractEntry/ContractRegistry/DecisionMatrix/XrefResult/build_demo —— 公共 API 可 import（本单实测 import tensorcad.KnowledgeEngine OK）",
+  "run_artifacts": [
+    "examples/knowledge_engine/knowledge_demo.json（branch，568 行）：ledger 4 契约 / queries 6 条 / decision_matrices 4 用例 / xref_results 2 对 —— 本单由 run_demo.py 重新生成，sha256=fd752e4f3b779904（前 16 位），内容与报告一致",
+    "examples/knowledge_engine/run_demo.py（branch，87 行）：可执行 demo，输出 demo JSON + 打印 xref 状态"
+  ],
+  "tests": "41/41 PASS（本单实跑 2026-12-02，2.11s，rc=0）：pytest tests/test_knowledge.py -q → '41 passed, 1 warning'；断言均为不变量（四契约存在性/查询命中/决策矩阵分数区间/xref 通过），非仅执行",
+  "integration_callers": "none：m17058 四契约版 KnowledgeEngine 无任何外部调用者（grep 'from tensorcad.knowledge import' 在 main 仅命中 m17057 版 sediment 工具 tools/knowledge_export.py:27 / tools/sediment_guard.py:25，与 m17058 版 API 不同）→ L3 不达",
+  "benchmark": {
+    "registered_case": "ABSENT —— SELECT count(*) FROM tensor_benchmark_cases WHERE anchor_slug='FEAT-TK-KNOWLEDGE-ENGINE' → 0 行；平台裁判无此案号，L4 无法被机器裁定",
+    "self_check_recomputed": "本单独立复算（run_demo.py 实跑，不复用被测断言）：pc6_geometry→geometry_field 24 采样点 agreement_ratio=1.0 / max_disagreement=0.00e+00；geometry_field→highorder_elements 球面 36 点 Gauss-Legendre 面积 expected=12.566370614359172 vs computed=12.566370611074776，rel_error=2.61e-10 < 1e-6 —— 与报告逐位一致"
+  },
+  "repro_cmd": "cd /tmp/m17058_audit && python examples/knowledge_engine/run_demo.py —— 本单实跑 rc=0，Xref checks: ALL PASSED；python -m pytest tests/test_knowledge.py -q —— 41 passed in 2.11s",
+  "external_anchor": "FEAT-TK-KNOWLEDGE-ENGINE（feature_ledger id=44，status=in_progress）：acceptance=①m8618 选型评估+实测 demo；②m8619 四契约映射规格；③m8620 原型查询可复现+xref 断言 —— 均为 TensorKnowledge 仓（不钉模），非 TensorCAD m17058；本锚点总账仍 in_progress，m17058 未满足其验收判据",
+  "report": "tensor_reports 无 mission_id=17058 行（SELECT count(*) FROM tensor_reports WHERE mission_id=17058 → 0）；报告仅存 branch 内 docs/knowledge_engine_report.md（六段 ## 1-6 齐全：Case Introduction/What Was Done/Results/Figures/Notes/Error Assessment），未发布到平台",
+  "level_rationale": "L2：真代码 输入→计算→输出（四契约注册/查询/决策矩阵/xref 断言）+ 41 项不变量断言全绿 + 本单独立复算逐位一致。不达 L3：无任何集成调用者（grep 0 命中），且交付物在未合并分支（F1）。不达 L4：(a) tensor_benchmark_cases 无本锚点案号（F2）；(b) 无平台报告（F3）；(c) 工作树已 pruned（F4）。",
+  "verdict_summary": "三件套：run_artifacts ✅存在（branch 内，本单重新生成验证）；ref vs got ✅自指判据全过且独立复算一致（但基准案号缺席 F2）；repro_cmd ✅本单实跑 41/41 + demo ALL PASSED。报告六段 ✅branch 内齐全（但未发布平台 F3）。判级 L2。",
+  "findings": {
+    "F1_critical": "交付物在 branch agent/m17058 @ 88adf9bf，未合并入 main（origin/main 的 tensorcad/knowledge.py 是 m17057 版 sediment 治理，非本四契约版）、未推远端（git ls-remote origin 无 m17058）；mission result 自证 head_commit=null、server_quality_audit.gate_valid=false（TP_AUTO_APPROVE_DEV_ACCEPTANCE 自动放行）→ 'succeeded' 为幽灵状态",
+    "F2": "tensor_benchmark_cases 无 FEAT-TK-KNOWLEDGE-ENGINE 案号（0 行），基准裁判无法机器裁定",
+    "F3": "tensor_reports 无 m17058 报告（0 行），报告未发布",
+    "F4": "工作树 /root/tp-agent/work/m17058 已 pruned（不存在），交付物仅存于 git 分支",
+    "F5": "feature_ledger 锚点 FEAT-TK-KNOWLEDGE-ENGINE 仍 in_progress，其验收判据指向 TensorKnowledge 仓 m8618/m8619/m8620，与 m17058 的 TensorCAD 交付不匹配"
+  }
+}
