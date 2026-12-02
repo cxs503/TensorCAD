@@ -1,0 +1,20 @@
+{
+ "code": "CAD-S60-MESH-CLOSEDFORM-LADDER",
+ "title": "Series 60 mesh integration vs analytic closed form: 3-rung resolution ladder",
+ "physics": "Mesh-integrated displacement volume and midship section area of the Cb=0.70 parent hull must converge monotonically to the module's analytic closed form as the station/waterline grid is refined.",
+ "params": {
+  "cb": 0.7,
+  "B_m": 1.5,
+  "L_m": 10.0,
+  "T_m": 0.6,
+  "grids": [[81, 21], [161, 41], [321, 81]],
+  "monotonicity": "abs(rel_err) must decrease from rung to rung for displacement_volume and maximum_section_area",
+  "tolerance": 0.02
+ },
+ "ref": {
+  "displacement_volume": 6.3,
+  "waterplane_area": 10.725,
+  "maximum_section_area": 0.8811188811188809
+ },
+ "suggested_command": "python benchmarks/CAD-S60-MESH-CLOSEDFORM-LADDER/run.py --out runs/case_cad_s60_mesh_ladder"
+}

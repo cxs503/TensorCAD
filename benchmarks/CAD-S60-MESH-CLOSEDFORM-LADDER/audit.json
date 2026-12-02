@@ -1,0 +1,108 @@
+{
+  "mission_id": 28984,
+  "audited_mission": "m28967",
+  "verdict": "PASS",
+  "rerun_got": {
+    "1": {
+      "displacement_volume": 6.153837231190113,
+      "waterplane_area": 10.72303973010594,
+      "maximum_section_area": 0.8608338753860021
+    },
+    "2": {
+      "displacement_volume": 6.228258730288692,
+      "waterplane_area": 10.724509979447667,
+      "maximum_section_area": 0.8711249384201883
+    },
+    "3": {
+      "displacement_volume": 6.264725112797855,
+      "waterplane_area": 10.72487749905856,
+      "maximum_section_area": 0.8761953383636937
+    }
+  },
+  "rel_error": {
+    "1": {
+      "displacement_volume": -0.02320043949363293,
+      "waterplane_area": -0.00018277574769787197,
+      "maximum_section_area": -0.02302187158572755
+    },
+    "2": {
+      "displacement_volume": -0.011387503128779008,
+      "waterplane_area": -4.5689561989026295e-05,
+      "maximum_section_area": -0.011342331792960625
+    },
+    "3": {
+      "displacement_volume": -0.005599188444784908,
+      "waterplane_area": -1.1421999201899347e-05,
+      "maximum_section_area": -0.005587830269776051
+    }
+  },
+  "abs_rel_error": {
+    "1": {
+      "displacement_volume": 0.02320043949363293,
+      "waterplane_area": 0.00018277574769787197,
+      "maximum_section_area": 0.02302187158572755
+    },
+    "2": {
+      "displacement_volume": 0.011387503128779008,
+      "waterplane_area": 4.5689561989026295e-05,
+      "maximum_section_area": 0.011342331792960625
+    },
+    "3": {
+      "displacement_volume": 0.005599188444784908,
+      "waterplane_area": 1.1421999201899347e-05,
+      "maximum_section_area": 0.005587830269776051
+    }
+  },
+  "tolerance": 0.02,
+  "monotonicity": true,
+  "independent_recompute": {
+    "method": "own numpy divergence-theorem volume + waterplane-triangle sum + midship half-breadth trapezoid; closed form re-derived from Cp ladder (docs/series60.md), no call to analytic_series60_hydrostatics / hull.hydrostatics",
+    "closed_form": {
+      "displacement_volume": 6.299999999999999,
+      "waterplane_area": 10.725,
+      "maximum_section_area": 0.8811188811188809,
+      "Cp": 0.715,
+      "n": 2.508771929824561,
+      "m": 46.66666666666662
+    },
+    "mesh": {
+      "81x21": {
+        "volume": 6.153837231190113,
+        "waterplane_area": 10.723039730105938,
+        "max_section_area": 0.8608338753860021,
+        "triangles": 6558
+      },
+      "161x41": {
+        "volume": 6.228258730288693,
+        "waterplane_area": 10.724509979447667,
+        "max_section_area": 0.8711249384201883,
+        "triangles": 25918
+      },
+      "321x81": {
+        "volume": 6.264725112797855,
+        "waterplane_area": 10.724877499058557,
+        "max_section_area": 0.8761953383636936,
+        "triangles": 103038
+      }
+    },
+    "max_rel_deviation_rerun_vs_independent": 1.656579555900518e-16,
+    "ref_vs_own_closed_form_rel_dev": {
+      "displacement_volume": 1.4098070153970243e-16,
+      "waterplane_area": 0.0,
+      "maximum_section_area": 0.0
+    }
+  },
+  "ref_check": "case.json ref (V=6.3 m^3, Aw=10.725 m^2, Am=0.8811188811188809 m^2) matches mission spec exactly. Independent sources: (1) docs/series60.md:21 'Cb=0.70 -> Cp=0.715, n=2.509, m=46.7, Cm=0.979'; (2) docs/series60_bulb_transom.md:51 row Cb=0.70: Cp=0.7150, Cm=0.9790; (3) Todd(1951) Series 60 parent ladder Cp=0.625/0.670/0.715/0.760/0.805 as encoded in tensorcad/series60.py _PARENT_FORMS. Own re-derivation Cp=0.715, n=cp/(1-cp), m=cb/(cp-cb) gives V=L*B*T*Cp*Cm=6.3 (1 ulp), Aw=L*B*Cp=10.725 exact, Am=B*T*Cm=0.8811188811188809 bit-for-bit; max dev vs case.json ref < 1e-12 rel. Caveat: Aw ref relies on the documented legacy coupling Cwp=Cp (docs/series60_fidelity.md records this as a known deviation of the family from real Series 60 hulls); the benchmark contract is mesh-vs-same-source-closed-form (discretization verification), not physical fidelity of the family - as the mission spec itself declares.",
+  "tamper_check": "git show 0a8f498f (the only m28967 commit on top of origin/main 2de4f1e0): 4 files added, 237 insertions, 0 deletions - no tensorcad/ source touched, no tests touched, tolerance 0.02 in case.json equals spec rel_tol 0.02 (no loosening; run.py additionally enforces max_section_area at finest grid = stricter than spec). case.json ref values identical to mission spec. Rerun reproduced verdict.json bit-for-bit; independent recompute matches rerun got to max rel deviation 1.66e-16 (<=1 ulp) - got values are computed, not hardcoded.",
+  "evidence": [
+    "runs/case_cad_s60_mesh_ladder/results.json",
+    "runs/case_cad_s60_mesh_ladder/convergence.png",
+    "work/audit_m28984_recompute.py",
+    "work/independent_recompute.json",
+    "benchmarks/CAD-S60-MESH-CLOSEDFORM-LADDER/verdict.json",
+    "git show 0a8f498f",
+    "docs/series60.md",
+    "docs/series60_bulb_transom.md",
+    "docs/series60_fidelity.md"
+  ]
+}
