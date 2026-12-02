@@ -1,0 +1,53 @@
+{
+  "code": "CAD-CURVATURE-TORUS",
+  "title": "Discrete mean curvature of a torus vs the exact principal-curvature sum",
+  "physics": "The cotangent-Laplacian mean-curvature operator on a torus mesh (R=2, r=0.5) must reproduce the exact principal-curvature sum, which is non-constant and has two distinct principal curvatures.",
+  "params": {
+    "R": 2.0,
+    "r": 0.5,
+    "mesh": "tensorcad.mesh_formats.torus(major=2.0, minor=0.5, nu=64, nv=32)",
+    "note": "Closed form verified at design time against the first/second fundamental forms of tensorcad.high_order_geometry.TorusSurface (exact agreement, see runs/m28951/refs.json).",
+    "readings": [
+      "area-weighted integral of S = k1+k2",
+      "pointwise median |S| at outer equator (phi=0)",
+      "pointwise median |S| at inner equator (phi=pi)"
+    ],
+    "sign_convention": "sum convention |k1+k2|, same as CASE-CAD-CURVATURE-SPHERE (target 2/R for a sphere); outward-normal closed form is negative, the case compares magnitudes"
+  },
+  "ref": [
+    {
+      "unit": "1/m",
+      "value": 2.4,
+      "source": "closed form (R+2r cos(phi))/(r(R+r cos(phi))) at phi=0; torus principal curvatures per do Carmo, Differential Geometry of Curves and Surfaces, Prentice-Hall 1976, Sec. 4-2 (standard example); verified in-repo against TorusSurface fundamental forms",
+      "locator": "runs/m28951/refs.json case4_torus (R=2, r=0.5, phi=0)",
+      "quantity": "sum_principal_curvatures_outer_equator"
+    },
+    {
+      "unit": "1/m",
+      "value": 1.3333333333333333,
+      "source": "closed form (R+2r cos(phi))/(r(R+r cos(phi))) at phi=pi; do Carmo 1976 Sec. 4-2; verified in-repo",
+      "locator": "runs/m28951/refs.json case4_torus (R=2, r=0.5, phi=pi)",
+      "quantity": "sum_principal_curvatures_inner_equator"
+    },
+    {
+      "unit": "m",
+      "value": 78.95683520871486,
+      "source": "closed form 4*pi^2*R (integral of the curvature sum over the closed torus); conservation-type check",
+      "locator": "runs/m28951/refs.json case4_torus",
+      "quantity": "integral_S_dA"
+    },
+    {
+      "unit": "m^2",
+      "value": 39.47841760435743,
+      "source": "closed form 4*pi^2*R*r; also tensorcad.high_order_geometry.TorusSurface.surface_area",
+      "locator": "tensorcad/high_order_geometry.py TorusSurface.surface_area",
+      "quantity": "surface_area"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_integral_S_dA"
+  },
+  "suggested_command": "python benchmarks/CAD-CURVATURE-TORUS/run.py --out runs/case_cad_curvature_torus",
+  "compute_estimate": "~1 min CPU"
+}
