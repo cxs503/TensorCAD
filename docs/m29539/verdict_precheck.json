@@ -1,0 +1,10 @@
+{
+ "level": 2,
+ "gate_pre_run": {
+  "gate_level": 2,
+  "why": []
+ },
+ "bench_rows": 0,
+ "missing_artifacts": [],
+ "insert": "1093|2|pending\nINSERT 0 1"
+}
