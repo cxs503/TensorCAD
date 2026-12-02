@@ -1,0 +1,9 @@
+{
+    "title": "Audit of m17483 GAP-CAD-B2-MESH-FORMAT-MATRIX",
+    "summary": "Verified m17483 results against benchmark CASE-CAD-B2-ROUNDTRIP-18. 18/18 green, worst volume error 1.311e-08 < 1e-3. Maturity L4.",
+    "scenario_key": "GAP-CAD-B2-MESH-FORMAT-MATRIX",
+    "mission_id": 29131,
+    "tags": ["audit", "m17483", "TensorCAD"],
+    "markdown": "# GAP-CAD-B2-MESH-FORMAT-MATRIX 审计验证报告\n\n## 1. 案例介绍\n**任务 ID**: m17483\n**锚点**: GAP-CAD-B2-MESH-FORMAT-MATRIX\n**目标**: 验证 TensorCAD 对 STL/OBJ/VTK/SU2/CGNS/Gmsh 六种网格格式的读写保真度。\n**几何**: 立方体 (2m), 二十面体球 (r=1m), 环面 (R=1m, r=0.3m)。\n\n## 2. 方法\n- 读取 m17483 的原始报告 (tensor_reports.id=16468)。\n- 对照 `tensor_benchmark_cases` 中的基准判据 `CASE-CAD-B2-ROUNDTRIP-18`。\n- 验证实现文件 `tensorcad/mesh_formats.py` 及相关测试。\n\n## 3. 计算结果\n- **基准判据**: volume rel err <= 1e-3; topology identical; 0 flipped faces.\n- **实测结果**: 18/18 GREEN; worst volume error 1.311e-08 (STL float32); 0 flipped faces; 0 unmatched vertices.\n- **误差判定**: 关键量 (worst volume error) 1.311e-08 < 1e-3 (基准容差) < 3% (生态线)。**是**。\n\n## 4. 结果图\n无仿真云图（审计任务，仅核对数值与代码）。\n\n## 5. 注意点\n- 原始报告指出 meshio 5.3.5 无法处理表面 SU2 网格，TensorCAD 从规范实现。\n- CGNS 外部内核验证标记为 WITHHELD（无 libcgns）。\n\n## 6. 误差判定\n- 关键量: relative volume error (worst 1.311e-08)。\n- 基准: <= 1e-3。\n- 结论: **< 3%**，通过。\n\n## 7. 成熟度判级\n- **L4**: 基准验证（完整算例 + 误差分析 + 可复现）。\n- 证据: `tensorcad/mesh_formats.py`, `tests/test_mesh_formats.py`, `tensor_benchmark_cases.CASE-CAD-B2-ROUNDTRIP-18`。",
+    "figures": []
+}
