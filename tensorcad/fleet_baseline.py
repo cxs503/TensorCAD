@@ -401,7 +401,7 @@ def solid_from_points(
         frame_shift_z = -z_min
         points = [(x, y, z + frame_shift_z) for x, y, z in points]
         frame_source = "auto_waterline_at_origin"
-    field = field_from_points(points, draft, dx=dx, dz=dz)
+    field = field_from_points(points, draft, dx=dx, dz=dz, fit_bounds=True)
     mesh, mesh_info = build_solid(field, ring_points=ring_points, draft=draft)
     return {
         "points": points,
@@ -504,8 +504,13 @@ def field_from_points(
     dz: float = DEFAULT_DZ,
     min_x: float | None = None,
     max_x: float | None = None,
+    *,
+    fit_bounds: bool = False,
 ) -> HalfBreadthField:
     """Accumulate the half-breadth field from surface samples below ``draft``.
+
+    With fit_bounds, dx and dz are maximum cell sizes. Uniform subdivisions
+    place nodes at both longitudinal bounds and at the design draft.
 
     Automatically detects the IGES coordinate frame:
     - **Keel-at-origin** (z ∈ [0, draft]): waterline at z=draft, hull above keel.
@@ -546,8 +551,17 @@ def field_from_points(
 
     x_lo = min_x if min_x is not None else min(x for x, _, _ in kept)
     x_hi = max_x if max_x is not None else max(x for x, _, _ in kept)
-    nx = int(math.floor((x_hi - x_lo) / dx)) + 1
-    nz = int(math.floor(draft / dz)) + 1
+    if fit_bounds:
+        if dx <= 0 or dz <= 0 or draft <= 0 or x_hi < x_lo:
+            raise ValueError("positive grid sizes and draft and ordered longitudinal bounds required")
+        span = x_hi - x_lo
+        nx = math.ceil(span / dx) + 1
+        nz = math.ceil(draft / dz) + 1
+        dx = span / (nx - 1) if nx > 1 else dx
+        dz = draft / (nz - 1)
+    else:
+        nx = int(math.floor((x_hi - x_lo) / dx)) + 1
+        nz = int(math.floor(draft / dz)) + 1
     grid = [[0.0] * nz for _ in range(nx)]
     seen = [[False] * nz for _ in range(nx)]
     for x, y, z in kept:

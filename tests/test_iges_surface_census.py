@@ -161,7 +161,8 @@ def test_fleet_build_checks_digest_of_parsed_bytes_before_grading(tmp_path):
     assert spec.iges_sha256 in str(exc.value) and actual in str(exc.value)
 
 
-def test_fleet_reports_pinned_mm_prism_with_independent_volume(tmp_path):
+@pytest.mark.parametrize("dx, dz, rings, density", [(.025, .05, 480, 50), (.3, .3, 120, 15)])
+def test_fleet_reports_pinned_mm_prism_with_independent_volume(tmp_path, dx, dz, rings, density):
     import hashlib
 
     # IGES type 128, linear in u and v, unit weights then four xyz triples.
@@ -172,7 +173,7 @@ def test_fleet_reports_pinned_mm_prism_with_independent_volume(tmp_path):
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     spec = ShipSpec(name="prism", draft=1., length_pp=4., beam=2.,
                     published_volume_m3=8., iges_path=str(path), iges_sha256=digest)
-    _, report = build_ship(spec, dx=.025, dz=.05, ring_points=480, samples_per_metre=50)
+    _, report = build_ship(spec, dx=dx, dz=dz, ring_points=rings, samples_per_metre=density)
     assert report["source"]["iges_sha256"] == digest
     assert report["source"]["patches_total"] == report["source"]["patches_used"] == 1
     assert report["source"]["unit_scale_to_metres"] == pytest.approx(.001)
