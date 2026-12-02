@@ -1,0 +1,40 @@
+{
+  "mission_id": "m28970",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "GZ_at_10deg": 0.03874854910656597,
+    "GZ_at_30deg": 0.1430555555555555,
+    "GZ_at_45deg": 0.2828427124746189,
+    "GZ_at_60deg": 0.43346322302190254,
+    "GZ_at_85deg": 0.5928283518016372,
+    "bilge_emergence_deg": 38.659808254090095,
+    "GM_initial": 0.21666666666666667
+  },
+  "got": {
+    "GZ_at_10deg": 0.03874855,
+    "GZ_at_30deg": 0.14305556,
+    "GZ_at_45deg": 0.28284271,
+    "GZ_at_60deg": 0.43346322,
+    "GZ_at_85deg": 0.59282835,
+    "max_rel_error": 0.0
+  },
+  "rel_error": {
+    "GZ_at_10deg": 0.0,
+    "GZ_at_30deg": 0.0,
+    "GZ_at_45deg": 0.0,
+    "GZ_at_60deg": 0.0,
+    "GZ_at_85deg": 0.0,
+    "max_abs_rel_error_GZ_over_9_heel_angles": 0.0
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_error_GZ_over_9_heel_angles (excluding the 0-deg point where GZ=0)"
+  },
+  "repro_cmd": "python benchmarks/CAD-BOXGZ-ALLREGIMES/run.py",
+  "artifacts": [
+    "benchmarks/CAD-BOXGZ-ALLREGIMES/runs/case_cad_boxgz_allregimes/results.json",
+    "benchmarks/CAD-BOXGZ-ALLREGIMES/runs/case_cad_boxgz_allregimes/gz_curve.png"
+  ],
+  "notes": "The mesh righting-arm integrator (tensorcad.gz) reproduces the exact multi-regime GZ curve of a rectangular barge (B=2, T=0.8, D=2.4, KG=0.6) through the wall-sided, bilge-emerged and bilge-and-deck regimes, including the bilge-emergence transition at atan(2T/B). The relative error is 0.0% across all 9 heel angles, well within the 2% tolerance."
+}
