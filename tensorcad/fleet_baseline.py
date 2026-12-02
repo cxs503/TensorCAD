@@ -641,7 +641,11 @@ def closed_ring(
 ) -> list[tuple[float, float, float]]:
     """Resample the closed waterline loop (starboard + mirrored port) to ``count`` points."""
     starboard = list(zip(xs, bs))
-    loop = list(starboard) + [(x, -y) for x, y in reversed(starboard[1:-1])]
+    # A centreline endpoint is shared by both sides. A transom with positive
+    # half-breadth has two distinct corners at the same longitudinal station.
+    port_start = 1 if bs[0] == 0.0 else 0
+    port_stop = len(starboard) - 1 if bs[-1] == 0.0 else len(starboard)
+    loop = starboard + [(x, -y) for x, y in reversed(starboard[port_start:port_stop])]
     lengths = [
         math.hypot(loop[(i + 1) % len(loop)][0] - loop[i][0], loop[(i + 1) % len(loop)][1] - loop[i][1])
         for i in range(len(loop))

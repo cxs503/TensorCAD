@@ -112,3 +112,14 @@ def test_kcs_rebuild_is_watertight_and_matches_published_displacement():
     # Independent published checks: Cb 0.6505 and LCB -1.48 % Lpp (Tokyo-2015 table).
     assert report["derived"]["cb"] == pytest.approx(0.6505, abs=0.01)
     assert report["derived"]["lcb_percent_of_lpp"] == pytest.approx(-1.48, abs=0.15)
+
+
+@pytest.mark.parametrize("breadths", [(0., 3.), (3., 0.)])
+def test_waterline_preserves_both_corners_of_single_transom(breadths):
+    # The triangular waterline has sides 5, 5 and 6 m. Unit arc steps
+    # land on all three corners, so resampling has no quadrature error.
+    ring = closed_ring([0., 4.], breadths, 0., 16)
+    stern = 0. if breadths[0] else 4.
+    assert (stern, 3., 0.) in ring
+    assert (stern, -3., 0.) in ring
+    assert ring_area(ring) == pytest.approx(.5 * 4 * 6)

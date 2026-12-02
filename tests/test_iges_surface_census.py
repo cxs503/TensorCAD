@@ -177,4 +177,4 @@ def test_fleet_reports_pinned_mm_prism_with_independent_volume(tmp_path):
     assert report["source"]["patches_total"] == report["source"]["patches_used"] == 1
     assert report["source"]["unit_scale_to_metres"] == pytest.approx(.001)
     assert report["checks"]["watertight"]
-    assert report["derived"]["volume_m3"] == pytest.approx(4 * 2 * 1, rel=.01)
+    assert report["derived"]["volume_m3"] == pytest.approx(4 * 2 * 1, rel=1.e-12)
