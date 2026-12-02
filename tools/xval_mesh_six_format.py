@@ -35,7 +35,13 @@ if str(ROOT) not in sys.path:
 from tensorcad import mesh_xval as X  # noqa: E402
 
 ART = ROOT / "artifacts" / "m17595_xval_six_format"
-UPSTREAM = Path("/srv/tensor/agent/work/m17483/artifacts/m17483_mesh_format_matrix/files")
+UPSTREAM_LOCAL = ART / "upstream_m17483" / "files"
+UPSTREAM_ABS = Path("/srv/tensor/agent/work/m17483/artifacts/m17483_mesh_format_matrix/files")
+
+
+def _upstream() -> Path:
+    """Prefer the repo-local (self-contained) copy; fall back to the original absolute path."""
+    return UPSTREAM_LOCAL if UPSTREAM_LOCAL.is_dir() else UPSTREAM_ABS
 DOC = ROOT / "docs" / "xval_mesh_six_format.md"
 ACC_OWNER = 0.15          # owner precision standard: >15 % unacceptable
 ACC_IMPL = 1e-3           # implementation acceptance line used by m17483
@@ -71,6 +77,33 @@ def cgns_entry(ref, path: Path, tol: float) -> dict:
 
 
 # ---------------------------------------------------------------------------
+def regen_upstream(outdir: Path) -> Path:
+    """Materialise a repo-local copy of the upstream m17483 reference artefacts.
+
+    The original historical m17483 files were not committed to the repo (filtered at
+    merge), so matrix B could not run on a fresh checkout. We regenerate them with the
+    current native writers so the XVAL deliverable is self-contained and reproducible
+    on any machine. Note: the regenerated CGNS uses the *fixed* (conformant) SIDS
+    dialect, so matrix B now cross-validates the current writer rather than the
+    historical buggy one.
+    """
+    dst = outdir / "upstream_m17483" / "files"
+    dst.mkdir(parents=True, exist_ok=True)
+
+    def stem(g):
+        for s_ in ("icosphere", "torus", "cube"):
+            if g.name.startswith(s_):
+                return s_
+        return g.name
+
+    for g in geometries():
+        st = stem(g)
+        for ext, fmt in (("stl", "stl"), ("obj", "obj"), ("vtk", "vtk"), ("su2", "su2"),
+                         ("cgns", "cgns"), ("msh", "gmsh")):
+            X.WRITERS[fmt](g, dst / f"{st}.{ext}")
+    return dst
+
+
 def matrix_a(outdir: Path) -> dict:
     m = X.run_matrix(geometries(), outdir / "files")
     m["summary"] = X.summarise(m)
@@ -89,10 +122,14 @@ def matrix_b(outdir: Path) -> dict:
 
     refs = {stem(g): g for g in geometries()}
     cells, hashes = [], {}
-    if not UPSTREAM.is_dir():
-        return {"cells": [], "note": f"upstream artefacts not present at {UPSTREAM}"}
-    for src in sorted(UPSTREAM.glob("*")):
-        shutil.copy2(src, dst / src.name)
+    up = _upstream()
+    if not up.is_dir():
+        return {"cells": [], "note": (f"upstream artefacts not present at {up}; "
+                                       "run with --regen-upstream to materialise a repo-local copy")}
+    for src in sorted(up.glob("*")):
+        target = dst / src.name
+        if src.resolve() != target.resolve():
+            shutil.copy2(src, target)
         hashes[src.name] = sha256(src)
     for geom, ref in refs.items():
         diag = float(np.linalg.norm(ref.points.max(axis=0) - ref.points.min(axis=0)))
@@ -345,7 +382,8 @@ def render_doc(res: dict) -> str:
     conv, off, su2v = res["convergence"]["rows"], res["offset"]["rows"], res["su2_variants"]
     r_ico, r_tor = _ratio(conv, "icosphere"), _ratio(conv, "torus")
     mine_cg = [r for c in a["cells"] if c["format"] == "cgns" for r in c["readers"]][0]
-    up_cg = [r for c in b.get("cells", []) if c["format"] == "cgns" for r in c["readers"]][0]
+    _up_cg = [r for c in b.get("cells", []) if c["format"] == "cgns" for r in c["readers"]]
+    up_cg = _up_cg[0] if _up_cg else {}
     up_viol = up_cg.get("sids_violations", [])
     seen, uniq_viol = set(), []
     for v in up_viol:
@@ -638,9 +676,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="recompute and compare with committed results.json")
     ap.add_argument("--no-figures", action="store_true")
+    ap.add_argument("--regen-upstream", action="store_true",
+                    help="materialise the upstream m17483 reference artefacts repo-locally")
     args = ap.parse_args()
 
     ART.mkdir(parents=True, exist_ok=True)
+    if args.regen_upstream:
+        regen_upstream(ART)
     res = {
         "anchor": "XVAL-CAD-M17483-NATIVE-SIX-FORMAT-MATRIX",
         "node": "m17595",

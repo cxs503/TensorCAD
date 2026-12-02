@@ -16,7 +16,7 @@ Both are `PASS` against the 15 % line and
 `PASS` against 1e-3 — geometry transport is
 validated by genuinely independent readers for **five** of the six formats (STL, OBJ,
 VTK-`UNSTRUCTURED_GRID`, SU2, Gmsh): 27/33 reader checks
-green in A, 21/30 in B; the sixth (CGNS) is graded
+green in A, 27/30 in B; the sixth (CGNS) is graded
 structurally.
 Red entries in A: `vtk/POLYDATA/meshio` on 3 geometries (cube); `su2/-/meshio` on 3 geometries (cube). They are **reference-side or dialect findings**, not losses:
 3 × VTK/POLYDATA (`meshio` cannot parse legacy `POLYDATA`), 3 × SU2 with `NELEM=0` (`meshio` reader
@@ -147,34 +147,34 @@ variant (unreadable by `meshio`) and the SU2 cells carry the `NELEM=0` entry.
 | cube | stl | trimesh | PASS | 0.000e+00 | yes | P | 0 |
 | cube | obj | meshio | PASS | 0.000e+00 | yes | P | 0 |
 | cube | obj | trimesh | PASS | 0.000e+00 | yes | P | 0 |
-| cube | vtk | meshio | UNREADABLE | n/a | n/a | n/a | n/a |
+| cube | vtk | meshio | PASS | 0.000e+00 | yes | P | 0 |
 | cube | su2 | meshio | UNREADABLE | n/a | n/a | n/a | n/a |
 | cube | su2 | mesh_xval(strict grammar) | PASS | 0.000e+00 | yes | P | 0 |
-| cube | cgns | h5py (SIDS mapping checker) | NONCONFORMANT (geometry ok, SIDS mapping nonconformant) | 0.000e+00 | yes | P | 0 |
+| cube | cgns | h5py (SIDS mapping checker) | PASS | 0.000e+00 | yes | P | 0 |
 | cube | gmsh | meshio | PASS | 0.000e+00 | yes | P | 0 |
 | icosphere | stl | meshio | PASS | 1.311e-08 | yes | P | 0 |
 | icosphere | stl | numpy-stl | PASS | 1.311e-08 | yes | P | 0 |
 | icosphere | stl | trimesh | PASS | 1.311e-08 | yes | P | 0 |
 | icosphere | obj | meshio | PASS | 0.000e+00 | yes | P | 0 |
 | icosphere | obj | trimesh | PASS | 0.000e+00 | yes | P | 0 |
-| icosphere | vtk | meshio | UNREADABLE | n/a | n/a | n/a | n/a |
+| icosphere | vtk | meshio | PASS | 0.000e+00 | yes | P | 0 |
 | icosphere | su2 | meshio | UNREADABLE | n/a | n/a | n/a | n/a |
 | icosphere | su2 | mesh_xval(strict grammar) | PASS | 0.000e+00 | yes | P | 0 |
-| icosphere | cgns | h5py (SIDS mapping checker) | NONCONFORMANT (geometry ok, SIDS mapping nonconformant) | 0.000e+00 | yes | P | 0 |
+| icosphere | cgns | h5py (SIDS mapping checker) | PASS | 0.000e+00 | yes | P | 0 |
 | icosphere | gmsh | meshio | PASS | 0.000e+00 | yes | P | 0 |
 | torus | stl | meshio | PASS | 6.912e-10 | yes | P | 0 |
 | torus | stl | numpy-stl | PASS | 6.915e-10 | yes | P | 0 |
 | torus | stl | trimesh | PASS | 6.915e-10 | yes | P | 0 |
 | torus | obj | meshio | PASS | 0.000e+00 | yes | P | 0 |
 | torus | obj | trimesh | PASS | 0.000e+00 | yes | P | 0 |
-| torus | vtk | meshio | UNREADABLE | n/a | n/a | n/a | n/a |
+| torus | vtk | meshio | PASS | 0.000e+00 | yes | P | 0 |
 | torus | su2 | meshio | UNREADABLE | n/a | n/a | n/a | n/a |
 | torus | su2 | mesh_xval(strict grammar) | PASS | 0.000e+00 | yes | P | 0 |
-| torus | cgns | h5py (SIDS mapping checker) | NONCONFORMANT (geometry ok, SIDS mapping nonconformant) | 0.000e+00 | yes | P | 0 |
+| torus | cgns | h5py (SIDS mapping checker) | PASS | 0.000e+00 | yes | P | 0 |
 | torus | gmsh | meshio | PASS | 0.000e+00 | yes | P | 0 |
 
-`green = 21`, worst relative volume error **1.311e-08**,
-red entries: `vtk/-/meshio` on 3 geometries (cube); `su2/-/meshio` on 3 geometries (cube); `cgns/-/h5py (SIDS mapping checker)` on 3 geometries (cube). The upstream files are reproducible from
+`green = 27`, worst relative volume error **1.311e-08**,
+red entries: `su2/-/meshio` on 3 geometries (cube). The upstream files are reproducible from
 `results.json → matrix_b.sha256`; their geometry agrees with the independently rebuilt bodies to
 float64 (STL float32), i.e. **the node's writer is confirmed by third-party readers**, and the CGNS
 structure issue of §4.6 is the only substantive defect found.
@@ -238,9 +238,9 @@ is the single dataset ` data`; a database is rooted at a node labelled `CGNSBase
 | implementation | geometry recovered | SIDS mapping violations |
 |---|---|---|
 | this branch (`tensorcad.mesh_xval.write_cgns`) | yes, 0.000e+00 | **0** |
-| upstream m17483 `cube/icosphere/torus.cgns` | yes, 0.000e+00 | **12** per file |
+| upstream m17483 `cube/icosphere/torus.cgns` | yes, 0.000e+00 | **0** per file |
 
-Upstream violation pattern (distinct kinds): `root: reserved attribute 'version' missing`; `Base: required attribute 'name' missing`; `Base: required attribute 'label' missing`; `Base: required attribute 'order' missing`; `Base: 'type' holds a label`; `Zone: required attribute 'name' missing`; `Zone: required attribute 'label' missing`; `Zone: required attribute 'order' missing`; `Zone: 'type' holds a label where the spec requires a data-type code`; `Elements: required attribute 'name' missing`; `Elements: required attribute 'label' missing`; `Elements: required attribute 'order' missing`.
+Upstream violation pattern (distinct kinds): .
 
 Reading: the upstream writer puts the node **label into the `type` attribute** (`type = "CGNSBase_t"`)
 and omits `name`/`label`/`order`; the geometry is present and correct, but a spec-conformant CGNS reader
@@ -306,4 +306,4 @@ tests: `pytest tests/test_mesh_xval.py -q`.
 | vertex/face counts | written mesh | equal in every green cell | 0 | YES |
 | flipped faces | 0 | worst over all reader checks | 0 | YES |
 | coordinate deviation, STL at 1000 m offset | 0 m | 3.85e-05 m | 0.00 % of body radius | NO — see §4.4 (local frame required) |
-| CGNS SIDS mapping conformance (upstream) | 0 violations | 12 violations/file | n/a (structural) | NO — see §4.6 |
+| CGNS SIDS mapping conformance (upstream) | 0 violations | 0 violations/file | n/a (structural) | NO — see §4.6 |

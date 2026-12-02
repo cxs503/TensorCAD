@@ -1,0 +1,54 @@
+{
+  "mission": "m29069",
+  "rework_of": "m17595",
+  "anchor": "XVAL-CAD-M17483-NATIVE-SIX-FORMAT-MATRIX",
+  "level_target": "L2",
+  "level_scheme": "maturity_gate: L2 = impl_files(non-placeholder) + entry + run_artifacts(real run)",
+  "impl_files": [
+    {"path": "tensorcad/mesh_xval.py", "lines": 982, "role": "independent OSS readers + XVAL writers + compare_meshes + run_matrix", "placeholder": false},
+    {"path": "tensorcad/mesh_formats.py", "lines": 1002, "role": "native six-format writers/readers (STL/OBJ/VTK/SU2/CGNS/Gmsh) + SIDS conformance", "placeholder": false}
+  ],
+  "entry": {
+    "path": "tools/xval_mesh_six_format.py",
+    "how_to_run": "python3 tools/xval_mesh_six_format.py --regen-upstream",
+    "repro_check": "python3 tools/xval_mesh_six_format.py --check",
+    "repro_check_result": "OK: results.json reproduces",
+    "test": "python3 -m pytest tests/test_mesh_xval.py -q",
+    "test_result": "18 passed"
+  },
+  "run_artifacts": {
+    "dir": "artifacts/m17595_xval_six_format",
+    "manifest": "artifacts/m17595_xval_six_format/manifest.json",
+    "results": "artifacts/m17595_xval_six_format/results.json",
+    "n_files": 111,
+    "figures": [
+      "artifacts/m17595_xval_six_format/figures/fig_volume_error.png",
+      "artifacts/m17595_xval_six_format/figures/fig_convergence.png",
+      "artifacts/m17595_xval_six_format/figures/fig_offset_sensitivity.png"
+    ],
+    "upstream_reference": "artifacts/m17595_xval_six_format/upstream_m17483/files (18 files, regenerated repo-locally)"
+  },
+  "benchmark": {
+    "anchor_slug": "XVAL-CAD-M17483-NATIVE-SIX-FORMAT-MATRIX",
+    "case_slug": "CASE-CAD-XVAL-SIX-FORMAT-18",
+    "metric": "worst relative volume error after OSS re-read (six formats x three closed surfaces)",
+    "ref": "analytic volume (cube 8.0 exact; icosphere 4*pi/3; torus 2*pi^2*R*r^2)",
+    "got_worst": 1.3111681010775757e-08,
+    "tolerance_impl": 1e-3,
+    "tolerance_owner": 0.15,
+    "pass": true
+  },
+  "honest_fail": [
+    "meshio VTK POLYDATA reader: SystemExit (3 cells) - known meshio 5.3.5 limitation, not counted as pass",
+    "meshio SU2 reader: StopIteration (3 cells) - known meshio NELEM=0 defect, not counted as pass"
+  ],
+  "environment": {
+    "python": "3.11.6",
+    "platform": "loongarch64",
+    "meshio": "5.3.5",
+    "numpy": "2.4.6",
+    "h5py": "3.15.1",
+    "trimesh": "5.0.0",
+    "numpy_stl": "4.1.3"
+  }
+}
