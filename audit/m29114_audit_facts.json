@@ -1,0 +1,202 @@
+{
+  "anchor": "CASE-LBM-RB-ONSET-RA1708",
+  "audit_mission": 29114,
+  "audited_mission": 17167,
+  "comparisons": [
+    {
+      "abs_rel_pct": 1.2640015329554589e-05,
+      "got": 1707.7617841386214,
+      "metric": "Ra_c rigid-rigid vs Chandrasekhar 1707.762",
+      "ref": 1707.762,
+      "rel_error": -1.2640015329554588e-07,
+      "tolerance_rel": 0.02,
+      "within_3pct": true,
+      "within_tol": true
+    },
+    {
+      "abs_rel_pct": 0.013796597534818442,
+      "got": 3.116749946128297,
+      "metric": "a_c rigid-rigid vs 3.11632",
+      "ref": 3.11632,
+      "rel_error": 0.00013796597534818442,
+      "tolerance_rel": 0.02,
+      "within_3pct": true,
+      "within_tol": true
+    },
+    {
+      "abs_rel_pct": 1.0438737873782893e-05,
+      "got": 657.5114331154041,
+      "metric": "Ra_c free-free vs 27pi^4/4",
+      "ref": 657.5113644795163,
+      "rel_error": 1.0438737873782894e-07,
+      "tolerance_rel": 0.02,
+      "within_3pct": true,
+      "within_tol": true
+    },
+    {
+      "abs_rel_pct": 0.023012155330107233,
+      "got": 2.221952670640615,
+      "metric": "a_c free-free vs pi/sqrt(2)",
+      "ref": 2.221441469079183,
+      "rel_error": 0.00023012155330107232,
+      "tolerance_rel": 0.02,
+      "within_3pct": true,
+      "within_tol": true
+    },
+    {
+      "abs_rel_pct": 1.3121543749381545e-05,
+      "got": 1707.761775915262,
+      "metric": "Ra_c SVD cross-route vs 1707.762",
+      "ref": 1707.762,
+      "rel_error": -1.3121543749381544e-07,
+      "tolerance_rel": 0.02,
+      "within_3pct": true,
+      "within_tol": true
+    }
+  ],
+  "critical_mode": {
+    "passed": true,
+    "peak_z": 0.49999999999999994,
+    "psi_wall_left": -2.3170172758881917e-11,
+    "psi_wall_right": 3.841607443011061e-15,
+    "residual": 1.4654857637255395e-16,
+    "theta_wall_left": -8.658195298661879e-14,
+    "theta_wall_right": -1.384842501224137e-255
+  },
+  "cross_implementation_tensorlbm": {
+    "a_ref_used_by_tensorlbm": 3.11632,
+    "cross_impl_rel_gap": 3.918406677653114e-06,
+    "ref_used_by_tensorlbm": 1707.7597,
+    "route_a_ra_c": 1711.73858423433,
+    "route_a_ra_c_uncertainty_pct": 0.40261627401930367,
+    "route_c_finest_grid_ra_c": 1707.4305787682533,
+    "route_c_ra_c_richardson": 1707.7684758438002,
+    "source": "/root/tensor-ecosystem/TensorLBM/benchmarks/case_pool/rayleigh_benard_onset/artifacts/summary.json"
+  },
+  "delivery": {
+    "artifacts_present_in_main": false,
+    "artifacts_tracked_in_git": [],
+    "files_in_main_merge_commit_055e38b0": [
+      "docs/rb_onset.md",
+      "examples/rb_onset/run_example.py",
+      "tensorcad/rb_onset.py",
+      "tests/test_rb_onset.py"
+    ]
+  },
+  "free_free_exact_curve": {
+    "passed": true,
+    "points": {
+      "1.500000": {
+        "exact": 791.193688842829,
+        "measured": 791.1936886424373,
+        "relative_error": -2.532776726503218e-10
+      },
+      "2.221441": {
+        "exact": 657.5113644795164,
+        "measured": 657.5113639879785,
+        "relative_error": -7.475732223901089e-10
+      },
+      "3.000000": {
+        "exact": 746.527613439787,
+        "measured": 746.5276156568823,
+        "relative_error": 2.969877072838018e-09
+      }
+    },
+    "worst_abs_relative_error": 2.969877072838018e-09
+  },
+  "integration": {
+    "grep_hits_outside_own_files": {
+      "TensorCAD": [],
+      "TensorLBM": [
+        "/root/tensor-ecosystem/TensorLBM/tests/test_case_pool_rayleigh_benard_onset.py:34:    spec = importlib.util.spec_from_file_location(\"rb_onset_case\", CASE_DIR / \"run_case.py\")",
+        "/root/tensor-ecosystem/TensorLBM/tests/test_refinement_extrapolation.py:132:def test_rb_onset_ladder_is_undecided_form():"
+      ]
+    },
+    "tensorcad_init_exports_rb_onset": false,
+    "tensorcad_init_hits": ""
+  },
+  "order_convergence": {
+    "absolute_offset_from_printed_reference": 0.00022274554839896155,
+    "coarse_order_error": 0.00011647245208104729,
+    "converged_value": 1707.7617772544515,
+    "error_from_order_12": 1.7934201295880398e-07,
+    "note": "the error floor at order >= 16 is the 6-digit rounding of the published reference 1707.762 (|offset| ~ 2.2e-4), not discretisation error",
+    "passed": true,
+    "spread_of_converged_orders": 0.0,
+    "table": [
+      {
+        "free_rayleigh": 657.4693121594474,
+        "free_relative_error": -6.395679579182315e-05,
+        "order": 8,
+        "rigid_rayleigh": 1707.563092772289,
+        "rigid_relative_error": -0.00011647245208104729
+      },
+      {
+        "free_rayleigh": 657.5117402440482,
+        "free_relative_error": 5.714951135377526e-07,
+        "order": 10,
+        "rigid_rayleigh": 1707.7566434995952,
+        "rigid_relative_error": -3.1365614206118047e-06
+      },
+      {
+        "free_rayleigh": 657.5113622973621,
+        "free_relative_error": -3.318808282474542e-09,
+        "order": 12,
+        "rigid_rayleigh": 1707.7616937265252,
+        "rigid_relative_error": -1.7934201295880398e-07
+      },
+      {
+        "free_rayleigh": 657.5113645515173,
+        "free_relative_error": 1.0950541914595107e-10,
+        "order": 16,
+        "rigid_rayleigh": 1707.7617772544518,
+        "rigid_relative_error": -1.3043125925719618e-07
+      },
+      {
+        "free_rayleigh": 657.5113645515173,
+        "free_relative_error": 1.0950541914595107e-10,
+        "order": 20,
+        "rigid_rayleigh": 1707.7617772544518,
+        "rigid_relative_error": -1.3043125925719618e-07
+      },
+      {
+        "free_rayleigh": 657.5113645515173,
+        "free_relative_error": 1.0950541914595107e-10,
+        "order": 24,
+        "rigid_rayleigh": 1707.7617772544518,
+        "rigid_relative_error": -1.3043125925719618e-07
+      },
+      {
+        "free_rayleigh": 657.5113645515173,
+        "free_relative_error": 1.0950541914595107e-10,
+        "order": 32,
+        "rigid_rayleigh": 1707.7617772544518,
+        "rigid_relative_error": -1.3043125925719618e-07
+      },
+      {
+        "free_rayleigh": 657.5113645515173,
+        "free_relative_error": 1.0950541914595107e-10,
+        "order": 40,
+        "rigid_rayleigh": 1707.7617772544518,
+        "rigid_relative_error": -1.3043125925719618e-07
+      }
+    ]
+  },
+  "registry": {
+    "feature_ledger_row": "open | TensorLBM | 【算例池|LBM-RB-ONSET-RA1708｜ref: Chandrasekhar 1961 Hydrodynamic and Hydromagnetic Stability §II 线性理论 Ra_c=1707.76 (刚-刚) DOI(次级):10.1016/0368-3281(63)90025-1｜容差: <2% | 指标: 临界 Rayleigh 数判定值 vs 1707.76 (Ra 二分扫描+静止态线性稳定性判据)（目标数值任务从 ref 原文查得）】",
+    "mission_row": "succeeded | tp-glm51-2 | 认领功能总账锚点 CASE-LBM-RB-ONSET-RA1708（Rayleigh-Benard 对流起始临界 Ra_c），在 TensorCAD 仓交付该算例池条目的「几何/参考值/判据」侧：新增 tensorcad/rb_onset.py（纯标准库）+ 23 个测试 + 示例脚本 + docs + artifacts/bundle。\n\n核心结果（程序化",
+    "report_row": "16161 | published | qa=pending | figs=3 | md_len=3180",
+    "tensor_benchmark_cases_rows_for_anchor": 0,
+    "tensor_benchmark_cases_rows_fuzzy_match": 0
+  },
+  "singular_value_crosscheck": {
+    "evaluations": 24,
+    "passed": true,
+    "relative_error": -1.3121543749381544e-07,
+    "relative_smallest_singular_value": 5.222415989078088e-19,
+    "route": "minimise sigma_min(M)/sigma_max(M) over Ra (SVD, no determinant sign) -- an independent criterion on the same discretisation",
+    "smallest_positive_rayleigh": 1707.761775915262
+  },
+  "tolerance_rel": 0.02,
+  "worst_exact_curve_rel": 2.969877072838018e-09
+}
