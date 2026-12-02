@@ -1,0 +1,27 @@
+{
+  "mission_id": 17002,
+  "repo": "TensorCAD",
+  "scope": "m17002 KBM-TKC-INDEX-API",
+  "level": 2,
+  "verdict_by": "board-audit",
+  "audit_mission_id": 29108,
+  "findings": {
+    "anchor_mismatch": "mission goal 锚点=KBM-TKC-INDEX-API（TK校正·知识资产索引+KE API 交付+Agent 消费接线，P0），但实际交付=tensorcad.girder_loads（静水总纵载荷），与锚点无关。feature_ledger 中 KBM-TKC-INDEX-API 状态仍=open（非他单完成），goal 的改做次优项前提不成立→锚点工作未交付，锚点应保持 open 待返修。",
+    "benchmark_gate": "SELECT case_name,metric,tolerance FROM tensor_benchmark_cases WHERE anchor_slug='KBM-TKC-INDEX-API' → 0 行（girder_loads 亦无行）。基准判据（唯一裁判）对该锚点为空→L4 基准验证不成立。",
+    "run_artifacts": "mission result 所列 3 个工件（artifacts/girder_loads_m17002.json + 2 png）在 main 工作树缺失（疑被 PR 门禁滤除）；审计中用 repro 工具重新生成成功（artifacts/girder_loads_m17002.json 2477 B）。",
+    "repro_verified": "python3 -m pytest tests/test_girder_loads.py -q → 20 passed（当前 main 工作树，2026-12-02 审计复跑）；python3 tools/girder_loads_report_m17002.py → 成功再生 JSON+2 png。",
+    "ref_vs_got": "箱驳中拱弯矩 4 组 patch 工况 vs 闭式 -P(L-d)/8：rel_error 6.1e-16~1.1e-15；力矩残差 vs W(lcb_b-lcb_w) rel 1.1e-14；排水体积 41→161 站收敛 0.121%。全部 <3%。",
+    "integration": "无 integration_callers：girder_loads 仅被自身 tests/tools 引用，tensorcad/girder.py 与 shear_flow 未 import→不达 L3。",
+    "grade_rationale": "实际交付物为真代码独立功能（几何+重量分布→b(x)→Q/M+残差，20 测试+闭式验证 1e-15 量级）=L2；无集成调用者（非 L3）；基准表无该锚点行且 run_artifacts 不在仓（非 L4）。级别按功能实质判，报告六要素齐全不升级。"
+  },
+  "evidence": {
+    "impl_files": "tensorcad/girder_loads.py; tools/girder_loads_report_m17002.py; docs/girder_loads.md",
+    "entry": "tensorcad.girder_loads.buoyancy_distribution / tensorcad.girder_loads.still_water_loads",
+    "run_artifacts": "artifacts/girder_loads_m17002.json（审计再生；原 3 文件缺失于 main）",
+    "tests": "tests/test_girder_loads.py（20 passed，审计复跑）",
+    "integration_callers": "none（standalone；girder.py/shear_flow 未引用）",
+    "benchmark": "tensor_benchmark_cases anchor_slug='KBM-TKC-INDEX-API' → 0 行（gate 空）；闭式 -P(L-d)/8 rel<=1.1e-15（4 工况）",
+    "repro_cmd": "python3 -m pytest tests/test_girder_loads.py -q && python3 tools/girder_loads_report_m17002.py",
+    "external_anchor": "feature_ledger KBM-TKC-INDEX-API status=open（锚点工作未交付，建议 reopened 返修）"
+  }
+}
