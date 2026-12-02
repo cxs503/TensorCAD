@@ -7,7 +7,7 @@ Case: `GAP-CAD-T1-BASELINE-FLEET`. Documentation: `docs/baseline_fleet_build.md`
 | hull | ref (published ∇, m³) | got (mesh ∇, m³) | rel. error | watertight | verdict |
 |---|---|---|---|---|---|
 | KCS | 52 030 | 52 187.98 | **+0.304 %** | yes | VERIFIED |
-| JBC | 178 369.9 | — | — | — | WITHHELD (IGES control-net layout guard fired) |
+| JBC | 178 369.9 | 145 769.05 | **−18.277 %** | yes | WITHHELD (outside the 1% volume tolerance) |
 | ONRT | 8 500.8 (from published Cb·Lwl·Bwl·T) | — | — | — | WITHHELD (model-scale coordinates, no scale factor obtained) |
 | KVLCC2 | no published table reachable | — | — | — | WITHHELD (no reference) |
 | DTC | — | — | — | — | NOT SUPPORTED (no official geometry located) |
@@ -16,6 +16,10 @@ Case: `GAP-CAD-T1-BASELINE-FLEET`. Documentation: `docs/baseline_fleet_build.md`
 Reference definition: the publisher's own displacement from the workshop page cached
 under `artifacts/baseline_fleet/raw/pages/`; every value carries the page SHA-256 and the
 matched snippet in `artifacts/baseline_fleet/fleet_specs.json` (nothing is hand-typed).
+
+The [JBC build record](result.json) reports a closed, edge-manifold mesh with 75,840 triangles. The [input census](geometry_diagnostics.json) records millimetre units, 45 usable type-128 surfaces and zero quarantined surfaces. Its SHA-256 is `2de08d290e98cc58842faa126f8245024615851fe849de0a49c0c3b74d61e9ab`. The [current specification](fleet_specs.json) sets the full-scale draft to 16.5 m and model-to-full-scale length factor to 40. The archived result omits its applied scale, so attributing that historical error to the current scale requires a fresh build. New build reports record the digest of the bytes actually parsed alongside the applied unit and scale decisions.
+
+An offline regression sends a generated millimetre IGES panel through the same half-breadth, loft and hydrostatics code. The mirrored 4 m × 2 m × 1 m prism has exact volume 8 m³. With 0.025 m longitudinal bins, 0.05 m vertical bins and 480 ring points, the closed mesh measures 7.94986 m³ (−0.627%). Run `python -m pytest -q tests/test_iges_surface_census.py` for the analytic volume and byte-identity checks. This verifies the import path independently of the unavailable JBC archive.
 
 Secondary published checks on KCS (same page): Cb 0.6505 (got 0.6516, +0.17 %),
 LCB −1.48 % Lpp (got −1.48 %), LWL 232.5 m (cut at the design waterline: 230.25 m).

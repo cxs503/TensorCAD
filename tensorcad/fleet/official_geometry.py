@@ -51,7 +51,7 @@ from tensorcad.fleet_baseline import ShipSpec, build_ship
 #: redistributed (the publishers state no licence): the archive is fetched from
 #: ``source_url`` and the member is extracted on demand, so a run in a fresh sandbox
 #: needs the archives in this cache and nothing else.
-HULL_CACHE = Path(os.environ.get("TENSORCAD_HULL_CACHE", "/root/.cache/hull_sources/extracted"))
+HULL_CACHE = Path(os.environ.get("TENSORCAD_HULL_CACHE", Path.home() / ".cache/hull_sources/extracted"))
 
 SCHEMA = "tensorcad.fleet.official_geometry.v1"
 

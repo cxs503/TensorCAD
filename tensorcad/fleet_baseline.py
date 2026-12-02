@@ -855,6 +855,11 @@ def build_ship(
 ) -> tuple[Mesh, dict[str, Any]]:
     """Run the whole IGES -> mesh -> hydrostatics chain for one hull."""
     model = read_iges(spec.iges_path)
+    if spec.iges_sha256 and model.sha256 != spec.iges_sha256.lower():
+        raise ValueError(
+            f"{spec.name}: IGES SHA-256 mismatch for {spec.iges_path} "
+            f"(expected {spec.iges_sha256}, parsed {model.sha256})"
+        )
     census = model.surface_census()
     surfaces = model.surfaces()
     if not surfaces:
@@ -1184,6 +1189,7 @@ def build_ship(
         "volume_gate_basis": volume_gate_basis,
         "spec": spec.to_dict(),
         "source": {
+            "iges_sha256": model.sha256,
             "iges_stats": model.stats(),
             "units": model.units,
             "unit_flag": model.unit_flag,

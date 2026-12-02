@@ -50,7 +50,7 @@ def _iges(entities: list[tuple[int, str]]) -> str:
         de_seq = 2 * index + 1
         first = (f"{entity_type:8d}{pointer:8d}{0:8d}{0:8d}{0:8d}"
                  f"{0:8d}{0:8d}{0:8d}{'00000000':>8s}")
-        second = (f"{entity_type:8d}{0:8d}{0:8d}{0:8d}{len(chunks):8d}"
+        second = (f"{entity_type:8d}{0:8d}{0:8d}{len(chunks):8d}{0:8d}"
                   f"{0:8d}{0:8d}{0:8d}{'00000000':>8s}")
         directory.append(_rec(first, "D", de_seq))
         directory.append(_rec(second, "D", de_seq + 1))
@@ -144,3 +144,37 @@ def test_refusal_stays_plain_when_no_surfaces_were_dropped(tmp_path):
     with pytest.raises(ValueError) as excinfo:
         build_ship(_spec(path))
     assert "type-126" not in str(excinfo.value)
+
+def test_fleet_build_checks_digest_of_parsed_bytes_before_grading(tmp_path):
+    import hashlib
+
+    path = _write(tmp_path, [(126, _P126)])
+    spec = _spec(path)
+    spec.iges_sha256 = hashlib.sha256(path.read_bytes()).hexdigest().upper()
+    with pytest.raises(ValueError, match="no type-128"):
+        build_ship(spec)
+    # A line-ending change leaves the parsed entities intact but changes the source bytes.
+    path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    with pytest.raises(ValueError, match="IGES SHA-256 mismatch") as exc:
+        build_ship(spec)
+    assert spec.iges_sha256 in str(exc.value) and actual in str(exc.value)
+
+
+def test_fleet_reports_pinned_mm_prism_with_independent_volume(tmp_path):
+    import hashlib
+
+    # IGES type 128, linear in u and v, unit weights then four xyz triples.
+    # This vertical half-breadth panel represents a 4 m by 2 m by 1 m box.
+    panel = ("128,1,1,1,1,0,0,0,0,0,0,0,1,1,0,0,1,1,"
+             "1,1,1,1,0,1000,0,4000,1000,0,0,1000,1000,4000,1000,1000,0,1,0,1;")
+    path = _write(tmp_path, [(128, panel)])
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    spec = ShipSpec(name="prism", draft=1., length_pp=4., beam=2.,
+                    published_volume_m3=8., iges_path=str(path), iges_sha256=digest)
+    _, report = build_ship(spec, dx=.025, dz=.05, ring_points=480, samples_per_metre=50)
+    assert report["source"]["iges_sha256"] == digest
+    assert report["source"]["patches_total"] == report["source"]["patches_used"] == 1
+    assert report["source"]["unit_scale_to_metres"] == pytest.approx(.001)
+    assert report["checks"]["watertight"]
+    assert report["derived"]["volume_m3"] == pytest.approx(4 * 2 * 1, rel=.01)
