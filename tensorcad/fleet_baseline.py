@@ -947,6 +947,8 @@ class ShipSpec:
     waterline_z_file: float | None = None
     waterline_basis: str = ""
     notes: str = ""
+    # Trim wrapper basis pointers identifying the hull proper for the draft check.
+    waterline_shell_basis_de: tuple[int, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return dict(self.__dict__)
@@ -1220,14 +1222,31 @@ def build_ship(
     # *above* z = 0, so both the keel-at-origin and waterline-at-origin guards are silent and
     # a wrong cut plane would have been accepted silently.
     frame_check: dict[str, Any] | None = None
+    if spec.waterline_shell_basis_de and spec.waterline_z_file is None:
+        raise ValueError("design-waterline shell pointers require a declared waterplane")
     if spec.waterline_z_file is not None:
-        submerged = [point for point in points if 0.0 <= point[2] <= spec.draft]
+        if spec.waterline_shell_basis_de:
+            shells, selected = sample_trimmed_patches(model, spacing=spacing, include_boundaries=True,
+                                                      basis_pointers=spec.waterline_shell_basis_de)
+            if selected["patches_used"] != selected["patches_total"]:
+                raise ValueError("design-waterline hull sheets are incomplete")
+            # Do not clip at the published keel: that would conceal an overly
+            # deep hull or a waterplane set too high.
+            submerged = [(x*factor, y*factor, (z-spec.waterline_z_file)*factor+spec.draft)
+                         for x,y,z in shells if z <= spec.waterline_z_file]
+            if not submerged or not any(abs(y) > 0. for _,y,_ in submerged):
+                raise ValueError("selected hull sheets have no submerged breadth")
+        else:
+            submerged = [point for point in points if 0.0 <= point[2] <= spec.draft]
         if submerged:
             widest = max(abs(point[1]) for point in submerged)
             if widest > 0.0:
                 keel = min(
                     point[2] for point in submerged if abs(point[1]) >= 0.98 * widest
                 )
+                beam_band_depth = spec.draft - keel
+                if spec.waterline_shell_basis_de:
+                    keel = min(point[2] for point in submerged)
                 immersed = spec.draft - keel
                 draft_error = (
                     (immersed - spec.draft) / spec.draft * 100.0 if spec.draft else float("nan")
@@ -1255,6 +1274,10 @@ def build_ship(
                     # `patches_used` by the same run, not a frame error.
                     "ok": bool(abs(draft_error) <= FRAME_CHECK_TOL_PERCENT),
                 }
+                if spec.waterline_shell_basis_de:
+                    frame_check.update(depth_basis="lowest sampled point on specified trimmed hull sheets",
+                                       shell_basis_de=list(spec.waterline_shell_basis_de),
+                                       depth_at_98_percent_beam_m=beam_band_depth)
     frame_ok = True if frame_check is None else frame_check["ok"]
 
     topology_ok = (
@@ -1465,6 +1488,7 @@ def specs_from_json(path: str | Path, *, asset_registry: object | None = None) -
                     else float(entry["waterline_z_file"])
                 ),
                 waterline_basis=entry.get("waterline_basis", ""),
+                waterline_shell_basis_de=tuple(entry.get("waterline_shell_basis_de", ())),
             )
         )
     return specs
