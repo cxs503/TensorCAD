@@ -41,3 +41,5 @@ PYTHONPATH=. python tools/baseline_fleet/verify_kcs_displacement.py --surface-ar
 ```
 
 [STL measurements](wetted-area.json) · [Tokyo 2015 / SIMMAN 2008](https://github.com/cxs503/TensorPapers/blob/957b0ca1f584014a4c2954a2a74af8376a72dde9/papers/wetted-surface-geometry/evidence_pack.md)
+
+[Original-surface and waterline-loft sampling refinement](SURFACE-REFINEMENT.md)

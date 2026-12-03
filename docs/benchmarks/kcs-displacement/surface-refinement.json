@@ -1,0 +1,72 @@
+{
+  "iges_sha256": "6f5556b2b5e58e14e721eaf438fc2f7874e051c1a858d77d7aa837af17db917d",
+  "draft_m": 10.8,
+  "reference_area_m2": {
+    "T2015-KCS-T1": 9424.0,
+    "S2008-KCS-T1": 9530.0
+  },
+  "reference_source": "https://github.com/cxs503/TensorPapers/blob/957b0ca1f584014a4c2954a2a74af8376a72dde9/papers/wetted-surface-geometry/evidence_pack.md",
+  "lofted": [
+    {
+      "samples_per_metre": 6,
+      "samples": 235191,
+      "wet": 12142.743980394396,
+      "cap": 6148.971420788479,
+      "volume": 52195.386095674556
+    },
+    {
+      "samples_per_metre": 10,
+      "samples": 452992,
+      "wet": 9617.242110923666,
+      "cap": 6156.028538180865,
+      "volume": 52242.1943572354
+    },
+    {
+      "samples_per_metre": 12,
+      "samples": 565870,
+      "wet": 9616.554446325188,
+      "cap": 6159.730403578103,
+      "volume": 52258.9303331158
+    },
+    {
+      "samples_per_metre": 16,
+      "samples": 809897,
+      "wet": 9606.952960740473,
+      "cap": 6159.1871227383635,
+      "volume": 52282.51765927132
+    },
+    {
+      "samples_per_metre": 24,
+      "samples": 1216253,
+      "wet": 9604.057192307535,
+      "cap": 6160.354323425212,
+      "volume": 52305.025206841405
+    }
+  ],
+  "direct": [
+    {
+      "axis": 9,
+      "kept_m2": 9526.248878117874,
+      "discarded_m2": 12.051909203088448,
+      "raw_m2": 9538.300787320963
+    },
+    {
+      "axis": 17,
+      "kept_m2": 9494.500819484112,
+      "discarded_m2": 49.650070987684295,
+      "raw_m2": 9544.150890471796
+    },
+    {
+      "axis": 25,
+      "kept_m2": 9455.007481607707,
+      "discarded_m2": 90.22597105579773,
+      "raw_m2": 9545.233452663504
+    },
+    {
+      "axis": 33,
+      "kept_m2": 9351.633884257035,
+      "discarded_m2": 193.97046269976605,
+      "raw_m2": 9545.604346956801
+    }
+  ]
+}
