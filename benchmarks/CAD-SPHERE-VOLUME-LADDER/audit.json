@@ -1,0 +1,42 @@
+{
+  "mission_id": 29668,
+  "verdict": "PASS",
+  "rerun_got": {
+    "1": {
+      "volume": 4.072128743495038,
+      "tet_volume": 4.072128743495039,
+      "area": 12.391112075094608
+    },
+    "2": {
+      "volume": 4.1594202580847055,
+      "tet_volume": 4.1594202580847055,
+      "area": 12.522298945117118
+    },
+    "3": {
+      "volume": 4.181434874218719,
+      "tet_volume": 4.181434874218719,
+      "area": 12.55533657007491
+    }
+  },
+  "rel_error": {
+    "1": {
+      "volume": -0.027850872349263804,
+      "area": -0.013946631421510267
+    },
+    "2": {
+      "volume": -0.007011558293878019,
+      "area": -0.003507112005092002
+    },
+    "3": {
+      "volume": -0.001755955826879744,
+      "area": -0.0008780613450675878
+    }
+  },
+  "ref_check": "Analytic volume V=4.1887902047863905 (r=1.0) verified via 4/3*pi*r^3 and cylinder formula (2/3*pi*r^2*2r). Match to 1e-15.",
+  "tamper_check": "No evidence of tampering. verdict.json matches independent run results.json. Tolerance (0.02) and reference values unchanged from spec.",
+  "evidence": [
+    "runs/case_cad_sphere_volume_ladder/results.json",
+    "benchmarks/CAD-SPHERE-VOLUME-LADDER/verdict.json",
+    "runs/case_cad_sphere_volume_ladder/convergence.png"
+  ]
+}
