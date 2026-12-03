@@ -626,6 +626,15 @@ class BoundedSurface:
     @classmethod
     def from_parameters(cls, params: Sequence[float]) -> "BoundedSurface":
         entity_type = int(params[0])
+        if entity_type == ENTITY_BOUNDED_SURFACE:
+            # IGES 143, TYPE, SPTR, N, BDPT(1)..BDPT(N).
+            if len(params) < 4:
+                raise IgesError("incomplete type-143 bounded surface")
+            count = int(params[3])
+            if count < 1 or len(params) < 4 + count:
+                raise IgesError("type-143 boundary list is incomplete")
+            return cls(entity_type, int(params[2]), int(params[4]),
+                       tuple(int(value) for value in params[5:4 + count]), count)
         surface = int(params[1])
         count = int(params[2]) if len(params) > 2 else 0
         outer = int(params[4]) if len(params) > 4 else 0
@@ -899,6 +908,29 @@ class IgesFile:
         entry = self.resolve(pointer)
         if entry is None:
             raise IgesError(f"trim boundary DE {pointer} missing")
+        if entry.entity_type == ENTITY_BOUNDARY:
+            # Type 141 encodes one ordered loop as model curves with UV pieces.
+            params = self.parameters(entry.sequence)
+            if len(params) < 5 or int(params[4]) < 1:
+                raise IgesError(f"empty type-141 boundary DE {pointer}")
+            offset = 5
+            loop = []
+            for _ in range(int(params[4])):
+                if len(params) < offset + 3:
+                    raise IgesError(f"incomplete type-141 curve at DE {pointer}")
+                sense, count = map(int, params[offset + 1:offset + 3])
+                offset += 3
+                if sense not in (1, 2) or count < 1 or len(params) < offset + count:
+                    raise IgesError(f"unusable type-141 parameter curves at DE {pointer}")
+                segment = []
+                for child in params[offset:offset + count]:
+                    edge = self.resolve(int(child))
+                    if edge is None or edge.entity_type not in (ENTITY_BSPLINE_CURVE, ENTITY_COMPOSITE_CURVE):
+                        raise IgesError(f"unsupported type-141 UV curve DE {int(child)}")
+                    segment.extend(self.trim_polygon_uv(int(child), samples=samples))
+                loop.extend(segment if sense == 1 else reversed(segment))
+                offset += count
+            return loop
         if entry.entity_type == ENTITY_COMPOSITE_CURVE:
             params = self.parameters(entry.sequence)
             count = int(params[1])
@@ -923,7 +955,13 @@ class IgesFile:
             if basis_entry is not None and basis_entry.entity_type == ENTITY_BSPLINE_SURFACE:
                 basis = BSplineSurface.from_parameters(self.parameters(basis_entry.sequence))
             curves: list[CurveOnSurface] = []
-            if wrapper.boundary:
+            if wrapper.entity_type == ENTITY_BOUNDED_SURFACE:
+                for pointer in (wrapper.boundary, *wrapper.inner):
+                    target = self.resolve(pointer)
+                    if target is None or target.entity_type != ENTITY_BOUNDARY:
+                        raise IgesError(f"type-143 boundary DE {pointer} is missing or not type 141")
+                    curves.append(CurveOnSurface(wrapper.surface, 0, pointer))
+            elif wrapper.boundary:
                 boundary_entry = self.resolve(wrapper.boundary)
                 if boundary_entry is None:
                     raise IgesError(f"boundary DE {wrapper.boundary} missing")
