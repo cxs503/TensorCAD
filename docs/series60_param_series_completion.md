@@ -11,7 +11,7 @@
 | 条款 | 状态 | 证据 |
 |---|---|---|
 | 五档 Cb 生成+静水力对照 | ✅ PASS | `artifacts/series60_anchor_acceptance/anchor_acceptance.json` |
-| gate-power ≥80% | ✅ PASS | `artifacts/series60_gate_power/gate_power_series60.json` (80.0%) |
+| gate-power ≥80% | ✅ PASS | `artifacts/series60_gate_power/gate_power_series60.json` (21/21 killed, 100.0%) |
 | 文档 | ✅ PASS | 本文件 + docs/series60.md + docs/series60_verification.md 等 |
 | 外部型值锚 | ⚠️ WITHHELD | Todd 1951 原始型值表无 URL/可获取来源 |
 
