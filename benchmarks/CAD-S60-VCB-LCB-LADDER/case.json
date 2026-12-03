@@ -1,0 +1,37 @@
+{
+  "schema": "tensor_bench_case/1.0",
+  "code": "CAD-S60-VCB-LCB-LADDER",
+  "title": "Series 60 centre of buoyancy (VCB/LCB) vs analytic closed forms: 3-rung resolution ladder",
+  "physics": "Mesh-integrated vertical and longitudinal centre of buoyancy of the Series 60 (Cb=0.70) parent hull must converge monotonically to the module's analytic closed forms (VCB/T=(m+1)/(2m+1), LCB=L/2 by fore/aft symmetry) as the station/waterline grid is refined.",
+  "params": {
+    "cb": 0.7,
+    "B_m": 1.5,
+    "L_m": 10.0,
+    "T_m": 0.6,
+    "grids": [[81, 21], [161, 41], [321, 81]],
+    "tolerance": 0.02,
+    "monotonicity": "abs(rel_err) must decrease rung-to-rung for vertical_centre_buoyancy_above_keel"
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 0.30318021201413425,
+      "source": "Series 60 closed form VCB/T=(m+1)/(2m+1) at T=0.6, m=46.6667 (Cb=0.70 parent); analytic_vcb_above_keel in tensorcad/series60.py",
+      "locator": "tensorcad/series60.py analytic_vcb_above_keel (same-source closed form, pinned by tests/test_series60.py)",
+      "quantity": "vertical_centre_buoyancy_above_keel"
+    },
+    {
+      "unit": "m",
+      "value": 5.0,
+      "source": "Series 60 single-exponent family is fore/aft symmetric, so LCB=L/2=5.0 exactly (symmetry conservation); analytic_series60_hydrostatics in tensorcad/series60.py",
+      "locator": "tensorcad/series60.py analytic_series60_hydrostatics (same-source symmetry result, pinned by tests/test_series60.py test_lcb_at_midship)",
+      "quantity": "longitudinal_centre_buoyancy"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_error_over_vcb_lcb_at_321x81"
+  },
+  "suggested_command": "python benchmarks/CAD-S60-VCB-LCB-LADDER/run.py --out runs/case_cad_s60_vcb_lcb_ladder",
+  "compute_estimate": "~1 min CPU"
+}
