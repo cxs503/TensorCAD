@@ -79,6 +79,16 @@ def test_duplicated_skin_does_not_double_the_area():
     assert raw > area  # the defect the de-duplication removes
 
 
+@pytest.mark.parametrize("height", [1., .1, .01, .001])
+@pytest.mark.parametrize("copies", [1, 2])
+def test_thin_panel_keeps_adjacent_facets_and_discards_copies(height, copies):
+    vertices = [(0., 1., 0.), (100., 1., 0.), (100., 1., height), (0., 1., height)]
+    faces = [(0, 1, 2), (0, 2, 3)] * copies
+    kept, discarded = wetted_area(vertices, faces, waterline=2., half_model=False)
+    assert kept == pytest.approx(100. * height)
+    assert discarded == pytest.approx((copies - 1) * 100. * height)
+
+
 def test_sheet_hidden_under_the_outer_skin_is_dropped():
     """A patch one centimetre inside the hull skin is not wetted surface."""
     vertices, faces = _box_half_hull()

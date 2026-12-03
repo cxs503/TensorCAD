@@ -307,7 +307,7 @@ class _TriGrid:
 
 def _march(candidates: list[int], grid: _TriGrid, origin: Vec3, direction: Vec3,
            stride: float, reach: float, skip: int, tolerance: float,
-           source: int | None = None) -> bool:
+           footprint_roundoff: float) -> bool:
     """Walk the ray ``origin + t*direction`` to ``reach``; True if a sheet is hit."""
     steps = int(math.ceil(reach / stride))
     visited: set[int] = set()
@@ -329,8 +329,8 @@ def _march(candidates: list[int], grid: _TriGrid, origin: Vec3, direction: Vec3,
         # Tie-break by index: two *exactly* coincident sheets would otherwise hide
         # each other and both vanish from the sum.  Only a lower-numbered sheet may
         # claim a coincident one, so each coincident cluster keeps exactly one copy.
-        if (index < source and abs(_dot(normal, _sub(origin, a))) <= tolerance
-                and _point_in_triangle(a, b, c, origin, normal, tolerance)):
+        if (index < skip and abs(_dot(normal, _sub(origin, a))) <= tolerance
+                and _point_in_triangle(a, b, c, origin, normal, footprint_roundoff)):
             return True
         denominator = _dot(normal, direction)
         if abs(denominator) < 1e-9:
@@ -341,7 +341,7 @@ def _march(candidates: list[int], grid: _TriGrid, origin: Vec3, direction: Vec3,
         hit = (origin[0] + distance * direction[0],
                origin[1] + distance * direction[1],
                origin[2] + distance * direction[2])
-        if _point_in_triangle(a, b, c, hit, normal, tolerance):
+        if _point_in_triangle(a, b, c, hit, normal, footprint_roundoff):
             return True
     return False
 
@@ -363,7 +363,8 @@ def wetted_area(vertices: Sequence[Vec3], faces: Iterable[Sequence[int]], *,
     ``dedup`` each triangle casts a ray from its centroid along its outward
     normal; a hit means another sheet covers it and it is dropped from the sum.
     Two coincident sheets have no crossing point, so a coplanar test at the same
-    tolerance catches those as well.
+    plane-distance tolerance catches those as well. Edge containment allows
+    floating-point coordinate roundoff independently of the plane tolerance.
 
     The outward direction is taken from the bounding-box centroid, which is exact
     for a star-shaped (convex-ish) hull skin and the reason this is not a general
@@ -397,6 +398,10 @@ def wetted_area(vertices: Sequence[Vec3], faces: Iterable[Sequence[int]], *,
         return factor * total, 0.0
 
     points = [p for t in triangles for p in t]
+    # A sheet may lie within the plane tolerance without covering the ray.
+    # Allow only coordinate roundoff when testing the edges of its footprint.
+    coordinate_scale = max(span, max(abs(x) for p in points for x in p))
+    footprint_roundoff = 8 * math.ulp(coordinate_scale)
     centre = tuple(sum(p[axis] for p in points) / len(points) for axis in range(3))
     grid = _TriGrid(triangles, cell)
     stride = 0.5 * cell
@@ -420,7 +425,7 @@ def wetted_area(vertices: Sequence[Vec3], faces: Iterable[Sequence[int]], *,
                   centroid[1] + offset * normal[1],
                   centroid[2] + offset * normal[2])
         if _march([], grid, origin, normal, stride, reach=4.0 * cell,
-                  skip=index, tolerance=tol, source=index):
+                  skip=index, tolerance=tol, footprint_roundoff=footprint_roundoff):
             discarded += area
         else:
             kept += area

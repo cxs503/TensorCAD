@@ -17,7 +17,30 @@ Use the same frozen KCS hull, full-scale metres and 10.8 m draft on both routes.
 The source-sheet diagnostics include raw and discarded area. The two geometric routes share the IGES input. Their agreement and each discrepancy from a published value are distinct measurements. The independent tables differ by 106 m². Surface-area qualification alone provides no resistance measurement.
 
 ```bash
+git checkout 4c408c6e8d467bc9c4c0e9944773c56628e7f115
 PYTHONPATH=. python tools/baseline_fleet/verify_kcs_surface_routes.py --check-against docs/benchmarks/kcs-displacement/surface-refinement.json
 ```
 
-[Full measurements](surface-refinement.json) · [Workshop tables](https://github.com/cxs503/TensorPapers/blob/957b0ca1f584014a4c2954a2a74af8376a72dde9/papers/wetted-surface-geometry/evidence_pack.md)
+[Original measurements](https://github.com/cxs503/TensorCAD/blob/4c408c6e8d467bc9c4c0e9944773c56628e7f115/docs/benchmarks/kcs-displacement/surface-refinement.json) · [Workshop tables](https://github.com/cxs503/TensorPapers/blob/957b0ca1f584014a4c2954a2a74af8376a72dde9/papers/wetted-surface-geometry/evidence_pack.md)
+
+## Footprint containment on slender facets
+
+A 100 m × 0.01 m vertical rectangle split along its diagonal has an exact area of 1 m². Expanding each candidate triangle laterally by the model plane tolerance incorrectly discarded half of the rectangle. With a coordinate-roundoff bound for edge containment and a separate normal distance tolerance, the kept area is 1 m² for one or two coincident panels. The duplicate contributes 1 m² to the discarded area. The regression also covers heights of 1, 0.1 and 0.001 m.
+
+Repeat the direct KCS route on the same four meshes at the 10.8 m draft. The raw skin sum is conserved to rounding.
+
+| Points/axis | Previously discarded (m²) | Discarded (m²) | Wetted (m²) | Error vs Tokyo | Error vs SIMMAN |
+|---|---:|---:|---:|---:|---:|
+| 9 | 12.052 | 1.722 | 9,536.579 | +1.195% | +0.069% |
+| 17 | 49.650 | 3.209 | 9,540.942 | +1.241% | +0.115% |
+| 25 | 90.226 | 4.277 | 9,540.956 | +1.241% | +0.115% |
+| 33 | 193.970 | 4.151 | 9,541.453 | +1.246% | +0.120% |
+
+Run on the current revision. The facet-centroid occlusion test still approximates partial overlap.
+
+```bash
+PYTHONPATH=. python -m pytest -q tests/test_hull_surface_dedup.py
+PYTHONPATH=. python tools/baseline_fleet/verify_kcs_surface_routes.py --check-against docs/benchmarks/kcs-displacement/surface-refinement.json
+```
+
+[Current measurements](surface-refinement.json)
