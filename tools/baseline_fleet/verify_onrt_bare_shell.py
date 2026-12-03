@@ -22,7 +22,7 @@ def dimensions(points, draft):
                 depth_at_98_percent_beam_m=draft-min(z for y, z in wet if abs(y) >= .98*half_beam))
 
 
-def held_out_errors(sampled):
+def held_out_errors(sampled, interpolation="linear"):
     """Leave each fourth longitudinal column out and predict directly measured ordinates.
 
     Neighbours must be independently observed on the same waterline. Ends without
@@ -37,7 +37,7 @@ def held_out_errors(sampled):
         grid = [[value if i % 4 != fold else 0. for value in column]
                 for i, column in enumerate(sampled.b)]
         seen = [[value > 0. for value in column] for column in grid]
-        _fill_interior_holes(grid, seen)
+        _fill_interior_holes(grid, seen, interpolation)
         for k in range(sampled.nz):
             known = [i for i in range(sampled.nx) if seen[i][k]]
             for i in range(fold, sampled.nx, 4):
@@ -58,14 +58,17 @@ def held_out_errors(sampled):
         raise ValueError("held-out folds do not cover the direct observations")
     result = dict(scored=n, unbracketed=unbracketed)
     if n:
-        result.update(linear_rms_m=math.sqrt(math.fsum(e*e for e in errors)/n),
-                      nearest_rms_m=math.sqrt(math.fsum(e*e for e in nearest_errors)/n),
-                      signed_mean_error_m=math.fsum(errors)/n,
-                      largest_absolute_error_m=max(map(abs,errors)), widest_bracket_m=max(gaps))
+        result[f"{interpolation}_rms_m"] = math.sqrt(math.fsum(e*e for e in errors)/n)
+        result.update(
+            nearest_rms_m=math.sqrt(math.fsum(e*e for e in nearest_errors)/n),
+            signed_mean_error_m=math.fsum(errors)/n,
+            largest_absolute_error_m=max(map(abs, errors)),
+            widest_bracket_m=max(gaps),
+        )
     return result
 
 
-def interpolation_budget(points, field, draft, dx, dz, lo, hi, *, with_holdouts=False):
+def interpolation_budget(points, field, draft, dx, dz, lo, hi, *, with_holdouts=False, interpolation="linear"):
     sampled = field_from_points(points, draft, dx=dx, dz=dz, min_x=lo, max_x=hi,
                                 fit_bounds=True, fill_longitudinal_gaps=False)
     observed_volume = field_integrals(sampled)["volume_m3"]
@@ -87,11 +90,11 @@ def interpolation_budget(points, field, draft, dx, dz, lo, hi, *, with_holdouts=
     result = dict(observed_volume_m3=observed_volume, filled_node_contribution_m3=added,
                 filled_volume_fraction=added/filled_volume, nodal_terms=len(contributions))
     if with_holdouts:
-        result["held_out"] = held_out_errors(sampled)
+        result["held_out"] = held_out_errors(sampled, interpolation)
     return result
 
 
-def measure(path, *, with_fill_budget=False, with_holdouts=False):
+def measure(path, *, with_fill_budget=False, with_holdouts=False, interpolation="linear"):
     raw = next(r for r in json.loads(SPEC.read_text())["ships"] if r["name"] == "ONRT")
     model = read_iges(str(path))
     if model.sha256 != raw["iges_sha256"]:
@@ -114,7 +117,8 @@ def measure(path, *, with_fill_budget=False, with_holdouts=False):
         for dx, dz in ((1., .25), (.5, .125)):
             pair = {}
             for name, points in (("complete", all_points), ("bare_shell", shell_points)):
-                field = field_from_points(points, draft, dx=dx, dz=dz, min_x=lo, max_x=hi, fit_bounds=True)
+                field = field_from_points(points, draft, dx=dx, dz=dz, min_x=lo, max_x=hi, fit_bounds=True,
+                                          interpolation=interpolation)
                 mesh, _ = build_solid(field, ring_points=120, draft=draft)
                 stats = measure_mesh(mesh, draft)
                 if not (stats["is_watertight"] and stats["is_edge_manifold"]):
@@ -126,7 +130,7 @@ def measure(path, *, with_fill_budget=False, with_holdouts=False):
                                   error_percent={k:100*(vol/v-1) for k,v in refs.items()})
                 if with_fill_budget or with_holdouts:
                     pair[name]["interpolation"] = interpolation_budget(points, field, draft, dx, dz, lo, hi,
-                                                                       with_holdouts=with_holdouts)
+                                                                       with_holdouts=with_holdouts, interpolation=interpolation)
             runs.append(dict(samples_per_metre=density, dx_max_m=dx, dz_max_m=dz, nx=field.nx, nz=field.nz,
                              x_bounds_m=[lo, hi], shell_dimensions=dimensions(shell_points, draft), **pair,
                              volume_change_m3=pair["complete"]["mesh_volume_m3"]-pair["bare_shell"]["mesh_volume_m3"]))
@@ -153,14 +157,18 @@ def verify(actual, expected):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("iges",type=Path)
+    parser.add_argument("--hermite", action="store_true", help="validate shape-preserving cubic waterlines and displacement")
     parser.add_argument("--holdouts", action="store_true", help="score the normal fill rule on withheld observed columns")
     parser.add_argument("--fill-budget", action="store_true", help="compare sampled versus interpolated contributions to the volume integral")
     parser.add_argument("--check",action="store_true")
     args = parser.parse_args()
-    result = measure(args.iges, with_fill_budget=args.fill_budget, with_holdouts=args.holdouts)
+    result = measure(args.iges, with_fill_budget=args.fill_budget, with_holdouts=args.holdouts or args.hermite,
+                     interpolation="hermite" if args.hermite else "linear")
     if args.check:
         record = RECORD.with_name("fill-volume.json") if args.fill_budget else RECORD
         if args.holdouts:
             record = RECORD.with_name("held-out-waterlines.json")
+        if args.hermite:
+            record = RECORD.with_name("hermite-waterlines.json")
         verify(result,json.loads(record.read_bytes()))
     print(json.dumps(result,indent=2,allow_nan=False))

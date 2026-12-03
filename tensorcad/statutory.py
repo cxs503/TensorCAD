@@ -77,6 +77,8 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from ._hermite import hermite_value, monotone_slopes
+
 SCHEMA_INTACT_STABILITY = "tensorcad.intact_stability/1"
 
 #: Reference document, quoted in every assessment so a reader can find the rule.
@@ -318,34 +320,6 @@ def _simpson_refine(
     return left_value + right_value, left_error + right_error
 
 
-def _pchip_slopes(angles: Sequence[float], levers: Sequence[float]) -> list[float]:
-    """Fritsch-Carlson monotone slopes for cubic Hermite interpolation.
-
-    A plain cubic spline overshoots next to the peak of a GZ curve, which biases exactly the
-    numbers a rule check reads (``GZ_max`` and the area either side of it). Limiting the
-    slopes keeps the interpolant inside the local data range.
-    """
-    count = len(angles)
-    if count == 2:
-        slope = (levers[1] - levers[0]) / (angles[1] - angles[0])
-        return [slope, slope]
-    widths = [angles[index + 1] - angles[index] for index in range(count - 1)]
-    secants = [(levers[index + 1] - levers[index]) / widths[index] for index in range(count - 1)]
-    slopes = [0.0] * count
-    slopes[0] = secants[0]
-    slopes[-1] = secants[-1]
-    for index in range(1, count - 1):
-        if secants[index - 1] * secants[index] <= 0.0:
-            slopes[index] = 0.0
-        else:
-            weight_left = 2.0 * widths[index] + widths[index - 1]
-            weight_right = widths[index] + 2.0 * widths[index - 1]
-            slopes[index] = (weight_left + weight_right) / (
-                weight_left / secants[index - 1] + weight_right / secants[index]
-            )
-    return slopes
-
-
 class _GzSource:
     """A GZ curve behind one interface -- ``at``, ``area``, ``lower_deg``, ``upper_deg``."""
 
@@ -439,7 +413,7 @@ class _TableSource(_GzSource):
                 )
         self._angles = heel_angles
         self._levers = arms
-        self._slopes = _pchip_slopes(heel_angles, arms)
+        self._slopes = monotone_slopes(heel_angles, arms)
         self._tolerance = tolerance
 
     @property
@@ -469,17 +443,7 @@ class _TableSource(_GzSource):
         if width <= 0.0:  # pragma: no cover - guarded by the strictly-increasing check
             return levers[low]
         t = (angle - angles[low]) / width
-        t2, t3 = t * t, t * t * t
-        h00 = 2.0 * t3 - 3.0 * t2 + 1.0
-        h10 = t3 - 2.0 * t2 + t
-        h01 = -2.0 * t3 + 3.0 * t2
-        h11 = t3 - t2
-        return (
-            h00 * levers[low]
-            + h10 * width * slopes[low]
-            + h01 * levers[high]
-            + h11 * width * slopes[high]
-        )
+        return hermite_value(t, width, levers[low], levers[high], slopes[low], slopes[high])
 
     def _linear_at(self, angle_deg: float) -> float:
         """Ordinate from plain linear interpolation, the alternative reading of the table."""

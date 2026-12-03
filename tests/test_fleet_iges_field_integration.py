@@ -196,3 +196,17 @@ def test_withheld_quadratic_waterline_has_known_secant_error():
     assert check["scored"] == 14
     assert check["signed_mean_error_m"] == check["linear_rms_m"] == 1.
     assert check["widest_bracket_m"] == 2.
+
+
+def test_cubic_waterline_preserves_affine_gaps_and_turning_points():
+    from tensorcad.fleet_baseline import field_from_points
+
+    # On z=0 the first two secants are +2 and -2 m/m, so the peak slope is zero.
+    # In [1,3] the midpoint Hermite weights give b=3.5 m. On z=1 the data are affine.
+    points = [(x, b, 0.) for x, b in ((1., 1.), (3., 5.), (5., 1.))]
+    points.extend((x, 1.+x, 1.) for x in (1., 3., 5.))
+    field = field_from_points(points, 1., dx=1., dz=1., min_x=0., max_x=6.,
+                              fit_bounds=True, interpolation="hermite")
+    assert [column[0] for column in field.b] == [0., 1., 3.5, 5., 3.5, 1., 0.]
+    assert [column[1] for column in field.b] == [0., 2., 3., 4., 5., 6., 0.]
+    assert field.interpolated_nodes == 4
