@@ -1,0 +1,30 @@
+{
+ "code": "CAD-SPHERE-VOLUME-LADDER",
+ "title": "Sphere mesh volume vs analytic (4/3)*pi*r^3: 3-rung resolution ladder",
+ "physics": "Mesh-integrated volume of a sphere must converge monotonically to the analytic (4/3)*pi*r^3 as the mesh is refined.",
+ "params": {
+  "r_m": 1.0,
+  "grids": [
+   [32, 16],
+   [64, 32],
+   [128, 64]
+  ],
+  "tolerance": 0.02,
+  "monotonicity": "abs(rel_err) must decrease rung-to-rung for volume"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 4.1887902047863905,
+   "source": "analytic sphere volume V=(4/3)*pi*r^3 at r=1.0",
+   "locator": "textbook; cross-check tensorcad/analytic_solids.py ellipsoid_volume([1,1,1])",
+   "quantity": "volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "abs_rel_error_volume_at_finest_rung"
+ },
+ "suggested_command": "python benchmarks/CAD-SPHERE-VOLUME-LADDER/run.py --out runs/case_cad_sphere_volume_ladder",
+ "compute_estimate": "~1 min CPU"
+}
