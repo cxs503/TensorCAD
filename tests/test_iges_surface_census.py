@@ -179,6 +179,9 @@ def test_fleet_reports_pinned_mm_prism_with_independent_volume(tmp_path, dx, dz,
     assert report["source"]["unit_scale_to_metres"] == pytest.approx(.001)
     assert report["checks"]["watertight"]
     assert report["derived"]["volume_m3"] == pytest.approx(4 * 2 * 1, rel=1.e-12)
+    assert report["mesh"]["wetted_surface_area_m2"] == pytest.approx(20., rel=1.e-12)
+    assert report["mesh"]["waterplane_cap_area_m2"] == pytest.approx(8., rel=1.e-12)
+    assert report["mesh"]["closed_surface_area_m2"] == pytest.approx(28., rel=1.e-12)
 
 
 @pytest.mark.parametrize("count", [5, 7, 17, 119])

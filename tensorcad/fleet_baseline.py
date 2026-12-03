@@ -790,9 +790,19 @@ def measure_mesh(mesh: Mesh, draft: float) -> dict[str, Any]:
     """Volume, wetted area and topology facts of a closed hull-below-waterline mesh."""
     volume = meshlib.total_signed_volume(mesh)
     bbox = mesh.bounding_box()
+    # Generated waterline rings share a single z, which may differ from the
+    # declared draft by rounding in the grid spacing times the slice index.
+    waterline_tolerance = 4 * math.ulp(draft)
+    on_waterline = [abs(z - draft) <= waterline_tolerance for _, _, z in mesh.vertices]
+    areas = meshlib.triangle_areas(mesh)
+    cap_area = math.fsum(area for area, face in zip(areas, mesh.faces)
+                         if all(on_waterline[i] for i in face))
+    closed_area = math.fsum(areas)
     return {
         "volume_m3": volume,
-        "wetted_surface_area_m2": meshlib.surface_area(mesh),
+        "closed_surface_area_m2": closed_area,
+        "waterplane_cap_area_m2": cap_area,
+        "wetted_surface_area_m2": closed_area - cap_area,
         "vertex_count": len(mesh.vertices),
         "triangle_count": len(mesh.faces),
         "zero_area_faces": len(meshlib.zero_area_faces(mesh)),
