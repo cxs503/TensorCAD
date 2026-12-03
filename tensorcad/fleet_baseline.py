@@ -568,12 +568,14 @@ def field_from_points(
     *,
     fit_bounds: bool = False,
     fill_longitudinal_gaps: bool = True,
+    interpolation: str = "linear",
 ) -> HalfBreadthField:
     """Accumulate the half-breadth field from surface samples below ``draft``.
 
     With fit_bounds, dx and dz are maximum cell sizes. Uniform subdivisions
     place nodes at both longitudinal bounds and at the design draft.
 
+    Select interpolation="hermite" for shape-preserving cubic waterlines.
     Set fill_longitudinal_gaps=False to keep unobserved nodes at zero for
     quadrature attribution against the ordinary filled field.
 
@@ -586,6 +588,8 @@ def field_from_points(
     The detection uses the z-extent of points with significant |y| (hull surface):
     if max(z) > draft/2 the frame is keel-at-origin; otherwise waterline-at-origin.
     """
+    if interpolation not in ("linear", "hermite"):
+        raise ValueError("interpolation must be linear or hermite")
     pts = list(points)
     hull_pts = [(x, y, z) for x, y, z in pts if abs(y) > 1e-9]
     if not hull_pts:
@@ -640,7 +644,7 @@ def field_from_points(
         seen[i][k] = True
     filled = sum(1 for i in range(nx) for k in range(nz) if seen[i][k])
     empty = nx * nz - filled
-    interpolated = _fill_interior_holes(grid, seen) if fill_longitudinal_gaps else 0
+    interpolated = _fill_interior_holes(grid, seen, interpolation) if fill_longitudinal_gaps else 0
     return HalfBreadthField(
         x0=x_lo,
         dx=dx,
@@ -652,33 +656,25 @@ def field_from_points(
     )
 
 
-def _fill_interior_holes(grid: list[list[float]], seen: list[list[bool]]) -> int:
-    """Linearly bridge empty nodes that have filled neighbours on both sides in ``x``.
+def _fill_interior_holes(grid: list[list[float]], seen: list[list[bool]], interpolation="linear") -> int:
+    """Bridge only those nodes bracketed by observations on the same waterline."""
+    from ._hermite import hermite_value, monotone_slopes
 
-    Such a node is *inside* the hull footprint and was only missed by the
-    sampling grid; leaving it at zero would punch a spurious hole through the
-    surface.  Nodes at the ends of a run are genuine hull boundaries and stay
-    zero.
-    """
     filled = 0
-    nx = len(grid)
     for k in range(len(grid[0])):
-        i = 0
-        while i < nx:
-            if seen[i][k]:
-                i += 1
-                continue
-            start = i
-            while i < nx and not seen[i][k]:
-                i += 1
-            end = i
-            if start == 0 or end >= nx:
-                continue
-            left, right = start - 1, end
+        knots = [i for i, column in enumerate(seen) if column[k]]
+        if len(knots) < 2:
+            continue
+        values = [grid[i][k] for i in knots]
+        slopes = monotone_slopes(knots, values) if interpolation == "hermite" else None
+        for n, (left, right) in enumerate(zip(knots, knots[1:])):
             span = right - left
-            for j in range(start, end):
-                weight = (j - left) / span
-                grid[j][k] = grid[left][k] * (1.0 - weight) + grid[right][k] * weight
+            for j in range(left + 1, right):
+                t = (j - left) / span
+                if slopes is None:
+                    grid[j][k] = values[n] * (1.0 - t) + values[n+1] * t
+                else:
+                    grid[j][k] = hermite_value(t, span, values[n], values[n+1], slopes[n], slopes[n+1])
                 filled += 1
     return filled
 
