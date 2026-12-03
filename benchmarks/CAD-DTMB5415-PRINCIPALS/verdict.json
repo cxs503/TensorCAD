@@ -1,0 +1,117 @@
+{
+  "mission_id": "m29821",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "length_between_perpendiculars": 142.0,
+    "beam_moulded": 18.86713286713287,
+    "draft_design": 6.156643356643357,
+    "displacement_volume": 8412.037925248767,
+    "block_coefficient": 0.509991541742904
+  },
+  "got": {
+    "length_between_perpendiculars": 143.264946698,
+    "beam_moulded": 19.090661823757507,
+    "draft_design": 6.156643356643357,
+    "displacement_volume": 8452.757810023813,
+    "block_coefficient": 0.5019881926990867
+  },
+  "rel_error": {
+    "length_between_perpendiculars": 0.00890807533802809,
+    "beam_moulded": 0.01184753180034215,
+    "draft_design": 0.0,
+    "displacement_volume": 0.004840668234842963,
+    "block_coefficient": 0.015693101529616955
+  },
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "max_abs_rel_error_over_principal_particulars (predeclared 3% band, README_PARTICULARS_TOLERANCE)"
+  },
+  "table": [
+    {
+      "quantity": "length_between_perpendiculars",
+      "reference": 142.0,
+      "got": 143.264946698,
+      "rel_error": 0.00890807533802809,
+      "pass": true
+    },
+    {
+      "quantity": "beam_moulded",
+      "reference": 18.86713286713287,
+      "got": 19.090661823757507,
+      "rel_error": 0.01184753180034215,
+      "pass": true
+    },
+    {
+      "quantity": "draft_design",
+      "reference": 6.156643356643357,
+      "got": 6.156643356643357,
+      "rel_error": 0.0,
+      "pass": true
+    },
+    {
+      "quantity": "displacement_volume",
+      "reference": 8412.037925248767,
+      "got": 8452.757810023813,
+      "rel_error": 0.004840668234842963,
+      "pass": true
+    },
+    {
+      "quantity": "block_coefficient",
+      "reference": 0.509991541742904,
+      "got": 0.5019881926990867,
+      "rel_error": 0.015693101529616955,
+      "pass": true
+    }
+  ],
+  "cb_identity": {
+    "cb_L_B_T_m3": 8452.757810023815,
+    "integrated_m3": 8452.757810023813,
+    "rel_diff": 2.151947854685703e-16,
+    "pass": true
+  },
+  "waterline": {
+    "used_m": 6.156643356643357,
+    "derivation": "0.248 m (README) * 142 / 5.720 = DRAFT_M; not back-solved from a target volume",
+    "sweep": [
+      {
+        "waterline_z_m": 6.006643356643357,
+        "displacement_volume_m3": 8139.106673850655,
+        "cb": 0.49668950077597873,
+        "beam_m": 19.04232493581759
+      },
+      {
+        "waterline_z_m": 6.081643356643357,
+        "displacement_volume_m3": 8295.577083086153,
+        "cb": 0.4993551456261219,
+        "beam_m": 19.06672851323671
+      },
+      {
+        "waterline_z_m": 6.156643356643357,
+        "displacement_volume_m3": 8452.757810023813,
+        "cb": 0.5019881926990867,
+        "beam_m": 19.090661823757507
+      },
+      {
+        "waterline_z_m": 6.231643356643358,
+        "displacement_volume_m3": 8610.614978218397,
+        "cb": 0.5045759351943109,
+        "beam_m": 19.114595134278307
+      },
+      {
+        "waterline_z_m": 6.306643356643358,
+        "displacement_volume_m3": 8769.11590983467,
+        "cb": 0.5071180326661002,
+        "beam_m": 19.138528444799103
+      }
+    ]
+  },
+  "repro_cmd": "python benchmarks/CAD-DTMB5415-PRINCIPALS/run.py --out runs/case_cad_dtmb5415_principals",
+  "artifacts": [
+    "runs/case_cad_dtmb5415_principals/result.json",
+    "benchmarks/CAD-DTMB5415-PRINCIPALS/verdict.json",
+    "runs/case_cad_dtmb5415_principals/principals.png"
+  ],
+  "notes": "Verdict: PASS. v=0 reference hull at the README design draft (6.1566 m). Max abs rel error 1.5693% over the five principal particulars vs the predeclared 3% band. Lpp proxy = girth-mean station span (excludes bulb/rudder overhang; raw cloud span 151.9 m). Cb*L*B*T identity rel diff 2.2e-16.",
+  "wall_clock_s": 0.6
+}

@@ -1,0 +1,55 @@
+{
+ "code": "CAD-DTMB5415-PRINCIPALS",
+ "title": "DTMB 5415 parametric reconstruction vs published README principal particulars (Lpp/B/T/displacement/Cb)",
+ "physics": "The parametric DTMB 5415 reconstruction (config v=0, the reference hull) must reproduce the design-space dataset's published principal particulars (Lpp, beam, draft, displacement volume, block coefficient) at full scale within the predeclared 3% band.",
+ "params": {
+  "Lpp_m": 142.0,
+  "config": "v=0 (reference configuration of the 27-variable design space)",
+  "tolerance": 0.03,
+  "waterline": "README draft scaled to full size (DRAFT_M = 6.1566 m), not back-solved from a target displacement",
+  "scale_lambda": 24.825174825174827
+ },
+ "ref": [
+  {
+   "unit": "m",
+   "value": 142.0,
+   "source": "Zenodo DTMB 5415 design-space dataset README (Serani et al.), model-scale Lpp=5.72 m scaled by lambda=142/5.720; tensorcad.dtmb5415.readme_reference()",
+   "locator": "tensorcad/dtmb5415.py DATASET['readme_model_scale_table']['Lpp_m'] and LPP_M",
+   "quantity": "length_between_perpendiculars"
+  },
+  {
+   "unit": "m",
+   "value": 18.86713286713287,
+   "source": "Zenodo DTMB 5415 design-space dataset README, model-scale B=0.760 m scaled by lambda=142/5.720; tensorcad.dtmb5415.readme_reference()",
+   "locator": "tensorcad/dtmb5415.py DATASET['readme_model_scale_table']['beam_m'] * SCALE_LAMBDA",
+   "quantity": "beam_moulded"
+  },
+  {
+   "unit": "m",
+   "value": 6.156643356643357,
+   "source": "Zenodo DTMB 5415 design-space dataset README, model-scale T=0.248 m scaled by lambda=142/5.720; tensorcad.dtmb5415.readme_reference()",
+   "locator": "tensorcad/dtmb5415.py DATASET['readme_model_scale_table']['draft_m'] * SCALE_LAMBDA",
+   "quantity": "draft_design"
+  },
+  {
+   "unit": "m^3",
+   "value": 8412.037925248767,
+   "source": "Zenodo DTMB 5415 design-space dataset README, model-scale displaced mass 0.549 t at rho=998.5 kg/m^3 scaled to full size; tensorcad.dtmb5415.readme_reference()",
+   "locator": "tensorcad/dtmb5415.py readme_reference() (displacement_t * 1000 / rho_kg_m3 * lambda**3)",
+   "quantity": "displacement_volume"
+  },
+  {
+   "unit": "dimensionless",
+   "value": 0.509991541742904,
+   "source": "derived from the README displacement/L/B/T (not quoted independently); tensorcad.dtmb5415.readme_reference()",
+   "locator": "tensorcad/dtmb5415.py readme_reference()['cb']",
+   "quantity": "block_coefficient"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.03,
+  "quantity": "max_abs_rel_error_over_principal_particulars (predeclared 3% band, README_PARTICULARS_TOLERANCE)"
+ },
+ "suggested_command": "python benchmarks/CAD-DTMB5415-PRINCIPALS/run.py --out runs/case_cad_dtmb5415_principals",
+ "compute_estimate": "~15 min CPU"
+}

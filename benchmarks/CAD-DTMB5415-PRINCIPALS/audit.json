@@ -1,0 +1,52 @@
+{
+  "mission_id": 29828,
+  "round": 1,
+  "role": "independent_reviewer",
+  "reviewed_mission": "m29821",
+  "verdict": "PASS",
+  "rerun_got": {
+    "length_between_perpendiculars": 143.264946698,
+    "beam_moulded": 19.090661823757507,
+    "draft_design": 6.156643356643357,
+    "displacement_volume": 8452.757810023813,
+    "block_coefficient": 0.5019881926990867
+  },
+  "rel_error": {
+    "length_between_perpendiculars": 0.00890807533802809,
+    "beam_moulded": 0.01184753180034215,
+    "draft_design": 0.0,
+    "displacement_volume": 0.004840668234842963,
+    "block_coefficient": 0.015693101529616955
+  },
+  "max_abs_rel_error": 0.015693101529616955,
+  "tolerance": 0.03,
+  "rerun_note": "Re-ran the committed repro_cmd (python benchmarks/CAD-DTMB5415-PRINCIPALS/run.py --out runs/case_cad_dtmb5415_principals) with the configuration untouched. Verdict PASS, exit 0, wall_clock 0.6 s. All five rel_error values re-derived independently from ref and got (|got-ref|/|ref|) and match result.json to <1e-12. Numbers reproduce the m29821 report exactly.",
+  "ref_check": "PASS. The five reference values are computed in code by tensorcad.dtmb5415.readme_reference() from the dataset's own README model-scale table (Lpp 5.720 m, B 0.760 m, T 0.248 m, displacement 0.549 t at rho 998.5 kg/m^3) scaled by lambda = 142/5.720 = 24.825174825174827; nothing is transcribed by hand, and run.py cross-checks the case.json reference block against readme_reference() at runtime (aborts on any >1e-9 mismatch). INDEPENDENT SOURCE: (a) the local Zenodo source record /root/ship-data-official/dtmb5415/DTMB5415-database.mat (1086721690 bytes) has sha256 16b14ba598787eeed74eb6a10e9ea6fb701bd25496b5ccbf8a317ad6e364bee2, matching DATASET.source_sha256 exactly, so the geometry is the genuine published record; (b) I recomputed the principal particulars directly from the raw baseline point cloud (column 0 of the .mat) with a separate code path (own grid reshape, own Sutherland-Hodgman waterline clip, own shoelace + trapezoidal integration, no spline refinement, no surrogate): Lpp-proxy 143.331 m, beam 19.0876 m, draft 6.1566 m, volume 8454.84 m^3, Cb 0.50196. These raw-geometry values reproduce the README-derived references within 0.94% (L), 1.17% (B), 0.51% (V), 1.58% (Cb) -- i.e. the README table is genuine and consistent with the actual published hull shape, not a fabricated criterion. The raw-cloud values also agree with the benchmark's surrogate-based got to <0.05% (V 2.5e-4, B 1.6e-4, Cb 6.0e-5, L 4.7e-4), confirming the got values are real measurements and the v=0 surrogate is faithful to the baseline. Cb reference is derived from V/(L*B*T) of the README table (not quoted independently), so it is internally consistent by construction.",
+  "tamper_check": "PASS. (1) git diff a2093fe5...agent/m29821 shows m29821 added only the seven benchmark/report files (benchmarks/CAD-DTMB5415-PRINCIPALS/*, benchmarks/README.md, publish_report_m29821.py) -- zero changes to tensorcad/, tests/, or any solver/reference code, so the reference and the measurement capability were not altered to force a pass. (2) No hard-coded got: run.py measures all five quantities from DTMB5415Space.hydrostatics(None) at v=0; the reference is computed in code and cross-checked against case.json at runtime. (3) The 3% band is the predeclared README_PARTICULARS_TOLERANCE (declared in the module before the run); run.py aborts if case.json tolerance differs. (4) My own mutation tests confirm the gate is live, not a rubber stamp: inflating the measured displacement volume by 5% flips the verdict to FAIL (vol rel_err 0.0551 > 0.03); tampering the case.json displacement reference by +5% aborts with RuntimeError ('disagrees with readme_reference'); loosening the case.json tolerance to 0.5 aborts with RuntimeError ('band was declared before the run'). case.json was restored byte-identical after the tests.",
+  "cb_identity": "Cb*L*B*T = 8452.757810023815 m^3 reproduces the integrated displacement volume 8452.757810023813 m^3 to rel diff 2.15e-16 (internal consistency of the measured set).",
+  "waterline_note": "Volume is measured at the README design draft (DRAFT_M = 0.248*lambda = 6.1566 m), not back-solved from a target volume; the V(z) sweep in result.json (z = 6.0066..6.3066 m) shows the volume is a measurement, not a fit.",
+  "independent_raw_cloud": {
+    "length_stations_m": 143.33149719336004,
+    "beam_waterline_m": 19.08763731929726,
+    "draft_m": 6.156643356643357,
+    "displacement_volume_m3": 8454.838419796268,
+    "cb": 0.5019581430076693,
+    "rel_error_vs_reference": {
+      "length": 0.009376740798310114,
+      "beam": 0.011687226337845793,
+      "volume": 0.005088005418881263,
+      "cb": 0.01575202347039014
+    },
+    "source": "review_m29828/independent_hydro.py / independent_hydro.json (own code path on the raw .mat baseline cloud; sha256 in review_m29828/mat_sha256.txt)"
+  },
+  "evidence": [
+    "runs/case_cad_dtmb5415_principals/result.json",
+    "runs/case_cad_dtmb5415_principals/principals.png",
+    "benchmarks/CAD-DTMB5415-PRINCIPALS/verdict.json",
+    "benchmarks/CAD-DTMB5415-PRINCIPALS/review_m29828/independent_hydro.py",
+    "benchmarks/CAD-DTMB5415-PRINCIPALS/review_m29828/independent_hydro.json",
+    "benchmarks/CAD-DTMB5415-PRINCIPALS/review_m29828/mutation_tests.py",
+    "benchmarks/CAD-DTMB5415-PRINCIPALS/review_m29828/mat_sha256.txt"
+  ],
+  "limitations": "The Lpp reference (142.0 m) is the README length-between-perpendiculars; the measured proxy is the girth-mean station span (143.26 m), which excludes the bulbous-bow tip and rudder overhang that push the raw point-cloud span to 151.9 m. The ~0.9% Lpp gap is an honest definition/proxy difference, not an error in the reference. The Cb reference is derived (V/L/B/T), not independently quoted. The knowledge_base / negative_knowledge_ledger / oss_solutions tables were not queryable (API 404, psql permission denied), so the 'three pre-checks' could only be partially performed; the independent geometric validation above substitutes for a literature citation."
+}
