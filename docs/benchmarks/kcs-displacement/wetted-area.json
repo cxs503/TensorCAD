@@ -1,0 +1,120 @@
+{
+  "iges_sha256": "6f5556b2b5e58e14e721eaf438fc2f7874e051c1a858d77d7aa837af17db917d",
+  "draft_m": 10.8,
+  "reference_area_m2": {
+    "T2015-KCS-T1": 9424.0,
+    "S2008-KCS-T1": 9530.0
+  },
+  "source": "https://github.com/cxs503/TensorPapers/blob/957b0ca1f584014a4c2954a2a74af8376a72dde9/papers/wetted-surface-geometry/evidence_pack.md",
+  "scope": "published bare-hull areas as transcribed in the archived comparison",
+  "runs": [
+    {
+      "dx_m": 1.0,
+      "dz_m": 0.2,
+      "ring_points": 120,
+      "samples_per_metre": 4.0,
+      "patches_total": 55,
+      "patches_used": 55,
+      "samples": 121913,
+      "frame_shift_z": 0.0,
+      "volume_m3": 52403.29118132454,
+      "field_volume_m3": 52433.5279959122,
+      "stl_volume_m3": 52403.29270060242,
+      "reference_error_percent": 0.7174566607772791,
+      "passes_volume_tolerance": true,
+      "watertight": true,
+      "edge_manifold": true,
+      "zero_area_faces": 0,
+      "verdict": "VERIFIED",
+      "stl_wetted_area_m2": 9755.729535458893,
+      "stl_waterplane_cap_m2": 6170.681081207029,
+      "mesh_wetted_area_m2": 9755.72948170234,
+      "mesh_cap_m2": 6170.680999338499,
+      "wetted_error_percent": {
+        "T2015-KCS-T1": 3.5200502489271424,
+        "S2008-KCS-T1": 2.368620518981035
+      }
+    },
+    {
+      "dx_m": 0.5,
+      "dz_m": 0.1,
+      "ring_points": 120,
+      "samples_per_metre": 4.0,
+      "patches_total": 55,
+      "patches_used": 55,
+      "samples": 121913,
+      "frame_shift_z": 0.0,
+      "volume_m3": 51956.091253866536,
+      "field_volume_m3": 51978.24969586471,
+      "stl_volume_m3": 51956.09274600869,
+      "reference_error_percent": -0.14204738418472118,
+      "passes_volume_tolerance": true,
+      "watertight": true,
+      "edge_manifold": true,
+      "zero_area_faces": 0,
+      "verdict": "VERIFIED",
+      "stl_wetted_area_m2": 20970.389587677193,
+      "stl_waterplane_cap_m2": 6154.951105105966,
+      "mesh_wetted_area_m2": 20970.38845539809,
+      "mesh_cap_m2": 6154.951016550634,
+      "wetted_error_percent": {
+        "T2015-KCS-T1": 122.52111192356953,
+        "S2008-KCS-T1": 120.04606073113528
+      }
+    },
+    {
+      "dx_m": 0.5,
+      "dz_m": 0.1,
+      "ring_points": 240,
+      "samples_per_metre": 4.0,
+      "patches_total": 55,
+      "patches_used": 55,
+      "samples": 121913,
+      "frame_shift_z": 0.0,
+      "volume_m3": 51983.9847101685,
+      "field_volume_m3": 51978.24969586471,
+      "stl_volume_m3": 51983.98621035184,
+      "reference_error_percent": -0.08843703564897373,
+      "passes_volume_tolerance": true,
+      "watertight": true,
+      "edge_manifold": true,
+      "zero_area_faces": 0,
+      "verdict": "VERIFIED",
+      "stl_wetted_area_m2": 20917.037231799844,
+      "stl_waterplane_cap_m2": 6156.962079964668,
+      "mesh_wetted_area_m2": 20917.03652903449,
+      "mesh_cap_m2": 6156.962017947473,
+      "wetted_error_percent": {
+        "T2015-KCS-T1": 121.9549791150238,
+        "S2008-KCS-T1": 119.48622488772136
+      }
+    },
+    {
+      "dx_m": 0.5,
+      "dz_m": 0.1,
+      "ring_points": 240,
+      "samples_per_metre": 8.0,
+      "patches_total": 55,
+      "patches_used": 55,
+      "samples": 346391,
+      "frame_shift_z": 0.0,
+      "volume_m3": 52214.158035294415,
+      "field_volume_m3": 52222.91300664373,
+      "stl_volume_m3": 52214.15955290144,
+      "reference_error_percent": 0.3539487851267299,
+      "passes_volume_tolerance": true,
+      "watertight": true,
+      "edge_manifold": true,
+      "zero_area_faces": 0,
+      "verdict": "VERIFIED",
+      "stl_wetted_area_m2": 9765.885804420073,
+      "stl_waterplane_cap_m2": 6151.56277890027,
+      "mesh_wetted_area_m2": 9765.885589251391,
+      "mesh_cap_m2": 6151.56268402593,
+      "wetted_error_percent": {
+        "T2015-KCS-T1": 3.6278205053063894,
+        "S2008-KCS-T1": 2.4751920715642584
+      }
+    }
+  ]
+}

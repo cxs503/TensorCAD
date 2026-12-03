@@ -4,6 +4,7 @@ from dataclasses import fields
 import hashlib
 import json
 import math
+import struct
 from pathlib import Path
 import tempfile
 
@@ -15,7 +16,24 @@ MANIFEST = ROOT / "benchmarks/verified/baseline_fleet/fleet_specs.json"
 IGES = ROOT / "work/assets/kcs.igs"
 
 
-def measure():
+def stl_area_partition(path, draft):
+    """Measure the exported float32 triangles, including the waterplane closure."""
+    data = path.read_bytes()
+    count, = struct.unpack_from("<I", data, 80)
+    if len(data) != 84 + 50 * count:
+        raise ValueError("invalid binary STL length")
+    water_z, = struct.unpack("<f", struct.pack("<f", draft))
+    wet, cap = [], []
+    for row in struct.iter_unpack("<12fH", data[84:]):
+        ax, ay, az, bx, by, bz, cx, cy, cz = row[3:12]
+        ux, uy, uz = bx-ax, by-ay, bz-az
+        vx, vy, vz = cx-ax, cy-ay, cz-az
+        area = .5 * math.hypot(uy*vz-uz*vy, uz*vx-ux*vz, ux*vy-uy*vx)
+        (cap if az == bz == cz == water_z else wet).append(area)
+    return math.fsum(wet), math.fsum(cap)
+
+
+def measure(*, surface_area=False):
     row = next(r for r in json.loads(MANIFEST.read_text())["ships"] if r["name"] == "KCS")
     ref = row["published_references"]["displacement_volume"]
     target = row["published_volume_m3"]
@@ -47,6 +65,25 @@ def measure():
                              passes_volume_tolerance=abs(exported-target)<=.01*target,
                              watertight=r["mesh"]["is_watertight"],edge_manifold=r["mesh"]["is_edge_manifold"],
                              zero_area_faces=r["mesh"]["zero_area_faces"],verdict=r["verdict"]))
+            if surface_area:
+                wet, cap = stl_area_partition(stl, spec.draft)
+                stats = r["mesh"]
+                for area, key in ((wet, "wetted_surface_area_m2"), (cap, "waterplane_cap_area_m2")):
+                    if not math.isclose(area, stats[key], rel_tol=3e-7):
+                        raise ValueError(f"exported area differs from mesh for {key}")
+                runs[-1].update(stl_wetted_area_m2=wet, stl_waterplane_cap_m2=cap,
+                                mesh_wetted_area_m2=stats["wetted_surface_area_m2"],
+                                mesh_cap_m2=stats["waterplane_cap_area_m2"])
+    if surface_area:
+        references = {"T2015-KCS-T1": 9424., "S2008-KCS-T1": 9530.}
+        for run in runs:
+            run["wetted_error_percent"] = {
+                name: 100 * (run["stl_wetted_area_m2"] / area - 1)
+                for name, area in references.items()
+            }
+        return dict(iges_sha256=digest, draft_m=spec.draft, reference_area_m2=references,
+                    source="https://github.com/cxs503/TensorPapers/blob/957b0ca1f584014a4c2954a2a74af8376a72dde9/papers/wetted-surface-geometry/evidence_pack.md",
+                    scope="published bare-hull areas as transcribed in the archived comparison", runs=runs)
     return dict(iges_sha256=digest,draft_m=spec.draft,length_pp_m=spec.length_pp,beam_m=spec.beam,
                 reference_volume_m3=target,reference_families=ref["values"],reference_sources=ref["entries"],
                 volume_tolerance_percent=1.,runs=runs)
@@ -55,8 +92,9 @@ def measure():
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--check-against",type=Path)
+    p.add_argument("--surface-area", action="store_true", help="measure exported plating and waterplane separately")
     a=p.parse_args()
-    result=measure()
+    result=measure(surface_area=a.surface_area)
     if a.check_against:
         expected = json.loads(a.check_against.read_text())
         if result.keys() != expected.keys() or any(result[k] != expected[k] for k in result if k != "runs"):
