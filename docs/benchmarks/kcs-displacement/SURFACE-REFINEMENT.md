@@ -44,3 +44,20 @@ PYTHONPATH=. python tools/baseline_fleet/verify_kcs_surface_routes.py --check-ag
 ```
 
 [Current measurements](surface-refinement.json)
+
+## Normal evaluations on a fixed triangulation
+
+Each indexed triangle has a fixed unit normal during the wetted-area query. Reuse that normal for candidate tests and source rays. Compare the corrected footprint implementation at 41d78661 with cached normals on the same immersed KCS meshes. For the CPU-time comparison, alternate the two versions over six calls in the same Python process and report the ratio of median process times. Timing excludes tessellation and instrumentation.
+
+| Points/axis | Triangles | Earlier normal evaluations | Cached evaluations | Median CPU speedup |
+|---:|---:|---:|---:|---:|
+| 9 | 7,040 | 516,299 | 7,040 | 1.40× |
+| 17 | 28,160 | 7,388,258 | 28,160 | 1.43× |
+
+All four direct meshes (9, 17, 25 and 33 points per axis) reproduce kept and discarded areas exactly. One normal per indexed triangle is the work-count regression. Timings depend on the machine.
+
+```bash
+for n in 9 17 25 33; do PYTHONPATH=. python tools/baseline_fleet/verify_kcs_normal_evaluations.py --axis "$n" --check-against docs/benchmarks/kcs-displacement/normal-evaluations.json || exit 1; done
+```
+
+[Current counts](normal-evaluations.json) · [Earlier counts](normal-evaluations-before.json) · [Measured process times](normal-timings.json)
