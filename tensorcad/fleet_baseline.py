@@ -330,7 +330,7 @@ def sample_trimmed_patches(
     model: Any,
     spacing: float = 1.0 / DEFAULT_SAMPLES_PER_METRE,
     max_axis: int = 400,
-    *, include_boundaries: bool = False,
+    *, include_boundaries: bool = False, basis_pointers: Sequence[int] | None = None,
 ) -> tuple[list[tuple[float, float, float]], dict[str, Any]]:
     """Sample each trimmed patch *inside its own trim loops*.
 
@@ -342,11 +342,19 @@ def sample_trimmed_patches(
     the breadth.  Sampling inside the loops removes it at the source.
 
     Coverage is reported per patch (``kept``, ``grid``, ``domain_area_fraction``) so a
-    patch that lost its samples is visible instead of silently thin.
+    patch that lost its samples is visible instead of silently thin. To isolate
+    particular sheets, pass the basis DE pointers from their trim wrappers.
+    Every requested pointer must bind at least one trimmed patch.
     """
     points: list[tuple[float, float, float]] = []
     rows: list[dict[str, Any]] = []
+    selected = None if basis_pointers is None else set(basis_pointers)
+    found = set()
     for index, (wrapper, basis, curves) in enumerate(model.trimmed_surfaces()):
+        if selected is not None:
+            if wrapper.surface not in selected:
+                continue
+            found.add(wrapper.surface)
         row: dict[str, Any] = {"patch": index, "surface_de": getattr(wrapper, "surface", None)}
         if basis is None or not curves:
             rows.append({**row, "verdict": "no_basis_or_no_curve", "kept": 0})
@@ -393,6 +401,8 @@ def sample_trimmed_patches(
                 "domain_area_fraction": uniform_kept / float(count_u * count_v),
             }
         )
+    if selected is not None and selected != found:
+        raise ValueError(f"no trimmed patch for basis DE pointers {sorted(selected - found)}")
     record = {
         "schema": "tensorcad.fleet_baseline.trim_sampling.v1",
         "patches": rows,
