@@ -310,6 +310,7 @@ def sample_trimmed_patches(
     model: Any,
     spacing: float = 1.0 / DEFAULT_SAMPLES_PER_METRE,
     max_axis: int = 400,
+    *, include_boundaries: bool = False,
 ) -> tuple[list[tuple[float, float, float]], dict[str, Any]]:
     """Sample each trimmed patch *inside its own trim loops*.
 
@@ -332,7 +333,7 @@ def sample_trimmed_patches(
             continue
         decided = trim_loops_uv(model, basis, curves)
         loops = decided["loops"]
-        if not loops:
+        if not loops or (include_boundaries and len(loops) != len(curves)):
             rows.append({**row, "verdict": "undecided_trim_curves", "kept": 0, "curves": decided["curves"]})
             continue
         u0, u1 = basis.domain_u
@@ -351,6 +352,11 @@ def sample_trimmed_patches(
                 if hits % 2 == 1:  # even-odd: inner loops are holes
                     points.append(basis.evaluate(u, v))
                     kept += 1
+        if include_boundaries:
+            for loop in loops:
+                for u, v in loop:
+                    if u0 <= u <= u1 and v0 <= v <= v1:
+                        points.append(basis.evaluate(u, v))
         rows.append(
             {
                 **row,
@@ -369,6 +375,25 @@ def sample_trimmed_patches(
         "samples": len(points),
         "sampling_spacing_file_units": spacing,
     }
+    return points, record
+
+
+def sample_mixed_sheet(model, surfaces, spacing):
+    """Combine trimmed faces and independent free bases in file coordinates."""
+    bound = set()
+    for wrapper, basis, _ in model.trimmed_surfaces():
+        if basis is None or basis.layout_ambiguous:
+            raise ValueError("mixed hull sheet has a missing or ambiguous basis surface")
+        bound.add(model.resolve(wrapper.surface).sequence)
+    points, record = sample_trimmed_patches(model, spacing=spacing, include_boundaries=True)
+    if record["patches_used"] != record["patches_total"]:
+        raise ValueError("mixed hull sheet contains an unresolved trimmed patch")
+    free = [surface for entry, surface in zip(model.of_type(128), surfaces)
+            if entry.sequence not in bound and entry.status.zfill(8)[2:4] == "00"
+            and not surface.layout_ambiguous]
+    points.extend(sample_patches(free, spacing=spacing))
+    record["independent_free_surfaces"] = len(free)
+    record["distinct_used_bases"] = len(free) + len(bound)
     return points, record
 
 
@@ -941,7 +966,12 @@ def build_ship(
     spacing = (
         physical_spacing_m / metres_per_unit if metres_per_unit > 0.0 else physical_spacing_m
     )
-    raw_points = list(sample_patches(usable, spacing=spacing))
+    mixed = bool(census["basis_surfaces_trimmed"] and census["basis_surfaces_untrimmed"])
+    trim_record = None
+    if mixed:
+        raw_points, trim_record = sample_mixed_sheet(model, surfaces, spacing)
+    else:
+        raw_points = list(sample_patches(usable, spacing=spacing))
     geometry_scale = spec.geometry_scale
     scale_basis = spec.scale_basis or "geometry file is full scale"
     if geometry_scale is None:
@@ -986,7 +1016,10 @@ def build_ship(
         if corrected_spacing > 0.0 and abs(corrected_spacing - spacing) > 1e-12 * max(abs(spacing), 1e-300):
             previous_spacing = spacing
             spacing = corrected_spacing
-            raw_points = list(sample_patches(usable, spacing=spacing))
+            if mixed:
+                raw_points, trim_record = sample_mixed_sheet(model, surfaces, spacing)
+            else:
+                raw_points = list(sample_patches(usable, spacing=spacing))
             unit_gate["density_resampled_for_adopted_factor"] = {
                 "declared_spacing_file_units": previous_spacing,
                 "adopted_spacing_file_units": corrected_spacing,
@@ -994,8 +1027,7 @@ def build_ship(
                 "reason": ("the declared unit reading was contradicted by the geometry; "
                            "the density follows the factor the gate adopted"),
             }
-    route = "untrimmed_patch_sheet"
-    trim_record: dict[str, Any] | None = None
+    route = "mixed_trimmed_and_free_patches" if mixed else "untrimmed_patch_sheet"
     # A patch set in which *every* basis surface is bound to a trimmed patch is not
     # described by its untrimmed domains at all (KVLCC2: 19/19 trimmed, untrimmed domains
     # up to 6x the trimmed region and 7 m below the keel).  The trim loops are then the
@@ -1026,6 +1058,8 @@ def build_ship(
                 waterline_z_file=spec.waterline_z_file,
             )
     except ValueError as exc:
+        if mixed:
+            raise
         # The untrimmed sheet could not carry the hull.  If the patch set is trimmed, the
         # trim loops are the authoritative description of the sheet the model has, so
         # resample inside them before refusing.  Both the refusal and the recovery are
@@ -1256,7 +1290,7 @@ def build_ship(
             "unit_scale_to_metres": factor,
             "unit_warnings": list(model.unit_warnings),
             "patches_total": len(surfaces),
-            "patches_used": len(usable),
+            "patches_used": trim_record["distinct_used_bases"] if mixed else len(usable),
             "patches_quarantined": quarantined,
             "surface_count": len(surfaces),
             "sample_count": len(points),

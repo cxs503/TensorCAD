@@ -1,0 +1,34 @@
+{
+  "iges_sha256": "af2cfdc4acf1eea9a2fb674ea84f152c80143a66882828a169b65e2f096fb094",
+  "reference_m3": 8.0,
+  "metres_per_file_unit": 0.001,
+  "runs": [
+    {
+      "samples_per_metre": 10,
+      "volume_m3": 8.0,
+      "error_m3": 0.0,
+      "watertight": true,
+      "edge_manifold": true,
+      "bounded_patches": 1,
+      "free_patches": 1
+    },
+    {
+      "samples_per_metre": 20,
+      "volume_m3": 8.000000000000002,
+      "error_m3": 1.7763568394002505e-15,
+      "watertight": true,
+      "edge_manifold": true,
+      "bounded_patches": 1,
+      "free_patches": 1
+    },
+    {
+      "samples_per_metre": 40,
+      "volume_m3": 8.000000000000002,
+      "error_m3": 1.7763568394002505e-15,
+      "watertight": true,
+      "edge_manifold": true,
+      "bounded_patches": 1,
+      "free_patches": 1
+    }
+  ]
+}
