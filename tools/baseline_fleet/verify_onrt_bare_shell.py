@@ -22,7 +22,50 @@ def dimensions(points, draft):
                 depth_at_98_percent_beam_m=draft-min(z for y, z in wet if abs(y) >= .98*half_beam))
 
 
-def interpolation_budget(points, field, draft, dx, dz, lo, hi):
+def held_out_errors(sampled):
+    """Leave each fourth longitudinal column out and predict directly measured ordinates.
+
+    Neighbours must be independently observed on the same waterline. Ends without
+    a bracket are counted but not scored. All distances and errors are in metres.
+    """
+    from bisect import bisect_left
+    from tensorcad.fleet_baseline import _fill_interior_holes
+
+    errors, nearest_errors, gaps = [], [], []
+    unbracketed = 0
+    for fold in range(4):
+        grid = [[value if i % 4 != fold else 0. for value in column]
+                for i, column in enumerate(sampled.b)]
+        seen = [[value > 0. for value in column] for column in grid]
+        _fill_interior_holes(grid, seen)
+        for k in range(sampled.nz):
+            known = [i for i in range(sampled.nx) if seen[i][k]]
+            for i in range(fold, sampled.nx, 4):
+                target = sampled.b[i][k]
+                if target <= 0.:
+                    continue
+                upper = bisect_left(known,i)
+                if not 0 < upper < len(known):
+                    unbracketed += 1
+                    continue
+                left,right = known[upper-1],known[upper]
+                nearest = left if i-left <= right-i else right
+                errors.append(grid[i][k]-target)
+                nearest_errors.append(sampled.b[nearest][k]-target)
+                gaps.append((right-left)*sampled.dx)
+    n = len(errors)
+    if n + unbracketed != sampled.filled_nodes:
+        raise ValueError("held-out folds do not cover the direct observations")
+    result = dict(scored=n, unbracketed=unbracketed)
+    if n:
+        result.update(linear_rms_m=math.sqrt(math.fsum(e*e for e in errors)/n),
+                      nearest_rms_m=math.sqrt(math.fsum(e*e for e in nearest_errors)/n),
+                      signed_mean_error_m=math.fsum(errors)/n,
+                      largest_absolute_error_m=max(map(abs,errors)), widest_bracket_m=max(gaps))
+    return result
+
+
+def interpolation_budget(points, field, draft, dx, dz, lo, hi, *, with_holdouts=False):
     sampled = field_from_points(points, draft, dx=dx, dz=dz, min_x=lo, max_x=hi,
                                 fit_bounds=True, fill_longitudinal_gaps=False)
     observed_volume = field_integrals(sampled)["volume_m3"]
@@ -41,11 +84,14 @@ def interpolation_budget(points, field, draft, dx, dz, lo, hi):
     if len(contributions) != field.interpolated_nodes or not math.isclose(
             observed_volume + added, filled_volume, rel_tol=1.e-12, abs_tol=1.e-10):
         raise ValueError("nodal contributions do not close the integrated volume budget")
-    return dict(observed_volume_m3=observed_volume, filled_node_contribution_m3=added,
+    result = dict(observed_volume_m3=observed_volume, filled_node_contribution_m3=added,
                 filled_volume_fraction=added/filled_volume, nodal_terms=len(contributions))
+    if with_holdouts:
+        result["held_out"] = held_out_errors(sampled)
+    return result
 
 
-def measure(path, *, with_fill_budget=False):
+def measure(path, *, with_fill_budget=False, with_holdouts=False):
     raw = next(r for r in json.loads(SPEC.read_text())["ships"] if r["name"] == "ONRT")
     model = read_iges(str(path))
     if model.sha256 != raw["iges_sha256"]:
@@ -78,8 +124,9 @@ def measure(path, *, with_fill_budget=False):
                                   observed_nodes=field.filled_nodes, interpolated_nodes=field.interpolated_nodes,
                                   watertight=stats["is_watertight"], edge_manifold=stats["is_edge_manifold"],
                                   error_percent={k:100*(vol/v-1) for k,v in refs.items()})
-                if with_fill_budget:
-                    pair[name]["interpolation"] = interpolation_budget(points, field, draft, dx, dz, lo, hi)
+                if with_fill_budget or with_holdouts:
+                    pair[name]["interpolation"] = interpolation_budget(points, field, draft, dx, dz, lo, hi,
+                                                                       with_holdouts=with_holdouts)
             runs.append(dict(samples_per_metre=density, dx_max_m=dx, dz_max_m=dz, nx=field.nx, nz=field.nz,
                              x_bounds_m=[lo, hi], shell_dimensions=dimensions(shell_points, draft), **pair,
                              volume_change_m3=pair["complete"]["mesh_volume_m3"]-pair["bare_shell"]["mesh_volume_m3"]))
@@ -106,11 +153,14 @@ def verify(actual, expected):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("iges",type=Path)
+    parser.add_argument("--holdouts", action="store_true", help="score the normal fill rule on withheld observed columns")
     parser.add_argument("--fill-budget", action="store_true", help="compare sampled versus interpolated contributions to the volume integral")
     parser.add_argument("--check",action="store_true")
     args = parser.parse_args()
-    result = measure(args.iges, with_fill_budget=args.fill_budget)
+    result = measure(args.iges, with_fill_budget=args.fill_budget, with_holdouts=args.holdouts)
     if args.check:
         record = RECORD.with_name("fill-volume.json") if args.fill_budget else RECORD
+        if args.holdouts:
+            record = RECORD.with_name("held-out-waterlines.json")
         verify(result,json.loads(record.read_bytes()))
     print(json.dumps(result,indent=2,allow_nan=False))

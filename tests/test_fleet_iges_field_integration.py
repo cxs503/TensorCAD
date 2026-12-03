@@ -182,3 +182,17 @@ def test_missing_node_contribution_matches_exact_rectangular_barge():
     assert budget["observed_volume_m3"] == 1.5
     assert budget["nodal_terms"] == 1
     assert budget["filled_node_contribution_m3"] == .5
+
+
+def test_withheld_quadratic_waterline_has_known_secant_error():
+    from tensorcad.fleet_baseline import field_from_points
+    from tools.baseline_fleet.verify_onrt_bare_shell import held_out_errors
+
+    # The chord through either neighbour of x predicts b(x)+1 for b=1+x².
+    points = [(float(x), 1. + x*x + z, float(z)) for x in range(9) for z in range(2)]
+    sampled = field_from_points(points, 1., dx=1., dz=1., fill_longitudinal_gaps=False)
+    check = held_out_errors(sampled)
+    assert check["unbracketed"] == 4
+    assert check["scored"] == 14
+    assert check["signed_mean_error_m"] == check["linear_rms_m"] == 1.
+    assert check["widest_bracket_m"] == 2.
