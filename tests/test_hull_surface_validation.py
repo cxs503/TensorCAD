@@ -30,7 +30,7 @@ from tensorcad.geomquality.hull_surface import (
 )
 
 ASSET_ROOT = Path("/srv/tensor/agent/assets/geometry/hulls")
-KCS = ASSET_ROOT / "KCS" / "KCS_hull_SVA.igs"
+KCS = Path(__file__).resolve().parents[1] / "work" / "assets" / "kcs.igs"
 
 
 def _box_half_hull(length: float, half_beam: float, draft: float):
