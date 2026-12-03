@@ -279,3 +279,16 @@ def test_kvlcc2_fully_trimmed_set_imports_watertight_within_three_percent():
     assert abs(error) < 3.0, f"volume off by {error:+.2f}% against the published displacement"
     assert report["verdict"] == "VERIFIED"
     assert math.isfinite(report["source"]["trim_sampling"]["dz_refinement"]["relative_change_percent"])
+
+def test_thin_rectangular_ring_between_grid_nodes_retains_its_hole():
+    outer = _rectangle(0.40, 0.60, 0.40, 0.60)
+    hole = _rectangle(0.45, 0.55, 0.45, 0.55)
+    model = _stub({1: outer, 2: hole}, [(object(), FlatPatch((0, 1), (0, 1)), [Curve(1), Curve(2)])])
+    points, record = sample_trimmed_patches(model, spacing=1.0, include_boundaries=True)
+    row = record["patches"][0]
+    assert row["grid"] == [4, 4] and row["domain_area_fraction"] == 0.0
+    assert row["interval_interior_samples"] == row["kept"] == 4
+    assert record["patches_used"] == 1
+    expected = [(0.5, 0.425), (0.425, 0.5), (0.575, 0.5), (0.5, 0.575)]
+    for (x, y, _), uv in zip(points[:4], expected, strict=True):
+        assert (x, y) == pytest.approx(uv)

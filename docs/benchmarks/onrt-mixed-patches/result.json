@@ -1,0 +1,104 @@
+{
+  "iges_sha256": "ff061ab8584e5b0a8965e02b2665940003ceeeb29b848c9684eb327afb7bab21",
+  "metres_per_file_unit": 154.0,
+  "draft_m": 5.494,
+  "reference_m3": {
+    "NMRI-T2015": 8299.5,
+    "SIMMAN-SERIES": 8507.0
+  },
+  "runs": [
+    {
+      "samples_per_metre": 0.5,
+      "bounded_used": 80,
+      "free_used": 52,
+      "interval_sampled_basis_de": [
+        27,
+        45,
+        87,
+        105,
+        1191,
+        1523
+      ],
+      "mesh_volume_m3": 7032.214750113199,
+      "field_volume_m3": 7046.626289742619,
+      "watertight": true,
+      "edge_manifold": true,
+      "error_percent": {
+        "NMRI-T2015": -15.269416830975368,
+        "SIMMAN-SERIES": -17.3361378851158
+      }
+    },
+    {
+      "samples_per_metre": 1,
+      "bounded_used": 80,
+      "free_used": 52,
+      "interval_sampled_basis_de": [
+        27,
+        45,
+        87,
+        105,
+        1191,
+        1523
+      ],
+      "mesh_volume_m3": 7751.19893291875,
+      "field_volume_m3": 7766.051412176405,
+      "watertight": true,
+      "edge_manifold": true,
+      "error_percent": {
+        "NMRI-T2015": -6.606434930794025,
+        "SIMMAN-SERIES": -8.884460645130476
+      }
+    },
+    {
+      "samples_per_metre": 2,
+      "bounded_used": 80,
+      "free_used": 52,
+      "interval_sampled_basis_de": [
+        1191,
+        1523
+      ],
+      "mesh_volume_m3": 8602.3631456242,
+      "field_volume_m3": 8612.643553469774,
+      "watertight": true,
+      "edge_manifold": true,
+      "error_percent": {
+        "NMRI-T2015": 3.649173391459737,
+        "SIMMAN-SERIES": 1.1209961869542706
+      }
+    },
+    {
+      "samples_per_metre": 4,
+      "bounded_used": 80,
+      "free_used": 52,
+      "interval_sampled_basis_de": [
+        1191,
+        1523
+      ],
+      "mesh_volume_m3": 9257.292058818583,
+      "field_volume_m3": 9271.274605803583,
+      "watertight": true,
+      "edge_manifold": true,
+      "error_percent": {
+        "NMRI-T2015": 11.54035856158302,
+        "SIMMAN-SERIES": 8.819702113771989
+      }
+    },
+    {
+      "samples_per_metre": 8,
+      "bounded_used": 80,
+      "free_used": 52,
+      "interval_sampled_basis_de": [
+        1191,
+        1523
+      ],
+      "mesh_volume_m3": 9355.538726082108,
+      "field_volume_m3": 9370.425836918143,
+      "watertight": true,
+      "edge_manifold": true,
+      "error_percent": {
+        "NMRI-T2015": 12.724124659101243,
+        "SIMMAN-SERIES": 9.974594170472638
+      }
+    }
+  ]
+}
