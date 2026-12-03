@@ -179,3 +179,35 @@ def test_fleet_reports_pinned_mm_prism_with_independent_volume(tmp_path, dx, dz,
     assert report["source"]["unit_scale_to_metres"] == pytest.approx(.001)
     assert report["checks"]["watertight"]
     assert report["derived"]["volume_m3"] == pytest.approx(4 * 2 * 1, rel=1.e-12)
+
+
+@pytest.mark.parametrize("count", [5, 7, 17, 119])
+@pytest.mark.parametrize("widths, expected", [([1., 1.], 8.), ([1., 0.], 4.), ([0., 1.], 4.)])
+def test_transom_corners_survive_waterline_resampling(count, widths, expected):
+    from tensorcad.fleet_baseline import closed_ring, ring_area
+
+    ring = closed_ring([0., 4.], widths, 0., count)
+    assert len(ring) == count
+    assert ring_area(ring) == pytest.approx(expected, abs=1.e-12)
+
+
+def test_standard_parameter_directory_pointer_does_not_enter_control_coordinates():
+    from pathlib import Path
+
+    model = read_iges(str(Path(__file__).resolve().parents[1] / "docs/benchmarks/transom/prism.igs"))
+    assert model.unit_flag == 2
+    assert model.surfaces()[0].control == ((0., 1000., 0.), (4000., 1000., 0.),
+                                           (0., 1000., 1000.), (4000., 1000., 1000.))
+
+
+def test_parameter_reader_keeps_nonstandard_numeric_overflow(tmp_path):
+    # The exponent starts in column 64 and continues into the overflow field.
+    head = "102," + " " * 57 + "2.0"
+    assert len(head) == 64
+    rows = _iges([(102, "102,0,0,0,0;")]).splitlines()
+    i = next(i for i,line in enumerate(rows) if line[72] == "P")
+    rows[i] = (head+"D+2,0;").ljust(72) + rows[i][72:]
+    path = tmp_path / "overflow.igs"
+    path.write_text("\n".join(rows)+"\n")
+    model = read_iges(str(path))
+    assert model.parameters(model.of_type(102)[0].sequence) == [102., 200., 0.]
