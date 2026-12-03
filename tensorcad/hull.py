@@ -785,12 +785,12 @@ def analytic_hydrostatics(
     | prismatic coefficient | ``taper`` (the midship ``2/3`` cancels) |
     | wetted surface area | quadrature, see :func:`analytic_wetted_surface_area` |
     | transverse waterplane inertia | ``(2/3)*(beam/2)**3*length*I3`` (``I3`` from the gamma identity) |
-    | longitudinal waterplane inertia | ``beam*length**3*int sin(pi*xi)**e*(xi-1/2)**2 dxi`` |
+    | longitudinal waterplane inertia | ``int w(x)*(x-LCF)**2 dx`` |
 
     ``taper`` is ``(h(p_aft) + h(p_fore))`` with ``h(p) = int_0^(1/2) sin^p``, so
     volume, waterplane area and the coefficients depend on the exponents but not on
-    where midship is. Only the two longitudinal centres depend on the split, and
-    ``basis`` says so.
+    their order. Reversing the hull reflects its centres about midship and preserves
+    both centroidal waterplane moments.
 
     Output conventions (z relative to the design waterline, x from the aft end,
     ``2/3``-based coefficients) are the same as
@@ -807,34 +807,23 @@ def analytic_hydrostatics(
     volume = analytic_volume(length, beam, draft, fore_exponent=fore, aft_exponent=aft)
     section = analytic_maximum_section_area(beam, draft)
     centre = analytic_longitudinal_centre(length, fore_exponent=fore, aft_exponent=aft)
-    symmetric = fore == aft
-    # The two waterplane second moments live in :mod:`tensorcad.hydrostatics_analytic`
-    # (one closed form, one quadrature with its own convergence evidence) so that the
-    # mesh, this compatibility wrapper and the stability block cannot drift apart. Both
-    # are derived for the fore/aft-symmetric breadth distribution and are measured about
-    # midship, which is the centre of flotation only when ``fore == aft``: the
-    # asymmetric form would need its x-moment re-taken about a displaced LCF, so it
-    # withholds the two numbers (``nan``) instead of reporting the symmetric ones.
-    if symmetric:
-        inertia_transverse = waterplane_inertia_transverse(
-            length, beam, taper=fore
-        )
-        inertia_longitudinal = waterplane_inertia_longitudinal(
-            length, beam, taper=fore
-        )
+    area = analytic_waterplane_area(length, beam, fore_exponent=fore, aft_exponent=aft)
+    inertia_transverse = waterplane_inertia_transverse(length, beam, taper=fore)
+    inertia_longitudinal = waterplane_inertia_longitudinal(length, beam, taper=fore)
+    basis = (
+        "closed forms of the analytic surface (wetted area by Gauss-Legendre "
+        "quadrature); longitudinal waterplane inertia by tanh-sinh quadrature"
+    )
+    if fore != aft:
+        # Each half contributes half its symmetric moment about midship.
+        # Transfer the longitudinal moment to the actual centre of flotation.
+        inertia_transverse = 0.5 * (inertia_transverse + waterplane_inertia_transverse(length, beam, taper=aft))
+        midship_moment = 0.5 * (inertia_longitudinal + waterplane_inertia_longitudinal(length, beam, taper=aft))
+        inertia_longitudinal = midship_moment - area * (centre - 0.5 * length)**2
         basis = (
-            "closed forms of the analytic surface (wetted area by Gauss-Legendre "
-            "quadrature); longitudinal waterplane inertia by tanh-sinh quadrature"
-        )
-    else:
-        inertia_transverse = float("nan")
-        inertia_longitudinal = float("nan")
-        basis = (
-            "closed forms of the asymmetric analytic surface except the longitudinal "
-            "centres, whose x-weighted half-moment has no elementary form: Gauss-Legendre "
-            "after x = t^3/2, cross-checked against tanh-sinh quadrature to 1e-14; wetted "
-            "area by Gauss-Legendre quadrature; waterplane second moments withheld (nan) "
-            "because their closed forms assume a fore/aft-symmetric waterplane"
+            "split sine tapers; longitudinal centres have no elementary form and use quadrature; "
+            "wetted area by Gauss-Legendre quadrature; "
+            "longitudinal waterplane inertia transferred from midship to the centre of flotation"
         )
     return Hydrostatics(
         displacement_volume=volume,
@@ -842,9 +831,7 @@ def analytic_hydrostatics(
         wetted_surface_area=analytic_wetted_surface_area(
             length, beam, draft, fore_exponent=fore, aft_exponent=aft
         ),
-        waterplane_area=analytic_waterplane_area(
-            length, beam, fore_exponent=fore, aft_exponent=aft
-        ),
+        waterplane_area=area,
         longitudinal_centre_buoyancy=centre,
         longitudinal_centre_flotation=centre,
         vertical_centre_buoyancy=analytic_vertical_centre_buoyancy(draft),
