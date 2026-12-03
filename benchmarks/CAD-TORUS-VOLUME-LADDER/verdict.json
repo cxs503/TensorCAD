@@ -1,0 +1,63 @@
+{
+  "mission_id": "m29654",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 39.47841760435743
+  },
+  "got": {
+    "1": {
+      "volume": 39.162256322547734,
+      "tet_volume": 39.162256322547734
+    },
+    "2": {
+      "volume": 39.39920380064326,
+      "tet_volume": 39.39920380064325
+    },
+    "3": {
+      "volume": 39.458603294949434,
+      "tet_volume": 39.458603294949434
+    }
+  },
+  "rel_error": {
+    "1": {
+      "volume": -0.008008458823709338,
+      "tet_volume": -0.008008458823709338
+    },
+    "2": {
+      "volume": -0.0020065090882830164,
+      "tet_volume": -0.0020065090882831964
+    },
+    "3": {
+      "volume": -0.0005019023205684694,
+      "tet_volume": -0.0005019023205684694
+    }
+  },
+  "abs_rel_error": {
+    "1": {
+      "volume": 0.008008458823709338,
+      "tet_volume": 0.008008458823709338
+    },
+    "2": {
+      "volume": 0.0020065090882830164,
+      "tet_volume": 0.0020065090882831964
+    },
+    "3": {
+      "volume": 0.0005019023205684694,
+      "tet_volume": 0.0005019023205684694
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_rung"
+  },
+  "monotonicity": true,
+  "observed_order": 1.9996373708024378,
+  "repro_cmd": "python benchmarks/CAD-TORUS-VOLUME-LADDER/run.py --out runs/case_cad_torus_volume_ladder",
+  "artifacts": [
+    "runs/case_cad_torus_volume_ladder/results.json",
+    "runs/case_cad_torus_volume_ladder/verdict.json",
+    "runs/case_cad_torus_volume_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Monotonicity: True. Finest rung (256x128) abs rel volume error = 0.000502 (< 0.02 tolerance). Observed convergence order ~ 2.00 (O(h^2) expected for piecewise-linear surface). Cross-check: in-repo analytic_torus_volume(2,1) = 39.478417604357 matches case ref exactly; the spec locator 'analytic_solids.py' is corrected to tensorcad/mesh_volume.py (the torus closed form lives there)."
+}

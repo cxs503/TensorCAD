@@ -1,0 +1,31 @@
+{
+  "code": "CAD-TORUS-VOLUME-LADDER",
+  "title": "Torus mesh volume vs Pappus closed form: 3-rung resolution ladder",
+  "physics": "Mesh-integrated volume of a torus (major radius R, minor radius r) must converge monotonically to the Pappus centroid-theorem value 2*pi^2*R*r^2 as the mesh is refined.",
+  "params": {
+    "R_m": 2.0,
+    "r_m": 1.0,
+    "grids": [
+      [64, 32],
+      [128, 64],
+      [256, 128]
+    ],
+    "tolerance": 0.02,
+    "monotonicity": "abs(rel_err) must decrease rung-to-rung for volume"
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 39.47841760435743,
+      "source": "Pappus centroid theorem V=2*pi^2*R*r^2 at R=2.0, r=1.0 (=4*pi^2)",
+      "locator": "Pappus's centroid theorem (classical); cross-check tensorcad/mesh_volume.py::analytic_torus_volume (the analytic_solids.py module does not carry the torus volume; the in-repo closed form lives in mesh_volume.py)",
+      "quantity": "volume"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_rung"
+  },
+  "suggested_command": "python benchmarks/CAD-TORUS-VOLUME-LADDER/run.py --out runs/case_cad_torus_volume_ladder",
+  "compute_estimate": "~2 min CPU"
+}
