@@ -34,3 +34,23 @@ def test_wrong_bounded_surface_reference_is_refused(tmp_path):
     path.write_bytes(FIXTURE.read_bytes().replace(b"143,1,3,1,9;", b"143,1,3,1,5;"))
     with pytest.raises(IgesError, match="not type 141"):
         read_iges(str(path)).trimmed_surfaces()
+
+
+def test_selecting_an_independent_face_as_a_bounded_face_fails():
+    from tensorcad.fleet_baseline import sample_trimmed_patches
+
+    model = read_iges(str(FIXTURE))
+    _, result = sample_trimmed_patches(model, spacing=100., basis_pointers=[3])
+    assert [row["surface_de"] for row in result["patches"]] == [3]
+    with pytest.raises(ValueError, match="basis DE pointers"):
+        sample_trimmed_patches(model, spacing=100., basis_pointers=[1, 3])
+
+
+def test_depth_on_v_hull_is_independent_of_waterline_beam():
+    from tools.baseline_fleet.verify_onrt_bare_shell import dimensions
+
+    points = [(x, side*k/100, k/100) for x in (0, 4) for side in (-1, 1) for k in range(101)]
+    result = dimensions(points, 1.0)
+    assert result["depth_m"] == 1.0
+    assert result["beam_m"] == 2.0
+    assert result["depth_at_98_percent_beam_m"] == pytest.approx(.02)
