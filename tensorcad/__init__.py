@@ -911,11 +911,6 @@ __all__ = [
     "simpson_reference",
 ]
 
-#: Mesh-exchange submodule, discoverable as ``tensorcad.mesh_formats`` without
-#: polluting the top-level namespace (its ``TriMesh`` must not shadow the hull
-#: contracts re-exported above).
-from . import mesh_formats  # noqa: E402,F401  (integration entry point)
-
 from .geodesy import (  # ellipsoidal geodesics (WGS84): the Earth model behind a route
     GeodesicError,
     GeodesicSolution,
@@ -961,6 +956,10 @@ _VOLUME_XVAL_EXPORTS = {
 
 
 def __getattr__(name: str):
+    if name == "mesh_formats":
+        from importlib import import_module
+
+        return import_module(".mesh_formats", __name__)
     if name in _VOLUME_XVAL_EXPORTS:
         from . import volume_xval
 
