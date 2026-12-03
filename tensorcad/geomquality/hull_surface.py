@@ -285,6 +285,7 @@ class _TriGrid:
     def __init__(self, triangles: Sequence[Sequence[Vec3]], cell: float) -> None:
         self.triangles = triangles
         self.cell = cell
+        self.normals = [_unit_normal(triangle) for triangle in triangles]
         self.cells: dict[tuple[int, int, int], list[int]] = {}
         for index, triangle in enumerate(triangles):
             for key in self._span(triangle):
@@ -320,7 +321,7 @@ def _march(candidates: list[int], grid: _TriGrid, origin: Vec3, direction: Vec3,
         if index == skip:
             continue
         a, b, c = grid.triangles[index]
-        normal = _unit_normal((a, b, c))
+        normal = grid.normals[index]
         if normal == (0.0, 0.0, 0.0):
             continue
         # Coincident sheets do not cross the ray at a positive distance -- the
@@ -413,7 +414,7 @@ def wetted_area(vertices: Sequence[Vec3], faces: Iterable[Sequence[int]], *,
         area = _clip_area_below(triangle, waterline)
         if area == 0.0:
             continue
-        normal = _unit_normal(triangle)
+        normal = grid.normals[index]
         if normal == (0.0, 0.0, 0.0):
             kept += area
             continue

@@ -1,0 +1,16 @@
+[
+  {
+    "axis": 9,
+    "triangles": 7040,
+    "normal_evaluations": 516299,
+    "kept_m2": 9536.578712698238,
+    "discarded_m2": 1.7220746227240618
+  },
+  {
+    "axis": 17,
+    "triangles": 28160,
+    "normal_evaluations": 7388258,
+    "kept_m2": 9540.942071475696,
+    "discarded_m2": 3.2088189960962175
+  }
+]
