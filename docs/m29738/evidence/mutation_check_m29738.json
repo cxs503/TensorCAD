@@ -1,0 +1,41 @@
+{
+  "mutation_check": [
+    {
+      "mutation": "none (control)",
+      "verdict": "PASS",
+      "expected": "PASS",
+      "ok": true
+    },
+    {
+      "mutation": "tolerance 2e-2 -> 1e-9",
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "ok": true
+    },
+    {
+      "mutation": "declared reference displacement_volume +2.5 %",
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "ok": true
+    },
+    {
+      "mutation": "harness closed form volume x1.05",
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "ok": true
+    },
+    {
+      "mutation": "midship coefficient unmeasurable",
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "ok": true
+    },
+    {
+      "mutation": "measured displacement volume x1.05",
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "ok": true
+    }
+  ],
+  "all_as_expected": true
+}

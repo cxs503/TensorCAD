@@ -1,0 +1,44 @@
+# TensorCAD Benchmarks
+
+Formal benchmark cases in this repository. Each case directory holds
+`case.json` (parameters + reference), `spec.json` (TensorBench contract:
+benchmark/workload/metrics/acceptance), `run.py` (one-click runner writing
+`result.json` + `verdict.json`), `README.md` (problem/params/ref-vs-got/
+reproduction/limitations) and `audit.json` (independent-verification evidence).
+All cases are **PASS** as of the recorded mission; every number in a README is
+read from the case's own `verdict.json` (zero hand-transcription).
+
+| code | physics | reference source | tolerance | status |
+|---|---|---|---|---|
+| CAD-WIGLEY-HYDRO-LADDER | Wigley (n=m=2) mesh-integrated hydrostatics (V, Awp, VCB, Cb/Cm/Cp) vs exact rational closed forms on a 3-rung grid ladder | hand-derived closed forms in `tensorcad/wigley.py` docstring (4LBT/9, 2LB/3, 5T/8, 4/9, 2/3, 2/3); pinned by `tests/test_wigley.py`; independently re-derived by reviewer quadrature (m29688) | rel_tol 0.02 (max abs rel err @ 321×81) | PASS (m29692) |
+| CAD-SPHERE-VOLUME-LADDER | sphere mesh-integrated volume vs analytic `(4/3)πr³` on a 3-rung resolution ladder | analytic sphere volume `V=(4/3)πr³` at r=1.0; cross-check `tensorcad/analytic_solids.py` | rel_tol 0.02 | PASS (m29655) |
+| CAD-TORUS-VOLUME-LADDER | torus mesh-integrated volume vs Pappus closed form on a 3-rung resolution ladder | Pappus centroid theorem `V=2π²Rr²` at R=2.0, r=1.0 (=4π²) | rel_tol 0.02 | PASS (m29654) |
+| CAD-CURVATURE-TORUS | discrete mean curvature of a torus vs exact principal-curvature closed forms | do Carmo 1976 Sec. 4-2 closed forms; `tensorcad.high_order_geometry.TorusSurface` | rel_tol 0.02 | PASS (m28968) |
+| CAD-S60-MESH-CLOSEDFORM-LADDER | Series 60 (Cb=0.70) mesh-integrated displacement volume & midship section area vs analytic closed form on a 3-rung ladder | `tensorcad.series60` analytic closed form | rel_tol 0.02 | PASS (m28967) |
+| CAD-S60-PARENTS-TODD1951 | Series 60 five-Cb parent forms vs published Todd 1951 coefficient table (Cb/Cm/Cp/Cwp/LCB) | Todd (1951) Series 60 parent-form particulars, `docs/data/series60_published_parents.json` | rel_tol 0.03 (25 comparisons) | PASS (m28985) |
+| CAD-BOXGZ-ALLREGIMES | box-girder section modulus across all load regimes vs closed-form section properties | closed-form section properties (in-repo derivation) | — | PASS (m28970) |
+
+## How to run a case
+
+```bash
+python benchmarks/<CODE>/run.py --out runs/case_<code>
+```
+
+Writes `result.json` (TensorBench benchmark-result schema v1.0.0) and
+`results.json` into the output directory, and the committed `verdict.json` into
+the case directory. Exits non-zero when a gate breaks.
+
+## Adding a case
+
+1. `case.json` — parameters + reference (with `source`/`locator` provenance).
+2. `spec.json` — TensorBench contract: `benchmark`/`workload`/`metrics`/
+   `acceptance.criteria` (acceptance uses `rel_tol`; `rationale` cites the
+   reference source).
+3. `run.py` — one-click runner; writes `result.json` aligned with
+   `schemas/benchmark-result.schema.json` required fields.
+4. `README.md` — problem, parameter table, reference table with provenance,
+   tolerance, ref-vs-got table, reproduction command, runtime, figure paths,
+   limitations.
+5. `audit.json` — independent-verification evidence (re-derivation, mutation
+   check that the PASS gate is live).
+6. Add a row to this index.
