@@ -301,16 +301,22 @@ def gate_power_clause(mutations_path: Path) -> dict:
             "passed": False,
         }
     data = json.loads(mutations_path.read_text())
-    total = len(data)
+    # The record also carries unmutated baselines (controls, not mutants); the
+    # anchor's kill-rate bar is over the *mutants* only.
+    mutants = {mid: entry for mid, entry in data.items()
+               if not mid.startswith("base")}
+    total = len(mutants)
     killed = 0
     defects_per_mutant = {}
-    for mutant_id, entry in data.items():
+    for mutant_id, entry in mutants.items():
         defects = provenance_defects(entry)
         if defects:
             defects_per_mutant[mutant_id] = defects
         elif entry.get("run", {}).get("killed"):
             killed += 1
     kill_rate = killed / total if total else 0.0
+    survivors = [mutant_id for mutant_id, entry in mutants.items()
+                 if not entry.get("run", {}).get("killed")]
     passed = kill_rate >= GATE_POWER_MINIMUM and not defects_per_mutant
     return {
         "id": "gate_power_mutation_kill_rate",
@@ -323,6 +329,7 @@ def gate_power_clause(mutations_path: Path) -> dict:
         "killed": killed,
         "kill_rate": kill_rate,
         "defects": defects_per_mutant,
+        "survivors": survivors,
     }
 
 
@@ -375,6 +382,26 @@ def run_acceptance(mutations_path: Path = DEFAULT_MUTATIONS) -> dict:
             "mutations_path": str(mutations_path),
             "mutations_sha256": sha256_of(mutations_path) if mutations_path.exists() else None,
         },
+    }
+
+
+def build_report(published: dict, mutations_path: Path = DEFAULT_MUTATIONS) -> dict:
+    """Compatibility report: clauses plus the not-run/withheld split the guard reads.
+
+    The older guard test called ``build_report(published, record)``; the current
+    acceptance runner is ``run_acceptance``.  This wrapper keeps the old call
+    shape working while deriving the ``clauses_not_run`` / ``clauses_withheld``
+    lists from the actual clause statuses.
+    """
+    acceptance = run_acceptance(mutations_path)
+    clauses = acceptance["clauses"]
+    return {
+        "anchor": acceptance["anchor"],
+        "clauses": clauses,
+        "clauses_not_run": [c["id"] for c in clauses if c["status"] == "not_run"],
+        "clauses_withheld": [c["id"] for c in clauses if c["status"] == "withheld"],
+        "verdict": acceptance["verdict"],
+        "metadata": acceptance["metadata"],
     }
 
 

@@ -817,11 +817,11 @@ def analytic_hydrostatics(
     # withholds the two numbers (``nan``) instead of reporting the symmetric ones.
     if symmetric:
         inertia_transverse = waterplane_inertia_transverse(
-            length, beam, breadth_exponent=BREADTH_EXPONENT
+            length, beam, taper=BREADTH_EXPONENT
         )
         inertia_longitudinal = waterplane_inertia_longitudinal(
-            length, beam, breadth_exponent=BREADTH_EXPONENT
-        )[0]
+            length, beam, taper=BREADTH_EXPONENT
+        )
         basis = (
             "closed forms of the analytic surface (wetted area by Gauss-Legendre "
             "quadrature); longitudinal waterplane inertia by tanh-sinh quadrature"
