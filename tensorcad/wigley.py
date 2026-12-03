@@ -15,7 +15,7 @@ hydrostatic coefficients are exact rationals:
     ``Cb  = n m / ((n+1)(m+1))``      ``4/9`` at ``n = m = 2``
     ``Cp  = Cwp = n / (n+1)``         ``2/3``
     ``Cm  = m / (m+1)``               ``2/3``
-    ``VCB = T (m+1) / (2 (m+2))``     above the keel, ``5T/8``
+    ``VCB = T - T (m+1) / (2 (m+2))``  above the keel, ``5T/8``
     ``Awp = L B n / (n+1)``           ``2LB/3``
     ``V   = Cb L B T``                ``4LBT/9``
 

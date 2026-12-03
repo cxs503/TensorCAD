@@ -42,7 +42,7 @@ The waterplane is `|y| ≤ b(x)`, `b = (B/2)(1 − |u|^n)`, `u = 2x/L − 1`.
 | `I_L` | `∫ (x − L/2)² 2b dx`, `s = (L/2)u` | `(BL³/4)(1/3 − 1/(n+3))` | `BL³/30` |
 | `BM_T` | `I_T/∇`, `∇ = LBT·nm/((n+1)(m+1))` | `B² (n+1)(m+1) K(n) / (12 T n m)` | `3B²/(35T)` |
 | `BM_L` | `I_L/∇` | `L² (n+1)(m+1)(1/3 − 1/(n+3)) / (4 T n m)` | `3L²/(40T)` |
-| `KB` | existing `VCB` closed form | `T(m+1)/(2(m+2))` | `5T/8` |
+| `KB` | existing `VCB` closed form | `T - T(m+1)/(2(m+2))` | `5T/8` |
 
 Two things a mesh convergence study would never reveal, and which is why the derivation
 is written out: the `I_T` integral carries **`3n`** (the half-breadth is cubed, so the
