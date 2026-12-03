@@ -121,3 +121,15 @@ def test_validate_against_particulars_passes_a_full_model_now():
         {"volume": L * B * T, "cb": 1.0, "lpp": L, "beam": B, "source": "closed form"})
     assert verdict["quantities"]["volume"]["error_percent"] == pytest.approx(0.0, abs=1e-9)
     assert verdict["passed"] is True
+
+
+@pytest.mark.parametrize("dedup", [True, False])
+def test_declared_full_hull_recovers_volume_beam_and_plating_after_translation(dedup):
+    vertices, faces = _full_box()
+    shifted = [(x, y + 3.0, z) for x, y, z in vertices]
+    ref = hull_characteristics(vertices, faces, waterline=T, dedup=dedup)
+    actual = hull_characteristics(shifted, faces, waterline=T, dedup=dedup, half_model=False)
+    assert actual.volume == pytest.approx(L * B * T)
+    assert actual.beam == pytest.approx(B)
+    assert actual.symmetry_factor == 1
+    assert actual.s_wetted == pytest.approx(ref.s_wetted)
