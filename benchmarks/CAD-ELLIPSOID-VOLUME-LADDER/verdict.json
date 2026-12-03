@@ -1,0 +1,108 @@
+{
+  "mission_id": "m29845",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 4.39822971502571,
+    "volume_via_analytic_solids": 4.39822971502571,
+    "area": 13.984244729192397
+  },
+  "got": {
+    "0": {
+      "volume": 2.6629582456264305,
+      "tet_volume": 2.6629582456264305,
+      "area": 10.642830749124188
+    },
+    "1": {
+      "volume": 3.841647818937768,
+      "tet_volume": 3.841647818937768,
+      "area": 12.980103908181515
+    },
+    "2": {
+      "volume": 4.24939691397779,
+      "tet_volume": 4.24939691397779,
+      "area": 13.720700488454492
+    },
+    "3": {
+      "volume": 4.36037785794771,
+      "tet_volume": 4.360377857947711,
+      "area": 13.917535735660167
+    },
+    "4": {
+      "volume": 4.388725895394372,
+      "tet_volume": 4.388725895394372,
+      "area": 13.967515371797937
+    },
+    "5": {
+      "volume": 4.395851196742732,
+      "tet_volume": 4.395851196742731,
+      "area": 13.980059122492683
+    }
+  },
+  "rel_error": {
+    "0": {
+      "volume": -0.3945386170874743,
+      "area": -0.23894132609771473
+    },
+    "1": {
+      "volume": -0.12654679999693672,
+      "area": -0.0718051521877844
+    },
+    "2": {
+      "volume": -0.033839251401413,
+      "area": -0.018845797241216152
+    },
+    "3": {
+      "volume": -0.008606157370245306,
+      "area": -0.0047702964889462015
+    },
+    "4": {
+      "volume": -0.002160828389401857,
+      "area": -0.0011963003879313975
+    },
+    "5": {
+      "volume": -0.0005407899171006855,
+      "area": -0.0002993087421429767
+    }
+  },
+  "abs_rel_error": {
+    "0": {
+      "volume": 0.3945386170874743,
+      "area": 0.23894132609771473
+    },
+    "1": {
+      "volume": 0.12654679999693672,
+      "area": 0.0718051521877844
+    },
+    "2": {
+      "volume": 0.033839251401413,
+      "area": 0.018845797241216152
+    },
+    "3": {
+      "volume": 0.008606157370245306,
+      "area": 0.0047702964889462015
+    },
+    "4": {
+      "volume": 0.002160828389401857,
+      "area": 0.0011963003879313975
+    },
+    "5": {
+      "volume": 0.0005407899171006855,
+      "area": 0.0002993087421429767
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_level"
+  },
+  "monotonicity": true,
+  "all_errors_negative": true,
+  "observed_order_volume": 1.9853783542076395,
+  "repro_cmd": "python benchmarks/CAD-ELLIPSOID-VOLUME-LADDER/run.py --out runs/case_cad_ellipsoid_volume_ladder",
+  "artifacts": [
+    "runs/case_cad_ellipsoid_volume_ladder/results.json",
+    "/root/tp-agent/work/m29847/benchmarks/CAD-ELLIPSOID-VOLUME-LADDER/verdict.json",
+    "runs/case_cad_ellipsoid_volume_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Semi-axes a=1.5, b=1.0, c=0.7; icosphere subdivision levels 0..5 (faces = 20*4**level). Monotonicity: True; all volume errors negative (inscribed polyhedron): True. Finest level (5, 20480 faces) abs rel errors: Vol=0.000541, Area=0.000299; tolerance 0.02. Observed order of volume deficit: 1.985 (second order expected for a piecewise-linear inscribed polyhedron). Reference provenance: 4/3*pi*a*b*c evaluated in code agrees with case.json to 0.0e+00."
+}

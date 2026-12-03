@@ -1,0 +1,53 @@
+{
+  "mission_id": "m29847",
+  "role": "independent_reviewer",
+  "reviewed_mission": "m29845",
+  "anchor": "BENCH-CAD-ELLIPSOID-VOLUME-LADDER",
+  "verdict": "PASS",
+  "rerun_got": {
+    "0": {"volume": 2.6629582456264305, "tet_volume": 2.6629582456264305, "area": 10.642830749124188},
+    "1": {"volume": 3.841647818937768, "tet_volume": 3.841647818937768, "area": 12.980103908181515},
+    "2": {"volume": 4.24939691397779, "tet_volume": 4.24939691397779, "area": 13.720700488454492},
+    "3": {"volume": 4.36037785794771, "tet_volume": 4.360377857947711, "area": 13.917535735660167},
+    "4": {"volume": 4.388725895394372, "tet_volume": 4.388725895394372, "area": 13.967515371797937},
+    "5": {"volume": 4.395851196742732, "tet_volume": 4.395851196742731, "area": 13.980059122492683}
+  },
+  "rel_error": {
+    "0": {"volume": -0.3945386170874743, "area": -0.23894132609771473},
+    "1": {"volume": -0.12654679999693672, "area": -0.0718051521877844},
+    "2": {"volume": -0.033839251401413, "area": -0.018845797241216152},
+    "3": {"volume": -0.008606157370245306, "area": -0.0047702964889462015},
+    "4": {"volume": -0.002160828389401857, "area": -0.0011963003879313975},
+    "5": {"volume": -0.0005407899171006855, "area": -0.0002993087421429767}
+  },
+  "abs_rel_error": {
+    "0": {"volume": 0.3945386170874743, "area": 0.23894132609771473},
+    "1": {"volume": 0.12654679999693672, "area": 0.0718051521877844},
+    "2": {"volume": 0.033839251401413, "area": 0.018845797241216152},
+    "3": {"volume": 0.008606157370245306, "area": 0.0047702964889462015},
+    "4": {"volume": 0.002160828389401857, "area": 0.0011963003879313975},
+    "5": {"volume": 0.0005407899171006855, "area": 0.0002993087421429767}
+  },
+  "ref_check": "PASS: analytic V=(4/3)*pi*a*b*c at a=1.5,b=1.0,c=0.7 = 1.4*pi = 4.39822971502571, independently evaluated in python (4.0/3.0*math.pi*1.5*1.0*0.7) and matches case.json ref to 0.0e+00. Independent source: (1) tensorcad/analytic_solids.py ellipsoid_volume() closed form; (2) tensorcad/mesh_volume.py analytic_ellipsoid_volume() (same closed form, two call sites); (3) existing test tests/test_mesh_volume.py::test_ellipsoid_reference_matches_analytic_solids (same semi-axes, asserts ref==ev to 1e-15); (4) textbook identity V=4/3*pi*a*b*c (locator cited in case.json). Area reference 13.984244729192397 independently cross-checked by fine-grid (4000x4000) parametric quadrature -> 13.984243760246388, rel diff 6.9e-8 (converged Gauss-Legendre is the more accurate of the two).",
+  "tamper_check": "PASS: git diff 5e1d041f..agent/m29845 (the reviewed branch's own 2 commits) adds only benchmarks/CAD-ELLIPSOID-VOLUME-LADDER/{case.json,run.py,verdict.json} + publish_report_m29845.py. No modification of ref value, no loosening of tolerance (rel_tol=0.02 unchanged from case spec), no test-fudging, no hardcoded 'got' in run.py (all values computed live from tensorcad.mesh_volume.ellipsoid_convergence_study -> TriMesh.volume() divergence theorem). Fresh re-run (python benchmarks/CAD-ELLIPSOID-VOLUME-LADDER/run.py --out runs/case_cad_ellipsoid_volume_ladder) reproduces the committed verdict.json bit-for-bit (0 field diffs). Independent reconstruction (direct mesh build + divergence-theorem einsum) reproduces all 6 rung volumes to the last digit. Note: local 'main' ref is stale (9f12643d vs origin/main 161fbf94); the m29845 branch diff was checked against its true base 5e1d041f.",
+  "evidence": [
+    "runs/case_cad_ellipsoid_volume_ladder/results.json (fresh re-run, mission m29847)",
+    "runs/case_cad_ellipsoid_volume_ladder/convergence.png (fresh re-run figure)",
+    "benchmarks/CAD-ELLIPSOID-VOLUME-LADDER/verdict.json (committed artifact, bit-identical to fresh run)",
+    "benchmarks/CAD-ELLIPSOID-VOLUME-LADDER/case.json (spec: ref 4.39822971502571, rel_tol 0.02)",
+    "tests/test_mesh_volume.py::test_ellipsoid_volume_converges_at_second_order (PASSED, independent suite, same semi-axes 1.5/1.0/0.7)",
+    "tests/test_mesh_volume.py::test_ellipsoid_reference_matches_analytic_solids (PASSED)",
+    "tests/test_mesh_volume.py::test_ellipsoid_spheroid_limit (PASSED)",
+    "knowledge/sediment_line.json (knowledge base: mesh_volume.sphere_second_order p=1.9888, mesh_volume.icosahedron_closed_form, mesh_volume.box_exact — consistent, no negative entry for this case)",
+    "independent python: 4.0/3.0*math.pi*1.5*1.0*0.7 = 4.39822971502571 (ref provenance)",
+    "independent python: direct mesh volume via np.einsum divergence theorem (all rungs match)",
+    "independent python: fine-grid 4000x4000 ellipsoid area quadrature = 13.984243760246388 (area ref cross-check)"
+  ],
+  "checks_not_run": [
+    "No independent third-party (non-TensorCAD) solver cross-check was run; the divergence-theorem volume is exact for a closed polyhedron and the mesh construction (icosphere scaled by semi-axes) was verified by direct reconstruction, so a third-party solver would add no information for this geometry.",
+    "No cluster_queue submission: compute_estimate ~1 min CPU, ran locally within the <10min local budget."
+  ],
+  "overstated_claims": [],
+  "disposition": "APPROVE",
+  "remediation": "None required. m29845 PASS is confirmed by independent re-run, independent reconstruction, reference provenance (1.4*pi), and existing test-suite corroboration."
+}
