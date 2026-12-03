@@ -54,6 +54,46 @@ MID_SURFACE_API = {
     "sphere_skin",
 }
 
+ASYMMETRIC_TRANSOM_API = {
+    "MAX_SKEW",
+    "AsymmetricTransomModel",
+    "AsymmetricTransomParameters",
+    "analytic_asymmetric_hydrostatics",
+    "build_asymmetric_mesh",
+    "generate_asymmetric_transom_hull",
+    "mesh_transverse_centroid",
+    "simpson_reference",
+}
+
+SERIES60_API = {
+    "PARENT_CB",
+    "Series60Model",
+    "Series60Parameters",
+    "Series60SectionLaw",
+    "analytic_series60_hydrostatics",
+    "build_bulb_mesh",
+    "build_series60_mesh",
+    "generate_series60",
+    "series60_bulb",
+    "series60_section_law",
+}
+
+RAYCAST_API = {
+    "RayHit",
+    "TriangleGrid",
+    "brute_force_nearest",
+}
+
+SOLVER_INTEGRATION_API = {
+    "INTEGRATION_SCHEMA",
+    "IntegrationReport",
+    "RouteResult",
+    "frame_tamper_refused",
+    "run_integration",
+    "summary_markdown",
+    "verify_frame_consistency",
+}
+
 EXPECTED_API = {
     "RefinementError",
     "RefinementReport",
@@ -257,6 +297,7 @@ def test_declared_api_is_importable() -> None:
     assert set(tensorcad.__all__) == (
         EXPECTED_API | SHEAR_FLOW_API | MID_SURFACE_API | ELLIPTIC_SECTION_API
         | GEODESY_API | LATE_MERGED_API | VOLUME_XVAL_API
+        | ASYMMETRIC_TRANSOM_API | SERIES60_API | RAYCAST_API | SOLVER_INTEGRATION_API
     )
     for name in tensorcad.__all__:
         assert getattr(tensorcad, name) is not None
