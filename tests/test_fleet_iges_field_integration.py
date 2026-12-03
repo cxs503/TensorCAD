@@ -167,3 +167,18 @@ class TestCrossRouteConsistency:
         err_coarse = abs(vol_coarse - analytic) / analytic
         err_fine = abs(vol_fine - analytic) / analytic
         assert err_fine < err_coarse, f"Fine grid error {err_fine:.4f} should be < coarse {err_coarse:.4f}"
+
+
+def test_missing_node_contribution_matches_exact_rectangular_barge():
+    from tensorcad.fleet_baseline import field_from_points, field_integrals
+    from tools.baseline_fleet.verify_onrt_bare_shell import interpolation_budget
+
+    # A 2 x 1 x 1 m barge. Remove the middle x station on the keel only.
+    points = [(float(x), .5, float(z)) for x in range(3) for z in range(2)
+              if (x, z) != (1, 0)]
+    field = field_from_points(points, 1., dx=1., dz=1., fit_bounds=True)
+    budget = interpolation_budget(points, field, 1., 1., 1., 0., 2.)
+    assert field_integrals(field)["volume_m3"] == 2.
+    assert budget["observed_volume_m3"] == 1.5
+    assert budget["nodal_terms"] == 1
+    assert budget["filled_node_contribution_m3"] == .5

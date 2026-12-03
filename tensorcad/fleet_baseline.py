@@ -567,11 +567,15 @@ def field_from_points(
     max_x: float | None = None,
     *,
     fit_bounds: bool = False,
+    fill_longitudinal_gaps: bool = True,
 ) -> HalfBreadthField:
     """Accumulate the half-breadth field from surface samples below ``draft``.
 
     With fit_bounds, dx and dz are maximum cell sizes. Uniform subdivisions
     place nodes at both longitudinal bounds and at the design draft.
+
+    Set fill_longitudinal_gaps=False to keep unobserved nodes at zero for
+    quadrature attribution against the ordinary filled field.
 
     Automatically detects the IGES coordinate frame:
     - **Keel-at-origin** (z ∈ [0, draft]): waterline at z=draft, hull above keel.
@@ -636,7 +640,7 @@ def field_from_points(
         seen[i][k] = True
     filled = sum(1 for i in range(nx) for k in range(nz) if seen[i][k])
     empty = nx * nz - filled
-    interpolated = _fill_interior_holes(grid, seen)
+    interpolated = _fill_interior_holes(grid, seen) if fill_longitudinal_gaps else 0
     return HalfBreadthField(
         x0=x_lo,
         dx=dx,

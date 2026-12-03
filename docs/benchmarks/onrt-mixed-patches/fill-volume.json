@@ -1,0 +1,228 @@
+{
+  "iges_sha256": "ff061ab8584e5b0a8965e02b2665940003ceeeb29b848c9684eb327afb7bab21",
+  "shell_basis_de": [
+    2211,
+    2373
+  ],
+  "metres_per_unit": 154.0,
+  "reference_draft_m": 5.494,
+  "reference_beam_m": 18.78,
+  "reference_volumes_m3": {
+    "NMRI-T2015": 8299.5,
+    "SIMMAN-SERIES": 8507.0
+  },
+  "runs": [
+    {
+      "samples_per_metre": 2,
+      "dx_max_m": 1.0,
+      "dz_max_m": 0.25,
+      "nx": 157,
+      "nz": 23,
+      "x_bounds_m": [
+        -1.2504160311224288,
+        154.07322593057395
+      ],
+      "shell_dimensions": {
+        "depth_m": 5.512723387116632,
+        "beam_m": 18.789381772712858,
+        "depth_at_98_percent_beam_m": 0.8670555123527928
+      },
+      "complete": {
+        "mesh_volume_m3": 8602.3631456242,
+        "field_volume_m3": 8612.643553469774,
+        "observed_nodes": 2121,
+        "interpolated_nodes": 1322,
+        "watertight": true,
+        "edge_manifold": true,
+        "error_percent": {
+          "NMRI-T2015": 3.649173391459737,
+          "SIMMAN-SERIES": 1.1209961869542706
+        },
+        "interpolation": {
+          "observed_volume_m3": 4894.692164497101,
+          "filled_node_contribution_m3": 3717.9513889726677,
+          "filled_volume_fraction": 0.4316852736201787,
+          "nodal_terms": 1322
+        }
+      },
+      "bare_shell": {
+        "mesh_volume_m3": 7946.1730147712115,
+        "field_volume_m3": 7953.1486064874725,
+        "observed_nodes": 1737,
+        "interpolated_nodes": 1265,
+        "watertight": true,
+        "edge_manifold": true,
+        "error_percent": {
+          "NMRI-T2015": -4.257208087581043,
+          "SIMMAN-SERIES": -6.5925353853154895
+        },
+        "interpolation": {
+          "observed_volume_m3": 4220.502861042285,
+          "filled_node_contribution_m3": 3732.6457454451847,
+          "filled_volume_fraction": 0.4693293097026282,
+          "nodal_terms": 1265
+        }
+      },
+      "volume_change_m3": 656.1901308529887
+    },
+    {
+      "samples_per_metre": 2,
+      "dx_max_m": 0.5,
+      "dz_max_m": 0.125,
+      "nx": 312,
+      "nz": 45,
+      "x_bounds_m": [
+        -1.2504160311224288,
+        154.07322593057395
+      ],
+      "shell_dimensions": {
+        "depth_m": 5.512723387116632,
+        "beam_m": 18.789381772712858,
+        "depth_at_98_percent_beam_m": 0.8670555123527928
+      },
+      "complete": {
+        "mesh_volume_m3": 8194.872341879958,
+        "field_volume_m3": 8205.243179441342,
+        "observed_nodes": 4968,
+        "interpolated_nodes": 8245,
+        "watertight": true,
+        "edge_manifold": true,
+        "error_percent": {
+          "NMRI-T2015": -1.2606501369967105,
+          "SIMMAN-SERIES": -3.669068509698392
+        },
+        "interpolation": {
+          "observed_volume_m3": 2841.705492282002,
+          "filled_node_contribution_m3": 5363.537687159335,
+          "filled_volume_fraction": 0.653671996047351,
+          "nodal_terms": 8245
+        }
+      },
+      "bare_shell": {
+        "mesh_volume_m3": 7622.259915140549,
+        "field_volume_m3": 7628.934759651073,
+        "observed_nodes": 3808,
+        "interpolated_nodes": 7796,
+        "watertight": true,
+        "edge_manifold": true,
+        "error_percent": {
+          "NMRI-T2015": -8.160010661599504,
+          "SIMMAN-SERIES": -10.400142057828266
+        },
+        "interpolation": {
+          "observed_volume_m3": 2233.858087684446,
+          "filled_node_contribution_m3": 5395.076671966625,
+          "filled_volume_fraction": 0.7071861068337909,
+          "nodal_terms": 7796
+        }
+      },
+      "volume_change_m3": 572.6124267394089
+    },
+    {
+      "samples_per_metre": 8,
+      "dx_max_m": 1.0,
+      "dz_max_m": 0.25,
+      "nx": 157,
+      "nz": 23,
+      "x_bounds_m": [
+        -1.2817669545199226,
+        154.07322593057395
+      ],
+      "shell_dimensions": {
+        "depth_m": 5.512630968566465,
+        "beam_m": 18.789381772712858,
+        "depth_at_98_percent_beam_m": 0.8670547021872448
+      },
+      "complete": {
+        "mesh_volume_m3": 9355.538726082108,
+        "field_volume_m3": 9370.425836918143,
+        "observed_nodes": 3411,
+        "interpolated_nodes": 114,
+        "watertight": true,
+        "edge_manifold": true,
+        "error_percent": {
+          "NMRI-T2015": 12.724124659101243,
+          "SIMMAN-SERIES": 9.974594170472638
+        },
+        "interpolation": {
+          "observed_volume_m3": 9138.055935325978,
+          "filled_node_contribution_m3": 232.3699015921585,
+          "filled_volume_fraction": 0.024798222155139864,
+          "nodal_terms": 114
+        }
+      },
+      "bare_shell": {
+        "mesh_volume_m3": 8622.52407269554,
+        "field_volume_m3": 8628.42508100514,
+        "observed_nodes": 2950,
+        "interpolated_nodes": 49,
+        "watertight": true,
+        "edge_manifold": true,
+        "error_percent": {
+          "NMRI-T2015": 3.892090760835476,
+          "SIMMAN-SERIES": 1.3579883942111293
+        },
+        "interpolation": {
+          "observed_volume_m3": 8524.04715841271,
+          "filled_node_contribution_m3": 104.3779225924286,
+          "filled_volume_fraction": 0.012096984283054057,
+          "nodal_terms": 49
+        }
+      },
+      "volume_change_m3": 733.0146533865682
+    },
+    {
+      "samples_per_metre": 8,
+      "dx_max_m": 0.5,
+      "dz_max_m": 0.125,
+      "nx": 312,
+      "nz": 45,
+      "x_bounds_m": [
+        -1.2817669545199226,
+        154.07322593057395
+      ],
+      "shell_dimensions": {
+        "depth_m": 5.512630968566465,
+        "beam_m": 18.789381772712858,
+        "depth_at_98_percent_beam_m": 0.8670547021872448
+      },
+      "complete": {
+        "mesh_volume_m3": 9104.815470102132,
+        "field_volume_m3": 9111.000315877258,
+        "observed_nodes": 11572,
+        "interpolated_nodes": 2104,
+        "watertight": true,
+        "edge_manifold": true,
+        "error_percent": {
+          "NMRI-T2015": 9.703180554275948,
+          "SIMMAN-SERIES": 7.027335959822878
+        },
+        "interpolation": {
+          "observed_volume_m3": 7212.175717211851,
+          "filled_node_contribution_m3": 1898.8245986654108,
+          "filled_volume_fraction": 0.20841011226357106,
+          "nodal_terms": 2104
+        }
+      },
+      "bare_shell": {
+        "mesh_volume_m3": 8437.386988064743,
+        "field_volume_m3": 8443.849764840246,
+        "observed_nodes": 9745,
+        "interpolated_nodes": 1860,
+        "watertight": true,
+        "edge_manifold": true,
+        "error_percent": {
+          "NMRI-T2015": 1.6613890965087474,
+          "SIMMAN-SERIES": -0.8183027146497768
+        },
+        "interpolation": {
+          "observed_volume_m3": 6583.711459120892,
+          "filled_node_contribution_m3": 1860.138305719354,
+          "filled_volume_fraction": 0.22029504995042354,
+          "nodal_terms": 1860
+        }
+      },
+      "volume_change_m3": 667.4284820373887
+    }
+  ]
+}

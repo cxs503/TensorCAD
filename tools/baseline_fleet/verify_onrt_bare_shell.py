@@ -22,7 +22,30 @@ def dimensions(points, draft):
                 depth_at_98_percent_beam_m=draft-min(z for y, z in wet if abs(y) >= .98*half_beam))
 
 
-def measure(path):
+def interpolation_budget(points, field, draft, dx, dz, lo, hi):
+    sampled = field_from_points(points, draft, dx=dx, dz=dz, min_x=lo, max_x=hi,
+                                fit_bounds=True, fill_longitudinal_gaps=False)
+    observed_volume = field_integrals(sampled)["volume_m3"]
+    filled_volume = field_integrals(field)["volume_m3"]
+    contributions = []
+    for i in range(field.nx):
+        wx = .5 if i in (0, field.nx-1) else 1.
+        for k in range(field.nz):
+            increment = field.b[i][k] - sampled.b[i][k]
+            if increment:
+                if increment < 0 or sampled.b[i][k] != 0.:
+                    raise ValueError("interpolation must preserve directly observed half-breadths")
+                wz = .5 if k in (0, field.nz-1) else 1.
+                contributions.append(2.*field.dx*field.dz*wx*wz*increment)
+    added = math.fsum(contributions)
+    if len(contributions) != field.interpolated_nodes or not math.isclose(
+            observed_volume + added, filled_volume, rel_tol=1.e-12, abs_tol=1.e-10):
+        raise ValueError("nodal contributions do not close the integrated volume budget")
+    return dict(observed_volume_m3=observed_volume, filled_node_contribution_m3=added,
+                filled_volume_fraction=added/filled_volume, nodal_terms=len(contributions))
+
+
+def measure(path, *, with_fill_budget=False):
     raw = next(r for r in json.loads(SPEC.read_text())["ships"] if r["name"] == "ONRT")
     model = read_iges(str(path))
     if model.sha256 != raw["iges_sha256"]:
@@ -55,6 +78,8 @@ def measure(path):
                                   observed_nodes=field.filled_nodes, interpolated_nodes=field.interpolated_nodes,
                                   watertight=stats["is_watertight"], edge_manifold=stats["is_edge_manifold"],
                                   error_percent={k:100*(vol/v-1) for k,v in refs.items()})
+                if with_fill_budget:
+                    pair[name]["interpolation"] = interpolation_budget(points, field, draft, dx, dz, lo, hi)
             runs.append(dict(samples_per_metre=density, dx_max_m=dx, dz_max_m=dz, nx=field.nx, nz=field.nz,
                              x_bounds_m=[lo, hi], shell_dimensions=dimensions(shell_points, draft), **pair,
                              volume_change_m3=pair["complete"]["mesh_volume_m3"]-pair["bare_shell"]["mesh_volume_m3"]))
@@ -81,9 +106,11 @@ def verify(actual, expected):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("iges",type=Path)
+    parser.add_argument("--fill-budget", action="store_true", help="compare sampled versus interpolated contributions to the volume integral")
     parser.add_argument("--check",action="store_true")
     args = parser.parse_args()
-    result = measure(args.iges)
+    result = measure(args.iges, with_fill_budget=args.fill_budget)
     if args.check:
-        verify(result,json.loads(RECORD.read_bytes()))
+        record = RECORD.with_name("fill-volume.json") if args.fill_budget else RECORD
+        verify(result,json.loads(record.read_bytes()))
     print(json.dumps(result,indent=2,allow_nan=False))
