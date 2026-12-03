@@ -20,3 +20,24 @@ PYTHONPATH=. python tools/baseline_fleet/verify_kcs_displacement.py --check-agai
 ```
 
 [Reconstructed and exported measurements](result.json) · [Frozen input and published particulars](../../../benchmarks/verified/baseline_fleet/fleet_specs.json) · [NMRI KCS particulars](https://www.t2015.nmri.go.jp/kcs_gc.html) · [SIMMAN KCS particulars](https://simman2014.dk/ship-data/moeri-container-ship/geometry-and-conditions-moeri-container-ship/)
+
+## Full-scale wetted area at 10.8 m draft
+
+The archived reference comparison transcribes 9,424 m² for Tokyo 2015 and 9,530 m² for SIMMAN 2008. It labels both as excluding the rudder. The two tables differ by 106 m². This comparison uses the archived transcription and reports both signed differences independently.
+
+The four meshes use the same input and configurations as the displacement test above. Integrate wetted plating and the waterplane closure separately, first in memory and then directly from binary STL triangles using the exported float32 draft coordinate. The design-waterline closure belongs only to the closed mesh area.
+
+| Longitudinal spacing (m) | Points per waterline | Samples per metre | Exported wetted area (m²) | Error vs Tokyo 2015 | Error vs SIMMAN 2008 |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 120 | 4 | 9755.730 | +3.520% | +2.369% |
+| 0.5 | 120 | 4 | 20970.390 | +122.521% | +120.046% |
+| 0.5 | 240 | 4 | 20917.037 | +121.955% | +119.486% |
+| 0.5 | 240 | 8 | 9765.886 | +3.628% | +2.475% |
+
+The largest area difference between in-memory and binary STL plating is 0.00113228 m². The displacement tolerance in the preceding test applies only to volume. A wetted-area discrepancy can affect friction-resistance normalization, which is outside this geometric test.
+
+```bash
+PYTHONPATH=. python tools/baseline_fleet/verify_kcs_displacement.py --surface-area --check-against docs/benchmarks/kcs-displacement/wetted-area.json
+```
+
+[STL measurements](wetted-area.json) · [Tokyo 2015 / SIMMAN 2008](https://github.com/cxs503/TensorPapers/blob/957b0ca1f584014a4c2954a2a74af8376a72dde9/papers/wetted-surface-geometry/evidence_pack.md)
