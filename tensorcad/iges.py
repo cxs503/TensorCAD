@@ -1106,16 +1106,7 @@ def read_iges(path: str) -> IgesFile:
             sequence = int(line[73:80])
         except ValueError:  # pragma: no cover - malformed input
             continue
-        # Columns 1-64 carry the free-form data per IGES 5.3, but some writers
-        # (the SIMMAN 2020 ONRT file) let a field run past column 64 and break the
-        # number at column 72. When a record does not end on a separator the
-        # overflow columns belong to the same token, so they are re-appended
-        # instead of being dropped (which used to split "1.0D0" in half).
-        data = line[0:64]
-        overflow = line[64:72]
-        if data.rstrip()[-1:] not in (",", ";") and overflow.strip():
-            data += overflow
-        parameter_records[sequence] = data
+        parameter_records[sequence] = line[:72]
 
     entries: dict[int, DirectoryEntry] = {}
     for index in range(0, len(sections["D"]) - 1, 2):
@@ -1147,7 +1138,15 @@ def read_iges(path: str) -> IgesFile:
             record = parameter_records.get(entry.parameter_pointer + offset)
             if record is None:
                 break
-            payload += record
+            data, tail = record[:64], record[64:72]
+            # Standard P records carry a blank in column 65 and their owning
+            # first D sequence in columns 66–72. The entry key is the second D
+            # sequence. Some ONRT records use these columns as token data.
+            owner = tail.strip()
+            is_pointer = tail.startswith(" ") and owner.isdecimal() and int(owner) == sequence - 1
+            if not is_pointer and data.rstrip()[-1:] not in (",", ";") and owner:
+                data += tail
+            payload += data
         if not payload:
             continue
         payload = payload.split(";")[0]

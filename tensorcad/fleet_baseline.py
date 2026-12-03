@@ -668,11 +668,33 @@ def closed_ring(
     if total <= 0.0:
         return [(loop[0][0], loop[0][1], z)] * count
     step = total / count
+    targets = [i * step for i in range(count)]
+    if bs[0] > 0. or bs[-1] > 0.:
+        # Pin the longitudinal ends of each side. Uniformly spaced points
+        # that straddle a transom corner otherwise cut off a triangle.
+        corners = [0, len(starboard)-1]
+        if bs[-1] > 0.:
+            corners.append(len(starboard))
+        if bs[0] > 0.:
+            corners.append(len(loop)-1)
+        if count >= len(corners) and len(set(corners)) == len(corners):
+            distance = [0.]
+            for length in lengths:
+                distance.append(distance[-1]+length)
+            start_index = 0
+            for i, (a, b) in enumerate(zip(corners, corners[1:]+[len(loop)])):
+                # Reserve one interval for every remaining side, even for
+                # very narrow transoms or small odd point budgets.
+                end_index = min(count-(len(corners)-1-i),
+                                max(start_index+1, round(count*distance[b]/total)))
+                span = end_index-start_index
+                for offset in range(span):
+                    targets[start_index+offset] = distance[a]+(distance[b]-distance[a])*offset/span
+                start_index = end_index
     ring: list[tuple[float, float, float]] = []
     segment = 0
     consumed = 0.0
-    for index in range(count):
-        target = index * step
+    for target in targets:
         while segment < len(lengths) - 1 and consumed + lengths[segment] < target:
             consumed += lengths[segment]
             segment += 1
