@@ -22,3 +22,16 @@ Run from the repository root with Python:
 PYTHONPATH=. python tools/baseline_fleet/verify_transom_sampling.py | diff docs/benchmarks/transom/corners.json -
 PYTHONPATH=. python -m pytest -q tests/test_iges_surface_census.py
 ```
+
+## Wetted area at the design waterline
+
+The 4 × 2 × 1 m rectangular hull has 8 m² of bottom plating and 12 m² of side and end plating below the waterline. Its analytic wetted area is 20 m². The artificial 8 m² waterplane cap closes the displacement mesh for volume integration. The previous wetted-area field included that cap and reported 28 m², an overestimate of 40%.
+
+The fleet measurement now records the closed surface area, waterplane cap area and wetted area separately. Triangles on the design waterline form the cap. Horizontal bottom faces and the immersed portions of the two transoms contribute to the wetted hull. At 5, 7, 11, 17, 31, 119 and 120 points per waterline, the largest absolute wetted-area discrepancy from 20 m² was 7.11 × 10⁻¹⁵ m². Each reconstruction still displaces 8 m³. This benchmark covers the immersed, waterline-capped fleet mesh.
+
+```bash
+PYTHONPATH=. python tools/baseline_fleet/verify_transom_sampling.py --surface-area > /tmp/transom-area.json
+diff docs/benchmarks/transom/wetted-area.json /tmp/transom-area.json
+```
+
+[Seven reconstructed surface-area measurements](wetted-area.json)
