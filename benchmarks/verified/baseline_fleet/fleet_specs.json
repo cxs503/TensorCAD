@@ -2693,6 +2693,7 @@
     "library": "benchmarks/verified/fleet_refs/crossref.json"
    },
    "waterline_z_file": 0.0,
+   "waterline_shell_basis_de": [2211, 2373],
    "waterline_basis": "design waterline at z=0 in file units: patches 126/127 are the full-length bare-hull sheet, spanning z = -0.035796 .. 0.0 (immersed depth 0.035796 x 154 = 5.513 m vs published T = 5.494 m, +0.34 %); the superstructure/appendage sheets start at z = 0 and reach +0.058 (deck) / +0.127 (deckhouse roof) and up to |y| = 0.0751 (fins), which is why neither the keel-at-origin nor the waterline-at-origin guard can recognise the frame. The cut [z=0-draft, z=0] therefore holds the immersed hull only"
   }
  ],

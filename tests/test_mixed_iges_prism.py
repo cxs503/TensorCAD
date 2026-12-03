@@ -54,3 +54,14 @@ def test_depth_on_v_hull_is_independent_of_waterline_beam():
     assert result["depth_m"] == 1.0
     assert result["beam_m"] == 2.0
     assert result["depth_at_98_percent_beam_m"] == pytest.approx(.02)
+
+
+@pytest.mark.parametrize(("waterplane_mm", "depth_m", "accepted"), [(1000., 1., True), (1250., 1.25, False)])
+def test_selected_shell_draft_uses_the_full_depth_before_clipping(waterplane_mm, depth_m, accepted):
+    spec = ShipSpec(name="prism", draft=1., length_pp=4., beam=2., published_volume_m3=8.,
+                    iges_path=str(FIXTURE), waterline_z_file=waterplane_mm, waterline_shell_basis_de=(3,))
+    _, report = build_ship(spec, dx=.1, dz=.1, ring_points=120, samples_per_metre=10)
+    frame = report["frame_check"]
+    assert frame["shell_basis_de"] == [3]
+    assert frame["immersed_depth_m"] == pytest.approx(depth_m)
+    assert frame["ok"] is accepted

@@ -1,0 +1,47 @@
+{
+  "iges_sha256": "ff061ab8584e5b0a8965e02b2665940003ceeeb29b848c9684eb327afb7bab21",
+  "shell_basis_de": [
+    2211,
+    2373
+  ],
+  "design_draft_m": 5.494,
+  "metres_per_unit": 154.0,
+  "runs": [
+    {
+      "waterplane_file_units": 0.0,
+      "shift_from_design_m": 0.0,
+      "expected_depth_m": 5.512723387116632,
+      "measured_depth_m": 5.512723387116632,
+      "measured_beam_m": 18.789381772712858,
+      "widest_band_depth_m": 0.8670555123527928,
+      "draft_error_percent": 0.3407969988466067,
+      "frame_admitted": true,
+      "mesh_volume_m3": 8602.3631456242,
+      "hull_verdict": "WITHHELD"
+    },
+    {
+      "waterplane_file_units": -0.02,
+      "shift_from_design_m": -3.08,
+      "expected_depth_m": 2.4327233871166323,
+      "measured_depth_m": 2.4327233871166323,
+      "measured_beam_m": 16.583285556515627,
+      "widest_band_depth_m": 0.24925895894715744,
+      "draft_error_percent": -55.72036062765503,
+      "frame_admitted": false,
+      "mesh_volume_m3": 3645.398350955993,
+      "hull_verdict": "WITHHELD"
+    },
+    {
+      "waterplane_file_units": 0.02,
+      "shift_from_design_m": 3.08,
+      "expected_depth_m": 8.592723387116632,
+      "measured_depth_m": 8.592723387116632,
+      "measured_beam_m": 18.7909042207421,
+      "widest_band_depth_m": 3.9470555123527924,
+      "draft_error_percent": 56.401954625348225,
+      "frame_admitted": false,
+      "mesh_volume_m3": 11198.770857166784,
+      "hull_verdict": "WITHHELD"
+    }
+  ]
+}
