@@ -16,6 +16,7 @@ read from the case's own `verdict.json` (zero hand-transcription).
 | CAD-CURVATURE-TORUS | discrete mean curvature of a torus vs exact principal-curvature closed forms | do Carmo 1976 Sec. 4-2 closed forms; `tensorcad.high_order_geometry.TorusSurface` | rel_tol 0.02 | PASS (m28968) |
 | CAD-S60-MESH-CLOSEDFORM-LADDER | Series 60 (Cb=0.70) mesh-integrated displacement volume & midship section area vs analytic closed form on a 3-rung ladder | `tensorcad.series60` analytic closed form | rel_tol 0.02 | PASS (m28967) |
 | CAD-S60-PARENTS-TODD1951 | Series 60 five-Cb parent forms vs published Todd 1951 coefficient table (Cb/Cm/Cp/Cwp/LCB) | Todd (1951) Series 60 parent-form particulars, `docs/data/series60_published_parents.json` | rel_tol 0.03 (25 comparisons) | PASS (m28985) |
+| CAD-DTMB5415-PRINCIPALS | DTMB 5415 parametric reconstruction (v=0 reference hull) vs published README principal particulars (Lpp/B/T/displacement/Cb) at full scale | Zenodo DTMB 5415 design-space dataset README (Serani et al.), model-scale table scaled by lambda=142/5.720; `tensorcad.dtmb5415.readme_reference()` | rel_tol 0.03 (max abs rel err over 5 particulars, predeclared `README_PARTICULARS_TOLERANCE`) | PASS (m29821) |
 | CAD-BOXGZ-ALLREGIMES | box-girder section modulus across all load regimes vs closed-form section properties | closed-form section properties (in-repo derivation) | — | PASS (m28970) |
 
 ## How to run a case
