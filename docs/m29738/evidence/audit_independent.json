@@ -1,0 +1,320 @@
+{
+  "mission_id": 29688,
+  "role": "independent reviewer (round 2)",
+  "verdict": "PASS",
+  "case": {
+    "code": "CAD-WIGLEY-HYDRO-LADDER",
+    "params": {
+      "L": 10.0,
+      "B": 1.5,
+      "T": 0.6,
+      "n": 2,
+      "m": 2,
+      "grids": [
+        [
+          81,
+          21
+        ],
+        [
+          161,
+          41
+        ],
+        [
+          321,
+          81
+        ]
+      ],
+      "tolerance": 0.02
+    },
+    "ref": {
+      "displacement_volume": 4.0,
+      "waterplane_area": 10.0,
+      "vertical_centre_buoyancy": 0.375,
+      "block_coefficient": 0.4444444444,
+      "midship_coefficient": 0.6666666667,
+      "prismatic_coefficient": 0.6666666667
+    },
+    "tolerance": 0.02,
+    "tolerance_metric": "max_abs_rel_error_over_hydrostatics_at_321x81"
+  },
+  "ref_derivation_independent": {
+    "method": "2000-point Gauss-Legendre quadrature of the documented surface y(x,w)=(B/2)(1-|2x/L-1|^n)(1-(w/T)^m) (docs/wigley.md)",
+    "exact_values": {
+      "displacement_volume": 4.000000000000133,
+      "waterplane_area": 9.999999999187807,
+      "vertical_centre_buoyancy": 0.37499999999999556,
+      "block_coefficient": 0.44444444444445924,
+      "midship_coefficient": 0.6666666666666712,
+      "prismatic_coefficient": 0.6666666666666844
+    },
+    "rel_error_vs_case_ref": {
+      "displacement_volume": 3.3306690738754696e-14,
+      "waterplane_area": 8.121929795379401e-11,
+      "vertical_centre_buoyancy": 1.1842378929335004e-14,
+      "block_coefficient": 1.0003323170805232e-10,
+      "midship_coefficient": 4.999317626291745e-11,
+      "prismatic_coefficient": 4.997335878192888e-11
+    },
+    "max_rel_error": 1.0003323170805232e-10
+  },
+  "ref_source_cross_check": {
+    "source": "docs/wigley.md closed-form table (separate document from the module docstring the case cites)",
+    "rows": {
+      "displacement_volume": {
+        "found": true,
+        "doc_row": "displacement volume",
+        "doc_general_form": "`n m/((n+1)(m+1)) L B T`",
+        "doc_classic_form": "`4LBT/9` = `0.4444 LBT`",
+        "value_from_doc_form": 4.0
+      },
+      "waterplane_area": {
+        "found": true,
+        "doc_row": "waterplane area",
+        "doc_general_form": "`L B n/(n+1)`",
+        "doc_classic_form": "`2LB/3`",
+        "value_from_doc_form": 10.0
+      },
+      "vertical_centre_buoyancy": {
+        "found": true,
+        "doc_row": "VCB above keel",
+        "doc_general_form": "`T - T(m+1)/(2(m+2))`",
+        "doc_classic_form": "`5T/8`",
+        "value_from_doc_form": 0.375
+      },
+      "block_coefficient": {
+        "found": true,
+        "doc_row": "block coefficient",
+        "doc_general_form": "`n m/((n+1)(m+1))`",
+        "doc_classic_form": "`4/9`",
+        "value_from_doc_form": 0.4444444444444444
+      },
+      "midship_coefficient": {
+        "found": true,
+        "doc_row": "midship `Cm`",
+        "doc_general_form": "`m/(m+1)`",
+        "doc_classic_form": "`2/3`",
+        "value_from_doc_form": 0.6666666666666666
+      },
+      "prismatic_coefficient": {
+        "found": true,
+        "doc_row": "prismatic `Cp`",
+        "doc_general_form": "`n/(n+1)`",
+        "doc_classic_form": "`2/3`",
+        "value_from_doc_form": 0.6666666666666666
+      }
+    },
+    "rel_error_doc_form_vs_case_ref": {
+      "displacement_volume": 0.0,
+      "waterplane_area": 0.0,
+      "vertical_centre_buoyancy": 0.0,
+      "block_coefficient": 9.999988338394681e-11,
+      "midship_coefficient": 5.000000413451855e-11,
+      "prismatic_coefficient": 5.000000413451855e-11
+    },
+    "max_rel_error": 9.999988338394681e-11,
+    "library_analytic_functions": {
+      "displacement_volume": 4.0,
+      "waterplane_area": 10.0,
+      "vertical_centre_buoyancy": 0.375,
+      "block_coefficient": 0.4444444444444444,
+      "midship_coefficient": 0.6666666666666666,
+      "prismatic_coefficient": 0.6666666666666666
+    },
+    "rel_error_library_analytic_vs_case_ref": {
+      "displacement_volume": 0.0,
+      "waterplane_area": 0.0,
+      "vertical_centre_buoyancy": 0.0,
+      "block_coefficient": 9.999988338394681e-11,
+      "midship_coefficient": 5.000000413451855e-11,
+      "prismatic_coefficient": 5.000000413451855e-11
+    }
+  },
+  "rungs": [
+    {
+      "grid": "81x21",
+      "independent_got": {
+        "displacement_volume": 3.996875390625001,
+        "waterplane_area": 9.9984375,
+        "vertical_centre_buoyancy": 0.37504690431519694,
+        "block_coefficient": 0.4440972656250001,
+        "midship_coefficient": 0.6662499999999999,
+        "prismatic_coefficient": 0.6665625000000004
+      },
+      "library_got": {
+        "displacement_volume": 3.9968753906250005,
+        "waterplane_area": 9.9984375,
+        "vertical_centre_buoyancy": 0.37504690431519694,
+        "block_coefficient": 0.44409726562500007,
+        "midship_coefficient": 0.66625,
+        "prismatic_coefficient": 0.6665625000000001
+      },
+      "rel_error_independent": {
+        "displacement_volume": 0.0007811523437497581,
+        "waterplane_area": 0.00015625000000003554,
+        "vertical_centre_buoyancy": 0.00012507817385850237,
+        "block_coefficient": 0.0007811522438278927,
+        "midship_coefficient": 0.0006250000499688519,
+        "prismatic_coefficient": 0.00015625004999154994
+      },
+      "rel_error_library": {
+        "displacement_volume": 0.0007811523437498691,
+        "waterplane_area": 0.00015625000000003554,
+        "vertical_centre_buoyancy": 0.00012507817385850237,
+        "block_coefficient": 0.0007811522438280176,
+        "midship_coefficient": 0.0006250000499686853,
+        "prismatic_coefficient": 0.00015625004999204954
+      },
+      "library_vs_independent": {
+        "displacement_volume": 1.1110909559295e-16,
+        "waterplane_area": 0.0,
+        "vertical_centre_buoyancy": 0.0,
+        "block_coefficient": 1.2499773254206874e-16,
+        "midship_coefficient": 1.6663760219514546e-16,
+        "prismatic_coefficient": 4.996784358369196e-16
+      }
+    },
+    {
+      "grid": "161x41",
+      "independent_got": {
+        "displacement_volume": 3.9992187744140626,
+        "waterplane_area": 9.999609375000006,
+        "vertical_centre_buoyancy": 0.37501172058134097,
+        "block_coefficient": 0.4443576416015625,
+        "midship_coefficient": 0.6665625000000001,
+        "prismatic_coefficient": 0.666640625
+      },
+      "library_got": {
+        "displacement_volume": 3.9992187744140626,
+        "waterplane_area": 9.999609375,
+        "vertical_centre_buoyancy": 0.3750117205813408,
+        "block_coefficient": 0.4443576416015625,
+        "midship_coefficient": 0.6665625000000002,
+        "prismatic_coefficient": 0.6666406249999999
+      },
+      "rel_error_independent": {
+        "displacement_volume": 0.00019530639648435155,
+        "waterplane_area": 3.906249999943157e-05,
+        "vertical_centre_buoyancy": 3.1254883575915215e-05,
+        "block_coefficient": 0.00019530629650398493,
+        "midship_coefficient": 0.00015625004999204954,
+        "prismatic_coefficient": 3.906254999801549e-05
+      },
+      "rel_error_library": {
+        "displacement_volume": 0.00019530639648435155,
+        "waterplane_area": 3.906249999996447e-05,
+        "vertical_centre_buoyancy": 3.1254883575471126e-05,
+        "block_coefficient": 0.00019530629650398493,
+        "midship_coefficient": 0.000156250049991883,
+        "prismatic_coefficient": 3.906254999818202e-05
+      },
+      "library_vs_independent": {
+        "displacement_volume": 0.0,
+        "waterplane_area": 5.329278693149699e-16,
+        "vertical_centre_buoyancy": 4.440753303273143e-16,
+        "block_coefficient": 0.0,
+        "midship_coefficient": 1.6655947861230663e-16,
+        "prismatic_coefficient": 1.6653995916092822e-16
+      }
+    },
+    {
+      "grid": "321x81",
+      "independent_got": {
+        "displacement_volume": 3.9998046890258774,
+        "waterplane_area": 9.999902343750001,
+        "vertical_centre_buoyancy": 0.3750029298019457,
+        "block_coefficient": 0.4444227432250975,
+        "midship_coefficient": 0.6666406250000003,
+        "prismatic_coefficient": 0.6666601562499995
+      },
+      "library_got": {
+        "displacement_volume": 3.9998046890258774,
+        "waterplane_area": 9.99990234375,
+        "vertical_centre_buoyancy": 0.3750029298019454,
+        "block_coefficient": 0.4444227432250975,
+        "midship_coefficient": 0.666640625,
+        "prismatic_coefficient": 0.6666601562499997
+      },
+      "rel_error_independent": {
+        "displacement_volume": 4.8827743530655e-05,
+        "waterplane_area": 9.765624999857892e-06,
+        "vertical_centre_buoyancy": 7.812805188578409e-06,
+        "block_coefficient": 4.882764353555724e-05,
+        "midship_coefficient": 3.906254999751589e-05,
+        "prismatic_coefficient": 9.765675000173105e-06
+      },
+      "rel_error_library": {
+        "displacement_volume": 4.8827743530655e-05,
+        "waterplane_area": 9.765625000035526e-06,
+        "vertical_centre_buoyancy": 7.81280518769023e-06,
+        "block_coefficient": 4.882764353555724e-05,
+        "midship_coefficient": 3.906254999801549e-05,
+        "prismatic_coefficient": 9.765674999840038e-06
+      },
+      "library_vs_independent": {
+        "displacement_volume": 0.0,
+        "waterplane_area": 1.7763741868044183e-16,
+        "vertical_centre_buoyancy": 8.881714805893733e-16,
+        "block_coefficient": 0.0,
+        "midship_coefficient": 4.996198774827843e-16,
+        "prismatic_coefficient": 3.330701600258287e-16
+      }
+    }
+  ],
+  "finest_grid": "321x81",
+  "max_abs_rel_error_finest_independent": 4.8827743530655e-05,
+  "max_abs_rel_error_finest_library": 4.8827743530655e-05,
+  "tolerance": 0.02,
+  "tolerance_met": true,
+  "monotonic": true,
+  "monotonic_detail": {
+    "displacement_volume": {
+      "series": [
+        0.0007811523437497581,
+        0.00019530639648435155,
+        4.8827743530655e-05
+      ],
+      "non_increasing": true
+    },
+    "waterplane_area": {
+      "series": [
+        0.00015625000000003554,
+        3.906249999943157e-05,
+        9.765624999857892e-06
+      ],
+      "non_increasing": true
+    },
+    "vertical_centre_buoyancy": {
+      "series": [
+        0.00012507817385850237,
+        3.1254883575915215e-05,
+        7.812805188578409e-06
+      ],
+      "non_increasing": true
+    },
+    "block_coefficient": {
+      "series": [
+        0.0007811522438278927,
+        0.00019530629650398493,
+        4.882764353555724e-05
+      ],
+      "non_increasing": true
+    },
+    "midship_coefficient": {
+      "series": [
+        0.0006250000499688519,
+        0.00015625004999204954,
+        3.906254999751589e-05
+      ],
+      "non_increasing": true
+    },
+    "prismatic_coefficient": {
+      "series": [
+        0.00015625004999154994,
+        3.906254999801549e-05,
+        9.765675000173105e-06
+      ],
+      "non_increasing": true
+    }
+  },
+  "library_vs_independent_max_rel": 8.881714805893733e-16
+}

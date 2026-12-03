@@ -1,0 +1,31 @@
+{
+ "rule": "every numeric literal typed into the paper template must be declared here with its provenance; result numbers are injected from the artefacts and never appear in the template",
+ "count": 25,
+ "literals": {
+  "0": "structural: interval endpoints $[0, L]$, $[0, T]$ and $w = 0$ at the design waterline (the coordinate definition of Eq. 1)",
+  "1": "structural: equation tag (1), section and table numbering",
+  "1934": "bibliographic caveat (References item 7): the year of the work to which the hull form is commonly attributed. NOT used as a numerical reference; the bibliographic details could not be verified in this environment.",
+  "2": "closed form (docs/wigley.md): the classic Wigley exponents $n = m = 2$, the factor $B/2$ of Eq. (1), and $2/3$, $2L/3$, $2T/3$",
+  "2.1": "structural: section cross-reference",
+  "2.2": "structural: section cross-reference",
+  "2.3": "structural: section cross-reference",
+  "2.4": "structural: section cross-reference",
+  "2.5": "structural: section cross-reference",
+  "2.6": "structural: section cross-reference",
+  "29688": "the mission id of the independent review that produced the supporting platform reports",
+  "3": "the platform acceptance threshold of 3 % (mission standard), and the m^3 unit",
+  "3.1": "structural: section cross-reference",
+  "3.2": "structural: section cross-reference",
+  "3.3": "structural: section cross-reference",
+  "3.4": "structural: section cross-reference",
+  "3.5": "structural: section cross-reference",
+  "3.6": "structural: section cross-reference",
+  "4": "closed form (docs/wigley.md): $4/9$ and $4LBT/9$; also a table number",
+  "4.1": "structural: section cross-reference",
+  "4.2": "structural: section cross-reference",
+  "4.3": "structural: section cross-reference",
+  "4.4": "structural: section cross-reference",
+  "8": "closed form (docs/wigley.md): $5T/8$",
+  "9": "closed form (docs/wigley.md): $4/9$ and $4LBT/9$"
+ }
+}

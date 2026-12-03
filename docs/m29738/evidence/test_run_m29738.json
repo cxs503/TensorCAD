@@ -1,0 +1,23 @@
+{
+ "command": "/usr/bin/python3 -m pytest tests/test_wigley.py tests/test_wigley_stability_verification.py tests/test_wigley_gz_verification.py tests/test_wigley_benchmark_paper.py -q",
+ "exit_code": 1,
+ "counts": {
+  "passed": 80,
+  "failed": 1,
+  "skipped": 1,
+  "errors": 0,
+  "warnings": 1
+ },
+ "test_files": [
+  "tests/test_wigley.py",
+  "tests/test_wigley_stability_verification.py",
+  "tests/test_wigley_gz_verification.py",
+  "tests/test_wigley_benchmark_paper.py"
+ ],
+ "tail": [
+  "=========================== short test summary info ============================",
+  "FAILED tests/test_wigley.py::test_the_smooth_form_beats_the_sine_family_on_the_same_grid",
+  "1 failed, 80 passed, 1 skipped, 1 warning in 36.09s"
+ ],
+ "note": "the single failure in tests/test_wigley.py is pre-existing and unrelated to this benchmark (stale keyword argument in tensorcad/hull.py); it was already recorded by the independent review of the case (mission 29688)"
+}

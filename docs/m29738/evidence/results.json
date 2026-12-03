@@ -1,0 +1,59 @@
+[
+  {
+    "grid": "81x21",
+    "measured": {
+      "displacement_volume": 3.9968753906250005,
+      "waterplane_area": 9.9984375,
+      "vertical_centre_buoyancy": 0.37504690431519694,
+      "block_coefficient": 0.44409726562500007,
+      "midship_coefficient": 0.66625,
+      "prismatic_coefficient": 0.6665625000000001
+    },
+    "relative_error": {
+      "displacement_volume": 0.0007811523437498691,
+      "waterplane_area": 0.00015625000000003554,
+      "vertical_centre_buoyancy": 0.00012507817385850237,
+      "block_coefficient": 0.0007811522438280176,
+      "midship_coefficient": 0.0006250000499686853,
+      "prismatic_coefficient": 0.00015625004999204954
+    }
+  },
+  {
+    "grid": "161x41",
+    "measured": {
+      "displacement_volume": 3.9992187744140626,
+      "waterplane_area": 9.999609375,
+      "vertical_centre_buoyancy": 0.3750117205813408,
+      "block_coefficient": 0.4443576416015625,
+      "midship_coefficient": 0.6665625000000002,
+      "prismatic_coefficient": 0.6666406249999999
+    },
+    "relative_error": {
+      "displacement_volume": 0.00019530639648435155,
+      "waterplane_area": 3.906249999996447e-05,
+      "vertical_centre_buoyancy": 3.1254883575471126e-05,
+      "block_coefficient": 0.00019530629650398493,
+      "midship_coefficient": 0.000156250049991883,
+      "prismatic_coefficient": 3.906254999818202e-05
+    }
+  },
+  {
+    "grid": "321x81",
+    "measured": {
+      "displacement_volume": 3.9998046890258774,
+      "waterplane_area": 9.99990234375,
+      "vertical_centre_buoyancy": 0.3750029298019454,
+      "block_coefficient": 0.4444227432250975,
+      "midship_coefficient": 0.666640625,
+      "prismatic_coefficient": 0.6666601562499997
+    },
+    "relative_error": {
+      "displacement_volume": 4.8827743530655e-05,
+      "waterplane_area": 9.765625000035526e-06,
+      "vertical_centre_buoyancy": 7.81280518769023e-06,
+      "block_coefficient": 4.882764353555724e-05,
+      "midship_coefficient": 3.906254999801549e-05,
+      "prismatic_coefficient": 9.765674999840038e-06
+    }
+  }
+]

@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "cad_wigley_hydro_ladder_20261203_071826",
+  "benchmark": {
+    "benchmark_id": "tensorbench.geometry.wigley_hydro_ladder",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "TensorCAD",
+    "revision": "dbdad1a5c34fff3578d1de84f5641d1088f421b6",
+    "dirty": false,
+    "version": "wigley.py + hydrostatics.py (worktree)"
+  },
+  "workload": {
+    "workload_id": "wigley_hydro_ladder",
+    "version": "1.0.0",
+    "dataset_refs": [
+      {
+        "dataset_id": "wigley_n2m2_closed_forms",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.11.6",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-03T07:18:22.296535+00:00",
+    "ended_at": "2026-12-03T07:18:26.606196+00:00",
+    "duration_seconds": 4.309673979878426,
+    "exit_code": 0,
+    "command": "benchmarks/CAD-WIGLEY-HYDRO-LADDER/run.py --out runs/case_cad_wigley_hydro_ladder"
+  },
+  "metrics": [
+    {
+      "name": "displacement_volume",
+      "value": 3.9998046890258774,
+      "unit": "m^3",
+      "kind": "measured",
+      "aggregation": "ladder_finest_rung",
+      "better": "target",
+      "method": "mesh integration via tensorcad.hydrostatics.compute_hydrostatics on tensorcad.wigley.generate_wigley",
+      "samples": [
+        3.9968753906250005,
+        3.9992187744140626,
+        3.9998046890258774
+      ]
+    },
+    {
+      "name": "waterplane_area",
+      "value": 9.99990234375,
+      "unit": "m^2",
+      "kind": "measured",
+      "aggregation": "ladder_finest_rung",
+      "better": "target",
+      "method": "mesh integration via tensorcad.hydrostatics.compute_hydrostatics on tensorcad.wigley.generate_wigley",
+      "samples": [
+        9.9984375,
+        9.999609375,
+        9.99990234375
+      ]
+    },
+    {
+      "name": "vertical_centre_buoyancy",
+      "value": 0.3750029298019454,
+      "unit": "m",
+      "kind": "measured",
+      "aggregation": "ladder_finest_rung",
+      "better": "target",
+      "method": "mesh integration via tensorcad.hydrostatics.compute_hydrostatics on tensorcad.wigley.generate_wigley",
+      "samples": [
+        0.37504690431519694,
+        0.3750117205813408,
+        0.3750029298019454
+      ]
+    },
+    {
+      "name": "block_coefficient",
+      "value": 0.4444227432250975,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "ladder_finest_rung",
+      "better": "target",
+      "method": "mesh integration via tensorcad.hydrostatics.compute_hydrostatics on tensorcad.wigley.generate_wigley",
+      "samples": [
+        0.44409726562500007,
+        0.4443576416015625,
+        0.4444227432250975
+      ]
+    },
+    {
+      "name": "midship_coefficient",
+      "value": 0.666640625,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "ladder_finest_rung",
+      "better": "target",
+      "method": "mesh integration via tensorcad.hydrostatics.compute_hydrostatics on tensorcad.wigley.generate_wigley",
+      "samples": [
+        0.66625,
+        0.6665625000000002,
+        0.666640625
+      ]
+    },
+    {
+      "name": "prismatic_coefficient",
+      "value": 0.6666601562499997,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "ladder_finest_rung",
+      "better": "target",
+      "method": "mesh integration via tensorcad.hydrostatics.compute_hydrostatics on tensorcad.wigley.generate_wigley",
+      "samples": [
+        0.6665625000000001,
+        0.6666406249999999,
+        0.6666601562499997
+      ]
+    },
+    {
+      "name": "max_abs_rel_error_at_321x81",
+      "value": 4.8827743530655e-05,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "max over |got-ref|/|ref| of the six hydrostatics at the finest rung"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "result.json",
+      "uri": "runs/case_cad_wigley_hydro_ladder/result.json"
+    },
+    {
+      "name": "results.json",
+      "uri": "runs/case_cad_wigley_hydro_ladder/results.json"
+    },
+    {
+      "name": "verdict.json",
+      "uri": "benchmarks/CAD-WIGLEY-HYDRO-LADDER/verdict.json"
+    }
+  ],
+  "validation": {
+    "schema": "passed",
+    "execution": "passed",
+    "correctness": "passed",
+    "reproducibility": "passed",
+    "comparability": "passed",
+    "details": "All six hydrostatics within rel_tol=0.02 at the finest rung and monotonically decreasing across the ladder; reference cross-checked against the harness closed form at 1e-8."
+  },
+  "acceptance": {
+    "status": "passed",
+    "criteria": [
+      {
+        "criterion_id": "max_rel_err_321x81",
+        "metric": "max_abs_rel_error_at_321x81",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Predeclared rel_tol = 0.02; see spec.json",
+        "value": 4.8827743530655e-05,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "monotonic_ladder",
+        "metric": "monotonicity",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "abs(rel_err) must decrease rung-to-rung for displacement_volume, waterplane_area, vertical_centre_buoyancy",
+        "value": 0.0,
+        "passed": true,
+        "state": "passed"
+      }
+    ],
+    "criteria_total": 2,
+    "criteria_passed": 2,
+    "reference": {
+      "source": "tensorcad/wigley.py module docstring (hand-derived closed forms, n=m=2); pinned by tests/test_wigley.py",
+      "displacement_volume": 4.0,
+      "waterplane_area": 10.0,
+      "vertical_centre_buoyancy": 0.375,
+      "block_coefficient": 0.4444444444,
+      "midship_coefficient": 0.6666666667,
+      "prismatic_coefficient": 0.6666666667
+    },
+    "method": "max abs rel error over six hydrostatics at finest rung vs predeclared rel_tol; monotonicity of abs(rel_err) across the 3-rung ladder"
+  },
+  "score": {
+    "kind": "criteria_pass_ratio",
+    "value": 1.0,
+    "status": "passed",
+    "criteria_total": 2,
+    "criteria_passed": 2,
+    "primary_metric": {
+      "name": "max_abs_rel_error_at_321x81",
+      "value": 4.8827743530655e-05,
+      "unit": "dimensionless",
+      "better": "lower"
+    },
+    "method": "criteria_pass_ratio = criteria_passed / criteria_total"
+  },
+  "provenance": {
+    "spec_sha256": "8bc2b61d731fa6e6ce121f9b4259daa965abd7d0dc6a0a46c2acffd5b165c325",
+    "configuration_sha256": "47d5a4b3997b8a9cb915e6b1a375923e3eb5095f7bdd0c58c78a66cb989b1e2f"
+  }
+}

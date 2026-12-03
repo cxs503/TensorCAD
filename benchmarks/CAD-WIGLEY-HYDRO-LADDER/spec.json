@@ -1,0 +1,135 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.geometry.wigley_hydro_ladder",
+    "name": "Wigley parabolic hull hydrostatics vs exact rational closed forms: 3-rung resolution ladder",
+    "domain": "naval_architecture",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Mesh-integrated displacement volume, waterplane area, VCB and the Cb/Cm/Cp coefficients of the classic Wigley hull (n=m=2) must converge monotonically to the exact rational closed forms as the station/waterline grid is refined. Reference: hand-derived closed forms in tensorcad/wigley.py (V=4LBT/9, Awp=2LB/3, VCB=5T/8, Cb=4/9, Cm=2/3, Cp=2/3), pinned by tests/test_wigley.py and independently re-derived by reviewer-side Gauss-Legendre quadrature (mission 29688).",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "wigley_hydro_ladder",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/CAD-WIGLEY-HYDRO-LADDER/run.py",
+      "--out",
+      "runs/case_cad_wigley_hydro_ladder"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "result.json"
+    },
+    "configuration": {
+      "case": "Wigley n=m=2 (classic parabolic hull)",
+      "L_m": 10.0,
+      "B_m": 1.5,
+      "T_m": 0.6,
+      "n": 2,
+      "m": 2,
+      "grids": [
+        [81, 21],
+        [161, 41],
+        [321, 81]
+      ]
+    },
+    "primary_metric": "max_abs_rel_error_at_321x81"
+  },
+  "metrics": [
+    {
+      "name": "displacement_volume",
+      "unit": "m^3",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Mesh-integrated displacement volume of the Wigley hull"
+    },
+    {
+      "name": "waterplane_area",
+      "unit": "m^2",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Mesh-integrated waterplane area at the design waterline"
+    },
+    {
+      "name": "vertical_centre_buoyancy",
+      "unit": "m",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Vertical centre of buoyancy above the keel"
+    },
+    {
+      "name": "block_coefficient",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Block coefficient Cb = V/(L*B*T)"
+    },
+    {
+      "name": "midship_coefficient",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Midship section coefficient Cm = Am/(B*T)"
+    },
+    {
+      "name": "prismatic_coefficient",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Prismatic coefficient Cp = V/(Am*L)"
+    },
+    {
+      "name": "max_abs_rel_error_at_321x81",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Maximum absolute relative error over all six hydrostatics at the finest rung (321x81); the predeclared acceptance quantity"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "max_rel_err_321x81",
+        "metric": "max_abs_rel_error_at_321x81",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Predeclared rel_tol = 0.02 (2%). The finest-rung (321x81) mesh-integrated values must sit within 2% of the exact rational closed forms V=4LBT/9=4.0 m^3, Awp=2LB/3=10.0 m^2, VCB=5T/8=0.375 m, Cb=4/9, Cm=2/3, Cp=2/3. Reference values are hand-derived in the tensorcad/wigley.py module docstring and pinned by tests/test_wigley.py; the observed finest-rung error is ~5e-5, so 2% is a wide but honest gate that also admits coarser production grids."
+      },
+      {
+        "criterion_id": "monotonic_ladder",
+        "metric": "monotonicity",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "abs(rel_err) must decrease rung-to-rung (81x21 -> 161x41 -> 321x81) for displacement_volume, waterplane_area and vertical_centre_buoyancy. A mesh-integrated quantity that does not converge monotonically toward the closed form on a uniform refinement ladder is a discretisation defect, not a tolerance matter."
+      }
+    ],
+    "reference": {
+      "source": "tensorcad/wigley.py module docstring (hand-derived closed forms, n=m=2); pinned by tests/test_wigley.py; independently re-derived by reviewer-side 2000-point Gauss-Legendre quadrature in mission 29688 (agreement 1.0e-10 relative)",
+      "displacement_volume": 4.0,
+      "waterplane_area": 10.0,
+      "vertical_centre_buoyancy": 0.375,
+      "block_coefficient": 0.4444444444,
+      "midship_coefficient": 0.6666666667,
+      "prismatic_coefficient": 0.6666666667,
+      "tolerance_pct": 2
+    }
+  },
+  "execution": {
+    "timeout_seconds": 300,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}

@@ -1,0 +1,1180 @@
+{
+ "paper": "docs/m29738/paper.md",
+ "generated_at": "2026-12-03T07:32:59+00:00",
+ "paper_commit": "dbdad1a5c34fff3578d1de84f5641d1088f421b6",
+ "benchmark_revision": "dbdad1a5c34fff3578d1de84f5641d1088f421b6",
+ "evidence_anchor": {
+  "report_id": 26926,
+  "mission_id": 29692,
+  "title": "Benchmark CAD-WIGLEY-HYDRO-LADDER 正式案例入库（Wigley 水静力 vs 精确有理闭式，3 级收敛梯）",
+  "status": "published",
+  "created_at": "2026-12-03T04:43:36.527487+00:00",
+  "retrieval": "live-api",
+  "snapshot": "docs/m29738/evidence/report_26926.json",
+  "supporting_reports": [
+   26895,
+   26896
+  ]
+ },
+ "sources": {
+  "case": "benchmarks/CAD-WIGLEY-HYDRO-LADDER/case.json",
+  "spec": "benchmarks/CAD-WIGLEY-HYDRO-LADDER/spec.json",
+  "run": "docs/m29738/evidence/result.json",
+  "per_rung": "docs/m29738/evidence/results.json",
+  "verdict": "docs/m29738/evidence/verdict.json",
+  "independent": "docs/m29738/evidence/audit_independent.json",
+  "mutation": "docs/m29738/evidence/mutation_check_m29738.json"
+ },
+ "crosscheck": {
+  "rule": "a source value must equal the report value inside the rounding band implied by the number of digits the report printed (half-ULP, +0.1 % slack)",
+  "rows": 18,
+  "cells": 54,
+  "max_abs_deviation": 4.689025877357977e-06,
+  "verdict": "PASS"
+ },
+ "rows": [
+  {
+   "row_id": "R01",
+   "paper_location": "Section 3.1, Table 1 -- rung 81x21, displacement volume",
+   "rung": "81x21",
+   "quantity": "displacement_volume",
+   "ref": {
+    "value": 4.0,
+    "source": "case.json#/ref/displacement_volume"
+   },
+   "got": {
+    "value": 3.9968753906250005,
+    "source": "results.json#/81x21/measured/displacement_volume"
+   },
+   "rel_err": {
+    "value": 0.0007811523437498691,
+    "source": "results.json#/81x21/relative_error/displacement_volume"
+   },
+   "independent_got": 3.996875390625001,
+   "library_vs_independent": 1.1110909559295e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "4",
+     "got": "3.99688",
+     "rel_err": "7.812e-04"
+    },
+    "agreement": {
+     "ref": {
+      "source": 4.0,
+      "reported": 4.0,
+      "printed_as": "4",
+      "rounding_band": 0.5005000000000039,
+      "abs_deviation": 0.0,
+      "rel_deviation": 0.0,
+      "agrees": true
+     },
+     "got": {
+      "source": 3.9968753906250005,
+      "reported": 3.99688,
+      "printed_as": "3.99688",
+      "rounding_band": 5.005000003996875e-06,
+      "abs_deviation": 4.609374999464677e-06,
+      "rel_deviation": 1.153244609595872e-06,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 0.0007811523437498691,
+      "reported": 0.0007812,
+      "printed_as": "7.812e-04",
+      "rounding_band": 5.0050000000781145e-08,
+      "abs_deviation": 4.765625013093255e-08,
+      "rel_deviation": 6.100762612086899e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R02",
+   "paper_location": "Section 3.1, Table 1 -- rung 81x21, waterplane area",
+   "rung": "81x21",
+   "quantity": "waterplane_area",
+   "ref": {
+    "value": 10.0,
+    "source": "case.json#/ref/waterplane_area"
+   },
+   "got": {
+    "value": 9.9984375,
+    "source": "results.json#/81x21/measured/waterplane_area"
+   },
+   "rel_err": {
+    "value": 0.00015625000000003554,
+    "source": "results.json#/81x21/relative_error/waterplane_area"
+   },
+   "independent_got": 9.9984375,
+   "library_vs_independent": 0.0,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "10",
+     "got": "9.99844",
+     "rel_err": "1.563e-04"
+    },
+    "agreement": {
+     "ref": {
+      "source": 10.0,
+      "reported": 10.0,
+      "printed_as": "10",
+      "rounding_band": 0.5005000000000099,
+      "abs_deviation": 0.0,
+      "rel_deviation": 0.0,
+      "agrees": true
+     },
+     "got": {
+      "source": 9.9984375,
+      "reported": 9.99844,
+      "printed_as": "9.99844",
+      "rounding_band": 5.005000009998437e-06,
+      "abs_deviation": 2.500000000793534e-06,
+      "rel_deviation": 2.5003906868383526e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 0.00015625000000003554,
+      "reported": 0.0001563,
+      "printed_as": "1.563e-04",
+      "rounding_band": 5.0050000000156246e-08,
+      "abs_deviation": 4.999999996446649e-08,
+      "rel_deviation": 0.0003199999997725127,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R03",
+   "paper_location": "Section 3.1, Table 1 -- rung 81x21, vertical centre of buoyancy (above keel)",
+   "rung": "81x21",
+   "quantity": "vertical_centre_buoyancy",
+   "ref": {
+    "value": 0.375,
+    "source": "case.json#/ref/vertical_centre_buoyancy"
+   },
+   "got": {
+    "value": 0.37504690431519694,
+    "source": "results.json#/81x21/measured/vertical_centre_buoyancy"
+   },
+   "rel_err": {
+    "value": 0.00012507817385850237,
+    "source": "results.json#/81x21/relative_error/vertical_centre_buoyancy"
+   },
+   "independent_got": 0.37504690431519694,
+   "library_vs_independent": 0.0,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.375",
+     "got": "0.375047",
+     "rel_err": "1.251e-04"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.375,
+      "reported": 0.375,
+      "printed_as": "0.375",
+      "rounding_band": 0.000500500000000375,
+      "abs_deviation": 0.0,
+      "rel_deviation": 0.0,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.37504690431519694,
+      "reported": 0.375047,
+      "printed_as": "0.375047",
+      "rounding_band": 5.005000003750468e-07,
+      "abs_deviation": 9.568480308086436e-08,
+      "rel_deviation": 2.551275639924998e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 0.00012507817385850237,
+      "reported": 0.0001251,
+      "printed_as": "1.251e-04",
+      "rounding_band": 5.005000000012507e-08,
+      "abs_deviation": 2.1826141497638006e-08,
+      "rel_deviation": 0.0001745000012738381,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R04",
+   "paper_location": "Section 3.1, Table 1 -- rung 81x21, block coefficient",
+   "rung": "81x21",
+   "quantity": "block_coefficient",
+   "ref": {
+    "value": 0.4444444444,
+    "source": "case.json#/ref/block_coefficient"
+   },
+   "got": {
+    "value": 0.44409726562500007,
+    "source": "results.json#/81x21/measured/block_coefficient"
+   },
+   "rel_err": {
+    "value": 0.0007811522438280176,
+    "source": "results.json#/81x21/relative_error/block_coefficient"
+   },
+   "independent_got": 0.4440972656250001,
+   "library_vs_independent": 1.2499773254206874e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.444444",
+     "got": "0.444097",
+     "rel_err": "7.812e-04"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.4444444444,
+      "reported": 0.444444,
+      "printed_as": "0.444444",
+      "rounding_band": 5.005000004444443e-07,
+      "abs_deviation": 4.4440000002143876e-07,
+      "rel_deviation": 9.999000001482271e-07,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.44409726562500007,
+      "reported": 0.444097,
+      "printed_as": "0.444097",
+      "rounding_band": 5.005000004440972e-07,
+      "abs_deviation": 2.656250000510063e-07,
+      "rel_deviation": 5.981234756696353e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 0.0007811522438280176,
+      "reported": 0.0007812,
+      "printed_as": "7.812e-04",
+      "rounding_band": 5.0050000000781145e-08,
+      "abs_deviation": 4.7756171982432996e-08,
+      "rel_deviation": 6.113554990049704e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R05",
+   "paper_location": "Section 3.1, Table 1 -- rung 81x21, midship coefficient",
+   "rung": "81x21",
+   "quantity": "midship_coefficient",
+   "ref": {
+    "value": 0.6666666667,
+    "source": "case.json#/ref/midship_coefficient"
+   },
+   "got": {
+    "value": 0.66625,
+    "source": "results.json#/81x21/measured/midship_coefficient"
+   },
+   "rel_err": {
+    "value": 0.0006250000499686853,
+    "source": "results.json#/81x21/relative_error/midship_coefficient"
+   },
+   "independent_got": 0.6662499999999999,
+   "library_vs_independent": 1.6663760219514546e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.666667",
+     "got": "0.66625",
+     "rel_err": "6.250e-04"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.6666666667,
+      "reported": 0.666667,
+      "printed_as": "0.666667",
+      "rounding_band": 5.005000006666666e-07,
+      "abs_deviation": 3.3330000004383464e-07,
+      "rel_deviation": 4.999500000407545e-07,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.66625,
+      "reported": 0.66625,
+      "printed_as": "0.66625",
+      "rounding_band": 5.005000000666249e-06,
+      "abs_deviation": 0.0,
+      "rel_deviation": 0.0,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 0.0006250000499686853,
+      "reported": 0.000625,
+      "printed_as": "6.250e-04",
+      "rounding_band": 5.005000000062499e-08,
+      "abs_deviation": 4.996868533096305e-11,
+      "rel_deviation": 7.994989013755543e-08,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R06",
+   "paper_location": "Section 3.1, Table 1 -- rung 81x21, prismatic coefficient",
+   "rung": "81x21",
+   "quantity": "prismatic_coefficient",
+   "ref": {
+    "value": 0.6666666667,
+    "source": "case.json#/ref/prismatic_coefficient"
+   },
+   "got": {
+    "value": 0.6665625000000001,
+    "source": "results.json#/81x21/measured/prismatic_coefficient"
+   },
+   "rel_err": {
+    "value": 0.00015625004999204954,
+    "source": "results.json#/81x21/relative_error/prismatic_coefficient"
+   },
+   "independent_got": 0.6665625000000004,
+   "library_vs_independent": 4.996784358369196e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.666667",
+     "got": "0.666563",
+     "rel_err": "1.563e-04"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.6666666667,
+      "reported": 0.666667,
+      "printed_as": "0.666667",
+      "rounding_band": 5.005000006666666e-07,
+      "abs_deviation": 3.3330000004383464e-07,
+      "rel_deviation": 4.999500000407545e-07,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.6665625000000001,
+      "reported": 0.666563,
+      "printed_as": "0.666563",
+      "rounding_band": 5.005000006665624e-07,
+      "abs_deviation": 4.999999999588667e-07,
+      "rel_deviation": 7.501172057516986e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 0.00015625004999204954,
+      "reported": 0.0001563,
+      "printed_as": "1.563e-04",
+      "rounding_band": 5.0050000000156246e-08,
+      "abs_deviation": 4.99500079504658e-08,
+      "rel_deviation": 0.0003196799486016638,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R07",
+   "paper_location": "Section 3.1, Table 1 -- rung 161x41, displacement volume",
+   "rung": "161x41",
+   "quantity": "displacement_volume",
+   "ref": {
+    "value": 4.0,
+    "source": "case.json#/ref/displacement_volume"
+   },
+   "got": {
+    "value": 3.9992187744140626,
+    "source": "results.json#/161x41/measured/displacement_volume"
+   },
+   "rel_err": {
+    "value": 0.00019530639648435155,
+    "source": "results.json#/161x41/relative_error/displacement_volume"
+   },
+   "independent_got": 3.9992187744140626,
+   "library_vs_independent": 0.0,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "4",
+     "got": "3.99922",
+     "rel_err": "1.953e-04"
+    },
+    "agreement": {
+     "ref": {
+      "source": 4.0,
+      "reported": 4.0,
+      "printed_as": "4",
+      "rounding_band": 0.5005000000000039,
+      "abs_deviation": 0.0,
+      "rel_deviation": 0.0,
+      "agrees": true
+     },
+     "got": {
+      "source": 3.9992187744140626,
+      "reported": 3.99922,
+      "printed_as": "3.99922",
+      "rounding_band": 5.005000003999218e-06,
+      "abs_deviation": 1.2255859376253397e-06,
+      "rel_deviation": 3.064563372892507e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 0.00019530639648435155,
+      "reported": 0.0001953,
+      "printed_as": "1.953e-04",
+      "rounding_band": 5.00500000001953e-08,
+      "abs_deviation": 6.396484351548328e-09,
+      "rel_deviation": 3.275102334941104e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R08",
+   "paper_location": "Section 3.1, Table 1 -- rung 161x41, waterplane area",
+   "rung": "161x41",
+   "quantity": "waterplane_area",
+   "ref": {
+    "value": 10.0,
+    "source": "case.json#/ref/waterplane_area"
+   },
+   "got": {
+    "value": 9.999609375,
+    "source": "results.json#/161x41/measured/waterplane_area"
+   },
+   "rel_err": {
+    "value": 3.906249999996447e-05,
+    "source": "results.json#/161x41/relative_error/waterplane_area"
+   },
+   "independent_got": 9.999609375000006,
+   "library_vs_independent": 5.329278693149699e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "10",
+     "got": "9.99961",
+     "rel_err": "3.906e-05"
+    },
+    "agreement": {
+     "ref": {
+      "source": 10.0,
+      "reported": 10.0,
+      "printed_as": "10",
+      "rounding_band": 0.5005000000000099,
+      "abs_deviation": 0.0,
+      "rel_deviation": 0.0,
+      "agrees": true
+     },
+     "got": {
+      "source": 9.999609375,
+      "reported": 9.99961,
+      "printed_as": "9.99961",
+      "rounding_band": 5.005000009999609e-06,
+      "abs_deviation": 6.250000001983835e-07,
+      "rel_deviation": 6.250244152146028e-08,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 3.906249999996447e-05,
+      "reported": 3.906e-05,
+      "printed_as": "3.906e-05",
+      "rounding_band": 5.005000000039062e-09,
+      "abs_deviation": 2.4999999644707556e-09,
+      "rel_deviation": 6.399999909050955e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R09",
+   "paper_location": "Section 3.1, Table 1 -- rung 161x41, vertical centre of buoyancy (above keel)",
+   "rung": "161x41",
+   "quantity": "vertical_centre_buoyancy",
+   "ref": {
+    "value": 0.375,
+    "source": "case.json#/ref/vertical_centre_buoyancy"
+   },
+   "got": {
+    "value": 0.3750117205813408,
+    "source": "results.json#/161x41/measured/vertical_centre_buoyancy"
+   },
+   "rel_err": {
+    "value": 3.1254883575471126e-05,
+    "source": "results.json#/161x41/relative_error/vertical_centre_buoyancy"
+   },
+   "independent_got": 0.37501172058134097,
+   "library_vs_independent": 4.440753303273143e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.375",
+     "got": "0.375012",
+     "rel_err": "3.125e-05"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.375,
+      "reported": 0.375,
+      "printed_as": "0.375",
+      "rounding_band": 0.000500500000000375,
+      "abs_deviation": 0.0,
+      "rel_deviation": 0.0,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.3750117205813408,
+      "reported": 0.375012,
+      "printed_as": "0.375012",
+      "rounding_band": 5.005000003750117e-07,
+      "abs_deviation": 2.794186592103287e-07,
+      "rel_deviation": 7.450931367616342e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 3.1254883575471126e-05,
+      "reported": 3.125e-05,
+      "printed_as": "3.125e-05",
+      "rounding_band": 5.005000000031254e-09,
+      "abs_deviation": 4.8835754711256275e-09,
+      "rel_deviation": 0.00015624999719910214,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R10",
+   "paper_location": "Section 3.1, Table 1 -- rung 161x41, block coefficient",
+   "rung": "161x41",
+   "quantity": "block_coefficient",
+   "ref": {
+    "value": 0.4444444444,
+    "source": "case.json#/ref/block_coefficient"
+   },
+   "got": {
+    "value": 0.4443576416015625,
+    "source": "results.json#/161x41/measured/block_coefficient"
+   },
+   "rel_err": {
+    "value": 0.00019530629650398493,
+    "source": "results.json#/161x41/relative_error/block_coefficient"
+   },
+   "independent_got": 0.4443576416015625,
+   "library_vs_independent": 0.0,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.444444",
+     "got": "0.444358",
+     "rel_err": "1.953e-04"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.4444444444,
+      "reported": 0.444444,
+      "printed_as": "0.444444",
+      "rounding_band": 5.005000004444443e-07,
+      "abs_deviation": 4.4440000002143876e-07,
+      "rel_deviation": 9.999000001482271e-07,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.4443576416015625,
+      "reported": 0.444358,
+      "printed_as": "0.444358",
+      "rounding_band": 5.005000004443575e-07,
+      "abs_deviation": 3.5839843748330935e-07,
+      "rel_deviation": 8.065540094946105e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 0.00019530629650398493,
+      "reported": 0.0001953,
+      "printed_as": "1.953e-04",
+      "rounding_band": 5.00500000001953e-08,
+      "abs_deviation": 6.296503984924793e-09,
+      "rel_deviation": 3.223912437864656e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R11",
+   "paper_location": "Section 3.1, Table 1 -- rung 161x41, midship coefficient",
+   "rung": "161x41",
+   "quantity": "midship_coefficient",
+   "ref": {
+    "value": 0.6666666667,
+    "source": "case.json#/ref/midship_coefficient"
+   },
+   "got": {
+    "value": 0.6665625000000002,
+    "source": "results.json#/161x41/measured/midship_coefficient"
+   },
+   "rel_err": {
+    "value": 0.000156250049991883,
+    "source": "results.json#/161x41/relative_error/midship_coefficient"
+   },
+   "independent_got": 0.6665625000000001,
+   "library_vs_independent": 1.6655947861230663e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.666667",
+     "got": "0.666563",
+     "rel_err": "1.563e-04"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.6666666667,
+      "reported": 0.666667,
+      "printed_as": "0.666667",
+      "rounding_band": 5.005000006666666e-07,
+      "abs_deviation": 3.3330000004383464e-07,
+      "rel_deviation": 4.999500000407545e-07,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.6665625000000002,
+      "reported": 0.666563,
+      "printed_as": "0.666563",
+      "rounding_band": 5.005000006665624e-07,
+      "abs_deviation": 4.999999998478444e-07,
+      "rel_deviation": 7.50117205585139e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 0.000156250049991883,
+      "reported": 0.0001563,
+      "printed_as": "1.563e-04",
+      "rounding_band": 5.0050000000156246e-08,
+      "abs_deviation": 4.9950008116999255e-08,
+      "rel_deviation": 0.0003196799496678183,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R12",
+   "paper_location": "Section 3.1, Table 1 -- rung 161x41, prismatic coefficient",
+   "rung": "161x41",
+   "quantity": "prismatic_coefficient",
+   "ref": {
+    "value": 0.6666666667,
+    "source": "case.json#/ref/prismatic_coefficient"
+   },
+   "got": {
+    "value": 0.6666406249999999,
+    "source": "results.json#/161x41/measured/prismatic_coefficient"
+   },
+   "rel_err": {
+    "value": 3.906254999818202e-05,
+    "source": "results.json#/161x41/relative_error/prismatic_coefficient"
+   },
+   "independent_got": 0.666640625,
+   "library_vs_independent": 1.6653995916092822e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.666667",
+     "got": "0.666641",
+     "rel_err": "3.906e-05"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.6666666667,
+      "reported": 0.666667,
+      "printed_as": "0.666667",
+      "rounding_band": 5.005000006666666e-07,
+      "abs_deviation": 3.3330000004383464e-07,
+      "rel_deviation": 4.999500000407545e-07,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.6666406249999999,
+      "reported": 0.666641,
+      "printed_as": "0.666641",
+      "rounding_band": 5.005000006666406e-07,
+      "abs_deviation": 3.7500000016343904e-07,
+      "rel_deviation": 5.625219737597587e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 3.906254999818202e-05,
+      "reported": 3.906e-05,
+      "printed_as": "3.906e-05",
+      "rounding_band": 5.005000000039062e-09,
+      "abs_deviation": 2.5499981820187767e-09,
+      "rel_deviation": 6.527986990448534e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R13",
+   "paper_location": "Section 3.1, Table 1 -- rung 321x81, displacement volume",
+   "rung": "321x81",
+   "quantity": "displacement_volume",
+   "ref": {
+    "value": 4.0,
+    "source": "case.json#/ref/displacement_volume"
+   },
+   "got": {
+    "value": 3.9998046890258774,
+    "source": "results.json#/321x81/measured/displacement_volume"
+   },
+   "rel_err": {
+    "value": 4.8827743530655e-05,
+    "source": "results.json#/321x81/relative_error/displacement_volume"
+   },
+   "independent_got": 3.9998046890258774,
+   "library_vs_independent": 0.0,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "4",
+     "got": "3.9998",
+     "rel_err": "4.883e-05"
+    },
+    "agreement": {
+     "ref": {
+      "source": 4.0,
+      "reported": 4.0,
+      "printed_as": "4",
+      "rounding_band": 0.5005000000000039,
+      "abs_deviation": 0.0,
+      "rel_deviation": 0.0,
+      "agrees": true
+     },
+     "got": {
+      "source": 3.9998046890258774,
+      "reported": 3.9998,
+      "printed_as": "3.9998",
+      "rounding_band": 5.00500000039998e-05,
+      "abs_deviation": 4.689025877357977e-06,
+      "rel_deviation": 1.1723137107727015e-06,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 4.8827743530655e-05,
+      "reported": 4.883e-05,
+      "printed_as": "4.883e-05",
+      "rounding_band": 5.005000000048827e-09,
+      "abs_deviation": 2.2564693449994024e-09,
+      "rel_deviation": 4.6212853223142445e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R14",
+   "paper_location": "Section 3.1, Table 1 -- rung 321x81, waterplane area",
+   "rung": "321x81",
+   "quantity": "waterplane_area",
+   "ref": {
+    "value": 10.0,
+    "source": "case.json#/ref/waterplane_area"
+   },
+   "got": {
+    "value": 9.99990234375,
+    "source": "results.json#/321x81/measured/waterplane_area"
+   },
+   "rel_err": {
+    "value": 9.765625000035526e-06,
+    "source": "results.json#/321x81/relative_error/waterplane_area"
+   },
+   "independent_got": 9.999902343750001,
+   "library_vs_independent": 1.7763741868044183e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "10",
+     "got": "9.9999",
+     "rel_err": "9.766e-06"
+    },
+    "agreement": {
+     "ref": {
+      "source": 10.0,
+      "reported": 10.0,
+      "printed_as": "10",
+      "rounding_band": 0.5005000000000099,
+      "abs_deviation": 0.0,
+      "rel_deviation": 0.0,
+      "agrees": true
+     },
+     "got": {
+      "source": 9.99990234375,
+      "reported": 9.9999,
+      "printed_as": "9.9999",
+      "rounding_band": 5.00500000099999e-05,
+      "abs_deviation": 2.3437499994116706e-06,
+      "rel_deviation": 2.3437728878187782e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 9.765625000035526e-06,
+      "reported": 9.766e-06,
+      "printed_as": "9.766e-06",
+      "rounding_band": 5.005000000097656e-10,
+      "abs_deviation": 3.7499996447287233e-10,
+      "rel_deviation": 3.8399996361882434e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R15",
+   "paper_location": "Section 3.1, Table 1 -- rung 321x81, vertical centre of buoyancy (above keel)",
+   "rung": "321x81",
+   "quantity": "vertical_centre_buoyancy",
+   "ref": {
+    "value": 0.375,
+    "source": "case.json#/ref/vertical_centre_buoyancy"
+   },
+   "got": {
+    "value": 0.3750029298019454,
+    "source": "results.json#/321x81/measured/vertical_centre_buoyancy"
+   },
+   "rel_err": {
+    "value": 7.81280518769023e-06,
+    "source": "results.json#/321x81/relative_error/vertical_centre_buoyancy"
+   },
+   "independent_got": 0.3750029298019457,
+   "library_vs_independent": 8.881714805893733e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.375",
+     "got": "0.375003",
+     "rel_err": "7.813e-06"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.375,
+      "reported": 0.375,
+      "printed_as": "0.375",
+      "rounding_band": 0.000500500000000375,
+      "abs_deviation": 0.0,
+      "rel_deviation": 0.0,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.3750029298019454,
+      "reported": 0.375003,
+      "printed_as": "0.375003",
+      "rounding_band": 5.005000003750029e-07,
+      "abs_deviation": 7.019805459140827e-08,
+      "rel_deviation": 1.8719334973858144e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 7.81280518769023e-06,
+      "reported": 7.813e-06,
+      "printed_as": "7.813e-06",
+      "rounding_band": 5.005000000078128e-10,
+      "abs_deviation": 1.9481230976909649e-10,
+      "rel_deviation": 2.4935001588935124e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R16",
+   "paper_location": "Section 3.1, Table 1 -- rung 321x81, block coefficient",
+   "rung": "321x81",
+   "quantity": "block_coefficient",
+   "ref": {
+    "value": 0.4444444444,
+    "source": "case.json#/ref/block_coefficient"
+   },
+   "got": {
+    "value": 0.4444227432250975,
+    "source": "results.json#/321x81/measured/block_coefficient"
+   },
+   "rel_err": {
+    "value": 4.882764353555724e-05,
+    "source": "results.json#/321x81/relative_error/block_coefficient"
+   },
+   "independent_got": 0.4444227432250975,
+   "library_vs_independent": 0.0,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.444444",
+     "got": "0.444423",
+     "rel_err": "4.883e-05"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.4444444444,
+      "reported": 0.444444,
+      "printed_as": "0.444444",
+      "rounding_band": 5.005000004444443e-07,
+      "abs_deviation": 4.4440000002143876e-07,
+      "rel_deviation": 9.999000001482271e-07,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.4444227432250975,
+      "reported": 0.444423,
+      "printed_as": "0.444423",
+      "rounding_band": 5.005000004444226e-07,
+      "abs_deviation": 2.567749025073063e-07,
+      "rel_deviation": 5.777717419318734e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 4.882764353555724e-05,
+      "reported": 4.883e-05,
+      "printed_as": "4.883e-05",
+      "rounding_band": 5.005000000048827e-09,
+      "abs_deviation": 2.35646444275917e-09,
+      "rel_deviation": 4.826086765877093e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R17",
+   "paper_location": "Section 3.1, Table 1 -- rung 321x81, midship coefficient",
+   "rung": "321x81",
+   "quantity": "midship_coefficient",
+   "ref": {
+    "value": 0.6666666667,
+    "source": "case.json#/ref/midship_coefficient"
+   },
+   "got": {
+    "value": 0.666640625,
+    "source": "results.json#/321x81/measured/midship_coefficient"
+   },
+   "rel_err": {
+    "value": 3.906254999801549e-05,
+    "source": "results.json#/321x81/relative_error/midship_coefficient"
+   },
+   "independent_got": 0.6666406250000003,
+   "library_vs_independent": 4.996198774827843e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.666667",
+     "got": "0.666641",
+     "rel_err": "3.906e-05"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.6666666667,
+      "reported": 0.666667,
+      "printed_as": "0.666667",
+      "rounding_band": 5.005000006666666e-07,
+      "abs_deviation": 3.3330000004383464e-07,
+      "rel_deviation": 4.999500000407545e-07,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.666640625,
+      "reported": 0.666641,
+      "printed_as": "0.666641",
+      "rounding_band": 5.005000006666406e-07,
+      "abs_deviation": 3.7500000005241674e-07,
+      "rel_deviation": 5.625219735932186e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 3.906254999801549e-05,
+      "reported": 3.906e-05,
+      "printed_as": "3.906e-05",
+      "rounding_band": 5.005000000039062e-09,
+      "abs_deviation": 2.549998015485323e-09,
+      "rel_deviation": 6.527986564151269e-05,
+      "agrees": true
+     }
+    }
+   }
+  },
+  {
+   "row_id": "R18",
+   "paper_location": "Section 3.1, Table 1 -- rung 321x81, prismatic coefficient",
+   "rung": "321x81",
+   "quantity": "prismatic_coefficient",
+   "ref": {
+    "value": 0.6666666667,
+    "source": "case.json#/ref/prismatic_coefficient"
+   },
+   "got": {
+    "value": 0.6666601562499997,
+    "source": "results.json#/321x81/measured/prismatic_coefficient"
+   },
+   "rel_err": {
+    "value": 9.765674999840038e-06,
+    "source": "results.json#/321x81/relative_error/prismatic_coefficient"
+   },
+   "independent_got": 0.6666601562499995,
+   "library_vs_independent": 3.330701600258287e-16,
+   "report_26926": {
+    "report_id": 26926,
+    "printed": {
+     "ref": "0.666667",
+     "got": "0.66666",
+     "rel_err": "9.766e-06"
+    },
+    "agreement": {
+     "ref": {
+      "source": 0.6666666667,
+      "reported": 0.666667,
+      "printed_as": "0.666667",
+      "rounding_band": 5.005000006666666e-07,
+      "abs_deviation": 3.3330000004383464e-07,
+      "rel_deviation": 4.999500000407545e-07,
+      "agrees": true
+     },
+     "got": {
+      "source": 0.6666601562499997,
+      "reported": 0.66666,
+      "printed_as": "0.66666",
+      "rounding_band": 5.005000000666659e-06,
+      "abs_deviation": 1.5624999971652898e-07,
+      "rel_deviation": 2.3437728841550073e-07,
+      "agrees": true
+     },
+     "rel_err": {
+      "source": 9.765674999840038e-06,
+      "reported": 9.766e-06,
+      "printed_as": "9.766e-06",
+      "rounding_band": 5.005000000097657e-10,
+      "abs_deviation": 3.2500015996119065e-10,
+      "rel_deviation": 3.327984598775959e-05,
+      "agrees": true
+     }
+    }
+   }
+  }
+ ],
+ "convergence_order": [
+  {
+   "quantity": "displacement_volume",
+   "from_rung": "81x21",
+   "to_rung": "161x41",
+   "order": 2.0178908071246053,
+   "error_reduction_factor": 3.9996249882806936
+  },
+  {
+   "quantity": "displacement_volume",
+   "from_rung": "161x41",
+   "to_rung": "321x81",
+   "order": 2.0089812706206147,
+   "error_reduction_factor": 3.9999062492358353
+  },
+  {
+   "quantity": "waterplane_area",
+   "from_rung": "81x21",
+   "to_rung": "161x41",
+   "order": 2.018027289568637,
+   "error_reduction_factor": 4.0000000000045475
+  },
+  {
+   "quantity": "waterplane_area",
+   "from_rung": "161x41",
+   "to_rung": "321x81",
+   "order": 2.0090152368707948,
+   "error_reduction_factor": 3.9999999999818106
+  },
+  {
+   "quantity": "vertical_centre_buoyancy",
+   "from_rung": "81x21",
+   "to_rung": "161x41",
+   "order": 2.018709915129907,
+   "error_reduction_factor": 4.0018761726139935
+  },
+  {
+   "quantity": "vertical_centre_buoyancy",
+   "from_rung": "161x41",
+   "to_rung": "321x81",
+   "order": 2.0091850813715335,
+   "error_reduction_factor": 4.0004688232487835
+  },
+  {
+   "quantity": "block_coefficient",
+   "from_rung": "81x21",
+   "to_rung": "161x41",
+   "order": 2.017891366112487,
+   "error_reduction_factor": 3.999626524135536
+  },
+  {
+   "quantity": "block_coefficient",
+   "from_rung": "161x41",
+   "to_rung": "321x81",
+   "order": 2.0089834965920206,
+   "error_reduction_factor": 3.999912393104924
+  },
+  {
+   "quantity": "midship_coefficient",
+   "from_rung": "81x21",
+   "to_rung": "161x41",
+   "order": 2.0180269402019833,
+   "error_reduction_factor": 3.9999990400076886
+  },
+  {
+   "quantity": "midship_coefficient",
+   "from_rung": "161x41",
+   "to_rung": "321x81",
+   "order": 2.0090138456466047,
+   "error_reduction_factor": 3.999996160000334
+  },
+  {
+   "quantity": "prismatic_coefficient",
+   "from_rung": "81x21",
+   "to_rung": "161x41",
+   "order": 2.0180258920907566,
+   "error_reduction_factor": 3.9999961599875444
+  },
+  {
+   "quantity": "prismatic_coefficient",
+   "from_rung": "161x41",
+   "to_rung": "321x81",
+   "order": 2.0090096719305515,
+   "error_reduction_factor": 3.9999846399580026
+  }
+ ],
+ "literal_number_audit": {
+  "literals": {
+   "0": "structural: interval endpoints $[0, L]$, $[0, T]$ and $w = 0$ at the design waterline (the coordinate definition of Eq. 1)",
+   "1": "structural: equation tag (1), section and table numbering",
+   "1934": "bibliographic caveat (References item 7): the year of the work to which the hull form is commonly attributed. NOT used as a numerical reference; the bibliographic details could not be verified in this environment.",
+   "2": "closed form (docs/wigley.md): the classic Wigley exponents $n = m = 2$, the factor $B/2$ of Eq. (1), and $2/3$, $2L/3$, $2T/3$",
+   "2.1": "structural: section cross-reference",
+   "2.2": "structural: section cross-reference",
+   "2.3": "structural: section cross-reference",
+   "2.4": "structural: section cross-reference",
+   "2.5": "structural: section cross-reference",
+   "2.6": "structural: section cross-reference",
+   "29688": "the mission id of the independent review that produced the supporting platform reports",
+   "3": "the platform acceptance threshold of 3 % (mission standard), and the m^3 unit",
+   "3.1": "structural: section cross-reference",
+   "3.2": "structural: section cross-reference",
+   "3.3": "structural: section cross-reference",
+   "3.4": "structural: section cross-reference",
+   "3.5": "structural: section cross-reference",
+   "3.6": "structural: section cross-reference",
+   "4": "closed form (docs/wigley.md): $4/9$ and $4LBT/9$; also a table number",
+   "4.1": "structural: section cross-reference",
+   "4.2": "structural: section cross-reference",
+   "4.3": "structural: section cross-reference",
+   "4.4": "structural: section cross-reference",
+   "8": "closed form (docs/wigley.md): $5T/8$",
+   "9": "closed form (docs/wigley.md): $4/9$ and $4LBT/9$"
+  },
+  "count": 25,
+  "audit_file": "docs/m29738/literal_numbers.json"
+ }
+}
