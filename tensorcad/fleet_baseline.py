@@ -306,6 +306,26 @@ def trim_loops_uv(model: Any, basis: BSplineSurface, curves: Sequence[Any], *, s
     return {"loops": loops, "curves": rows}
 
 
+def _trim_interval_midpoints(loops, domain_u, domain_v):
+    """One interior point per nonempty even-odd interval between vertex levels."""
+    u0, u1 = domain_u
+    v0, v1 = domain_v
+    edges = [(a, b) for loop in loops for a, b in zip(loop, loop[1:] + loop[:1])
+             if a[1] != b[1]]
+    levels = sorted({v0, v1} | {v for loop in loops for _, v in loop if v0 < v < v1})
+    for lo, hi in zip(levels, levels[1:]):
+        v = (lo + hi) * 0.5
+        if not lo < v < hi:
+            continue
+        crossings = sorted(x + (v - y) * (xx - x) / (yy - y)
+                           for (x, y), (xx, yy) in edges if (y > v) != (yy > v))
+        for left, right in zip(crossings[::2], crossings[1::2]):
+            left, right = max(left, u0), min(right, u1)
+            u = (left + right) * 0.5
+            if left < u < right:
+                yield u, v
+
+
 def sample_trimmed_patches(
     model: Any,
     spacing: float = 1.0 / DEFAULT_SAMPLES_PER_METRE,
@@ -352,7 +372,13 @@ def sample_trimmed_patches(
                 if hits % 2 == 1:  # even-odd: inner loops are holes
                     points.append(basis.evaluate(u, v))
                     kept += 1
+        uniform_kept = kept
         if include_boundaries:
+            if not uniform_kept:
+                for u, v in _trim_interval_midpoints(loops, basis.domain_u, basis.domain_v):
+                    points.append(basis.evaluate(u, v))
+                    kept += 1
+                row["interval_interior_samples"] = kept
             for loop in loops:
                 for u, v in loop:
                     if u0 <= u <= u1 and v0 <= v <= v1:
@@ -364,7 +390,7 @@ def sample_trimmed_patches(
                 "loops": len(loops),
                 "grid": [count_u, count_v],
                 "kept": kept,
-                "domain_area_fraction": kept / float(count_u * count_v),
+                "domain_area_fraction": uniform_kept / float(count_u * count_v),
             }
         )
     record = {
