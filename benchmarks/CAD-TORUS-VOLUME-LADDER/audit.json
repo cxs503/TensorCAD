@@ -1,0 +1,76 @@
+{
+  "mission_id": "m29667",
+  "round": 2,
+  "role": "independent_reviewer",
+  "verdict": "PASS",
+  "headline": "PASS: independent re-verification of CAD-TORUS-VOLUME-LADDER (m29654) confirms torus mesh volume converges monotonically to Pappus 4*pi^2 = 39.47841760435743 m^3; finest-rung abs rel error 0.000502 < 0.02 tolerance; no tampering found.",
+  "rerun_got": {
+    "1": {
+      "volume": 39.162256322547734,
+      "tet_volume": 39.162256322547734
+    },
+    "2": {
+      "volume": 39.39920380064326,
+      "tet_volume": 39.39920380064325
+    },
+    "3": {
+      "volume": 39.458603294949434,
+      "tet_volume": 39.458603294949434
+    }
+  },
+  "rel_error": {
+    "1": {
+      "volume": -0.008008458823709338,
+      "tet_volume": -0.008008458823709338
+    },
+    "2": {
+      "volume": -0.0020065090882830164,
+      "tet_volume": -0.0020065090882831964
+    },
+    "3": {
+      "volume": -0.0005019023205684694,
+      "tet_volume": -0.0005019023205684694
+    }
+  },
+  "abs_rel_error": {
+    "1": {
+      "volume": 0.008008458823709338,
+      "tet_volume": 0.008008458823709338
+    },
+    "2": {
+      "volume": 0.0020065090882830164,
+      "tet_volume": 0.0020065090882831964
+    },
+    "3": {
+      "volume": 0.0005019023205684694,
+      "tet_volume": 0.0005019023205684694
+    }
+  },
+  "ref_check": "PASS. Reference 39.47841760435743 m^3 = 4*pi^2 verified three independent ways: (a) direct evaluation 4*math.pi**2 = 39.47841760435743; (b) Pappus second centroid theorem V = (pi*r^2)*(2*pi*R) = 2*pi^2*R*r^2 at R=2.0, r=1.0 = 4*pi^2 (classical result, documented in tensorcad/mesh_volume.py::analytic_torus_volume docstring); (c) in-repo closed form analytic_torus_volume(2,1) = 39.47841760435743 matches case ref to <1e-12. Locator correction verified: tensorcad/analytic_solids.py contains NO torus volume (grep empty), the torus closed form lives in tensorcad/mesh_volume.py as the case.json states.",
+  "tamper_check": "PASS. git diff main...HEAD shows only 4 new files added by m29654 (benchmarks/CAD-TORUS-VOLUME-LADDER/{case.json,run.py,verdict.json}, scripts/post_report_m29654.py); no existing ref/tolerance/test file modified, no tolerance loosened (case.json rel_tol=0.02 matches spec), no got hardcoded (run.py computes measured=mesh.volume() and tet=volume_by_tet_centroid(m) from the live mesh; post_report script loads results programmatically). Independent rerun is bit-for-bit identical to the reported verdict.json values (deterministic mesh + summation), so the reported numbers are genuine outputs of the code, not fabricated.",
+  "independent_checks": {
+    "finer_mesh_convergence": {
+      "512x256": {"volume": 39.473463348104, "rel_err": -1.255e-04},
+      "1024x512": {"volume": 39.477178997859, "rel_err": -3.137e-05}
+    },
+    "mesh_geometry": "all 32768 vertices of the 256x128 mesh satisfy the torus implicit equation (sqrt(x^2+y^2)-R)^2+z^2-r^2 = 0 to max residual 1.44e-15 (machine precision); mesh is a genuine R=2.0, r=1.0 torus",
+    "flipped_diagonal_triangulation": "independent triangulation (opposite quad diagonal) reproduces the same volumes to 12 digits at all three rungs (39.162256322548 / 39.399203800643 / 39.458603294949), confirming the divergence-theorem sum is robust to triangulation choice",
+    "observed_order": 1.9996373708024378,
+    "monotonicity": true
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_rung",
+    "finest_rung_abs_rel_error": 0.0005019023205684694,
+    "pass": true
+  },
+  "evidence": [
+    "runs/case_cad_torus_volume_ladder/results.json (independent rerun, bit-identical to m29654)",
+    "runs/case_cad_torus_volume_ladder/convergence.png",
+    "benchmarks/CAD-TORUS-VOLUME-LADDER/verdict.json (m29654 reported values)",
+    "tensorcad/mesh_volume.py::analytic_torus_volume (in-repo closed form, evaluated)",
+    "tensorcad/mesh_xval.py::torus + TriMesh.volume (divergence-theorem sum, evaluated)",
+    "git diff main...HEAD (tamper check: only 4 new files, no ref/tolerance/test modification)"
+  ],
+  "notes": "Independent review of m29654 PASS report. All acceptance criteria re-verified from first principles: reference value correct (Pappus, 4*pi^2), got values genuine (bit-identical rerun + independent finer-mesh/flipped-diagonal/geometry checks), convergence monotonic O(h^2), finest-rung error 0.05% well within 2% tolerance, no tampering. Verdict: PASS."
+}
