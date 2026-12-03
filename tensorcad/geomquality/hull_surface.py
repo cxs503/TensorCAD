@@ -222,7 +222,7 @@ def _triangle_area(a: Vec3, b: Vec3, c: Vec3) -> float:
 # --------------------------------------------------------------------------- #
 # model classification
 # --------------------------------------------------------------------------- #
-def classify_model(vertices: Sequence[Vec3]) -> dict[str, Any]:
+def classify_model(vertices: Sequence[Vec3], *, half_model: bool | None = None) -> dict[str, Any]:
     """Is this a half-breadth model, a full hull, or neither?
 
     A publisher hull file with all ``y >= -tol`` and a maximum breadth well above
@@ -235,7 +235,7 @@ def classify_model(vertices: Sequence[Vec3]) -> dict[str, Any]:
     y_min, y_max = min(ys), max(ys)
     breadth = y_max - y_min
     tolerance = 1e-6 * max(abs(y_max), abs(y_min), 1.0)
-    half = y_min >= -tolerance and y_max > 0.0
+    half = (y_min >= -tolerance and y_max > 0.0) if half_model is None else half_model
     return {
         "half_breadth": half,
         "y_min": y_min,
@@ -349,7 +349,8 @@ def _march(candidates: list[int], grid: _TriGrid, origin: Vec3, direction: Vec3,
 def wetted_area(vertices: Sequence[Vec3], faces: Iterable[Sequence[int]], *,
                 waterline: float, dedup: bool = True,
                 cell_size: float | None = None,
-                tolerance: float | None = None) -> tuple[float, float]:
+                tolerance: float | None = None,
+                half_model: bool | None = None) -> tuple[float, float]:
     """Wetted surface at ``waterline``: ``(area, discarded)``, both full-hull.
 
     ``area`` is the skin of the hull below the waterline, doubled for a
@@ -374,7 +375,7 @@ def wetted_area(vertices: Sequence[Vec3], faces: Iterable[Sequence[int]], *,
     triangles = [tuple(vertices[i] for i in face) for face in faces]
     if not triangles:
         raise ValueError("mesh has no triangles")
-    characteristics = classify_model(vertices)
+    characteristics = classify_model(vertices, half_model=half_model)
     factor = characteristics["symmetry_factor"]
     span = max(max(p[axis] for t in triangles for p in t) - min(p[axis] for t in triangles for p in t)
                for axis in range(3))
@@ -473,8 +474,12 @@ class HullCharacteristics:
 def hull_characteristics(vertices: Sequence[Vec3], faces: Sequence[Sequence[int]], *,
                          waterline: float, stations: int = 61, levels: int = 48,
                          slab_count: int = 256, dedup: bool = True,
-                         full_breadth: bool | None = None) -> HullCharacteristics:
+                         full_breadth: bool | None = None,
+                         half_model: bool | None = None) -> HullCharacteristics:
     """Displacement volume, ``Cb``/``Cm``, ``Lwl``, beam and wetted area.
+
+    A declared half_model sets the symmetry factor for area, volume and beam
+    together. Half models use the y=0 centreplane.
 
     Every quantity is measured on the surface as imported: no closure surface is
     invented, so this works on the open half-breadth workshop files.  ``dedup``
@@ -492,7 +497,7 @@ def hull_characteristics(vertices: Sequence[Vec3], faces: Sequence[Sequence[int]
     slabs = _Slabs.build(vertices, faces, slab_count)
     if not slabs.triangles:
         raise ValueError("mesh has no triangles")
-    characteristics = classify_model(vertices)
+    characteristics = classify_model(vertices, half_model=half_model)
     if full_breadth is None:
         full_breadth = not characteristics["half_breadth"]
     xs = [min(p[0] for p in tri) for tri in slabs.triangles]
@@ -511,10 +516,10 @@ def hull_characteristics(vertices: Sequence[Vec3], faces: Sequence[Sequence[int]
     # A face lying in the centreplane is a cut through the interior, not wetted
     # surface: counting it (and doubling) would invent area -- `wetted_area`
     # skips those, and removes the sheets that hide under an overlapping patch.
-    wetted, discarded = wetted_area(vertices, faces, waterline=waterline, dedup=dedup)
+    wetted, discarded = wetted_area(vertices, faces, waterline=waterline, dedup=dedup, half_model=half_model)
     wetted_naive = wetted + discarded if dedup else wetted
     if dedup:
-        wetted_naive = wetted_area(vertices, faces, waterline=waterline, dedup=False)[0]
+        wetted_naive = wetted_area(vertices, faces, waterline=waterline, dedup=False, half_model=half_model)[0]
 
     beam = 0.0
     for station in grid:

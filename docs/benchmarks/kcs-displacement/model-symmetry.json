@@ -1,0 +1,59 @@
+{
+  "iges_sha256": "6f5556b2b5e58e14e721eaf438fc2f7874e051c1a858d77d7aa837af17db917d",
+  "draft_m": 10.8,
+  "reference_volume_m3": 52030.0,
+  "reference_beam_m": 32.2,
+  "reference_url": "https://www.t2015.nmri.go.jp/kcs_gc.html",
+  "sections": 19,
+  "vertical_intervals": 12,
+  "runs": [
+    {
+      "samples_per_axis": 17,
+      "mode": "inferred",
+      "min_y_m": 0.0,
+      "max_y_m": 16.120848989963704,
+      "symmetry_factor": 2,
+      "volume_m3": 51892.562366825376,
+      "beam_m": 32.20542589971641,
+      "raw_skin_area_m2": 9544.150890471794,
+      "volume_error_percent": -0.26415074605924405,
+      "beam_error_percent": 0.01685062023728534
+    },
+    {
+      "samples_per_axis": 17,
+      "mode": "declared_half",
+      "min_y_m": 0.0,
+      "max_y_m": 16.120848989963704,
+      "symmetry_factor": 2,
+      "volume_m3": 51892.562366825376,
+      "beam_m": 32.20542589971641,
+      "raw_skin_area_m2": 9544.150890471794,
+      "volume_error_percent": -0.26415074605924405,
+      "beam_error_percent": 0.01685062023728534
+    },
+    {
+      "samples_per_axis": 33,
+      "mode": "inferred",
+      "min_y_m": -9.317364138918412e-05,
+      "max_y_m": 16.12275368739722,
+      "symmetry_factor": 1,
+      "volume_m3": 0.13911462467468969,
+      "beam_m": 0.0,
+      "raw_skin_area_m2": 4772.803442695012,
+      "volume_error_percent": -99.99973262612978,
+      "beam_error_percent": -100.0
+    },
+    {
+      "samples_per_axis": 33,
+      "mode": "declared_half",
+      "min_y_m": -9.317364138918412e-05,
+      "max_y_m": 16.12275368739722,
+      "symmetry_factor": 2,
+      "volume_m3": 51896.97868767357,
+      "beam_m": 32.20734162295124,
+      "raw_skin_area_m2": 9545.604346956796,
+      "volume_error_percent": -0.25566271829028375,
+      "beam_error_percent": 0.02280007127712924
+    }
+  ]
+}
