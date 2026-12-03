@@ -1,0 +1,26 @@
+{
+  "code": "CAD-WIGLEY-HYDRO-LADDER",
+  "title": "Wigley parabolic hull hydrostatics vs exact rational closed forms: 3-rung resolution ladder",
+  "physics": "Mesh-integrated displacement volume, waterplane area, VCB and the Cb/Cm/Cp coefficients of the classic Wigley hull (n=m=2) must converge monotonically to the exact rational closed forms as the station/waterline grid is refined.",
+  "params": {
+    "L": 10.0,
+    "B": 1.5,
+    "T": 0.6,
+    "n": 2,
+    "m": 2,
+    "grids": [
+      [81, 21],
+      [161, 41],
+      [321, 81]
+    ],
+    "tolerance": 0.02
+  },
+  "ref": {
+    "displacement_volume": 4.0,
+    "waterplane_area": 10.0,
+    "vertical_centre_buoyancy": 0.375,
+    "block_coefficient": 0.4444444444,
+    "midship_coefficient": 0.6666666667,
+    "prismatic_coefficient": 0.6666666667
+  }
+}
