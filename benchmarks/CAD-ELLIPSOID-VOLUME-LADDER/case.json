@@ -1,0 +1,26 @@
+{
+ "code": "CAD-ELLIPSOID-VOLUME-LADDER",
+ "title": "Triaxial ellipsoid mesh volume vs analytic (4/3)*pi*a*b*c: 6-rung subdivision ladder",
+ "physics": "Mesh-integrated volume of a triaxial ellipsoid (semi-axes a,b,c) must converge monotonically to the analytic (4/3)*pi*a*b*c as the icosphere subdivision is refined; the non-uniform curvature exposes the skewed-triangle deficit the sphere's symmetry hides.",
+ "params": {
+  "levels": [0, 1, 2, 3, 4, 5],
+  "semi_axes": [1.5, 1.0, 0.7],
+  "tolerance": 0.02,
+  "monotonicity": "abs(rel_err) must decrease level-to-level for volume (inscribed polyhedron, all errors negative)"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 4.39822971502571,
+   "source": "analytic triaxial ellipsoid volume V=(4/3)*pi*a*b*c at a=1.5, b=1.0, c=0.7 (=1.4*pi)",
+   "locator": "textbook; cross-check tensorcad/analytic_solids.py ellipsoid_volume([1.5,1.0,0.7]) and tensorcad/mesh_volume.py analytic_ellipsoid_volume",
+   "quantity": "volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "abs_rel_error_volume_at_finest_level"
+ },
+ "suggested_command": "python benchmarks/CAD-ELLIPSOID-VOLUME-LADDER/run.py --out runs/case_cad_ellipsoid_volume_ladder",
+ "compute_estimate": "~1 min CPU"
+}
