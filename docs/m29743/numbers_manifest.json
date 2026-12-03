@@ -1,0 +1,1695 @@
+{
+ "report_id_evidence": 26904,
+ "source_artifact": "docs/m29686/result.json",
+ "n_numbers": 278,
+ "entries": [
+  {
+   "value": null,
+   "source": "task",
+   "field": "mission_id",
+   "fmt": "ident",
+   "token": "m29743"
+  },
+  {
+   "value": null,
+   "source": "task",
+   "field": "evidence_report_id",
+   "fmt": "ident",
+   "token": "#26904"
+  },
+  {
+   "value": null,
+   "source": "task",
+   "field": "date",
+   "fmt": "ident",
+   "token": "2026-12-03"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_cells",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 1e-06,
+   "source": "result.json",
+   "field": "gates.stl_vol_tol",
+   "fmt": "{:.0e}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_pass",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_cells",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.583707830599292e-09,
+   "source": "result.json",
+   "field": "worst_volume_rel_err_vs_input",
+   "fmt": "{:.6e}"
+  },
+  {
+   "value": 1e-06,
+   "source": "result.json",
+   "field": "gates.stl_vol_tol",
+   "fmt": "{:.0e}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.6e}"
+  },
+  {
+   "value": 0.00800845882370945,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.6e}"
+  },
+  {
+   "value": 1e-06,
+   "source": "result.json",
+   "field": "gates.stl_vol_tol",
+   "fmt": "{:.0e}"
+  },
+  {
+   "value": 8.0,
+   "source": "benchmark",
+   "field": "ANALYTIC_VOLUME.cube",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 6.0,
+   "source": "result.json",
+   "field": "n_formats",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 3.0,
+   "source": "result.json",
+   "field": "n_bodies",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_cells",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 1e-05,
+   "source": "result.json",
+   "field": "gates.stl_top_tol",
+   "fmt": "{:.0e}"
+  },
+  {
+   "value": 1e-06,
+   "source": "result.json",
+   "field": "gates.stl_vol_tol",
+   "fmt": "{:.0e}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "gates.float64_tol",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].volume_ref_analytic",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 4.1887902047863905,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_ref_analytic",
+   "fmt": "{:.5f}"
+  },
+  {
+   "value": 1.7765287921960844,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_ref_analytic",
+   "fmt": "{:.5f}"
+  },
+  {
+   "value": 1002.0,
+   "source": "live",
+   "field": "wc -l tensorcad/mesh_formats.py",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "benchmark",
+   "field": "FLOAT64_TOL",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 1e-06,
+   "source": "benchmark",
+   "field": "STL_VOL_TOL",
+   "fmt": "{:.0e}"
+  },
+  {
+   "value": null,
+   "source": "live",
+   "field": "meshio.__version__",
+   "fmt": "ident",
+   "token": "5.3.5"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "sec7 测试",
+   "fmt": "ident",
+   "token": "235"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,stl].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,stl].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,stl].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,stl].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,stl].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,stl].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,stl].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,stl].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,stl].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,stl].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,vtk].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,vtk].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,vtk].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,vtk].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,vtk].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,vtk].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,vtk].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,vtk].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,vtk].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,vtk].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,su2].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,su2].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,su2].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,su2].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,su2].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,su2].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,su2].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,su2].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,su2].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,su2].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,cgns].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,cgns].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,cgns].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,cgns].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,cgns].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,cgns].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,cgns].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,cgns].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,cgns].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,cgns].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,gmsh].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,gmsh].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,gmsh].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,gmsh].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,gmsh].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,gmsh].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,gmsh].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,gmsh].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[cube,gmsh].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[cube,gmsh].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.047005348804231,
+   "source": "result.json",
+   "field": "cells[icosphere2,stl].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 4.583707830599292e-09,
+   "source": "result.json",
+   "field": "cells[icosphere2,stl].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.03384864102769971,
+   "source": "result.json",
+   "field": "cells[icosphere2,stl].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,stl].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,stl].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,stl].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,stl].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,stl].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,stl].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,stl].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.047005367354521,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.047005367354521,
+   "source": "result.json",
+   "field": "cells[icosphere2,vtk].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,vtk].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,vtk].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,vtk].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,vtk].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,vtk].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,vtk].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,vtk].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,vtk].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,vtk].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.047005367354521,
+   "source": "result.json",
+   "field": "cells[icosphere2,su2].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,su2].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,su2].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,su2].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,su2].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,su2].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,su2].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,su2].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,su2].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,su2].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.047005367354521,
+   "source": "result.json",
+   "field": "cells[icosphere2,cgns].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,cgns].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,cgns].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,cgns].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,cgns].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,cgns].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,cgns].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,cgns].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,cgns].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,cgns].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.047005367354521,
+   "source": "result.json",
+   "field": "cells[icosphere2,gmsh].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,gmsh].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,gmsh].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,gmsh].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,gmsh].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,gmsh].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,gmsh].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,gmsh].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,gmsh].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,gmsh].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 1.7623015357332594,
+   "source": "result.json",
+   "field": "cells[torus64x32,stl].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 6.914887334330512e-10,
+   "source": "result.json",
+   "field": "cells[torus64x32,stl].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.008008458137758474,
+   "source": "result.json",
+   "field": "cells[torus64x32,stl].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,stl].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,stl].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,stl].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,stl].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,stl].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,stl].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,stl].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 1.7623015345146478,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.00800845882370945,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 1.7623015345146478,
+   "source": "result.json",
+   "field": "cells[torus64x32,vtk].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,vtk].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.00800845882370945,
+   "source": "result.json",
+   "field": "cells[torus64x32,vtk].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,vtk].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,vtk].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,vtk].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,vtk].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,vtk].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,vtk].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,vtk].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 1.7623015345146478,
+   "source": "result.json",
+   "field": "cells[torus64x32,su2].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,su2].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.00800845882370945,
+   "source": "result.json",
+   "field": "cells[torus64x32,su2].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,su2].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,su2].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,su2].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,su2].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,su2].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,su2].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,su2].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 1.7623015345146478,
+   "source": "result.json",
+   "field": "cells[torus64x32,cgns].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,cgns].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.00800845882370945,
+   "source": "result.json",
+   "field": "cells[torus64x32,cgns].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,cgns].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,cgns].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,cgns].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,cgns].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,cgns].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,cgns].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,cgns].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 1.7623015345146478,
+   "source": "result.json",
+   "field": "cells[torus64x32,gmsh].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,gmsh].volume_rel_err_vs_input",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.00800845882370945,
+   "source": "result.json",
+   "field": "cells[torus64x32,gmsh].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,gmsh].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,gmsh].faces_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,gmsh].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,gmsh].vertices_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,gmsh].euler_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,gmsh].euler_out",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,gmsh].flipped_faces",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_cells",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_pass",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.583707830599292e-09,
+   "source": "result.json",
+   "field": "worst_volume_rel_err_vs_input",
+   "fmt": "{:.6e}"
+  },
+  {
+   "value": 4.583707830599292e-09,
+   "source": "result.json",
+   "field": "worst_volume_rel_err_vs_input",
+   "fmt": "{:.6e}"
+  },
+  {
+   "value": 1e-06,
+   "source": "result.json",
+   "field": "gates.stl_vol_tol",
+   "fmt": "{:.0e}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[*float64].volume_rel_err_vs_input",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[*float64].volume_rel_err_vs_input",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 4.1887902047863905,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_ref_analytic",
+   "fmt": "{:.5f}"
+  },
+  {
+   "value": 4.047005367354521,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 1.7765287921960844,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_ref_analytic",
+   "fmt": "{:.5f}"
+  },
+  {
+   "value": 1.7623015345146478,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.00800845882370945,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 12.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 320.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4096.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].faces_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 8.0,
+   "source": "result.json",
+   "field": "cells[cube,obj].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 162.0,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2048.0,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].vertices_in",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_cells",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_cells",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_pass",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_cells",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.583707830599292e-09,
+   "source": "result.json",
+   "field": "worst_volume_rel_err_vs_input",
+   "fmt": "{:.6e}"
+  },
+  {
+   "value": 4.583707830599292e-09,
+   "source": "result.json",
+   "field": "worst_volume_rel_err_vs_input",
+   "fmt": "{:.6e}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[*float64].volume_rel_err_vs_input",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 0.0,
+   "source": "result.json",
+   "field": "cells[*float64].volume_rel_err_vs_input",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 4.1887902047863905,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_ref_analytic",
+   "fmt": "{:.5f}"
+  },
+  {
+   "value": 4.047005367354521,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.2%}"
+  },
+  {
+   "value": 1.7765287921960844,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_ref_analytic",
+   "fmt": "{:.5f}"
+  },
+  {
+   "value": 1.7623015345146478,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_got",
+   "fmt": "{:.6f}"
+  },
+  {
+   "value": 0.00800845882370945,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.3e}"
+  },
+  {
+   "value": 0.00800845882370945,
+   "source": "result.json",
+   "field": "cells[torus64x32,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.2%}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_cells",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.583707830599292e-09,
+   "source": "result.json",
+   "field": "worst_volume_rel_err_vs_input",
+   "fmt": "{:.6e}"
+  },
+  {
+   "value": 1e-06,
+   "source": "result.json",
+   "field": "gates.stl_vol_tol",
+   "fmt": "{:.0e}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.2%}"
+  },
+  {
+   "value": null,
+   "source": "live",
+   "field": "meshio.__version__",
+   "fmt": "ident",
+   "token": "5.3.5"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.2%}"
+  },
+  {
+   "value": 18.0,
+   "source": "result.json",
+   "field": "n_cells",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 4.583707830599292e-09,
+   "source": "result.json",
+   "field": "worst_volume_rel_err_vs_input",
+   "fmt": "{:.6e}"
+  },
+  {
+   "value": 1e-06,
+   "source": "result.json",
+   "field": "gates.stl_vol_tol",
+   "fmt": "{:.0e}"
+  },
+  {
+   "value": 0.03384863659914414,
+   "source": "result.json",
+   "field": "cells[icosphere2,obj].volume_rel_err_vs_analytic",
+   "fmt": "{:.2%}"
+  },
+  {
+   "value": 1002.0,
+   "source": "live",
+   "field": "wc -l tensorcad/mesh_formats.py",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 2.0,
+   "source": "benchmark",
+   "field": "BODIES.cube.side",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 1.0,
+   "source": "benchmark",
+   "field": "BODIES.icosphere2.radius",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 2.0,
+   "source": "benchmark",
+   "field": "BODIES.icosphere2.subdiv",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 1.0,
+   "source": "benchmark",
+   "field": "BODIES.torus64x32.R",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 0.3,
+   "source": "benchmark",
+   "field": "BODIES.torus64x32.r",
+   "fmt": "{:.1f}"
+  },
+  {
+   "value": 64.0,
+   "source": "benchmark",
+   "field": "BODIES.torus64x32.n_major",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 32.0,
+   "source": "benchmark",
+   "field": "BODIES.torus64x32.n_minor",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 3.0,
+   "source": "criterion",
+   "field": "owner 常设指令 <3%",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": 1e-09,
+   "source": "derived",
+   "field": "order-of-magnitude(worst_volume_rel_err_vs_input)",
+   "fmt": "{:.0e}"
+  },
+  {
+   "value": 80.0,
+   "source": "spec",
+   "field": "STL binary 80B header",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": null,
+   "source": "spec",
+   "field": "VTK 5.1 UNSTRUCTURED_GRID",
+   "fmt": "ident",
+   "token": "5.1"
+  },
+  {
+   "value": null,
+   "source": "spec",
+   "field": "Gmsh MSH 2.2",
+   "fmt": "ident",
+   "token": "2.2"
+  },
+  {
+   "value": null,
+   "source": "spec",
+   "field": "SU2 v7 / float32 ~7 位有效数字",
+   "fmt": "ident",
+   "token": "7"
+  },
+  {
+   "value": 5.0,
+   "source": "spec",
+   "field": "SU2 Element type 5 / HDF5",
+   "fmt": "{:.0f}"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "sec7 测试 passed",
+   "fmt": "ident",
+   "token": "235"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "header verdict#1129",
+   "fmt": "ident",
+   "token": "1129"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "header 原单",
+   "fmt": "ident",
+   "token": "m29648"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "header 返修轮",
+   "fmt": "ident",
+   "token": "m29686"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "sec5 ECO 树停留日期",
+   "fmt": "ident",
+   "token": "11-13"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "sec5 STL 坐标偏移 1000 m",
+   "fmt": "ident",
+   "token": "1000"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "sec5 STL 精度损耗 4e-5 m",
+   "fmt": "ident",
+   "token": "4e-5"
+  },
+  {
+   "value": null,
+   "source": "task",
+   "field": "evidence report id / 文件名",
+   "fmt": "ident",
+   "token": "26904"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "sec2 既有能力 series60",
+   "fmt": "ident",
+   "token": "series60"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "header verdict#1129 行号后缀 :939",
+   "fmt": "ident",
+   "token": "939"
+  },
+  {
+   "value": null,
+   "source": "report#26904",
+   "field": "header verdict#1129 行号后缀 :993",
+   "fmt": "ident",
+   "token": "993"
+  }
+ ]
+}
