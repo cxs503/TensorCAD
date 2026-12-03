@@ -1,0 +1,49 @@
+{
+  "mission_id": "m29829",
+  "audited_mission": "m29819",
+  "role": "independent_reviewer_R1",
+  "verdict": "PASS",
+  "rerun_got": {
+    "1": {
+      "vertical_centre_buoyancy_above_keel": 0.31007914358568744,
+      "longitudinal_centre_buoyancy": 5.0
+    },
+    "2": {
+      "vertical_centre_buoyancy_above_keel": 0.3065982563505967,
+      "longitudinal_centre_buoyancy": 5.000000000000001
+    },
+    "3": {
+      "vertical_centre_buoyancy_above_keel": 0.3048689986874221,
+      "longitudinal_centre_buoyancy": 4.999999999999999
+    }
+  },
+  "rel_error": {
+    "1": {
+      "vertical_centre_buoyancy_above_keel": 0.022755217188223043,
+      "longitudinal_centre_buoyancy": 0.0
+    },
+    "2": {
+      "vertical_centre_buoyancy_above_keel": 0.011273969081804775,
+      "longitudinal_centre_buoyancy": 1.7763568394002506e-16
+    },
+    "3": {
+      "vertical_centre_buoyancy_above_keel": 0.005570240425879379,
+      "longitudinal_centre_buoyancy": -1.7763568394002506e-16
+    }
+  },
+  "max_abs_rel_error_at_321x81": 0.005570240425879379,
+  "tolerance_check": "max_abs_rel_error_at_321x81 = 0.005570 <= rel_tol 0.02 -> PASS",
+  "ref_check": "Independent derivation: section y(zeta)=(B/2)*zeta^(1/m), z=zeta*T; VCB = T*[int_0^1 zeta^(1+1/m) dzeta / int_0^1 zeta^(1/m) dzeta] = T*(m+1)/(2m+1). With m=Cb/(Cp-Cb)=0.70/(0.715-0.70)=46.6667, T=0.6: VCB=0.6*47.6667/94.3333=0.30318021201413425 m (exact match to case.json ref, <1e-15). LCB=L/2=5.0 by fore/aft symmetry of the single-exponent family (exact). In-repo independent sources: docs/series60.md:39 (int zeta*y dzeta / int y dzeta = (m+1)/(2m+1)), docs/series60_family_round2.md:46 (VCB/T=(m+1)/(2m+1)), docs/series60_verification_report.md:120 (VCB/T analytic vs mesh table). Pinned by tests/test_series60.py test_vcb_above_keel (0<VCB<T) and test_lcb_at_midship (LCB=L/2); 20/20 pass.",
+  "tamper_check": "git diff 76639ddd..HEAD (pre-merge origin/main tip vs merged worktree): only 8 new files added (benchmarks/CAD-S60-VCB-LCB-LADDER/{README.md,case.json,gen_figures.py,run.py,verdict.json}, docs/m29819/report.md, scripts/post_report_m29819_vcb_lcb.py) + 1-line index entry in benchmarks/README.md. NO modification to tensorcad/series60.py (analytic closed-form source), tests/test_series60.py (pinned tests), no ref-value change, no tolerance loosening (rel_tol stays 0.02), no hardcoded 'got' (run.py computes mesh values live from generate_series60+compute_hydrostatics; rerun took 5.7s CPU and reproduced the committed verdict.json bit-for-bit).",
+  "frame_check": "Mesh VCB is integrated with z=0 at the design waterline (negative below); above-keel value = T + mesh_vcb_z. Independent check: mesh VCB_z(321x81) = -0.29513100131257786 vs analytic VCB_z = -0.29681978798586567 -> rel err 0.005690 (0.57%), consistent with the benchmark's reported 0.005570; frame conversion is correct and matches MEASURED_TO_ANALYTIC documentation.",
+  "convergence_check": "VCB abs rel err monotone decreasing rung-to-rung: 0.022755 -> 0.011274 -> 0.005570 (ratios 2.018, 2.024). Independent LS slope of log|err| vs log h (h=1/nx) = 1.0220509418218835, exact match to committed convergence_order_vcb (O(h) first-order, consistent with piecewise-linear mesh on steep zeta^(1/m) section).",
+  "evidence": [
+    "runs/case_cad_s60_vcb_lcb_ladder/results.json (rerun, 2026-12-03, bit-for-bit identical to committed verdict.json)",
+    "runs/case_cad_s60_vcb_lcb_ladder/convergence.png (regenerated figure)",
+    "benchmarks/CAD-S60-VCB-LCB-LADDER/verdict.json (committed programmatic verdict, m29819)",
+    "tests/test_series60.py: 20 passed (pytest)",
+    "docs/series60.md:39, docs/series60_family_round2.md:46, docs/series60_verification_report.md:120 (independent in-repo closed-form sources)",
+    "git diff 76639ddd..HEAD: 8 new files + 1-line index entry, zero source/test/ref/tolerance modifications"
+  ],
+  "notes": "Independent review R1 of m29819: rerun reproduces the committed verdict exactly; analytic reference independently re-derived (VCB/T=(m+1)/(2m+1) at m=46.6667, T=0.6 -> 0.30318021201413425 m; LCB=L/2=5.0); no tampering found; frame conversion verified; convergence order ~1.02 verified. Verdict: PASS. Scope note (from m29819 report, confirmed): the reference is the module's own same-source closed form -- this benchmark validates mesh-integration convergence to the analytic form, not external Todd 1951 station-table fidelity (that is a separate, WITHHELD-anchored concern per docs/series60_anchor_acceptance.md)."
+}

@@ -1,0 +1,66 @@
+{
+  "mission_id": "m29819",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "vertical_centre_buoyancy_above_keel": 0.3031802120141343,
+    "longitudinal_centre_buoyancy": 5.0
+  },
+  "got": {
+    "1": {
+      "vertical_centre_buoyancy_above_keel": 0.31007914358568744,
+      "longitudinal_centre_buoyancy": 5.0
+    },
+    "2": {
+      "vertical_centre_buoyancy_above_keel": 0.3065982563505967,
+      "longitudinal_centre_buoyancy": 5.000000000000001
+    },
+    "3": {
+      "vertical_centre_buoyancy_above_keel": 0.3048689986874221,
+      "longitudinal_centre_buoyancy": 4.999999999999999
+    }
+  },
+  "rel_error": {
+    "1": {
+      "vertical_centre_buoyancy_above_keel": 0.022755217188223043,
+      "longitudinal_centre_buoyancy": 0.0
+    },
+    "2": {
+      "vertical_centre_buoyancy_above_keel": 0.011273969081804775,
+      "longitudinal_centre_buoyancy": 1.7763568394002506e-16
+    },
+    "3": {
+      "vertical_centre_buoyancy_above_keel": 0.005570240425879379,
+      "longitudinal_centre_buoyancy": -1.7763568394002506e-16
+    }
+  },
+  "abs_rel_error": {
+    "1": {
+      "vertical_centre_buoyancy_above_keel": 0.022755217188223043,
+      "longitudinal_centre_buoyancy": 0.0
+    },
+    "2": {
+      "vertical_centre_buoyancy_above_keel": 0.011273969081804775,
+      "longitudinal_centre_buoyancy": 1.7763568394002506e-16
+    },
+    "3": {
+      "vertical_centre_buoyancy_above_keel": 0.005570240425879379,
+      "longitudinal_centre_buoyancy": 1.7763568394002506e-16
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_error_over_vcb_lcb_at_321x81",
+    "max_abs_rel_error_at_321x81": 0.005570240425879379
+  },
+  "monotonicity": {
+    "vertical_centre_buoyancy_above_keel": true,
+    "longitudinal_centre_buoyancy": false
+  },
+  "convergence_order_vcb": 1.0220509418218835,
+  "repro_cmd": "python benchmarks/CAD-S60-VCB-LCB-LADDER/run.py --out runs/case_cad_s60_vcb_lcb_ladder",
+  "artifacts": [
+    "runs/case_cad_s60_vcb_lcb_ladder/results.json"
+  ],
+  "notes": "Verdict: PASS. VCB monotonicity: True (0.022755 -> 0.005570). Finest-grid (321x81) max abs rel err over VCB/LCB = 0.005570 <= rel_tol 0.02. Observed VCB convergence order ~ 1.022."
+}
