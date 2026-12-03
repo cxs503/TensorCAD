@@ -1,0 +1,24 @@
+-- board audit m29663 of m29494 (anchor GAP-CAD-D1-MESH-QUALITY-LIB, repo TensorCAD)
+-- 1) register missing benchmark referee row (precedent: m17342, tensor_benchmark_cases id=57)
+-- 2) insert maturity verdict L4
+INSERT INTO tensor_benchmark_cases
+  (anchor_slug, case_name, ref_source, metric, tolerance, repo, status, passed_at)
+VALUES
+  ('GAP-CAD-D1-MESH-QUALITY-LIB',
+   'CASE-CAD-D1-MESH-QUALITY-ORACLE-DIFF',
+   'External oracles: Verdict (Sandia, meshmagick arithmetic via vtkMeshQuality, tools/mesh_quality_oracles/bin/verdict_oracle loong64 ELF build) + Gmsh 4.15.2 source oracle (qualityMeasures.cpp/qualityMeasuresJacobian.cpp, tools/mesh_quality_oracles/bin/gmsh_source_oracle) + analytic values on canonical elements + trimesh 5.0.0; got = tensorcad.meshquality; artifacts artifacts/mesh_quality_external_diff/oracle_diff.json + gmsh_source_diff.json + artifacts/mesh_quality/results.json (9 meshes incl. hull_hex 3840 / hull_tet 21528 / hull_surface_tri 1998); audit m29663 re-ran all arms 2026-12-03: Verdict 21 pairs all AGREE max rel 2.406e-15, Gmsh 12 pairs 0 beyond 1e-6 (8 explained definitional), main benchmark passed:true, 146 tests passed; referee row registered by audit m29663 because it was absent',
+   'max relative diff per (mesh, metric) pair vs external oracles over 6 differential meshes (tri_warped 40 / quad_skewed 12 / tet_cube6 6 / tet_sliver 4 / hex_unit 8 / hex_distorted 12) + 9-mesh main benchmark vs analytic/reference/trimesh',
+   '<1e-6 per pair or named definitional explanation (acceptance: meshmagick+Gmsh cross-check >=3 meshes, diff<1e-6 or diff explained; usable as CI gate)',
+   'TensorCAD',
+   'passed',
+   now());
+
+INSERT INTO tensor_maturity_verdicts
+  (repo, scope, mission_id, level, evidence, verdict_by)
+VALUES
+  ('TensorCAD',
+   'm29494 GAP-CAD-D1-MESH-QUALITY-LIB',
+   29663,
+   4,
+   '{"impl_files": "tensorcad/meshquality/{metrics,bridge,cli,dialects,door,io,numpy_backend,polymesh,topology,verdict_oracle,report}.py, 5406 lines total (wc -l verified by audit m29663)", "entry": "tensorcad/__init__.py:408-410,485,742,868 (public exports); tensorcad/cli.py:115 (mesh-quality subcommand); python -m tensorcad.meshquality.cli --input mesh.json --json report.json (audit m29663 live run: rc=0, unit hex min_sicn=1.0 scaled_jacobian=1.0 volume=0.9999999999999999, gate PASS)", "run_artifacts": "artifacts/mesh_quality/results.json (9 meshes, passed:true, sha256 973848bb3009f3d5...); artifacts/mesh_quality_external_diff/oracle_diff.json (verdict RAN, 0 beyond tol, 0 mismatches); artifacts/mesh_quality_external_diff/gmsh_source_diff.json (12 pairs, 0 beyond 1e-6, 8 explained); artifacts/mesh_quality_external_diff/differential_summary.png; artifacts/mesh_quality/plot.png", "tests": "tests/test_meshquality.py + test_meshquality_bridge.py + test_meshquality_dialects.py + test_meshquality_door.py + test_meshquality_topology.py + test_meshquality_polymesh.py + test_mesh_quality_external_diff.py; audit m29663 re-run: 146 passed", "integration_callers": "tensorcad/gate.py:135,157,329 (bridge canonical_stats/gate_to_canonical_limit/qualify); tensorcad/validation.py:19-20 (tri_metrics); tensorcad/voxel_solid.py:580-582 (surface_topology); tensorcad/mesh_conditioning.py; .github/workflows/mesh-quality-gate.yml (CI: crosscheck + door + mutation tests + neighbouring suites)", "benchmark": "tensor_benchmark_cases anchor GAP-CAD-D1-MESH-QUALITY-LIB case CASE-CAD-D1-MESH-QUALITY-ORACLE-DIFF (referee row registered by audit m29663, was absent); examples/mesh_quality/run_benchmark.py re-run passed:true (9 meshes incl. hull_hex 3840 / hull_tet 21528 / hull_surface_tri 1998, tol 1e-12..1e-09); Verdict diff re-run 21 pairs all AGREE max rel 2.406e-15; Gmsh 4.15.2 source diff re-run 12 pairs 0 beyond 1e-6, 8 explained definitional", "repro_cmd": "benchmarks/verified/mesh_quality/repro_cmd.sh; audit m29663 re-ran all 4 steps green (main benchmark + Verdict diff + Gmsh diff + 146 tests)", "external_anchor": "Gmsh 4.15.2 official source qualityMeasures.cpp/qualityMeasuresJacobian.cpp (tools/mesh_quality_oracles/bin/gmsh_source_oracle, loong64 ELF); Verdict/Sandia via vtkMeshQuality (tools/mesh_quality_oracles/bin/verdict_oracle, loong64 ELF); trimesh 5.0.0; meshmagick arithmetic (not code; GPL-3.0/VTK unavailable on loong64, disclosed in report section 5)", "notes": "minor doc drift: report says 18 Verdict pairs (14 AGREE + 4 explained), artifact records 23 (22 AGREE + 6 explained), live re-run 21 (all AGREE); substantive claim (0 pairs beyond 1e-6, all AGREE or explained) holds in all three. m29494 commits e2d2d47d/6f2a0ccb not yet in origin/main (branch push happens after gate confirmation). Report tensor_reports id=26835 has all six sections; section 6 answers <3% explicitly (yes / explained)."}'::jsonb,
+   'board-audit');
