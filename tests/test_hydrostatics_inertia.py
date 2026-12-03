@@ -300,3 +300,26 @@ def test_the_mesh_record_and_the_symmetric_reference_agree_closely() -> None:
         reference.longitudinal_waterplane_inertia, rel=1e-2
     )
     assert mesh.keel_z == pytest.approx(reference.keel_z, abs=1e-9)
+
+
+@pytest.mark.parametrize("exponent", [1.0, 2.0])
+def test_equal_nondefault_tapers_use_the_requested_waterplane(exponent: float) -> None:
+    length, beam = 10., 2.
+    answer = analytic_hydrostatics(length, beam, .8, fore_exponent=exponent, aft_exponent=exponent)
+    transverse = 4/(3*math.pi) if exponent == 1. else 5/16
+    longitudinal = 1/(2*math.pi)-4/math.pi**3 if exponent == 1. else 1/24-1/(4*math.pi**2)
+    assert answer.transverse_waterplane_inertia == pytest.approx(length*beam**3*transverse/12, rel=1e-12)
+    assert answer.longitudinal_waterplane_inertia == pytest.approx(beam*length**3*longitudinal, rel=1e-12)
+
+
+def test_split_taper_surface_preserves_centres_volume_and_area_scaling():
+    from tensorcad.hydrostatics_analytic import analytic_hydrostatics as surface_reference
+
+    p = HullParameters(10., 2., .8, fore_exponent=2., aft_exponent=1.)
+    small = surface_reference(p)
+    large = surface_reference(20., 4., 1.6, fore_exponent=2., aft_exponent=1.)
+    area_factor = 1/math.pi + .25
+    exact_centre = 10 * (3/16 + 3/(4*math.pi**2)) / area_factor
+    assert small.longitudinal_centre_flotation == pytest.approx(exact_centre, rel=1e-11)
+    assert small.displacement_volume == pytest.approx(2*10*2*.8*area_factor/3)
+    assert large.wetted_surface_area == pytest.approx(4*small.wetted_surface_area, rel=1e-12)
