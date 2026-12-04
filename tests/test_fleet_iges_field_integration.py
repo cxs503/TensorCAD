@@ -210,3 +210,17 @@ def test_cubic_waterline_preserves_affine_gaps_and_turning_points():
     assert [column[0] for column in field.b] == [0., 1., 3.5, 5., 3.5, 1., 0.]
     assert [column[1] for column in field.b] == [0., 2., 3., 4., 5., 6., 0.]
     assert field.interpolated_nodes == 4
+
+
+def test_regional_envelope_closes_known_bar_difference_with_a_missing_station():
+    from tensorcad.fleet_baseline import field_from_points
+    from tools.baseline_fleet.verify_onrt_bare_shell import regional_envelope
+
+    def fields(breadth, omit_mid):
+        points = [(x,breadth,z) for x in range(5) for z in range(3) if not (omit_mid and x == 2)]
+        return tuple(field_from_points(points, 2., dx=1., dz=1., fit_bounds=True,
+                                       fill_longitudinal_gaps=fill) for fill in (True,False))
+    result = regional_envelope(fields(1., False),fields(.5, True))
+    assert result["field_difference_m3"] == 8.
+    assert result["support_m3"] == dict(both_direct=6., complete_direct=2., shell_direct=0., neither_direct=0.)
+    assert result["quarter_band_m3"] == [.25,.75,.5,1.5,.5,1.5,.75,2.25]
