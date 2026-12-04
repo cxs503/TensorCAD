@@ -20,3 +20,19 @@ The [result](result.json) records the input SHA-256, all affected basis DE point
 PYTHONPATH=. python tools/baseline_fleet/verify_onrt_mixed_patches.py /path/to/onrt.igs --check
 PYTHONPATH=. python -m pytest -q tests/test_fleet_trim_intake.py tests/test_mixed_iges_prism.py
 ```
+
+## Reproducing the ONRT studies
+
+Choose a question below to find the setup, reference and regression command. Lengths and half-breadths are reported in ship metres and displacement volumes in cubic metres.
+
+| Question | Benchmark | Data | 中文教程 |
+|---|---|---|---|
+| Reconstruct displacement from the published hull and compare the two reference volumes | [Setup](README.md) | [JSON](result.json) | [教程](https://github.com/cxs503/TensorAcademy/blob/99b54fc6286dc8546f15f4d881b024e0274d5db4/docs/ONRT-MIXED-PATCHES.md) |
+| Compare the declared side sheets to the complete envelope | [Setup](BARE-SHELL.md) | [JSON](bare-shell.json) | [教程](https://github.com/cxs503/TensorAcademy/blob/99b54fc6286dc8546f15f4d881b024e0274d5db4/docs/ONRT-BARE-SHELL.md) |
+| Check waterline elevation against dimensions on the declared side sheets | [Setup](WATERLINE-DATUM.md) | [JSON](waterline.json) | [教程](https://github.com/cxs503/TensorAcademy/blob/99b54fc6286dc8546f15f4d881b024e0274d5db4/docs/ONRT-WATERLINE-DATUM.md) |
+| Measure how much volume comes from longitudinal gap filling | [Setup](FILL-VOLUME.md) | [JSON](fill-volume.json) | [教程](https://github.com/cxs503/TensorAcademy/blob/99b54fc6286dc8546f15f4d881b024e0274d5db4/docs/ONRT-FILL-VOLUME.md) |
+| Compare linear and cubic waterline interpolation | [Setup](HERMITE-WATERLINES.md) | [JSON](hermite-waterlines.json) | [教程](https://github.com/cxs503/TensorAcademy/blob/99b54fc6286dc8546f15f4d881b024e0274d5db4/docs/ONRT-HERMITE-WATERLINES.md) |
+| Test the interpolants on held-out sampled nodes | [Setup](HELD-OUT-WATERLINES.md) | [JSON](held-out-waterlines.json) | [教程](https://github.com/cxs503/TensorAcademy/blob/99b54fc6286dc8546f15f4d881b024e0274d5db4/docs/ONRT-HELD-OUT-WATERLINES.md) |
+| Locate regional differences between the complete and side-sheet envelopes | [Setup](REGIONAL-ENVELOPE.md) | [JSON](regional-envelope.json) | [教程](https://github.com/cxs503/TensorAcademy/blob/99b54fc6286dc8546f15f4d881b024e0274d5db4/docs/ONRT-REGIONAL-ENVELOPE.md) |
+| Separate the contributions of bounded and independent sheets | [Setup](BOUNDED-SHEETS.md) | [JSON](bounded-sheets.json) | [教程](https://github.com/cxs503/TensorAcademy/blob/99b54fc6286dc8546f15f4d881b024e0274d5db4/docs/ONRT-BOUNDED-SHEETS.md) |
+| Compare individual lattice nodes to intersections of the original CAD faces | [Setup](CAD-CROSSINGS.md) | [JSON](cad-crossings.json) | [教程](https://github.com/cxs503/TensorAcademy/blob/99b54fc6286dc8546f15f4d881b024e0274d5db4/docs/ONRT-CAD-CROSSINGS.md) |
