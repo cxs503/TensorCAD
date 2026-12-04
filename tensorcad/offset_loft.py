@@ -574,13 +574,15 @@ class TableIntegrals:
 def offset_volume_bounds(
     stations: Sequence[float], waterlines: Sequence[float],
     half_breadths: Sequence[Sequence[float]], *, maximum_half_beam: float,
+    minimum_half_breadths: Sequence[Sequence[float]] | None = None,
 ) -> tuple[float, float]:
     """Bound mirrored piecewise-bilinear volume over the supplied station/waterline box.
 
     NaN indicates an unknown ordinate in [0, maximum_half_beam]. Every vertex
     contributes its half-breadth times half the total area of its adjacent
     rectangles (one quarter per rectangle, doubled for the reflected hull).
-    The interval covers missing ordinates only, not discretization or overhangs.
+    Optional finite nodal minima constrain unknown ordinates and must agree with
+    known ones. The interval covers missing ordinates only, not discretization or overhangs.
     """
     _monotone_grid(stations, "stations", minimum=2)
     _monotone_grid(waterlines, "waterlines", minimum=2)
@@ -595,21 +597,30 @@ def offset_volume_bounds(
         return [(axis[min(i+1, len(axis)-1)] - axis[max(i-1, 0)]) / 2
                 for i in range(len(axis))]
 
+    if minimum_half_breadths is not None and len(minimum_half_breadths) != len(stations):
+        raise OffsetTableError("expected one minimum half-breadth row per station")
     vertical = weights(waterlines)
-    known, missing = [], []
-    for width, row in zip(weights(stations), half_breadths):
+    known, missing, supported = [], [], []
+    for i, (width, row) in enumerate(zip(weights(stations), half_breadths)):
         if len(row) != len(waterlines):
             raise OffsetTableError("expected one half-breadth per waterline")
-        for height, breadth in zip(vertical, row):
+        minima = minimum_half_breadths[i] if minimum_half_breadths is not None else None
+        if minima is not None and len(minima) != len(waterlines):
+            raise OffsetTableError("expected one minimum half-breadth per waterline")
+        for j, (height, breadth) in enumerate(zip(vertical, row)):
+            minimum = minima[j] if minima is not None else 0.
+            if not 0. <= minimum <= maximum_half_beam or minimum > breadth:
+                raise OffsetTableError("minimum half-breadth inconsistent with beam or known ordinate")
             weight = 2 * width * height
             if math.isnan(breadth):
                 missing.append(weight * maximum_half_beam)
+                supported.append(weight * minimum)
             elif 0. <= breadth <= maximum_half_beam:
                 known.append(weight * breadth)
             else:
                 raise OffsetTableError("half-breadth outside declared beam envelope")
     lower = math.fsum(known)
-    return lower, lower + math.fsum(missing)
+    return lower + math.fsum(supported), lower + math.fsum(missing)
 
 
 def table_integrals(table: ShipOffsetTable) -> TableIntegrals:
