@@ -20,3 +20,17 @@ python -m pytest -q tests/test_fleet_frame_scale_closure.py -k loader_carries_sc
 ```
 
 [Machine-readable reference](reference.json) · [NMRI particulars](https://www.t2015.nmri.go.jp/jbc_gc.html) · [CFD Letters table](https://semarakilmu.com.my/journals/index.php/CFD_Letters/article/download/897/940) · [SCSE model and full-scale table](https://scienpg.com/scs/index.php/engineering/article/download/scse.2025.3.22/pdf)
+
+## Regenerated fleet specifications and historical volume sensitivity
+
+The fleet builder now reads the archived scale comparison. Its explicit statement of λ = 40 (p. 7) agrees with the full/model lengths of 280/7 m (Table 3). A metadata-only regression constructs a temporary publisher cache and verifies that rebuilding the specification produces a scale of 40 at a draft of 16.5 m. The historical scale-adoption command also respects the published reference when given a current manifest. [Source article](https://doi.org/10.21203/rs.3.rs-7594251/v1) · [Archived excerpts and comparison](../../../benchmarks/verified/fleet_refs/model_scale.json)
+
+Uniformly scaling the previously immersed geometry from 39.72849599 to 40 multiplies its volume by (40 / 39.72849599)³. This projects 145769.0490 m³ to 148778.0705 m³, an error of −16.59015% against 178369.9 m³. The improvement is 1.68696 percentage points. Recutting the rescaled hull at a fixed physical draft changes the immersed region and requires a separate geometry run.
+
+```bash
+python tools/baseline_fleet/adopt_derived_scale.py --check
+python tools/baseline_fleet/verify_jbc_scale_impact.py --check-against docs/benchmarks/jbc-design-scale/uniform-volume-scale.json
+python -m pytest -q tests/test_jbc_scale_adoption.py
+```
+
+[Archived sensitivity result](uniform-volume-scale.json)

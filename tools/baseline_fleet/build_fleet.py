@@ -75,7 +75,7 @@ ARCHIVES: dict[str, tuple[str, str, tuple[str, ...]]] = {
 GEOMETRY_SCALE_POLICY: dict[str, tuple[str, str | None]] = {
     "KCS": ("full", None),
     "KVLCC2": ("full", None),
-    "JBC": ("derived", "jbc"),
+    "JBC": ("published_record", "JBC"),
     "ONRT": ("published", "simman_summary"),
 }
 
@@ -121,6 +121,21 @@ def derived_scale(tag: str) -> tuple[float, str] | None:
         f" page sha256 {page}…, archive sha256 {archive}…"
     )
     return scale, basis
+
+def published_jbc_scale() -> tuple[float, str]:
+    """Read the table and sentence cross-check retained in the source archive."""
+    path = REPO / "benchmarks/verified/fleet_refs/model_scale.json"
+    row = json.loads(path.read_text())["comparisons"]["JBC"]
+    claim = row["claims"]["declared_scale_ratio"]
+    scale = float(row["published_scale_ratio"])
+    if row["status"] != "cross_checked" or scale != claim["value"] or not 0 < scale < float("inf"):
+        raise ValueError(f"invalid published JBC model scale in {path}")
+    basis = (
+        f"published model scale ratio of {scale:g}, DOI {claim['doi']}, p. {claim['page']}; "
+        f"{row['published_scale_basis']}; source sha256 {claim['sha256']}"
+    )
+    return scale, basis
+
 
 #: Publisher-page patterns.  Each entry is ``(field, regex)``; the **last** number in
 #: the first match is the full-scale value on the T2015 pages (those tables list model
@@ -354,6 +369,8 @@ def build_specs(raw: Path) -> tuple[list[ShipSpec], dict[str, object]]:
         if policy == "inferred":
             geometry_scale = None
             scale_basis = "no published model scale; normalised to the published L_PP"
+        elif policy == "published_record":
+            geometry_scale, scale_basis = published_jbc_scale()
         elif policy == "derived":
             # A published scale row does not exist for this hull.  Prefer the scale
             # derived from the publisher's own CAD data; only fall back to the L_PP fit
