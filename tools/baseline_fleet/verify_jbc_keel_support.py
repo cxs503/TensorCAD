@@ -13,20 +13,24 @@ from tensorcad.offset_loft import offset_volume_bounds
 from tools.baseline_fleet.verify_jbc_offset_coverage import DIRECTORY, DIGEST, SOURCE, cell_integral
 
 
-def section_samples(path, stations):
+def trace_samples(path, member_name, count):
     # The pinned object array stores pairs of little-endian float64 byte buffers
-    # (height, half-breadth). Read literal payloads without executing the pickle.
-    with ZipFile(path) as archive, archive.open("sec_polylines.npy") as member:
+    # (coordinate, half-breadth). Read literal payloads without executing the pickle.
+    with ZipFile(path) as archive, archive.open(member_name) as member:
         if np.lib.format.read_magic(member) != (1, 0):
             raise ValueError("unexpected section header version")
         shape, fortran, dtype = np.lib.format.read_array_header_1_0(member)
-        if shape != (len(stations), 2) or fortran or not dtype.hasobject:
+        if shape != (count, 2) or fortran or not dtype.hasobject:
             raise ValueError("unexpected section trace layout")
         buffers = [np.frombuffer(arg, dtype="<f8") for op, arg, _ in pickletools.genops(member.read())
                    if op.name == "BINBYTES"]
-    if len(buffers) != 2 * len(stations):
+    if len(buffers) != 2 * count:
         raise ValueError("expected two coordinate buffers per station")
     return zip(buffers[::2], buffers[1::2])
+
+
+def section_samples(path, stations):
+    return trace_samples(path, "sec_polylines.npy", len(stations))
 
 
 def measure(path):
