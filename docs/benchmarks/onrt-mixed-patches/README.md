@@ -38,3 +38,5 @@ Choose a question below to find the setup, reference and regression command. Len
 | Compare individual lattice nodes to intersections of the original CAD faces | [Setup](CAD-CROSSINGS.md) | [JSON](cad-crossings.json) | [教程](https://github.com/cxs503/TensorAcademy/blob/99b54fc6286dc8546f15f4d881b024e0274d5db4/docs/ONRT-CAD-CROSSINGS.md) |
 
 [Querying triangulated surfaces at the prescribed heights](FACETED-BREADTH.md) repeats the 24-point comparison and checks eight additional positions against the original faces. [Numerical record](faceted-breadth.json)
+
+[Integrating the faceted outer envelope](FACETED-VOLUME.md) compares two triangulations on two integration grids with both published displacement references. [Numerical record](faceted-volume.json)
