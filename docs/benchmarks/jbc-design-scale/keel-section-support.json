@@ -1,0 +1,226 @@
+{
+  "source": "https://github.com/5777-wq/OpenHull/blob/b1daa4d621cad63c6f254c960ec1c9231a239b04/examples/data/jbc_dense_offsets.npz",
+  "sha256": "0b2e9d75111a9851305f4b560aa23cf212412ccf4145a497931f1e74894a599f",
+  "stations": [
+    {
+      "station_m": 0.0,
+      "exact_keel_samples": 0,
+      "observed_minimum_outer_half_breadth_m": null
+    },
+    {
+      "station_m": 7.0,
+      "exact_keel_samples": 0,
+      "observed_minimum_outer_half_breadth_m": null
+    },
+    {
+      "station_m": 14.0,
+      "exact_keel_samples": 10,
+      "observed_minimum_outer_half_breadth_m": 0.6476319076100905
+    },
+    {
+      "station_m": 21.0,
+      "exact_keel_samples": 18,
+      "observed_minimum_outer_half_breadth_m": 2.5753436722692844
+    },
+    {
+      "station_m": 28.0,
+      "exact_keel_samples": 26,
+      "observed_minimum_outer_half_breadth_m": 4.504766428724452
+    },
+    {
+      "station_m": 35.0,
+      "exact_keel_samples": 38,
+      "observed_minimum_outer_half_breadth_m": 6.509168917427977
+    },
+    {
+      "station_m": 42.0,
+      "exact_keel_samples": 42,
+      "observed_minimum_outer_half_breadth_m": 8.654429774800374
+    },
+    {
+      "station_m": 49.0,
+      "exact_keel_samples": 50,
+      "observed_minimum_outer_half_breadth_m": 10.924582487545177
+    },
+    {
+      "station_m": 56.0,
+      "exact_keel_samples": 66,
+      "observed_minimum_outer_half_breadth_m": 11.97632243987901
+    },
+    {
+      "station_m": 63.0,
+      "exact_keel_samples": 82,
+      "observed_minimum_outer_half_breadth_m": 15.426166372035627
+    },
+    {
+      "station_m": 70.0,
+      "exact_keel_samples": 78,
+      "observed_minimum_outer_half_breadth_m": 15.226107505052292
+    },
+    {
+      "station_m": 77.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 19.360846803739758
+    },
+    {
+      "station_m": 84.0,
+      "exact_keel_samples": 104,
+      "observed_minimum_outer_half_breadth_m": 20.167683481586888
+    },
+    {
+      "station_m": 91.0,
+      "exact_keel_samples": 110,
+      "observed_minimum_outer_half_breadth_m": 18.619409458226833
+    },
+    {
+      "station_m": 98.0,
+      "exact_keel_samples": 100,
+      "observed_minimum_outer_half_breadth_m": 18.99325767404488
+    },
+    {
+      "station_m": 105.0,
+      "exact_keel_samples": 98,
+      "observed_minimum_outer_half_breadth_m": 20.700037287376237
+    },
+    {
+      "station_m": 112.0,
+      "exact_keel_samples": 98,
+      "observed_minimum_outer_half_breadth_m": 18.99097980602351
+    },
+    {
+      "station_m": 119.0,
+      "exact_keel_samples": 98,
+      "observed_minimum_outer_half_breadth_m": 20.700099513264185
+    },
+    {
+      "station_m": 126.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 20.700141334815687
+    },
+    {
+      "station_m": 133.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 20.70018953032926
+    },
+    {
+      "station_m": 140.0,
+      "exact_keel_samples": 90,
+      "observed_minimum_outer_half_breadth_m": 20.70024351221031
+    },
+    {
+      "station_m": 147.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 18.990785498518086
+    },
+    {
+      "station_m": 154.0,
+      "exact_keel_samples": 90,
+      "observed_minimum_outer_half_breadth_m": 19.0347903012955
+    },
+    {
+      "station_m": 161.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 20.70043609960772
+    },
+    {
+      "station_m": 168.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 18.768304018857236
+    },
+    {
+      "station_m": 175.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 20.700586617020377
+    },
+    {
+      "station_m": 182.0,
+      "exact_keel_samples": 102,
+      "observed_minimum_outer_half_breadth_m": 18.817006960587698
+    },
+    {
+      "station_m": 189.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 20.70075232379349
+    },
+    {
+      "station_m": 196.0,
+      "exact_keel_samples": 100,
+      "observed_minimum_outer_half_breadth_m": 18.652169659252916
+    },
+    {
+      "station_m": 203.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 20.700931491657162
+    },
+    {
+      "station_m": 210.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 19.71754352624039
+    },
+    {
+      "station_m": 217.0,
+      "exact_keel_samples": 98,
+      "observed_minimum_outer_half_breadth_m": 19.826541314004412
+    },
+    {
+      "station_m": 224.0,
+      "exact_keel_samples": 94,
+      "observed_minimum_outer_half_breadth_m": 18.54291990278136
+    },
+    {
+      "station_m": 231.0,
+      "exact_keel_samples": 92,
+      "observed_minimum_outer_half_breadth_m": 18.41241964242313
+    },
+    {
+      "station_m": 238.0,
+      "exact_keel_samples": 86,
+      "observed_minimum_outer_half_breadth_m": 16.793956116398377
+    },
+    {
+      "station_m": 245.0,
+      "exact_keel_samples": 78,
+      "observed_minimum_outer_half_breadth_m": 16.15464724976513
+    },
+    {
+      "station_m": 252.0,
+      "exact_keel_samples": 70,
+      "observed_minimum_outer_half_breadth_m": 14.427643539802915
+    },
+    {
+      "station_m": 259.0,
+      "exact_keel_samples": 56,
+      "observed_minimum_outer_half_breadth_m": 11.35181951618512
+    },
+    {
+      "station_m": 266.0,
+      "exact_keel_samples": 38,
+      "observed_minimum_outer_half_breadth_m": 7.306925347530637
+    },
+    {
+      "station_m": 273.0,
+      "exact_keel_samples": 14,
+      "observed_minimum_outer_half_breadth_m": 1.3469971502359028
+    },
+    {
+      "station_m": 280.0,
+      "exact_keel_samples": 0,
+      "observed_minimum_outer_half_breadth_m": null
+    }
+  ],
+  "supported_stations": 38,
+  "volume_interval_m3": [
+    181355.86355530916,
+    185054.6090816528
+  ],
+  "original_interval_m3": [
+    177908.0465816528,
+    185054.6090816528
+  ],
+  "excluded_volume_m3": 3447.8169736563577,
+  "published_full_hull_displacement_m3": 178369.9,
+  "interval_endpoints_vs_full_hull_percent": [
+    1.6740288329528452,
+    3.747666552289819
+  ]
+}

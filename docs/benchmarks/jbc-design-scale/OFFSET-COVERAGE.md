@@ -22,3 +22,5 @@ export PYTHONPATH=.
 python -m pytest -q tests/test_offset_loft.py
 python tools/baseline_fleet/verify_jbc_offset_coverage.py jbc_dense_offsets.npz --check-against docs/benchmarks/jbc-design-scale/offset-coverage.json
 ```
+
+[用公开剖面点进一步约束龙骨层](KEEL-SECTION-SUPPORT.md)

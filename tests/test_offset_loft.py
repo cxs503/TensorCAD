@@ -262,3 +262,18 @@ def test_offset_volume_bounds_on_nonuniform_bilinear_hull():
     y[1][1] = float("inf")
     with pytest.raises(ValueError, match="beam envelope"):
         offset_volume_bounds(x, z, y, maximum_half_beam=12.)
+
+
+def test_offset_volume_with_incomplete_section_support():
+    from tensorcad.offset_loft import offset_volume_bounds
+
+    y = [[float("nan"), 1.], [1., 1.]]
+    def bounds(minima):
+        return offset_volume_bounds([0., 2.], [0., 3.], y, maximum_half_beam=4.,
+                                    minimum_half_breadths=minima)
+    # Each corner of this mirrored 2 x 3 m patch has weight 3 m².
+    assert bounds([[2., 0.], [0., 0.]]) == (15., 21.)
+    for invalid in ([[5., 0.], [0., 0.]], [[0., 2.], [0., 0.]],
+                    [[float("nan"), 0.], [0., 0.]], [[0., 0.]], [[0.], [0., 0.]]):
+        with pytest.raises(OffsetTableError, match="minimum half-breadth"):
+            bounds(invalid)
