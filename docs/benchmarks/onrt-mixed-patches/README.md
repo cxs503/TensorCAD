@@ -44,3 +44,5 @@ Choose a question below to find the setup, reference and regression command. Len
 [Free edges below the design waterline](SHELL-BOUNDARIES.md) checks an analytic open box and measures which sewn ONRT components have submerged boundaries. [Numerical record](shell-boundaries.json)
 
 [Attributing half-breadth to individual sewn components](COMPONENT-BREADTHS.md) traces all 32 transverse queries back to individual surface intersections. [Numerical record](component-breadths.json)
+
+[Closed cross-sections on two outboard components](CLOSED-SECTIONS.md) verifies local chord widths at three stations against the component geometry. [Numerical record](closed-sections.json)
