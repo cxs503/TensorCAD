@@ -34,3 +34,5 @@ python -m pytest -q tests/test_jbc_scale_adoption.py
 ```
 
 [Archived sensitivity result](uniform-volume-scale.json)
+
+[公开船体型值的设计水线、缺测区域和排水积分范围](OFFSET-COVERAGE.md)

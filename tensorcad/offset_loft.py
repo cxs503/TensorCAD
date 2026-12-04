@@ -81,6 +81,7 @@ __all__ = [
     "TableIntegrals",
     "compare_offset_table",
     "loft_offset_table",
+    "offset_volume_bounds",
     "read_offset_bundle",
     "read_offset_csv",
     "simpson_integrate",
@@ -568,6 +569,47 @@ class TableIntegrals:
         data = asdict(self)
         data["section_areas"] = [float(v) for v in self.section_areas]
         return data
+
+
+def offset_volume_bounds(
+    stations: Sequence[float], waterlines: Sequence[float],
+    half_breadths: Sequence[Sequence[float]], *, maximum_half_beam: float,
+) -> tuple[float, float]:
+    """Bound mirrored piecewise-bilinear volume over the supplied station/waterline box.
+
+    NaN indicates an unknown ordinate in [0, maximum_half_beam]. Every vertex
+    contributes its half-breadth times half the total area of its adjacent
+    rectangles (one quarter per rectangle, doubled for the reflected hull).
+    The interval covers missing ordinates only, not discretization or overhangs.
+    """
+    _monotone_grid(stations, "stations", minimum=2)
+    _monotone_grid(waterlines, "waterlines", minimum=2)
+    if not all(math.isfinite(x) for axis in (stations, waterlines) for x in axis):
+        raise OffsetTableError("station and waterline coordinates must be finite")
+    if not math.isfinite(maximum_half_beam) or maximum_half_beam <= 0.:
+        raise OffsetTableError("maximum half-beam must be finite and positive")
+    if len(half_breadths) != len(stations):
+        raise OffsetTableError("expected one half-breadth row per station")
+
+    def weights(axis: Sequence[float]) -> list[float]:
+        return [(axis[min(i+1, len(axis)-1)] - axis[max(i-1, 0)]) / 2
+                for i in range(len(axis))]
+
+    vertical = weights(waterlines)
+    known, missing = [], []
+    for width, row in zip(weights(stations), half_breadths):
+        if len(row) != len(waterlines):
+            raise OffsetTableError("expected one half-breadth per waterline")
+        for height, breadth in zip(vertical, row):
+            weight = 2 * width * height
+            if math.isnan(breadth):
+                missing.append(weight * maximum_half_beam)
+            elif 0. <= breadth <= maximum_half_beam:
+                known.append(weight * breadth)
+            else:
+                raise OffsetTableError("half-breadth outside declared beam envelope")
+    lower = math.fsum(known)
+    return lower, lower + math.fsum(missing)
 
 
 def table_integrals(table: ShipOffsetTable) -> TableIntegrals:

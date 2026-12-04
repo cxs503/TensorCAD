@@ -1,0 +1,33 @@
+{
+  "source": "https://github.com/5777-wq/OpenHull/blob/b1daa4d621cad63c6f254c960ec1c9231a239b04/examples/data/jbc_dense_offsets.npz",
+  "sha256": "0b2e9d75111a9851305f4b560aa23cf212412ccf4145a497931f1e74894a599f",
+  "station_extent_m": [
+    0.0,
+    280.0
+  ],
+  "waterline_extent_m": [
+    0.0,
+    16.5
+  ],
+  "stations": 41,
+  "submerged_levels_including_keel": 21,
+  "missing_keel": 41,
+  "missing_above_keel": 15,
+  "volume_interval_m3": [
+    177908.0465816528,
+    185054.6090816528
+  ],
+  "interval_width_by_source_m3": {
+    "keel": 5197.5,
+    "above_keel": 1949.0624999999998
+  },
+  "published_full_hull_displacement_m3": 178369.9,
+  "interval_endpoints_vs_full_hull_percent": [
+    -0.25893013246471863,
+    3.747666552289819
+  ],
+  "design_waterplane_between_perpendiculars_m2": {
+    "trapezoid": 11782.385674668902,
+    "simpson": 11800.886150714436
+  }
+}
