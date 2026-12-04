@@ -46,3 +46,5 @@ Choose a question below to find the setup, reference and regression command. Len
 [Attributing half-breadth to individual sewn components](COMPONENT-BREADTHS.md) traces all 32 transverse queries back to individual surface intersections. [Numerical record](component-breadths.json)
 
 [Closed cross-sections on two outboard components](CLOSED-SECTIONS.md) verifies local chord widths at three stations against the component geometry. [Numerical record](closed-sections.json)
+
+[Free endpoints of the central section](CENTRAL-SECTION-GAPS.md) measures remaining gaps after checking three endpoint tolerances at the same three stations. [Numerical record](central-section-gaps.json)
