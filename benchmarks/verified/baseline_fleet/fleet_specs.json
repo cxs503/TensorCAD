@@ -1547,7 +1547,7 @@
    "published_cb": 0.858,
    "published_lcb_percent": null,
    "geometry_scale": 40.0,
-   "scale_basis": "published model scale lambda=40 (Statement, Research Square preprint 10.21203/rs.3.rs-XXXX p.7: 'model scale 7.00 m with a scale ratio of 40'; Table 3 full-scale Lpp 280.0 m / model Lpp 7.00 m = 40.000), corroborated by the CAD itself: the archive's own half-breadth 562.5 mm x 40 = 45.000 m = published B exactly, and its z-extent 0..630 mm x 40 = 0..25.2 m = published depth H. Replaces the derived 39.7285 (B over the *untrimmed* model span) which left a +0.68 % length and -1.33 % volume bias (docs/m21806_baseline_fleet_frame_scale_closure.md)",
+   "scale_basis": "The model scale ratio of 40 follows the CFD Letters particulars table (\"Scale λ 40\"). The SCSE table gives the same ratio for beam (45 / 1.125 m) and draft (16.5 / 0.4125 m), and lists 2.7870 m³ model displacement. Both reproduce the NMRI-T2015 particulars. See the source URLs, excerpts and SHA-256 digests in published_references.displacement_volume.entries and the conversion audit in docs/benchmarks/jbc-design-scale/README.md.",
    "published_source": "https://www.t2015.nmri.go.jp/jbc_gc.html",
    "source_url": "JBC_IGES.zip",
    "publisher": "NMRI T2015 / SIMMAN 2020 workshop archive",
