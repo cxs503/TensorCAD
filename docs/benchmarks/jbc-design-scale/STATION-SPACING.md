@@ -36,3 +36,5 @@ python tools/baseline_fleet/verify_jbc_station_spacing.py /tmp/jbc_dense_offsets
 diff -u docs/benchmarks/jbc-design-scale/station-spacing.json /tmp/jbc-spacing.json
 python -m pytest -q tests/test_offset_loft.py tests/test_jbc_station_spacing.py
 ```
+
+[用密集水线复核船首局部积分](BOW-WATERLINES.md)
