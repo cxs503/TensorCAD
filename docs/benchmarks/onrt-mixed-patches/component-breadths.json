@@ -1,0 +1,729 @@
+{
+  "iges_sha256": "ff061ab8584e5b0a8965e02b2665940003ceeeb29b848c9684eb327afb7bab21",
+  "rows": [
+    {
+      "x_m": 18.200048873514355,
+      "height_m": 0.7491818181818182,
+      "group": "original",
+      "original_cad_m": 0.9408308341218931,
+      "sewn_extreme_m": 0.9408308431408454,
+      "two_large_wet_components_m": 0.9408308431408454,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            0.9408308431408454
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -0.9408308431408454
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 18.200048873514355,
+      "height_m": 1.9978181818181817,
+      "group": "original",
+      "original_cad_m": 1.895819162144633,
+      "sewn_extreme_m": 1.8958197401197812,
+      "two_large_wet_components_m": 1.8958197401197812,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            1.8958197401197812
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -1.8958197401197812
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 18.200048873514355,
+      "height_m": 3.496181818181818,
+      "group": "original",
+      "original_cad_m": 2.5572764552597307,
+      "sewn_extreme_m": 2.5572767181091387,
+      "two_large_wet_components_m": 2.5572767181091387,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            2.5572767181091387
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -2.5572767181091387
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 18.200048873514355,
+      "height_m": 4.744818181818181,
+      "group": "original",
+      "original_cad_m": 2.904243819645813,
+      "sewn_extreme_m": 2.904243568066676,
+      "two_large_wet_components_m": 2.904243568066676,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            2.904243568066676
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -2.904243568066676
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 95.62777844647111,
+      "height_m": 0.7491818181818182,
+      "group": "original",
+      "original_cad_m": 8.497019096450556,
+      "sewn_extreme_m": 8.497019096448794,
+      "two_large_wet_components_m": 8.497019096448794,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            5.719068973224471,
+            8.32037984181439,
+            8.497019096448776
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -8.497019096448794,
+            -8.320379841814407,
+            -5.719068973224489
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 95.62777844647111,
+      "height_m": 1.9978181818181817,
+      "group": "original",
+      "original_cad_m": 8.083515262036014,
+      "sewn_extreme_m": 8.083516730108787,
+      "two_large_wet_components_m": 8.083516730108787,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            8.083516730108787
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -8.083516730108787
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 95.62777844647111,
+      "height_m": 3.496181818181818,
+      "group": "original",
+      "original_cad_m": 8.913540175369826,
+      "sewn_extreme_m": 8.913542758613406,
+      "two_large_wet_components_m": 8.913542758613406,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            8.913542758613406
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -8.913542758613389
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 95.62777844647111,
+      "height_m": 4.744818181818181,
+      "group": "original",
+      "original_cad_m": 9.251623008949064,
+      "sewn_extreme_m": 9.251623410092707,
+      "two_large_wet_components_m": 9.251623410092707,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            9.251623410092689
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -9.251623410092707
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 120.10493166630904,
+      "height_m": 0.7491818181818182,
+      "group": "original",
+      "original_cad_m": 0.5970445336273636,
+      "sewn_extreme_m": 0.5970445336282337,
+      "two_large_wet_components_m": 0.0,
+      "additional_breadth_m": 0.5970445336282337,
+      "component_intersections": [
+        {
+          "area_rank": 5,
+          "crossings_m": [
+            -0.5970445336282337,
+            0.5970445336282337
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 120.10493166630904,
+      "height_m": 1.9978181818181817,
+      "group": "original",
+      "original_cad_m": 5.929601487289478,
+      "sewn_extreme_m": 5.929604276974143,
+      "two_large_wet_components_m": 5.929604276974143,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            5.929604276974143
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -5.929604276974143
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 120.10493166630904,
+      "height_m": 3.496181818181818,
+      "group": "original",
+      "original_cad_m": 8.210971800495066,
+      "sewn_extreme_m": 8.210974917636404,
+      "two_large_wet_components_m": 8.210974917636404,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            8.210974917636404
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -8.210974917636387
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 120.10493166630904,
+      "height_m": 4.744818181818181,
+      "group": "original",
+      "original_cad_m": 8.912001988736161,
+      "sewn_extreme_m": 8.912003339400407,
+      "two_large_wet_components_m": 8.912003339400407,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            8.912003339400407
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -8.912003339400407
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 125.10026905811272,
+      "height_m": 0.7491818181818182,
+      "group": "original",
+      "original_cad_m": 0.5970297160370934,
+      "sewn_extreme_m": 0.5970297160382428,
+      "two_large_wet_components_m": 0.0,
+      "additional_breadth_m": 0.5970297160382428,
+      "component_intersections": [
+        {
+          "area_rank": 5,
+          "crossings_m": [
+            -0.5970297160382428,
+            0.5970297160382428
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 125.10026905811272,
+      "height_m": 1.9978181818181817,
+      "group": "original",
+      "original_cad_m": 1.4562422008984814,
+      "sewn_extreme_m": 1.4562417092619353,
+      "two_large_wet_components_m": 1.4562417092619353,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            1.4562417092619002
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -1.4562417092619353
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 125.10026905811272,
+      "height_m": 3.496181818181818,
+      "group": "original",
+      "original_cad_m": 7.718081090233467,
+      "sewn_extreme_m": 7.718082342479731,
+      "two_large_wet_components_m": 7.718082342479731,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            7.718082342479731
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -7.718082342479731
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 125.10026905811272,
+      "height_m": 4.744818181818181,
+      "group": "original",
+      "original_cad_m": 8.58765998880295,
+      "sewn_extreme_m": 8.58766050503856,
+      "two_large_wet_components_m": 8.58766050503856,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            8.587660505038542
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -8.58766050503856
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 134.59141010253967,
+      "height_m": 0.7491818181818182,
+      "group": "original",
+      "original_cad_m": 4.399723346180138,
+      "sewn_extreme_m": 4.399724630023921,
+      "two_large_wet_components_m": 0.0,
+      "additional_breadth_m": 4.399724630023921,
+      "component_intersections": [
+        {
+          "area_rank": 5,
+          "crossings_m": [
+            -0.3656912134287918,
+            0.3656912134287918
+          ]
+        },
+        {
+          "area_rank": 6,
+          "crossings_m": [
+            3.7945883040326063,
+            4.399724630023904
+          ]
+        },
+        {
+          "area_rank": 7,
+          "crossings_m": [
+            -4.399724630023921,
+            -3.7945883040326063
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 134.59141010253967,
+      "height_m": 1.9978181818181817,
+      "group": "original",
+      "original_cad_m": 0.50513399105794,
+      "sewn_extreme_m": 0.5051339799775778,
+      "two_large_wet_components_m": 0.0,
+      "additional_breadth_m": 0.5051339799775778,
+      "component_intersections": [
+        {
+          "area_rank": 5,
+          "crossings_m": [
+            -0.5051339799775778,
+            0.5051339799775778
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 134.59141010253967,
+      "height_m": 3.496181818181818,
+      "group": "original",
+      "original_cad_m": 5.4898648058700354,
+      "sewn_extreme_m": 5.489866619461943,
+      "two_large_wet_components_m": 5.489866619461943,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            5.489866619461943
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -5.4898666194619254
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 134.59141010253967,
+      "height_m": 4.744818181818181,
+      "group": "original",
+      "original_cad_m": 7.734675892115685,
+      "sewn_extreme_m": 7.734677192270397,
+      "two_large_wet_components_m": 7.734677192270397,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            7.734677192270397
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -7.73467719227038
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 144.582084886147,
+      "height_m": 0.7491818181818182,
+      "group": "original",
+      "original_cad_m": 0.0,
+      "sewn_extreme_m": 0.0,
+      "two_large_wet_components_m": 0.0,
+      "additional_breadth_m": 0.0,
+      "component_intersections": []
+    },
+    {
+      "x_m": 144.582084886147,
+      "height_m": 1.9978181818181817,
+      "group": "original",
+      "original_cad_m": 0.0,
+      "sewn_extreme_m": 0.0,
+      "two_large_wet_components_m": 0.0,
+      "additional_breadth_m": 0.0,
+      "component_intersections": []
+    },
+    {
+      "x_m": 144.582084886147,
+      "height_m": 3.496181818181818,
+      "group": "original",
+      "original_cad_m": 0.0,
+      "sewn_extreme_m": 0.0,
+      "two_large_wet_components_m": 0.0,
+      "additional_breadth_m": 0.0,
+      "component_intersections": []
+    },
+    {
+      "x_m": 144.582084886147,
+      "height_m": 4.744818181818181,
+      "group": "original",
+      "original_cad_m": 5.9655205756602205,
+      "sewn_extreme_m": 5.965524084236034,
+      "two_large_wet_components_m": 5.965524084236034,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            5.965524084236034
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -5.965524084236034
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 34.44988140905167,
+      "height_m": 1.15374,
+      "group": "additional",
+      "original_cad_m": 3.2683234486079904,
+      "sewn_extreme_m": 3.2683262346113913,
+      "two_large_wet_components_m": 3.2683262346113913,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            3.268326234611374
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -3.2683262346113913
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 34.44988140905167,
+      "height_m": 3.7908599999999995,
+      "group": "additional",
+      "original_cad_m": 5.243039632381928,
+      "sewn_extreme_m": 5.243040272323068,
+      "two_large_wet_components_m": 5.243040272323068,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            5.243040272323068
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -5.243040272323068
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 70.18152977262326,
+      "height_m": 1.15374,
+      "group": "additional",
+      "original_cad_m": 8.574843334813748,
+      "sewn_extreme_m": 8.574843334813735,
+      "two_large_wet_components_m": 8.574843334813735,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            7.0612411507953,
+            8.32243663507087,
+            8.574843334813718
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -8.574843334813735,
+            -8.322436635070888,
+            -7.061241150795282
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 70.18152977262326,
+      "height_m": 3.7908599999999995,
+      "group": "additional",
+      "original_cad_m": 8.949554214381534,
+      "sewn_extreme_m": 8.94955613911374,
+      "two_large_wet_components_m": 8.94955613911374,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            8.949556139113723
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -8.94955613911374
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 109.02027799389673,
+      "height_m": 1.15374,
+      "group": "additional",
+      "original_cad_m": 5.711744007813115,
+      "sewn_extreme_m": 5.7117482280503316,
+      "two_large_wet_components_m": 5.7117482280503316,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            5.711748228050314
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -5.7117482280503316
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 109.02027799389673,
+      "height_m": 3.7908599999999995,
+      "group": "additional",
+      "original_cad_m": 8.915752170849954,
+      "sewn_extreme_m": 8.915754966287569,
+      "two_large_wet_components_m": 8.915754966287569,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            8.915754966287569
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -8.915754966287569
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 140.0912765709155,
+      "height_m": 1.15374,
+      "group": "additional",
+      "original_cad_m": 4.730890045199867,
+      "sewn_extreme_m": 4.730890066017132,
+      "two_large_wet_components_m": 4.730890066017132,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            4.504601554634223,
+            4.730890066017132
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -4.730890066017132,
+            -4.504601554634205
+          ]
+        },
+        {
+          "area_rank": 12,
+          "crossings_m": [
+            -3.5348093706126344,
+            -3.2893391867402353
+          ]
+        },
+        {
+          "area_rank": 13,
+          "crossings_m": [
+            3.289339186740218,
+            3.5348093706126518
+          ]
+        }
+      ]
+    },
+    {
+      "x_m": 140.0912765709155,
+      "height_m": 3.7908599999999995,
+      "group": "additional",
+      "original_cad_m": 6.202032630710527,
+      "sewn_extreme_m": 6.202032659525386,
+      "two_large_wet_components_m": 6.202032659525386,
+      "additional_breadth_m": 0.0,
+      "component_intersections": [
+        {
+          "area_rank": 2,
+          "crossings_m": [
+            2.5205234564577186,
+            6.000591205732427,
+            6.202032659525386
+          ]
+        },
+        {
+          "area_rank": 3,
+          "crossings_m": [
+            -6.202032659525386,
+            -6.00059120573241,
+            -2.520523456457771
+          ]
+        }
+      ]
+    }
+  ],
+  "component_ranks": [
+    2,
+    3
+  ],
+  "max_sewn_minus_original_abs_m": 4.220237216578937e-06
+}
