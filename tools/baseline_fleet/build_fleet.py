@@ -76,7 +76,7 @@ GEOMETRY_SCALE_POLICY: dict[str, tuple[str, str | None]] = {
     "KCS": ("full", None),
     "KVLCC2": ("full", None),
     "JBC": ("published_record", "JBC"),
-    "ONRT": ("published", "simman_summary"),
+    "ONRT": ("archive_frame", None),
 }
 
 #: Committed derived-scale records, keyed by the policy's ship tag.  Each record is
@@ -366,7 +366,22 @@ def build_specs(raw: Path) -> tuple[list[ShipSpec], dict[str, object]]:
         policy, scale_page = GEOMETRY_SCALE_POLICY[ship]
         geometry_scale: float | None = 1.0
         scale_basis = "geometry file is full scale (policy: full)"
-        if policy == "inferred":
+        frame_fields = {}
+        if policy == "archive_frame":
+            # The towing-tank model and the normalized IGES use different length units.
+            archive_frame = json.loads(
+                (REPO / "docs/benchmarks/onrt-mixed-patches/waterline.json").read_bytes()
+            )
+            if record["iges"]["sha256"] != archive_frame["iges_sha256"]:
+                record["skip_reason"] = "ONRT archive differs from the measured waterline and scale reference"
+                continue
+            design = next(row for row in archive_frame["runs"] if row["shift_from_design_m"] == 0.)
+            geometry_scale = archive_frame["metres_per_unit"]
+            scale_basis = f"unit-Lpp IGES, {geometry_scale:g} metres per file unit (measured bare hull)"
+            frame_fields = dict(waterline_z_file=design["waterplane_file_units"],
+                                waterline_shell_basis_de=tuple(archive_frame["shell_basis_de"]),
+                                waterline_basis="Design waterline verified against the immersed side sheets")
+        elif policy == "inferred":
             geometry_scale = None
             scale_basis = "no published model scale; normalised to the published L_PP"
         elif policy == "published_record":
@@ -417,6 +432,7 @@ def build_specs(raw: Path) -> tuple[list[ShipSpec], dict[str, object]]:
                 published_lcb_percent=None if lcb is None else float(lcb),
                 geometry_scale=geometry_scale,
                 scale_basis=scale_basis,
+                **frame_fields,
                 published_source=str(page.relative_to(REPO)) if page is not None else "",
                 source_url=ARCHIVES[ship][0],
                 publisher="NMRI T2015 / SIMMAN 2020 workshop archive",
