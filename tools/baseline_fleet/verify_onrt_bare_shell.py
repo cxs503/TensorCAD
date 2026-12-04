@@ -124,7 +124,7 @@ def regional_envelope(complete, bare):
     return dict(field_difference_m3=direct, quarter_band_m3=regions, support_m3=support)
 
 
-def measure(path, *, with_fill_budget=False, with_holdouts=False, interpolation="linear", with_regions=False):
+def measure(path, *, with_fill_budget=False, with_holdouts=False, interpolation="linear", with_regions=False, with_sheet_groups=False):
     raw = next(r for r in json.loads(SPEC.read_text())["ships"] if r["name"] == "ONRT")
     model = read_iges(str(path))
     if model.sha256 != raw["iges_sha256"]:
@@ -135,22 +135,28 @@ def measure(path, *, with_fill_budget=False, with_holdouts=False, interpolation=
     runs = []
     for density in (2, 8):
         spacing = 1/(factor*density)
-        complete, _ = sample_mixed_sheet(model, model.surfaces(), spacing)
+        complete, mixed = sample_mixed_sheet(model, model.surfaces(), spacing)
         shell, trim = sample_trimmed_patches(model, spacing=spacing, include_boundaries=True, basis_pointers=BASIS)
         if trim["patches_used"] != 2:
             raise ValueError("both bounded side sheets must carry usable samples")
         def physical(points):
             return [(x*factor, y*factor, (z-waterline)*factor+draft) for x,y,z in points]
         all_points, shell_points = physical(complete), physical(shell)
+        selections = [("complete", all_points), ("bare_shell", shell_points)]
+        if with_sheet_groups:
+            bounded, metadata = sample_trimmed_patches(model, spacing=spacing, include_boundaries=True)
+            if metadata["patches_used"] != mixed["patches_total"]:
+                raise ValueError("all trimmed patches are required for this comparison")
+            selections.append(("all_bounded", physical(bounded)))
         wet_x = [x for x,y,z in all_points if 0 <= z <= draft and abs(y) > 1e-9]
         lo, hi = min(wet_x), max(wet_x)
         for dx, dz in ((1., .25), (.5, .125)):
             pair = {}
             fields = {}
-            for name, points in (("complete", all_points), ("bare_shell", shell_points)):
+            for name, points in selections:
                 field = field_from_points(points, draft, dx=dx, dz=dz, min_x=lo, max_x=hi, fit_bounds=True,
                                           interpolation=interpolation)
-                if with_regions:
+                if with_regions or with_sheet_groups:
                     direct = field_from_points(points, draft, dx=dx, dz=dz, min_x=lo, max_x=hi,
                                                fit_bounds=True, fill_longitudinal_gaps=False)
                     fields[name] = (field, direct)
@@ -166,11 +172,24 @@ def measure(path, *, with_fill_budget=False, with_holdouts=False, interpolation=
                 if with_fill_budget or with_holdouts:
                     pair[name]["interpolation"] = interpolation_budget(points, field, draft, dx, dz, lo, hi,
                                                                        with_holdouts=with_holdouts, interpolation=interpolation)
-            if with_regions:
-                regions = regional_envelope(fields["complete"], fields["bare_shell"])
-                mesh_difference = pair["complete"]["mesh_volume_m3"] - pair["bare_shell"]["mesh_volume_m3"]
-                regions["mesh_minus_field_difference_m3"] = mesh_difference - regions["field_difference_m3"]
-                pair["regions"] = regions
+            if with_regions or with_sheet_groups:
+                def difference(upper, lower):
+                    budget = regional_envelope(fields[upper], fields[lower])
+                    mesh_delta = pair[upper]["mesh_volume_m3"] - pair[lower]["mesh_volume_m3"]
+                    budget["mesh_minus_field_difference_m3"] = mesh_delta - budget["field_difference_m3"]
+                    return budget
+
+                pair["regions"] = difference("complete", "bare_shell")
+                if with_sheet_groups:
+                    bounded = difference("all_bounded", "bare_shell")
+                    free = difference("complete", "all_bounded")
+                    for x, y, total in zip(bounded["quarter_band_m3"], free["quarter_band_m3"],
+                                           pair["regions"]["quarter_band_m3"], strict=True):
+                        if not math.isclose(x+y, total, abs_tol=1.e-9, rel_tol=1.e-12):
+                            raise ValueError("component increments do not close in a regional bin")
+                    pair["sheet_groups"] = dict(bounded_minus_shell=bounded, complete_minus_bounded=free,
+                                                trimmed_faces=mixed["patches_total"],
+                                                independent_free_surfaces=mixed["independent_free_surfaces"])
             runs.append(dict(samples_per_metre=density, dx_max_m=dx, dz_max_m=dz, nx=field.nx, nz=field.nz,
                              x_bounds_m=[lo, hi], shell_dimensions=dimensions(shell_points, draft), **pair,
                              volume_change_m3=pair["complete"]["mesh_volume_m3"]-pair["bare_shell"]["mesh_volume_m3"]))
@@ -197,15 +216,16 @@ def verify(actual, expected):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("iges",type=Path)
+    parser.add_argument("--sheet-groups", action="store_true", help="insert all bounded IGES faces between the side sheets and the complete envelope")
     parser.add_argument("--regions", action="store_true", help="attribute the default envelope difference by position and sampling support")
     parser.add_argument("--hermite", action="store_true", help="validate shape-preserving cubic waterlines and displacement")
     parser.add_argument("--holdouts", action="store_true", help="score the normal fill rule on withheld observed columns")
     parser.add_argument("--fill-budget", action="store_true", help="compare sampled versus interpolated contributions to the volume integral")
     parser.add_argument("--check",action="store_true")
     args = parser.parse_args()
-    if args.regions and (args.hermite or args.fill_budget or args.holdouts):
-        parser.error("--regions uses the default linear envelope study")
-    result = measure(args.iges, with_regions=args.regions, with_fill_budget=args.fill_budget, with_holdouts=args.holdouts or args.hermite,
+    if (args.regions or args.sheet_groups) and (args.hermite or args.fill_budget or args.holdouts):
+        parser.error("regional studies use the default linear envelope study")
+    result = measure(args.iges, with_regions=args.regions, with_sheet_groups=args.sheet_groups, with_fill_budget=args.fill_budget, with_holdouts=args.holdouts or args.hermite,
                      interpolation="hermite" if args.hermite else "linear")
     if args.check:
         record = RECORD.with_name("fill-volume.json") if args.fill_budget else RECORD
@@ -215,5 +235,7 @@ if __name__ == "__main__":
             record = RECORD.with_name("hermite-waterlines.json")
         if args.regions:
             record = RECORD.with_name("regional-envelope.json")
+        if args.sheet_groups:
+            record = RECORD.with_name("bounded-sheets.json")
         verify(result,json.loads(record.read_bytes()))
     print(json.dumps(result,indent=2,allow_nan=False))
