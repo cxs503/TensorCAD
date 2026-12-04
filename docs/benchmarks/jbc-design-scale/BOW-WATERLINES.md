@@ -26,3 +26,5 @@ python tools/baseline_fleet/verify_jbc_bow_waterlines.py /tmp/jbc_dense_offsets.
 diff -u docs/benchmarks/jbc-design-scale/bow-waterlines.json /tmp/bow-waterlines.json
 python -m pytest -q tests/test_offset_loft.py tests/test_jbc_station_spacing.py tests/test_jbc_waterline_strip.py
 ```
+
+[型值表与水线站位半宽的逐点比较](STATION-ORDINATES.md)
