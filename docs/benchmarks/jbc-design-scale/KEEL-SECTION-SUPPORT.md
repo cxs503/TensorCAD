@@ -27,3 +27,5 @@ python tools/baseline_fleet/verify_jbc_keel_support.py /tmp/jbc_dense_offsets.np
 diff -u docs/benchmarks/jbc-design-scale/keel-section-support.json /tmp/keel-section-support.json
 python -m pytest -q tests/test_offset_loft.py
 ```
+
+[抽稀站点后，排水体积为什么更接近参考？](STATION-SPACING.md)
