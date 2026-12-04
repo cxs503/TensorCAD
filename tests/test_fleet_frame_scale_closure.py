@@ -36,10 +36,8 @@ IGES = Path("artifacts/baseline_fleet/iges")
 JBC = IGES / "jbc.igs"
 ONRT = IGES / "onrt_wo_gap" / "onr5613-full_appendage_deckhous_mergedR.igs"
 
-requires_archives = pytest.mark.skipif(
-    not (JBC.is_file() and ONRT.is_file()),
-    reason="workshop archives are not redistributed (digests only); local copy required",
-)
+requires_jbc = pytest.mark.skipif(not JBC.is_file(), reason="local JBC archive required")
+requires_onrt = pytest.mark.skipif(not ONRT.is_file(), reason="local ONRT archive required")
 
 
 def _spec(name: str, path: Path):
@@ -61,7 +59,7 @@ def test_loader_carries_scale_and_waterline() -> None:
     assert "unit-Lpp" in specs["ONRT"].scale_basis
 
 
-@requires_archives
+@requires_jbc
 def test_sampling_spacing_is_physical() -> None:
     """A sample request is samples per metre of ship, not per file unit."""
     mesh, report = build_ship(_spec("JBC", JBC), dx=1.0, dz=0.25, samples_per_metre=4.0)
@@ -73,7 +71,7 @@ def test_sampling_spacing_is_physical() -> None:
     assert report["mesh"]["is_watertight"] and report["mesh"]["is_edge_manifold"]
 
 
-@requires_archives
+@requires_jbc
 def test_jbc_verified_at_published_scale() -> None:
     """lambda = 40 closes JBC: the displacement lands inside the 1 % band."""
     mesh, report = build_ship(_spec("JBC", JBC))
@@ -91,7 +89,7 @@ def test_jbc_verified_at_published_scale() -> None:
     assert "absolute displacement" in report["volume_gate_basis"]
 
 
-@requires_archives
+@requires_onrt
 def test_onrt_frame_is_declared_and_checked() -> None:
     """ONRT: the frame is declared per ship and the run carries its corroboration numbers.
 
@@ -117,7 +115,7 @@ def test_onrt_frame_is_declared_and_checked() -> None:
     assert any("volume" in reason for reason in report["reasons"])
 
 
-@requires_archives
+@requires_onrt
 def test_onrt_wrong_waterline_is_refused() -> None:
     """A declared waterline that the geometry does not support is a refusal, not a grade."""
     spec = _spec("ONRT", ONRT)

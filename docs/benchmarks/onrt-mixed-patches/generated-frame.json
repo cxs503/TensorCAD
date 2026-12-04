@@ -1,0 +1,23 @@
+{
+  "iges_sha256": "ff061ab8584e5b0a8965e02b2665940003ceeeb29b848c9684eb327afb7bab21",
+  "metres_per_file_unit": 154.0,
+  "design_draft_m": 5.494,
+  "waterline_z_file": 0.0,
+  "shell_basis_de": [
+    2211,
+    2373
+  ],
+  "frame_admitted": true,
+  "immersed_depth_m": 5.512723387116632,
+  "immersed_beam_m": 18.789381772712858,
+  "volume_m3": 8602.3631456242,
+  "reference_volumes_m3": {
+    "NMRI-T2015": 8299.5,
+    "SIMMAN-SERIES": 8507.0
+  },
+  "relative_errors_percent": {
+    "NMRI-T2015": 3.649173391459737,
+    "SIMMAN-SERIES": 1.1209961869542706
+  },
+  "verdict": "WITHHELD"
+}

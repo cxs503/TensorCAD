@@ -931,8 +931,8 @@ class ShipSpec:
     iges_sha256: str = ""
     iges_path: str = ""
     #: model-space -> full-scale factor of the *geometry file*.  Workshop archives
-    #: ship some hulls at model scale (ONRT 1:48.9355 as published, JBC in a
-    #: model frame) and some at full scale (KVLCC2).  ``None`` means "infer it by
+    #: ship hulls at model scale (JBC), normalized length (ONRT), or full scale
+    #: (KVLCC2).  ``None`` means "infer it by
     #: normalising the point cloud's x-extent to the published L_PP"; that inference
     #: is recorded in the report and turns the volume gate into a block-coefficient
     #: (shape) gate, so it is never silent.
