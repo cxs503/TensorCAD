@@ -94,7 +94,37 @@ def interpolation_budget(points, field, draft, dx, dz, lo, hi, *, with_holdouts=
     return result
 
 
-def measure(path, *, with_fill_budget=False, with_holdouts=False, interpolation="linear"):
+def regional_envelope(complete, bare):
+    """Allocate the full-minus-side-sheet volume integral to trapezoidal nodes."""
+    full, shell = complete[0], bare[0]
+    def lattice(f):
+        return f.x0, f.dx, f.dz, f.nx, f.nz
+    if any(lattice(f) != lattice(full) for f in (*complete, *bare)):
+        raise ValueError("both envelopes and both direct fields must share a lattice")
+    bins = [[] for _ in range(8)]
+    by_support = {name: [] for name in ("both_direct", "complete_direct", "shell_direct", "neither_direct")}
+    labels = {(True,True): "both_direct", (True,False): "complete_direct",
+              (False,True): "shell_direct", (False,False): "neither_direct"}
+    for i in range(full.nx):
+        station = min(3, 4*i//(full.nx-1))
+        wx = .5 if i in (0, full.nx-1) else 1.
+        for k in range(full.nz):
+            band = min(1, 2*k//(full.nz-1))
+            wz = .5 if k in (0,full.nz-1) else 1.
+            volume = 2.*full.dx*full.dz*wx*wz*(full.b[i][k]-shell.b[i][k])
+            bins[2*station+band].append(volume)
+            key = (complete[1].b[i][k] > 0., bare[1].b[i][k] > 0.)
+            by_support[labels[key]].append(volume)
+    regions = [math.fsum(values) for values in bins]
+    support = {key: math.fsum(values) for key,values in by_support.items()}
+    direct = field_integrals(full)["volume_m3"]-field_integrals(shell)["volume_m3"]
+    for subtotal in (math.fsum(regions),sum(support.values())):
+        if not math.isclose(subtotal, direct, abs_tol=1.e-8, rel_tol=1.e-12):
+            raise ValueError("regional envelope contributions do not close")
+    return dict(field_difference_m3=direct, quarter_band_m3=regions, support_m3=support)
+
+
+def measure(path, *, with_fill_budget=False, with_holdouts=False, interpolation="linear", with_regions=False):
     raw = next(r for r in json.loads(SPEC.read_text())["ships"] if r["name"] == "ONRT")
     model = read_iges(str(path))
     if model.sha256 != raw["iges_sha256"]:
@@ -116,9 +146,14 @@ def measure(path, *, with_fill_budget=False, with_holdouts=False, interpolation=
         lo, hi = min(wet_x), max(wet_x)
         for dx, dz in ((1., .25), (.5, .125)):
             pair = {}
+            fields = {}
             for name, points in (("complete", all_points), ("bare_shell", shell_points)):
                 field = field_from_points(points, draft, dx=dx, dz=dz, min_x=lo, max_x=hi, fit_bounds=True,
                                           interpolation=interpolation)
+                if with_regions:
+                    direct = field_from_points(points, draft, dx=dx, dz=dz, min_x=lo, max_x=hi,
+                                               fit_bounds=True, fill_longitudinal_gaps=False)
+                    fields[name] = (field, direct)
                 mesh, _ = build_solid(field, ring_points=120, draft=draft)
                 stats = measure_mesh(mesh, draft)
                 if not (stats["is_watertight"] and stats["is_edge_manifold"]):
@@ -131,6 +166,11 @@ def measure(path, *, with_fill_budget=False, with_holdouts=False, interpolation=
                 if with_fill_budget or with_holdouts:
                     pair[name]["interpolation"] = interpolation_budget(points, field, draft, dx, dz, lo, hi,
                                                                        with_holdouts=with_holdouts, interpolation=interpolation)
+            if with_regions:
+                regions = regional_envelope(fields["complete"], fields["bare_shell"])
+                mesh_difference = pair["complete"]["mesh_volume_m3"] - pair["bare_shell"]["mesh_volume_m3"]
+                regions["mesh_minus_field_difference_m3"] = mesh_difference - regions["field_difference_m3"]
+                pair["regions"] = regions
             runs.append(dict(samples_per_metre=density, dx_max_m=dx, dz_max_m=dz, nx=field.nx, nz=field.nz,
                              x_bounds_m=[lo, hi], shell_dimensions=dimensions(shell_points, draft), **pair,
                              volume_change_m3=pair["complete"]["mesh_volume_m3"]-pair["bare_shell"]["mesh_volume_m3"]))
@@ -157,12 +197,15 @@ def verify(actual, expected):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("iges",type=Path)
+    parser.add_argument("--regions", action="store_true", help="attribute the default envelope difference by position and sampling support")
     parser.add_argument("--hermite", action="store_true", help="validate shape-preserving cubic waterlines and displacement")
     parser.add_argument("--holdouts", action="store_true", help="score the normal fill rule on withheld observed columns")
     parser.add_argument("--fill-budget", action="store_true", help="compare sampled versus interpolated contributions to the volume integral")
     parser.add_argument("--check",action="store_true")
     args = parser.parse_args()
-    result = measure(args.iges, with_fill_budget=args.fill_budget, with_holdouts=args.holdouts or args.hermite,
+    if args.regions and (args.hermite or args.fill_budget or args.holdouts):
+        parser.error("--regions uses the default linear envelope study")
+    result = measure(args.iges, with_regions=args.regions, with_fill_budget=args.fill_budget, with_holdouts=args.holdouts or args.hermite,
                      interpolation="hermite" if args.hermite else "linear")
     if args.check:
         record = RECORD.with_name("fill-volume.json") if args.fill_budget else RECORD
@@ -170,5 +213,7 @@ if __name__ == "__main__":
             record = RECORD.with_name("held-out-waterlines.json")
         if args.hermite:
             record = RECORD.with_name("hermite-waterlines.json")
+        if args.regions:
+            record = RECORD.with_name("regional-envelope.json")
         verify(result,json.loads(record.read_bytes()))
     print(json.dumps(result,indent=2,allow_nan=False))
