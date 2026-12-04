@@ -65,3 +65,25 @@ def test_selected_shell_draft_uses_the_full_depth_before_clipping(waterplane_mm,
     assert frame["shell_basis_de"] == [3]
     assert frame["immersed_depth_m"] == pytest.approx(depth_m)
     assert frame["ok"] is accepted
+
+
+@pytest.mark.parametrize("dx", [.1, .05])
+def test_added_free_sheet_has_exact_nodal_volume_on_shared_prism_lattice(dx):
+    from tensorcad.fleet_baseline import field_from_points, sample_mixed_sheet, sample_trimmed_patches
+    from tools.baseline_fleet.verify_onrt_bare_shell import regional_envelope
+
+    model = read_iges(str(FIXTURE))
+    mixed, metadata = sample_mixed_sheet(model, model.surfaces(), 1000*dx)
+    bounded, trimmed = sample_trimmed_patches(model, spacing=1000*dx, include_boundaries=True)
+    assert trimmed["patches_used"] == metadata["independent_free_surfaces"] == 1
+
+    def fields(points):
+        metres = [(x/1000, y/1000, z/1000) for x,y,z in points]
+        return tuple(field_from_points(metres, 1., dx=dx, dz=dx, min_x=0., max_x=4.,
+                                       fit_bounds=True, fill_longitudinal_gaps=fill) for fill in (True, False))
+
+    budget = regional_envelope(fields(mixed), fields(bounded))
+    # The seam at x=2 is already present in the bounded face. With a half
+    # weight at x=0, the added ordinates span 2-dx/2 metres in this integral.
+    assert budget["field_difference_m3"] == pytest.approx(4.-dx, abs=1.e-10)
+    assert sum(budget["quarter_band_m3"][4:]) == pytest.approx(0.,abs=1.e-12)
