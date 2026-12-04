@@ -42,3 +42,5 @@ Choose a question below to find the setup, reference and regression command. Len
 [Integrating the faceted outer envelope](FACETED-VOLUME.md) compares two triangulations on two integration grids with both published displacement references. [Numerical record](faceted-volume.json)
 
 [Free edges below the design waterline](SHELL-BOUNDARIES.md) checks an analytic open box and measures which sewn ONRT components have submerged boundaries. [Numerical record](shell-boundaries.json)
+
+[Attributing half-breadth to individual sewn components](COMPONENT-BREADTHS.md) traces all 32 transverse queries back to individual surface intersections. [Numerical record](component-breadths.json)
