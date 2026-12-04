@@ -1,0 +1,873 @@
+{
+  "iges_sha256": "ff061ab8584e5b0a8965e02b2665940003ceeeb29b848c9684eb327afb7bab21",
+  "ship_m_per_cad_mm": 0.154,
+  "freecad_version": [
+    "1",
+    "0",
+    "0"
+  ],
+  "occt_version": "7.8.1",
+  "waterline_z_m": 0.0,
+  "classification_band_m": 1e-06,
+  "control_boxes": [
+    {
+      "kind": "Shell",
+      "faces": 6,
+      "closed": true,
+      "area_m2": 28.0,
+      "z_bounds_m": [
+        -2.0,
+        -1.0
+      ],
+      "edges": {
+        "submerged": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 5,
+      "closed": false,
+      "area_m2": 20.0,
+      "z_bounds_m": [
+        -2.0,
+        -1.0
+      ],
+      "edges": {
+        "submerged": {
+          "count": 4,
+          "length_m": 12.0
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    }
+  ],
+  "input_faces": 132,
+  "sewn_shells": 15,
+  "solids": 0,
+  "components": [
+    {
+      "kind": "Shell",
+      "faces": 34,
+      "closed": false,
+      "area_m2": 5464.495749915095,
+      "z_bounds_m": [
+        0.00014915338247788293,
+        19.514112708720756
+      ],
+      "edges": {
+        "submerged": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "above": {
+          "count": 31,
+          "length_m": 455.98898693128086
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 20,
+      "closed": false,
+      "area_m2": 1664.3654046836812,
+      "z_bounds_m": [
+        -6.896279904555943,
+        0.030338047343743648
+      ],
+      "edges": {
+        "submerged": {
+          "count": 462,
+          "length_m": 565.0533429758875
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 7,
+          "length_m": 165.2824774099753
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 20,
+      "closed": false,
+      "area_m2": 1664.3585351112495,
+      "z_bounds_m": [
+        -6.896279904555943,
+        0.030338047343743648
+      ],
+      "edges": {
+        "submerged": {
+          "count": 462,
+          "length_m": 565.0533426235331
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 7,
+          "length_m": 165.2824774099753
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 4,
+      "closed": false,
+      "area_m2": 98.4463779300047,
+      "z_bounds_m": [
+        -7.6230619403441455,
+        -4.133692933434568
+      ],
+      "edges": {
+        "submerged": {
+          "count": 278,
+          "length_m": 52.243708174732774
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 2,
+      "closed": false,
+      "area_m2": 89.92397994663061,
+      "z_bounds_m": [
+        -5.460754531979383,
+        -1.7896252479820345
+      ],
+      "edges": {
+        "submerged": {
+          "count": 14,
+          "length_m": 122.14018761150136
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 4,
+      "closed": false,
+      "area_m2": 38.54307042644313,
+      "z_bounds_m": [
+        -5.918696368308625,
+        -3.3558219269240865
+      ],
+      "edges": {
+        "submerged": {
+          "count": 242,
+          "length_m": 13.737282336191303
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 4,
+      "closed": false,
+      "area_m2": 38.483104087134166,
+      "z_bounds_m": [
+        -5.918696368308625,
+        -3.3558219269240865
+      ],
+      "edges": {
+        "submerged": {
+          "count": 250,
+          "length_m": 13.737282915066105
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 9.860276595575078,
+      "z_bounds_m": [
+        -5.689971405548469,
+        -3.5035937778916257
+      ],
+      "edges": {
+        "submerged": {
+          "count": 8,
+          "length_m": 26.50928857332158
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 9.86025235234203,
+      "z_bounds_m": [
+        -5.689971405548469,
+        -3.5035937778916257
+      ],
+      "edges": {
+        "submerged": {
+          "count": 8,
+          "length_m": 26.50928857332158
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 8.232336728387596,
+      "z_bounds_m": [
+        -4.450987973495948,
+        -2.834404605385707
+      ],
+      "edges": {
+        "submerged": {
+          "count": 81,
+          "length_m": 13.985721791437058
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 8.232114525663949,
+      "z_bounds_m": [
+        -4.450987973495948,
+        -2.834404605385707
+      ],
+      "edges": {
+        "submerged": {
+          "count": 81,
+          "length_m": 13.985721791436868
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 4,
+      "closed": false,
+      "area_m2": 7.521024739379574,
+      "z_bounds_m": [
+        -5.285734658090192,
+        -1.3970147961888022
+      ],
+      "edges": {
+        "submerged": {
+          "count": 20,
+          "length_m": 3.9735941340016874
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 4,
+      "closed": false,
+      "area_m2": 7.52102473818073,
+      "z_bounds_m": [
+        -5.285734658090192,
+        -1.3970147961888022
+      ],
+      "edges": {
+        "submerged": {
+          "count": 20,
+          "length_m": 3.973594134001629
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 5,
+      "closed": false,
+      "area_m2": 5.245985228663133,
+      "z_bounds_m": [
+        -8.108432571383469,
+        -0.72552273904278
+      ],
+      "edges": {
+        "submerged": {
+          "count": 607,
+          "length_m": 20.225375053543907
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 5,
+      "closed": false,
+      "area_m2": 5.241646778869593,
+      "z_bounds_m": [
+        -8.108432571383469,
+        -0.72552273904278
+      ],
+      "edges": {
+        "submerged": {
+          "count": 607,
+          "length_m": 20.225375053543925
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 2.671039808823209,
+      "z_bounds_m": [
+        -4.8057702967456,
+        -3.86086289426763
+      ],
+      "edges": {
+        "submerged": {
+          "count": 3,
+          "length_m": 6.926667383913833
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 2.6710398088232004,
+      "z_bounds_m": [
+        -4.8057702967456,
+        -3.86086289426763
+      ],
+      "edges": {
+        "submerged": {
+          "count": 3,
+          "length_m": 6.926667383913833
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 2.657290028867651,
+      "z_bounds_m": [
+        -3.840594194433188,
+        -2.774781329773116
+      ],
+      "edges": {
+        "submerged": {
+          "count": 3,
+          "length_m": 6.977647445132067
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 2.6572900288676453,
+      "z_bounds_m": [
+        -3.840594194433188,
+        -2.774781329773116
+      ],
+      "edges": {
+        "submerged": {
+          "count": 3,
+          "length_m": 6.977647445132067
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 2,
+      "closed": false,
+      "area_m2": 2.6032658436064513,
+      "z_bounds_m": [
+        -0.28685758426472796,
+        -0.0026541579454054313
+      ],
+      "edges": {
+        "submerged": {
+          "count": 6,
+          "length_m": 27.594601388656347
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 2.5710464128791277,
+      "z_bounds_m": [
+        -4.734859932367094,
+        -3.7534198840004067
+      ],
+      "edges": {
+        "submerged": {
+          "count": 3,
+          "length_m": 6.863817294846229
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 2.571046412879126,
+      "z_bounds_m": [
+        -4.734859932367094,
+        -3.7534198840004067
+      ],
+      "edges": {
+        "submerged": {
+          "count": 3,
+          "length_m": 6.863817294846229
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 2.535443034133003,
+      "z_bounds_m": [
+        -3.911498805232989,
+        -2.8677359377348455
+      ],
+      "edges": {
+        "submerged": {
+          "count": 3,
+          "length_m": 6.896873093391198
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 2.535443034132999,
+      "z_bounds_m": [
+        -3.911498805232989,
+        -2.8677359377348455
+      ],
+      "edges": {
+        "submerged": {
+          "count": 3,
+          "length_m": 6.896873093391198
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 2,
+      "closed": false,
+      "area_m2": 1.805009906179486,
+      "z_bounds_m": [
+        -4.352333288689998,
+        -3.503652770040212
+      ],
+      "edges": {
+        "submerged": {
+          "count": 6,
+          "length_m": 6.517171733502114
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 1.0795882170946698,
+      "z_bounds_m": [
+        -5.992800408169935,
+        -5.154414255153714
+      ],
+      "edges": {
+        "submerged": {
+          "count": 1,
+          "length_m": 2.5517155519663866
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 1.0795882170946385,
+      "z_bounds_m": [
+        -5.992800408169935,
+        -5.154414255153714
+      ],
+      "edges": {
+        "submerged": {
+          "count": 1,
+          "length_m": 2.5517155519663866
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 2,
+      "closed": false,
+      "area_m2": 0.9814250494423505,
+      "z_bounds_m": [
+        -4.063697424356893,
+        3.812678577910854e-12
+      ],
+      "edges": {
+        "submerged": {
+          "count": 6,
+          "length_m": 0.28918263330459354
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 4,
+          "length_m": 7.413035638585159
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 0.8736058281674868,
+      "z_bounds_m": [
+        -6.896279904555939,
+        -6.896279904555939
+      ],
+      "edges": {
+        "submerged": {
+          "count": 2,
+          "length_m": 6.196439071249603
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 0.8736058281674868,
+      "z_bounds_m": [
+        -6.896279904555939,
+        -6.896279904555939
+      ],
+      "edges": {
+        "submerged": {
+          "count": 2,
+          "length_m": 6.196439071249603
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 0.06560013249120533,
+      "z_bounds_m": [
+        -5.604106046384728,
+        -5.3376150845797685
+      ],
+      "edges": {
+        "submerged": {
+          "count": 3,
+          "length_m": 1.277912478308691
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Face",
+      "faces": 1,
+      "closed": false,
+      "area_m2": 0.06560013249120528,
+      "z_bounds_m": [
+        -5.604106046384728,
+        -5.3376150845797685
+      ],
+      "edges": {
+        "submerged": {
+          "count": 3,
+          "length_m": 1.277912478308691
+        },
+        "above": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "waterline_band_or_crossing": {
+          "count": 0,
+          "length_m": 0.0
+        }
+      }
+    },
+    {
+      "kind": "Shell",
+      "faces": 2,
+      "closed": false,
+      "area_m2": 0.014838771305835677,
+      "z_bounds_m": [
+        2.216529326761938e-13,
+        0.07308235116687954
+      ],
+      "edges": {
+        "submerged": {
+          "count": 0,
+          "length_m": 0.0
+        },
+        "above": {
+          "count": 2,
+          "length_m": 0.2914228901220587
+        },
+        "waterline_band_or_crossing": {
+          "count": 2,
+          "length_m": 0.2791625561232156
+        }
+      }
+    }
+  ],
+  "totals": {
+    "submerged": {
+      "count": 3194,
+      "length_m": 1571.1362061345994
+    },
+    "above": {
+      "count": 33,
+      "length_m": 456.28040982140294
+    },
+    "waterline_band_or_crossing": {
+      "count": 20,
+      "length_m": 338.25715301465897
+    }
+  }
+}
