@@ -1,0 +1,91 @@
+{
+  "iges_sha256": "ff061ab8584e5b0a8965e02b2665940003ceeeb29b848c9684eb327afb7bab21",
+  "x_bounds_m": [
+    -1.2817669545199226,
+    154.07322593057395
+  ],
+  "draft_m": 5.494,
+  "reference_volumes_m3": {
+    "NMRI-T2015": 8299.5,
+    "SIMMAN-SERIES": 8507.0
+  },
+  "original_sampled_field_m3": 9111.000315877258,
+  "runs": [
+    {
+      "deflection_m": 0.2,
+      "triangles": 86221,
+      "nx": 157,
+      "nz": 23,
+      "dx_m": 0.995865339007012,
+      "dz_m": 0.24972727272727271,
+      "hydrostatics": {
+        "volume_m3": 8784.12278766765,
+        "lcb_x_m": 81.61486693814787,
+        "max_section_area_m2": 89.00109100232983,
+        "waterplane_area_m2": 1432.2251388923216,
+        "half_breadth_max_m": 9.394905560406642
+      },
+      "error_percent": {
+        "NMRI-T2015": 5.839180524943055,
+        "SIMMAN-SERIES": 3.257585372841776
+      }
+    },
+    {
+      "deflection_m": 0.2,
+      "triangles": 86221,
+      "nx": 312,
+      "nz": 45,
+      "dx_m": 0.49953373918036614,
+      "dz_m": 0.12486363636363636,
+      "hydrostatics": {
+        "volume_m3": 8831.050933822115,
+        "lcb_x_m": 81.81592804705429,
+        "max_section_area_m2": 88.80285481042219,
+        "waterplane_area_m2": 1406.3138729940263,
+        "half_breadth_max_m": 9.394899612993
+      },
+      "error_percent": {
+        "NMRI-T2015": 6.404613938455506,
+        "SIMMAN-SERIES": 3.8092269169168302
+      }
+    },
+    {
+      "deflection_m": 0.0125,
+      "triangles": 116886,
+      "nx": 157,
+      "nz": 23,
+      "dx_m": 0.995865339007012,
+      "dz_m": 0.24972727272727271,
+      "hydrostatics": {
+        "volume_m3": 8785.597258332915,
+        "lcb_x_m": 81.61813286381376,
+        "max_section_area_m2": 88.99352826768353,
+        "waterplane_area_m2": 1432.2816118732833,
+        "half_breadth_max_m": 9.394905560406656
+      },
+      "error_percent": {
+        "NMRI-T2015": 5.856946301981014,
+        "SIMMAN-SERIES": 3.274917812776712
+      }
+    },
+    {
+      "deflection_m": 0.0125,
+      "triangles": 116886,
+      "nx": 312,
+      "nz": 45,
+      "dx_m": 0.49953373918036614,
+      "dz_m": 0.12486363636363636,
+      "hydrostatics": {
+        "volume_m3": 8842.092791815969,
+        "lcb_x_m": 81.82221397900194,
+        "max_section_area_m2": 89.366944657968,
+        "waterplane_area_m2": 1415.2724676509724,
+        "half_breadth_max_m": 9.394899612993015
+      },
+      "error_percent": {
+        "NMRI-T2015": 6.537656386721724,
+        "SIMMAN-SERIES": 3.9390242366988293
+      }
+    }
+  ]
+}

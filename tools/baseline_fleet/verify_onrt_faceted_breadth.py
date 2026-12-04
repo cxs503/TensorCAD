@@ -15,6 +15,18 @@ def score(values):
                 max_abs_m=max(map(abs, values)))
 
 
+def hull_slabs(path, deflection, scale, draft):
+    import FreeCAD  # Initialize the native runtime before loading Part.
+    import Part
+
+    # Import afresh to avoid reusing a tessellation cached by OCCT.
+    model = Part.read(str(path))
+    vertices, faces = model.tessellate(deflection/scale)
+    points = [(p.x*scale, p.y*scale, p.z*scale+draft) for p in vertices]
+    slabs = _Slabs.build(points, faces)
+    return slabs, len(faces)
+
+
 def measure(path):
     import FreeCAD as cad
     import Part
@@ -36,11 +48,7 @@ def measure(path):
             nodes.append((x, height, max(map(abs, cut["y_m"]), default=0.), "additional"))
     runs = []
     for deflection in (.2, .05, .0125):
-        # Import afresh to avoid reusing a tessellation cached by OCCT.
-        model = Part.read(str(path))
-        vertices, faces = model.tessellate(deflection/scale)
-        points = [(p.x*scale, p.y*scale, p.z*scale+draft) for p in vertices]
-        slabs = _Slabs.build(points, faces)
+        slabs, triangle_count = hull_slabs(path, deflection, scale, draft)
         rows = []
         for x, z, exact, group in nodes:
             predicted = envelope_breadth(slabs, x, z)
@@ -48,7 +56,7 @@ def measure(path):
                              signed_error_m=predicted-exact))
         scores = {group: score([r["signed_error_m"] for r in rows if r["group"] == group])
                   for group in ("original", "additional")}
-        runs.append(dict(deflection_m=deflection, triangles=len(faces), rows=rows, scores=scores))
+        runs.append(dict(deflection_m=deflection, triangles=triangle_count, rows=rows, scores=scores))
     return dict(iges_sha256=source["iges_sha256"], freecad_version=cad.Version()[:3],
                 occt_version=Part.OCC_VERSION, ship_m_per_cad_mm=scale, draft_m=draft,
                 sampled_field_original_rms_m=source["extreme_half_breadth_rms_m"], runs=runs)
