@@ -249,3 +249,16 @@ def test_sample_offset_table_rejects_a_degenerate_grid():
     )
     assert table.half_breadths[0] == pytest.approx((0.0,) * 5)
     assert math.isclose(table.half_breadths[-1][-1], 0.0, abs_tol=1e-12)
+
+def test_offset_volume_bounds_on_nonuniform_bilinear_hull():
+    from tensorcad.offset_loft import offset_volume_bounds
+
+    x, z = [0., 1., 4.], [0., 2., 3.]
+    # Half-breadth x*z is bilinear. Its integral over the reflected hull is 72.
+    y = [[i*j for j in z] for i in x]
+    assert offset_volume_bounds(x, z, y, maximum_half_beam=12.) == (72., 72.)
+    y[1][1] = float("nan")  # Mirrored integration weight is 6.
+    assert offset_volume_bounds(x, z, y, maximum_half_beam=12.) == (60., 132.)
+    y[1][1] = float("inf")
+    with pytest.raises(ValueError, match="beam envelope"):
+        offset_volume_bounds(x, z, y, maximum_half_beam=12.)
