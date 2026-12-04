@@ -1,0 +1,11 @@
+{
+  "source_scale": 39.72849598755336,
+  "published_scale": 40.0,
+  "scale_source_doi": "10.21203/rs.3.rs-7594251/v1",
+  "historical_volume_m3": 145769.0490375513,
+  "projected_volume_m3": 148778.07050092108,
+  "reference_m3": 178369.9,
+  "projected_error_percent": -16.590147496342666,
+  "error_change_percentage_points": 1.6869558503815796,
+  "operation": "uniform rescaling of historical immersed volume"
+}
