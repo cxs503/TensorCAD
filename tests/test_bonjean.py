@@ -301,3 +301,33 @@ def test_table_and_curves_serialise(hull_mesh: Mesh) -> None:
         assert table.area_at(station, curve.waterlines[-1]) == pytest.approx(
             curve.areas[-1], rel=1e-12
         )
+
+
+def test_nested_and_separated_station_loops_match_rectangular_moments():
+    from tools.baseline_fleet.verify_nested_wet_sections import measure
+
+    rows = measure()["rows"]
+    assert len(rows) == 36
+    assert max(abs(r["area_error_m2"]) for r in rows) < 1.e-12
+
+
+def test_open_station_chain_cannot_supply_occupied_intervals():
+    from tensorcad.bonjean import section_waterline_intervals
+    from tensorcad.geometry import Mesh
+
+    sheet=Mesh(vertices=((0.,1.,0.),(2.,1.,0.),(2.,1.,2.),(0.,1.,2.)), faces=((0,1,2),(0,2,3)))
+    with pytest.raises(ValueError, match="closed"):
+        section_waterline_intervals(sheet,1.,1.)
+
+
+def test_public_section_properties_accepts_polygon_and_mesh_keywords():
+    from tensorcad import section_properties, section_waterline_intervals
+    from tensorcad.section_gz import section_properties as polygon_properties
+    from tools.baseline_fleet.verify_nested_wet_sections import hollow_prism, rectangle
+
+    shape=rectangle(-2.,2.,0.,2.)
+    assert section_properties(section=shape,level=1.) == polygon_properties(shape,1.)
+    assert section_properties(shape,1.) == polygon_properties(shape,1.)
+    mesh=hollow_prism()
+    assert section_properties(mesh=mesh,station=2.,waterline_z=1.).area == pytest.approx(3.25)
+    assert len(section_waterline_intervals(mesh,2.,1.)) == 2

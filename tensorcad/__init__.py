@@ -25,7 +25,8 @@ from .bonjean import (
     bonjean_curve,
     bonjean_table,
     section_loops,
-    section_properties,
+    section_waterline_intervals,
+    section_properties as _mesh_section_properties,
 )
 from .damage import (
     Compartment,
@@ -155,7 +156,7 @@ from .section_gz import (
     polygon_prism_righting_arms,
     prism_mesh,
     regular_polygon_section,
-    section_properties,
+    section_properties as _polygon_section_properties,
 )
 from .free_surface import (
     FreeSurfaceError,
@@ -514,6 +515,13 @@ from .surface_intersection import (
     sphere_implicit,
     surface_surface_intersection,
 )
+def section_properties(*args, **kwargs):
+    """Measure a mesh station (mesh, station, waterline_z) or a polygon (section, level)."""
+    if "mesh" in kwargs or (args and isinstance(args[0], Mesh)):
+        return _mesh_section_properties(*args, **kwargs)
+    return _polygon_section_properties(*args, **kwargs)
+
+
 __all__ = [
     "RefinementError",
     "CoplanarRegion",
@@ -757,7 +765,7 @@ __all__ = [
     "section_properties",
     "section_loops",
     "section_modulus_extremes",
-    "section_properties",
+    "section_waterline_intervals",
     "sinc_power_coefficients",
     "steady_wind_heel_angle",
     "suboff_fin_chord",

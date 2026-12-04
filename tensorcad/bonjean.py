@@ -41,6 +41,7 @@ import math
 from dataclasses import dataclass
 
 from .geometry import Mesh
+from .fleet.trimfield import point_in_polygon
 from .hull import BREADTH_EXPONENT
 
 #: Relative offset applied to the cutting plane so that no vertex lies on it.
@@ -63,7 +64,7 @@ def _nudge(mesh: Mesh, station: float) -> float:
     return station + offset
 
 
-def section_loops(mesh: Mesh, station: float) -> tuple[tuple[tuple[float, float], ...], ...]:
+def section_loops(mesh: Mesh, station: float, *, require_closed: bool = False) -> tuple[tuple[tuple[float, float], ...], ...]:
     """Cut a closed mesh with the plane ``x = station``; return ``(y, z)`` loops.
 
     A closed triangle mesh is cut into closed polylines: every triangle that
@@ -116,6 +117,8 @@ def section_loops(mesh: Mesh, station: float) -> tuple[tuple[tuple[float, float]
         adjacency.setdefault(first, []).append(second)
         adjacency.setdefault(second, []).append(first)
 
+    if require_closed and any(len(neighbours) != 2 for neighbours in adjacency.values()):
+        raise ValueError("section interval measurement requires closed nonbranching loops")
     unused = {tuple(sorted(segment)) for segment in segments}
     loops: list[tuple[tuple[float, float], ...]] = []
     while unused:
@@ -141,6 +144,33 @@ def section_loops(mesh: Mesh, station: float) -> tuple[tuple[tuple[float, float]
             chain = chain[:-1]
         loops.append(tuple(points[key] for key in chain))
     return tuple(loops)
+
+
+def section_waterline_intervals(mesh: Mesh, station: float, waterline_z: float) -> tuple[tuple[float, float], ...]:
+    """Occupied lateral intervals across closed, nonintersecting section contours.
+
+    At a vertex use the section immediately above the elevation (lower
+    endpoints included, upper endpoints excluded). Nested contours alternate
+    material and void regardless of the direction in which a loop was traced.
+    """
+    if not math.isfinite(waterline_z):
+        raise ValueError("waterline_z must be finite")
+    crossings = []
+    for loop in section_loops(mesh, station, require_closed=True):
+        for (y0,z0),(y1,z1) in zip(loop, loop[1:]+loop[:1]):
+            if min(z0,z1) <= waterline_z < max(z0,z1):
+                crossings.append(y0 + (waterline_z-z0)*(y1-y0)/(z1-z0))
+    crossings.sort()
+    if len(crossings) % 2:
+        raise ValueError("odd count of section intersections")
+    intervals = []
+    for left,right in zip(crossings[::2],crossings[1::2]):
+        if left < right:
+            if intervals and left == intervals[-1][1]:
+                intervals[-1] = (intervals[-1][0],right)
+            else:
+                intervals.append((left,right))
+    return tuple(intervals)
 
 
 def _clip_below(
@@ -250,9 +280,9 @@ def section_properties(
     """Area and geometry of the section at ``station`` below ``waterline_z``.
 
     ``waterline_z`` defaults to the top of the section, so the call returns the
-    whole section -- the quantity :func:`tensorcad.hydrostatics.section_area_at`
-    reports from the vertex profile, reached here by clipping a cut polygon
-    instead, which lets the waterline move.
+    whole section. Disconnected material regions add. For nonintersecting
+    nested contours, the immersed area and first moments alternate between
+    material and void with each enclosing boundary.
     """
     loops = section_loops(mesh, station)
     if not loops:
@@ -266,7 +296,6 @@ def section_properties(
     weighted_area = 0.0
     weighted_y = 0.0
     weighted_z = 0.0
-    signed_total = 0.0
     perimeter = 0.0
     minimum_z = math.inf
     maximum_z = -math.inf
@@ -291,10 +320,14 @@ def section_properties(
             cross = y0 * z1 - y1 * z0
             sum_y += cross * (y0 + y1)
             sum_z += cross * (z0 + z1)
-        weighted_area += abs(signed)
-        signed_total += signed
-        weighted_y += sum_y / 6.0
-        weighted_z += sum_z / 6.0
+        # Classify each original contour before waterline clipping can make
+        # a hole touch its enclosing boundary. Tracing does not impose winding.
+        depth = sum(point_in_polygon(*loop[0], other) for other in loops if other is not loop)
+        material_sign = -1 if depth % 2 else 1
+        moment_sign = material_sign * math.copysign(1., signed)
+        weighted_area += material_sign * abs(signed)
+        weighted_y += moment_sign * sum_y / 6.0
+        weighted_z += moment_sign * sum_z / 6.0
         perimeter += _perimeter(loop)
         minimum_z = min(minimum_z, min(z for _, z in loop))
         maximum_z = max(maximum_z, max(z for _, z in loop))
@@ -319,8 +352,8 @@ def section_properties(
         waterline_z=waterline_z,
         area=weighted_area,
         perimeter=perimeter,
-        centroid_y=_signed_ratio(weighted_y, signed_total),
-        centroid_z=_signed_ratio(weighted_z, signed_total),
+        centroid_y=_signed_ratio(weighted_y, weighted_area),
+        centroid_z=_signed_ratio(weighted_z, weighted_area),
         minimum_z=minimum_z,
         maximum_z=maximum_z,
         loops=len(loops),
@@ -561,5 +594,6 @@ __all__ = [
     "bonjean_table",
     "default_waterlines",
     "section_loops",
+    "section_waterline_intervals",
     "section_properties",
 ]
