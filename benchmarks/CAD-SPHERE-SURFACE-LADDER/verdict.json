@@ -1,0 +1,64 @@
+{
+  "mission_id": "m30359",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "surface_area": 12.566370614359172,
+    "surface_area_archimedes_cylinder": 12.566370614359172,
+    "unit": "m^2"
+  },
+  "got": {
+    "1": {
+      "surface_area": 12.5411536400341,
+      "triangles": 3968,
+      "mean_edge_length": 0.09416299542418942
+    },
+    "2": {
+      "surface_area": 12.560063371700007,
+      "triangles": 16128,
+      "mean_edge_length": 0.04688642660515659
+    },
+    "3": {
+      "surface_area": 12.564793616113505,
+      "triangles": 65024,
+      "mean_edge_length": 0.02339155256290283
+    }
+  },
+  "rel_error": {
+    "1": {
+      "surface_area": -0.0020067030568283522
+    },
+    "2": {
+      "surface_area": -0.0005019144232431115
+    },
+    "3": {
+      "surface_area": -0.00012549353302261347
+    }
+  },
+  "abs_rel_error": {
+    "1": {
+      "surface_area": 0.0020067030568283522
+    },
+    "2": {
+      "surface_area": 0.0005019144232431115
+    },
+    "3": {
+      "surface_area": 0.00012549353302261347
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_surface_area_at_finest_rung"
+  },
+  "monotonicity": true,
+  "watertight_all_rungs": true,
+  "observed_order_area": 1.9904409371005491,
+  "repro_cmd": "python benchmarks/CAD-SPHERE-SURFACE-LADDER/run.py --out runs/case_cad_sphere_surface_ladder",
+  "artifacts": [
+    "runs/case_cad_sphere_surface_ladder/results.json",
+    "/root/tp-agent/work/m30374/benchmarks/CAD-SPHERE-SURFACE-LADDER/verdict.json",
+    "runs/case_cad_sphere_surface_ladder/convergence.png",
+    "runs/case_cad_sphere_surface_ladder/deficit_map.png"
+  ],
+  "notes": "Verdict: PASS. Grids interpreted as [n_theta, n_phi] (polar x azimuthal) UV-sphere divisions, same construction as CAD-SPHERE-VOLUME-LADDER. Monotonicity of abs area rel err: True; watertight at all rungs: True. Finest rung (128x256) abs rel area error 1.254935e-04 vs tolerance 0.02. Observed order of the area deficit: 1.990 (second order expected for a piecewise-linear inscribed polyhedron). Reference provenance: 4*pi*r^2 vs Archimedes circumscribed-cylinder lateral area 2*pi*r*(2r) agree to 0.0e+00. Spec locator cited 'Euclid XII.18 sphere area'; XII.18 is the volume theorem (sphere = 2/3 of the circumscribed cylinder) -- the area result is Archimedes', used here as the cross-derivation. Reference value unchanged."
+}

@@ -1,0 +1,78 @@
+{
+  "mission_id": "m30374",
+  "case": "CAD-SPHERE-SURFACE-LADDER",
+  "r_m": 1.0,
+  "grids": [
+    [
+      32,
+      64
+    ],
+    [
+      64,
+      128
+    ],
+    [
+      128,
+      256
+    ]
+  ],
+  "tolerance": 0.02,
+  "ref": {
+    "closed_4pi_r2": 12.566370614359172,
+    "archimedes_cylinder": 12.566370614359172,
+    "gauss_quadrature_surface_integral": 12.566370614359268,
+    "mpmath_50dps": 12.566370614359172,
+    "spec_value": 12.566370614359172,
+    "max_pairwise_rel_diff": 7.63333123551244e-15,
+    "spec_matches_closed": true
+  },
+  "rungs": [
+    {
+      "rung": 1,
+      "grid": [
+        32,
+        64
+      ],
+      "triangles": 3968,
+      "vertices": 1986,
+      "surface_area": 12.5411536400341,
+      "rel_error": -0.0020067030568283522,
+      "abs_rel_error": 0.0020067030568283522,
+      "all_vertices_on_sphere": true,
+      "watertight_edge_count": true
+    },
+    {
+      "rung": 2,
+      "grid": [
+        64,
+        128
+      ],
+      "triangles": 16128,
+      "vertices": 8066,
+      "surface_area": 12.560063371700007,
+      "rel_error": -0.0005019144232431115,
+      "abs_rel_error": 0.0005019144232431115,
+      "all_vertices_on_sphere": true,
+      "watertight_edge_count": true
+    },
+    {
+      "rung": 3,
+      "grid": [
+        128,
+        256
+      ],
+      "triangles": 65024,
+      "vertices": 32514,
+      "surface_area": 12.564793616113505,
+      "rel_error": -0.00012549353302261347,
+      "abs_rel_error": 0.00012549353302261347,
+      "all_vertices_on_sphere": true,
+      "watertight_edge_count": true
+    }
+  ],
+  "monotonic_decreasing": true,
+  "finest_abs_rel_error": 0.00012549353302261347,
+  "finest_within_tolerance": true,
+  "observed_order_vs_mean_h": 1.990440937100548,
+  "independent_verdict": "PASS"
+}
