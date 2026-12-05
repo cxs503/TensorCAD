@@ -1,0 +1,69 @@
+{
+  "mission_id": "m30363",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "surface_area": 10.166407384630519,
+    "surface_area_via_pi_r_l_plus_pi_r2": 10.16640738463052,
+    "volume": 2.0943951023931953,
+    "slant_l": 2.23606797749979
+  },
+  "got": {
+    "1": {
+      "surface_area": 10.128239395900385,
+      "volume": 2.080963434838701,
+      "tet_volume": 2.080963434838702
+    },
+    "2": {
+      "surface_area": 10.156851584779773,
+      "volume": 2.091032327030626,
+      "tet_volume": 2.091032327030626
+    },
+    "3": {
+      "surface_area": 10.164017571100235,
+      "volume": 2.0935541046365027,
+      "tet_volume": 2.0935541046365023
+    }
+  },
+  "rel_error": {
+    "1": {
+      "surface_area": -0.0037543241467812754,
+      "volume": -0.006413148855794296
+    },
+    "2": {
+      "surface_area": -0.0009399387108166306,
+      "volume": -0.001605606964381657
+    },
+    "3": {
+      "surface_area": -0.00023506962094563513,
+      "volume": -0.0004015468503204443
+    }
+  },
+  "abs_rel_error": {
+    "1": {
+      "surface_area": 0.0037543241467812754,
+      "volume": 0.006413148855794296
+    },
+    "2": {
+      "surface_area": 0.0009399387108166306,
+      "volume": 0.001605606964381657
+    },
+    "3": {
+      "surface_area": 0.00023506962094563513,
+      "volume": 0.0004015468503204443
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_surface_area_at_finest_rung"
+  },
+  "monotonicity": true,
+  "observed_order_area": 1.9986966033732219,
+  "repro_cmd": "python benchmarks/CAD-CONE-SURFACE-LADDER/run.py --out runs/case_cad_cone_surface_ladder",
+  "artifacts": [
+    "runs/case_cad_cone_surface_ladder/results.json",
+    "/root/tp-agent/work/m30380/benchmarks/CAD-CONE-SURFACE-LADDER/verdict.json",
+    "runs/case_cad_cone_surface_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. n_radial ladder [32, 64, 128]; cone r=1, h=2, l=sqrt(5)=2.23606797749979. Monotonicity (abs rel surface_area error rung-to-rung): True. Finest rung (n_radial=128) abs rel surface_area error: 0.000235; tolerance 0.02. Observed order of area deficit vs h=2*pi*r/n_radial: 1.999 (second order expected for a piecewise-linear inscribed pyramid). Reference provenance: analytic_cone_area (pi*r*(r+sqrt(r^2+h^2))) vs pi*r*l + pi*r^2 agree to 1.7e-16. Apex is a single vertex (cone singularity); all rungs watertight and topologically closed."
+}
