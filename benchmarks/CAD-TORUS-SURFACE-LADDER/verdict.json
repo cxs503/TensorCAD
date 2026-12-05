@@ -1,0 +1,59 @@
+{
+  "mission_id": "m30360",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "surface_area": 78.95683520871486
+  },
+  "got": {
+    "1": {
+      "surface_area": 78.75095668479861
+    },
+    "2": {
+      "surface_area": 78.90532284379205
+    },
+    "3": {
+      "surface_area": 78.94395444499173
+    }
+  },
+  "rel_error": {
+    "1": {
+      "surface_area": -0.002607481966216533
+    },
+    "2": {
+      "surface_area": -0.0006524117232744498
+    },
+    "3": {
+      "surface_area": -0.00016313677833062557
+    }
+  },
+  "abs_rel_error": {
+    "1": {
+      "surface_area": 0.002607481966216533
+    },
+    "2": {
+      "surface_area": 0.0006524117232744498
+    },
+    "3": {
+      "surface_area": 0.00016313677833062557
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_surface_area_at_finest_rung"
+  },
+  "monotonicity": true,
+  "observed_order": 2.0008668404555747,
+  "cross_check": {
+    "route": "2-D trapezoidal quadrature of |du x dv|, 2048x1024",
+    "area": 78.95683520871486,
+    "rel_error_vs_closed_form": 0.0
+  },
+  "repro_cmd": "python benchmarks/CAD-TORUS-SURFACE-LADDER/run.py --out runs/case_cad_torus_surface_ladder",
+  "artifacts": [
+    "runs/case_cad_torus_surface_ladder/results.json",
+    "runs/case_cad_torus_surface_ladder/verdict.json",
+    "runs/case_cad_torus_surface_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Monotonicity: True. Finest rung (256x128) abs rel surface-area error = 0.000163 (tolerance 0.02). Observed convergence order ~ 2.00 (O(h^2) expected for piecewise-linear surface). Cross-check: in-repo analytic_torus_area(2,1) = 78.956835208715 matches case ref exactly; independent 2048x1024 trapezoidal quadrature gives rel err 0.00e+00 vs the closed form. Mesh area is a deficit (negative rel err) as expected for flat triangles inside the curved genus-1 surface."
+}
