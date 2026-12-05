@@ -1,0 +1,32 @@
+{
+  "code": "CAD-TORUS-SURFACE-LADDER",
+  "title": "Torus mesh surface area vs Pappus 4*pi^2*R*r: 3-rung resolution ladder (genus-1 non-convex)",
+  "physics": "环面（主半径 R、管半径 r）网格积分表面积必须单调收敛到精确值 4*pi^2*R*r。环面是 genus-1 非凸体，相对凸球基线构成新拓扑 Regime；度量非凸曲面离散面积的收敛行为。",
+  "params": {
+    "R_m": 2.0,
+    "r_m": 1.0,
+    "grids": [
+      [64, 32],
+      [128, 64],
+      [256, 128]
+    ],
+    "tolerance": 0.02,
+    "grid_meaning": "[nu, nv] = [主方向, 管方向] 分段数（与 CAD-TORUS-VOLUME-LADDER 同构）",
+    "monotonicity": "abs(rel_err) 必须逐档递减（surface_area）"
+  },
+  "ref": [
+    {
+      "unit": "m^2",
+      "value": 78.95683520871486,
+      "source": "精确闭式 A=4*pi^2*R*r @ R=2.0, r=1.0（=8*pi^2）",
+      "locator": "tensorcad/mesh_volume.py::analytic_torus_area",
+      "quantity": "surface_area"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_surface_area_at_finest_rung"
+  },
+  "suggested_command": "python benchmarks/CAD-TORUS-SURFACE-LADDER/run.py --out runs/case_cad_torus_surface_ladder",
+  "compute_estimate": "~3 min CPU"
+}
