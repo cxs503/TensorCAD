@@ -1,0 +1,33 @@
+{
+ "code": "CAD-CONE-SURFACE-LADDER",
+ "title": "Cone mesh surface area vs pi*r*l + pi*r^2: 3-rung resolution ladder (apex singularity)",
+ "physics": "直圆锥（底半径 r、高 h、母线 l=sqrt(r^2+h^2)）网格积分表面积必须收敛到精确值 pi*r*l + pi*r^2。锥顶是锥面奇异点，相对光滑体构成新几何 Regime；度量三角剖分在奇异点附近的鲁棒性与收敛。",
+ "params": {
+  "h_m": 2.0,
+  "r_m": 1.0,
+  "slant_l_m": 2.23606797749979,
+  "tolerance": 0.02,
+  "grid_meaning": "n_radial（cone_mesh 生成器只取单一径向分段数；锥顶为单顶点）",
+  "monotonicity": "abs(rel_err) 必须逐档递减（surface_area）",
+  "n_radial_ladder": [
+   32,
+   64,
+   128
+  ]
+ },
+ "ref": [
+  {
+   "unit": "m^2",
+   "value": 10.166407384630519,
+   "source": "精确闭式 A=pi*r*l + pi*r^2 @ r=1.0, h=2.0, l=sqrt(5)",
+   "locator": "tensorcad/mesh_volume.py::analytic_cone_area",
+   "quantity": "surface_area"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "abs_rel_error_surface_area_at_finest_rung"
+ },
+ "suggested_command": "python benchmarks/CAD-CONE-SURFACE-LADDER/run.py --out runs/case_cad_cone_surface_ladder",
+ "compute_estimate": "~2 min CPU"
+}
