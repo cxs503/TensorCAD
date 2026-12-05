@@ -42,6 +42,19 @@ GOLD_STL = Path("/root/ship-performance-platform/backend/data/geometry/ships/"
                 "DTMB5415_Hull_exact.stl")
 ASSET_ROOT = Path("/srv/tensor/agent/assets/geometry/hulls")
 
+
+def _gold_stl_present() -> bool:
+    """True when the DTMB5415 gold mesh is readable.  On nodes without access to the
+    platform data tree ``exists()`` raises PermissionError instead of returning False;
+    treat that as absent so collection never crashes and the gold tests skip cleanly."""
+    try:
+        return GOLD_STL.exists()
+    except OSError:
+        return False
+
+
+GOLD_STL_PRESENT = _gold_stl_present()
+
 sys.path.insert(0, str(ROOT / "benchmarks" / "verified" / "iges_import"))
 
 
@@ -120,7 +133,7 @@ def test_load_cad_geometry_returns_mesh_and_report():
 # --------------------------------------------------------------------------- #
 # 3. DTMB5415 gold regression
 # --------------------------------------------------------------------------- #
-@pytest.mark.skipif(not GOLD_STL.exists(), reason="DTMB5415 gold STL not present")
+@pytest.mark.skipif(not GOLD_STL_PRESENT, reason="DTMB5415 gold STL not present")
 def test_dtmb5415_gold_regression_watertight():
     """DTMB5415_Hull_exact.stl → loft → IGES → import → watertight mesh."""
     from gold_loft import read_stl, loft_gold_hull
@@ -144,7 +157,7 @@ def test_dtmb5415_gold_regression_watertight():
         Path(iges_path).unlink(missing_ok=True)
 
 
-@pytest.mark.skipif(not GOLD_STL.exists(), reason="DTMB5415 gold STL not present")
+@pytest.mark.skipif(not GOLD_STL_PRESENT, reason="DTMB5415 gold STL not present")
 def test_dtmb5415_gold_regression_volume_within_3pct():
     """DTMB5415 mesh volume vs quadrature reference < 3% error."""
     from gold_loft import read_stl, loft_gold_hull, brep_quadrature
@@ -175,7 +188,7 @@ def test_dtmb5415_gold_regression_volume_within_3pct():
         Path(iges_path).unlink(missing_ok=True)
 
 
-@pytest.mark.skipif(not GOLD_STL.exists(), reason="DTMB5415 gold STL not present")
+@pytest.mark.skipif(not GOLD_STL_PRESENT, reason="DTMB5415 gold STL not present")
 def test_dtmb5415_gold_regression_bounding_box():
     """DTMB5415 mesh bounding box matches gold STL within 1% of length."""
     from gold_loft import read_stl, loft_gold_hull
@@ -205,7 +218,7 @@ def test_dtmb5415_gold_regression_bounding_box():
         Path(iges_path).unlink(missing_ok=True)
 
 
-@pytest.mark.skipif(not GOLD_STL.exists(), reason="DTMB5415 gold STL not present")
+@pytest.mark.skipif(not GOLD_STL_PRESENT, reason="DTMB5415 gold STL not present")
 def test_dtmb5415_all_gates_pass():
     """All 7 gates must pass for the DTMB5415 gold regression."""
     from gold_loft import read_stl, loft_gold_hull
@@ -231,8 +244,13 @@ def test_dtmb5415_all_gates_pass():
 # 4. Real IGES files import test
 # --------------------------------------------------------------------------- #
 REAL_IGES_FILES = [
-    ("KCS", ASSET_ROOT / "KCS" / "KCS_hull_SVA.igs", {"expected_faces": 55, "beam_m": 32.2}),
-    ("KVLCC2", ASSET_ROOT / "KVLCC2" / "kvlcc2.igs", {"expected_faces": None, "beam_m": 58.0}),
+    # ``length_pp`` arms the unit gate (declared header measured against the geometry);
+    # KVLCC2 declares millimetres over metre coordinates, so without it the declared
+    # reading shrinks the hull 1000x and the beam check below fails.
+    ("KCS", ASSET_ROOT / "KCS" / "KCS_hull_SVA.igs",
+     {"expected_faces": 55, "beam_m": 32.2, "length_pp": 230.0}),
+    ("KVLCC2", ASSET_ROOT / "KVLCC2" / "kvlcc2.igs",
+     {"expected_faces": None, "beam_m": 58.0, "length_pp": 320.0}),
     ("ONRT", ASSET_ROOT / "ONRT" / "onrt_wo_gap" / "onr5613-full_appendage_deckhous_mergedR.igs",
      {"expected_faces": None, "beam_m": None}),
 ]
@@ -258,7 +276,10 @@ def test_real_iges_import_succeeds(name: str, path: Path, spec: dict):
 
     from tensorcad.geomquality.trim_mesh import import_cad
 
-    result = import_cad(path, weld_tolerance=1e-3, seam_tolerance=1e-3)
+    kwargs = {"weld_tolerance": 1e-3, "seam_tolerance": 1e-3}
+    if spec.get("length_pp") is not None:
+        kwargs["length_pp"] = spec["length_pp"]
+    result = import_cad(path, **kwargs)
     mesh = result.mesh
     report = result.report
 
@@ -299,6 +320,41 @@ def test_real_iges_import_succeeds(name: str, path: Path, spec: dict):
     band = import_info.get("faces_in_transfer_band", {})
     if band:
         assert report["gates"]["G2_trim_on_surface"]["faces_in_transfer_band"] == len(band)
+
+
+def test_kvlcc2_unit_gate_overrides_contradicting_header():
+    """KVLCC2 declares millimetres over metre coordinates; the unit gate must adopt the
+    metre reading (scale 1.0) and record the contradiction, so the mesh comes out in
+    metres instead of a silent 1000x shrink."""
+    path = ASSET_ROOT / "KVLCC2" / "kvlcc2.igs"
+    if not path.exists():
+        pytest.skip("asset not present: KVLCC2")
+    from tensorcad.geomquality.trim_mesh import import_cad
+
+    result = import_cad(path, length_pp=320.0)
+    source = result.report["source"]
+    gate = source["unit_gate"]
+    assert gate is not None, "unit gate did not run"
+    assert gate["verdict"] == "declared_contradicted_by_geometry", gate
+    assert source["scale_applied"] == 1.0
+    beam = 2.0 * max(point[1] for point in result.mesh.vertices)
+    assert abs(beam - 58.0) / 58.0 < 0.05, f"beam {beam:.2f} m vs published 58.0 m"
+
+
+def test_kcs_unit_gate_keeps_consistent_header():
+    """KCS declares metres and the geometry agrees; the gate must keep the declared
+    reading (scale 1.0) and record the consistency, i.e. the gate is a no-op there."""
+    path = ASSET_ROOT / "KCS" / "KCS_hull_SVA.igs"
+    if not path.exists():
+        pytest.skip("asset not present: KCS")
+    from tensorcad.geomquality.trim_mesh import import_cad
+
+    result = import_cad(path, length_pp=230.0)
+    source = result.report["source"]
+    gate = source["unit_gate"]
+    assert gate is not None, "unit gate did not run"
+    assert gate["verdict"] == "declared_consistent", gate
+    assert source["scale_applied"] == 1.0
 
 
 # --------------------------------------------------------------------------- #

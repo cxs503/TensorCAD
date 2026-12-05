@@ -1200,6 +1200,7 @@ class CadImport:
 
 
 def import_iges(path: str | Path, *, tolerance: float | None = None, scale: float | None = None,
+                length_pp: float | None = None,
                 weld_tolerance: float | None = None, repair: bool = True,
                 fill_holes: bool = True, max_hole_edges: int = 32,
                 chord_tolerance: float | None = None, refine_levels: int = 6,
@@ -1217,6 +1218,14 @@ def import_iges(path: str | Path, *, tolerance: float | None = None, scale: floa
     ``scale`` converts the file's units to metres; it defaults to the file's own declared
     units.  ``weld_tolerance`` defaults to 1e-6 times the model's largest coordinate.
 
+    ``length_pp`` (published length between perpendiculars, metres) arms the unit gate:
+    when given and ``scale`` is not, the declared unit reading is measured against the
+    geometry (``fleet_baseline.measured_unit_factor``) and a contradicting header is
+    overridden with the metre reading, the verdict travelling in
+    ``report["source"]["unit_gate"]``.  Archive files such as ``KVLCC2/kvlcc2.igs``
+    declare millimetres over metre coordinates; without the gate the declared reading
+    silently shrinks the hull 1000x.
+
     ``seam_tolerance`` is the seam-coincidence budget of the seam stage
     (:func:`seam_stage`): neighbours exported within that distance of each other are
     stitched, which moves the surface by at most that much.  ``None`` measures the open
@@ -1225,7 +1234,16 @@ def import_iges(path: str | Path, *, tolerance: float | None = None, scale: floa
     started = time.time()
     digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
     model = read_iges_trimmed(path, tolerance=tolerance)
-    unit_scale = scale if scale is not None else model.metres_per_unit
+    unit_gate = None
+    if scale is None and length_pp is not None:
+        from ..fleet_baseline import measured_unit_factor
+
+        unit_gate = measured_unit_factor(_model_extent_from_faces(model.faces),
+                                         model.metres_per_unit, float(length_pp),
+                                         metre_factor=1.0)
+        unit_scale = unit_gate["factor"]
+    else:
+        unit_scale = scale if scale is not None else model.metres_per_unit
     tessellation = tessellate_trimmed_model(model, scale=unit_scale,
                                            chord_tolerance=chord_tolerance,
                                            refine_levels=refine_levels,
@@ -1271,6 +1289,7 @@ def import_iges(path: str | Path, *, tolerance: float | None = None, scale: floa
             "units": model.units_name,
             "metres_per_unit": model.metres_per_unit,
             "scale_applied": unit_scale,
+            "unit_gate": unit_gate,
         },
         "import": {
             "faces_in_file": len(model.faces),

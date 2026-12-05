@@ -35,6 +35,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))  # prefer the staged worktree's tensorcad over any installed copy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from gold_loft import (  # noqa: E402
@@ -47,7 +48,19 @@ from tensorcad.geomquality.trim_mesh import import_cad  # noqa: E402
 from tensorcad.geometry import load_cad_geometry  # noqa: E402
 
 GOLD = Path("/root/ship-performance-platform/backend/data/geometry/ships/DTMB5415_Hull_exact.stl")
-KP505 = Path("/srv/tensor/workspace/TensorBEM/benchmarks/anchors/sources/KP505_modelScale_250mm.igs")
+
+
+def _gold_present() -> bool:
+    """True when the DTMB5415 gold mesh is readable.  On nodes without access to the
+    platform data tree ``exists()`` raises PermissionError instead of returning False;
+    treat that as absent so the gold round trip is skipped, not a crash."""
+    try:
+        return GOLD.exists()
+    except OSError:
+        return False
+# In-repo copy of the publisher file (sha256-identical to the asset-store byte);
+# the earlier absolute path pointed at a pruned mission work tree.
+KP505 = ROOT / "benchmarks" / "anchors" / "sources" / "KP505_modelScale_250mm.igs"
 TOLERANCE = 3.0  # per-cent, the acceptance threshold of the anchor
 
 
@@ -96,7 +109,9 @@ def _section_deviation(gold_triangles: np.ndarray, vertices, faces, *, stations:
         # resample both on normalised arclength, then nearest-distance (y, z)
         gold_s = _resample(gold, 240)
         mesh_s = _resample(mesh, 240)
-        delta = gold_s[:, 1:, None] - mesh_s[None, :, 1:]
+        # (G,1,2) - (1,M,2) -> (G,M,2): per-gold-point distance to the nearest mesh point
+        # in (y, z).  The earlier (G,2,1) - (1,M,2) form did not broadcast (2 vs M).
+        delta = gold_s[:, None, 1:] - mesh_s[None, :, 1:]
         distances.extend(np.sqrt((delta ** 2).sum(axis=2)).min(axis=1).tolist())
     if not distances:
         return {"mean": None, "max": None, "pct_L": None, "stations": 0}
@@ -159,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
             "source": "tensorcad.geomquality.baselines", "license": "in-repository",
         }
 
-    if GOLD.exists():
+    if _gold_present():
         gold_triangles = read_stl(GOLD)
         brep, info = loft_gold_hull(gold_triangles)
         target = inputs / "DTMB5415_gold_loft.iges"
