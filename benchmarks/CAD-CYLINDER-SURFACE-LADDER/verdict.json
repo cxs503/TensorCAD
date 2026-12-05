@@ -1,0 +1,68 @@
+{
+  "mission_id": "m30364",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "surface_area": 18.84955592153876,
+    "surface_area_expanded": 18.84955592153876,
+    "volume": 6.283185307179586
+  },
+  "got": {
+    "1": {
+      "volume": 6.242890304516105,
+      "tet_volume": 6.242890304516105,
+      "area": 18.78908426669986
+    },
+    "2": {
+      "volume": 6.273096981091879,
+      "tet_volume": 6.273096981091878,
+      "area": 18.834421608910894
+    },
+    "3": {
+      "volume": 6.280662313909507,
+      "tet_volume": 6.280662313909507,
+      "area": 18.845771317640597
+    }
+  },
+  "rel_error": {
+    "1": {
+      "volume": -0.006413148855794154,
+      "area": -0.003208120928185917
+    },
+    "2": {
+      "volume": -0.0016056069643815862,
+      "area": -0.0008029002216742525
+    },
+    "3": {
+      "volume": -0.000401546850320727,
+      "area": -0.0002007794726790738
+    }
+  },
+  "abs_rel_error": {
+    "1": {
+      "volume": 0.006413148855794154,
+      "area": 0.003208120928185917
+    },
+    "2": {
+      "volume": 0.0016056069643815862,
+      "area": 0.0008029002216742525
+    },
+    "3": {
+      "volume": 0.000401546850320727,
+      "area": 0.0002007794726790738
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_surface_area_at_finest_rung"
+  },
+  "monotonicity": true,
+  "observed_order_area": 2.1045489450353974,
+  "repro_cmd": "python benchmarks/CAD-CYLINDER-SURFACE-LADDER/run.py --out runs/case_cad_cylinder_surface_ladder",
+  "artifacts": [
+    "runs/case_cad_cylinder_surface_ladder/results.json",
+    "/root/tp-agent/work/m30385/benchmarks/CAD-CYLINDER-SURFACE-LADDER/verdict.json",
+    "runs/case_cad_cylinder_surface_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Grids interpreted as [n_radial, n_axial] (radial x axial) cylinder-mesh divisions. Monotonicity: True. Finest rung (128x32) abs rel area error: 0.000201; tolerance 0.02. Observed order of area deficit: 2.105 (second order expected for a piecewise-linear inscribed prism). Reference provenance: 2*pi*r*(r+h) vs 2*pi*r*h + 2*pi*r^2 agree to 0.0e+00. Rim-edge regime: the two circular side-cap junctions are the sharp edges of the case; every cap triangle and side quad share a rim chord, so the ladder measures triangulation convergence at the rim."
+}
