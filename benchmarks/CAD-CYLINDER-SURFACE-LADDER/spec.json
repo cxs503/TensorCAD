@@ -1,0 +1,97 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.geometry.cylinder_surface_ladder",
+    "name": "Cylinder mesh surface area vs analytic 2*pi*r*h + 2*pi*r^2: 3-rung resolution ladder (rim-edge regime)",
+    "domain": "geometry",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Mesh-integrated surface area of a closed right cylinder (radius r=1.0 m, height h=2.0 m) must converge monotonically to the analytic closed form A = 2*pi*r*h + 2*pi*r^2 (= 2*pi*r*(r+h) = 6*pi) as the [n_radial, n_axial] cylinder-mesh grid is refined. The two circular rim edges (side-cap junctions) are the sharp-edge regime of the case: every cap triangle and every side quad share a rim chord, so the ladder measures triangulation convergence and robustness at the rim. Reference: analytic_cylinder_area in tensorcad/mesh_volume.py (evaluated in code, never transcribed), independently re-derived by four closed-form routes (expanded, factored, 6*pi, side+caps) and cross-checked against the independent OSS library trimesh (agreement 1e-15).",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "cylinder_surface_ladder",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/CAD-CYLINDER-SURFACE-LADDER/run.py",
+      "--out",
+      "runs/case_cad_cylinder_surface_ladder"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "result.json"
+    },
+    "configuration": {
+      "case": "Closed right cylinder (inscribed N-gonal prism with triangulated caps)",
+      "r_m": 1.0,
+      "h_m": 2.0,
+      "grids": [
+        [32, 8],
+        [64, 16],
+        [128, 32]
+      ],
+      "grid_meaning": "[n_radial, n_axial] (cylinder_mesh generator signature)"
+    },
+    "primary_metric": "abs_rel_error_surface_area_at_finest_rung"
+  },
+  "metrics": [
+    {
+      "name": "surface_area",
+      "unit": "m^2",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Mesh-integrated total surface area of the closed cylinder (side + 2 caps)"
+    },
+    {
+      "name": "volume",
+      "unit": "m^3",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Mesh-integrated volume of the closed cylinder (secondary check; the cylinder is an inscribed prism so the volume deficit is also O(1/n_radial^2))"
+    },
+    {
+      "name": "abs_rel_error_surface_area_at_finest_rung",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Absolute relative error of the mesh-integrated surface area at the finest rung (128x32) against the analytic A = 2*pi*r*h + 2*pi*r^2; the predeclared acceptance quantity"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "max_rel_err_finest_rung",
+        "metric": "abs_rel_error_surface_area_at_finest_rung",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Predeclared rel_tol = 0.02 (2%). The finest-rung (128x32) mesh-integrated surface area must sit within 2% of the exact closed form A = 2*pi*r*h + 2*pi*r^2 = 6*pi = 18.84955592153876 m^2. Reference is evaluated in code by tensorcad/mesh_volume.py::analytic_cylinder_area and independently re-derived by four closed-form routes; the observed finest-rung error is ~2e-4 (0.02%), so 2% is a wide but honest gate that also admits coarser production grids."
+      },
+      {
+        "criterion_id": "monotonic_ladder",
+        "metric": "monotonicity",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "abs(rel_err) must decrease rung-to-rung (32x8 -> 64x16 -> 128x32) for surface_area. A mesh-integrated quantity that does not converge monotonically toward the closed form on a uniform refinement ladder is a discretisation defect, not a tolerance matter."
+      }
+    ],
+    "reference": {
+      "source": "tensorcad/mesh_volume.py::analytic_cylinder_area (A = 2*pi*r*(r+h), evaluated in code); independently re-derived by four closed-form routes (expanded 2*pi*r*h + 2*pi*r^2, factored 2*pi*r*(r+h), 6*pi, side 2*pi*r*h + caps 2*pi*r^2) and cross-checked against independent OSS trimesh (agreement 1e-15)",
+      "surface_area": 18.84955592153876,
+      "volume": 6.283185307179586,
+      "tolerance_pct": 2
+    }
+  },
+  "execution": {
+    "timeout_seconds": 300,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}

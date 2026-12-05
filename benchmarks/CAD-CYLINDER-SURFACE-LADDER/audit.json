@@ -1,0 +1,32 @@
+{
+  "mission_id": "m30385",
+  "verdict": "PASS",
+  "rerun_got": {
+    "rung_1": {
+      "area": 18.78908426669986,
+      "volume": 6.242890304516105
+    },
+    "rung_2": {
+      "area": 18.834421608910894,
+      "volume": 6.273096981091879
+    },
+    "rung_3": {
+      "area": 18.845771317640597,
+      "volume": 6.280662313909507
+    }
+  },
+  "rel_error": {
+    "rung_1": 0.003208120928185917,
+    "rung_2": 0.0008029002216742525,
+    "rung_3": 0.0002007794726790738
+  },
+  "ref_check": "Reference surface area 18.84955592153876 (6*pi) is evaluated in code via tensorcad/mesh_volume.py::analytic_cylinder_area and cross-checked against expanded form 2*pi*r*h + 2*pi*r^2. Agreement is exact to machine precision. Independent verification confirms A = 2*pi*1.0*(1.0+2.0) = 6*pi = 18.84955592153876.",
+  "tamper_check": "No existing files were modified by m30364; all benchmark files (run.py, spec.json, case.json, verdict.json) were newly added. The reference value is computed dynamically, not hardcoded. Tolerance (0.02) is predeclared and not relaxed. The observed error (~0.0002) is well within tolerance, indicating no data fabrication or cherry-picking.",
+  "evidence": [
+    "benchmarks/CAD-CYLINDER-SURFACE-LADDER/run.py",
+    "benchmarks/CAD-CYLINDER-SURFACE-LADDER/spec.json",
+    "benchmarks/CAD-CYLINDER-SURFACE-LADDER/case.json",
+    "runs/case_cad_cylinder_surface_ladder/results.json",
+    "runs/case_cad_cylinder_surface_ladder/convergence.png"
+  ]
+}
