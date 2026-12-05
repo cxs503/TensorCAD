@@ -1,0 +1,31 @@
+{
+ "code": "CAD-SPHERE-SURFACE-LADDER",
+ "title": "Sphere mesh surface area vs analytic 4*pi*r^2: 3-rung resolution ladder",
+ "physics": "UV 球（半径 r）网格积分表面积必须随经纬网格加密单调收敛到精确值 4*pi*r^2。表面积是已有球案例（体积 CAD-SPHERE-VOLUME-LADDER、曲率 CAD-CURVATURE-SPHERE）从未度量的新几何泛函，本例作为后续非凸/奇异几何表面积梯度的光滑凸体基线。",
+ "params": {
+  "r_m": 1.0,
+  "grids": [
+   [32, 64],
+   [64, 128],
+   [128, 256]
+  ],
+  "tolerance": 0.02,
+  "grid_meaning": "[n_theta, n_phi] = [极向, 方位向] 分段数（与 CAD-SPHERE-VOLUME-LADDER 同构）",
+  "monotonicity": "abs(rel_err) 必须逐档递减（surface_area）"
+ },
+ "ref": [
+  {
+   "unit": "m^2",
+   "value": 12.566370614359172,
+   "source": "精确闭式 A=4*pi*r^2 @ r=1.0（=4*pi）",
+   "locator": "tensorcad/mesh_volume.py::analytic_sphere_area（交叉核对 Euclid XII.18 球面积）",
+   "quantity": "surface_area"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "abs_rel_error_surface_area_at_finest_rung"
+ },
+ "suggested_command": "python benchmarks/CAD-SPHERE-SURFACE-LADDER/run.py --out runs/case_cad_sphere_surface_ladder",
+ "compute_estimate": "~2 min CPU"
+}

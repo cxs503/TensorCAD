@@ -1,0 +1,38 @@
+{
+  "mission_id": "m30374",
+  "case": "BENCH-CAD-SPHERE-SURFACE-LADDER",
+  "round": 1,
+  "verdict": "PASS",
+  "rerun_got": {
+    "1": {"surface_area": 12.5411536400341, "triangles": 3968, "mean_edge_length": 0.09416299542418942},
+    "2": {"surface_area": 12.560063371700007, "triangles": 16128, "mean_edge_length": 0.04688642660515659},
+    "3": {"surface_area": 12.564793616113505, "triangles": 65024, "mean_edge_length": 0.02339155256290283},
+    "unit": "m^2",
+    "rerun_cmd": "python benchmarks/CAD-SPHERE-SURFACE-LADDER/run.py --out runs/case_cad_sphere_surface_ladder",
+    "rerun_wall_time_s": 10.5,
+    "rerun_matches_previous_verdict": true
+  },
+  "rel_error": {
+    "1": {"surface_area": -0.0020067030568283522},
+    "2": {"surface_area": -0.0005019144232431115},
+    "3": {"surface_area": -0.00012549353302261347},
+    "finest_abs": 0.00012549353302261347,
+    "tolerance": 0.02,
+    "within_tolerance": true,
+    "monotonic_decreasing": true,
+    "observed_order_area": 1.9904409371005491,
+    "independent_observed_order": 1.990440937100548
+  },
+  "ref_check": "PASS. 参考值 12.566370614359172 m^2 = 4*pi*r^2 @ r=1.0，四路独立复算互差 7.6e-15：(a) 闭式 4*pi*r^2；(b) Archimedes 外接圆柱侧面积 2*pi*r*(2r)；(c) 200x200 Gauss-Legendre 数值面积分 int_0^{2pi} int_0^pi r^2 sin(t) dt dphi（独立数值路线，不依赖闭式）；(d) mpmath 50 位精度 4*pi。spec 值与闭式逐位一致。出处交叉核对：Euclid XII.18 实为球体积定理（球=外接圆柱的 2/3），球面积 A=4*pi*r^2 属 Archimedes（外接圆柱侧面积），上轮 verdict notes 已如实注明该引用偏差且未改参考值——引用瑕疵不影响数值正确性。",
+  "tamper_check": "PASS. git diff 73179445..HEAD（m30359 两提交）仅新增 4 文件：benchmarks/CAD-SPHERE-SURFACE-LADDER/{case.json,run.py,verdict.json} 与 publish_report_m30359.py，共 600 行插入、0 行删除；未触碰 tensorcad/ 库代码、未改任何既有 ref/容差/测试。run.py 中参考值在代码内计算（analytic_sphere_area 与 Archimedes 形式互核 1e-15），got 来自 triangle_area(mesh) 真实三角面积和（0.5*|cross| 逐面求和），无硬编码 got、无放宽容差、无改测试凑过。",
+  "independent_recomputation": "audit_independent.py 不 import 任何 tensorcad 代码：自建 UV 球网格（同 [n_theta,n_phi] 规格）、自算三角面积和、自算边计数水密性（每边恰出现 2 次）、自算顶点在球面校验、自算 O(h^2) 阶数。三档 got 与上轮 verdict 逐位一致（12.5411536400341 / 12.560063371700007 / 12.564793616113505），rel_error 逐位一致，monotonicity=true，watertight=true，observed order 1.990440937100548 vs 上轮 1.9904409371005491（13 位一致）。",
+  "evidence": [
+    "benchmarks/CAD-SPHERE-SURFACE-LADDER/audit_independent.py",
+    "benchmarks/CAD-SPHERE-SURFACE-LADDER/audit_independent.json",
+    "runs/case_cad_sphere_surface_ladder/results.json",
+    "runs/case_cad_sphere_surface_ladder/convergence.png",
+    "runs/case_cad_sphere_surface_ladder/deficit_map.png",
+    "benchmarks/CAD-SPHERE-SURFACE-LADDER/verdict.json"
+  ],
+  "notes": "独立复核 R1 确认上轮 m30359 PASS 成立：重跑复现、独立复算逐位一致、参考值四路互核、无造假迹象。唯一瑕疵=spec locator 引 Euclid XII.18 为球面积出处（实为体积定理），上轮已自注且未改参考值，不构成 FAIL。"
+}
