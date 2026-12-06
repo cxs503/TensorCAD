@@ -1,0 +1,72 @@
+{
+  "schema": "tensorcad.surface_ladder.independent_check/1",
+  "mission_id": 30391,
+  "independence": "this file imports no TensorCAD code; meshes, areas and references are rebuilt here",
+  "area_tolerance": 1e-12,
+  "reference_tolerance": 1e-14,
+  "surface_tolerance": 1e-12,
+  "results": [
+    {
+      "geometry": "sphere",
+      "level": 5,
+      "label": "icosphere_sub5",
+      "faces_independent": 20480,
+      "faces_recorded": 20480,
+      "area_total_independent_m2": 12.562613468058284,
+      "area_total_recorded_m2": 12.56261346805837,
+      "area_total_rel_diff": 6.7872125898012114e-15,
+      "area_lateral_rel_diff": 6.7872125898012114e-15,
+      "reference_total_rel_diff": 0.0,
+      "reference_lateral_rel_diff": 0.0,
+      "max_vertex_deviation_from_exact_surface": 2.220446049250313e-16,
+      "verdict": "PASS"
+    },
+    {
+      "geometry": "torus",
+      "level": 3,
+      "label": "torus_128x128",
+      "faces_independent": 32768,
+      "faces_recorded": 32768,
+      "area_total_independent_m2": 39.4645474057377,
+      "area_total_recorded_m2": 39.4645474057374,
+      "area_total_rel_diff": 7.561925034920236e-15,
+      "area_lateral_rel_diff": 7.561925034920236e-15,
+      "reference_total_rel_diff": 0.0,
+      "reference_lateral_rel_diff": 0.0,
+      "max_vertex_deviation_from_exact_surface": 6.106226635438361e-16,
+      "verdict": "PASS"
+    },
+    {
+      "geometry": "cylinder",
+      "level": 4,
+      "label": "cylinder_nr256_na81",
+      "faces_independent": 41984,
+      "faces_recorded": 41984,
+      "area_total_independent_m2": 18.848609706435756,
+      "area_total_recorded_m2": 18.84860970644275,
+      "area_total_rel_diff": 3.7113046227314503e-13,
+      "area_lateral_rel_diff": 5.817027121979744e-13,
+      "reference_total_rel_diff": 0.0,
+      "reference_lateral_rel_diff": 0.0,
+      "max_vertex_deviation_from_exact_surface": 1.1102230246251565e-16,
+      "verdict": "PASS"
+    },
+    {
+      "geometry": "cone",
+      "level": 4,
+      "label": "cone_nr256",
+      "faces_independent": 512,
+      "faces_recorded": 512,
+      "area_total_independent_m2": 10.16580987726105,
+      "area_total_recorded_m2": 10.165809877260891,
+      "area_total_rel_diff": 1.5726451456034804e-14,
+      "area_lateral_rel_diff": 1.4666982440804742e-14,
+      "reference_total_rel_diff": 0.0,
+      "reference_lateral_rel_diff": 0.0,
+      "max_vertex_deviation_from_exact_surface": 0.0,
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "artifact_sha256": "1b2af63db6a4a097427e0e47b762504f06ccf81551f1f7fbcf7ea0a0b8853b58"
+}
