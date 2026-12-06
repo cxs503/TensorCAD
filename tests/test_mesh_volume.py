@@ -290,6 +290,38 @@ def test_torus_volume_converges_at_second_order():
         assert row.route_difference <= mv.ROUTE_TOLERANCE
 
 
+def test_torus_surface_area_converges_at_second_order():
+    """Torus (R=2, r=1) mesh surface area converges to Pappus 4*pi^2*R*r at O(h^2).
+
+    Regression test for BENCH-CAD-TORUS-SURFACE-LADDER (m30398).  The benchmark
+    verdict is taken on the *mesh* route (sum of flat-triangle areas) against the
+    Pappus first-centroid-theorem value A = 4*pi^2*R*r.  The volume route was
+    already pinned by :func:`test_torus_volume_converges_at_second_order`; this
+    pins the surface-area route on the same genus-1 body: flat triangles inside
+    the curved surface give a deficit (negative relative error) that shrinks
+    rung-to-rung at O(h^2).  It would fail on a sign error in the area sum, a
+    wrong Pappus reference, or a broken/ non-monotone convergence.
+    """
+    R, r = 2.0, 1.0
+    # Same (nu, nv) ladder as the benchmark case: (64,32), (128,64), (256,128)
+    rows = mv.torus_convergence_study(R, r, resolution_levels=(64, 128, 256))
+    errors = [row.area_error for row in rows]
+    # Flat triangles lie inside the curved genus-1 surface -> area deficit
+    assert all(err < 0.0 for err in errors), "torus mesh area is below analytic"
+    # Monotonicity: |rel err| must decrease rung-to-rung (case contract)
+    pairs = list(itertools.pairwise(errors))
+    assert all(abs(later) < abs(earlier) for earlier, later in pairs)
+    # Second-order convergence of the piecewise-linear surface
+    assert mv.observed_order(rows, metric="area_error") == pytest.approx(2.0, abs=0.15)
+    # Finest rung inside the case tolerance (2 %)
+    assert abs(rows[-1].area_error) <= 0.02
+    for row in rows:
+        assert row.topologically_closed
+        assert row.euler_characteristic == 0, "torus is genus 1, chi=0"
+        # The area reference is the Pappus closed form, not a mesh estimate
+        assert row.reference_area == pytest.approx(4.0 * math.pi**2 * R * r, rel=1e-15)
+
+
 def test_torus_reference_matches_pappus():
     """Torus volume reference matches Pappus's centroid theorem: V = 2π²Rr²."""
     R, r = 1.5, 0.4

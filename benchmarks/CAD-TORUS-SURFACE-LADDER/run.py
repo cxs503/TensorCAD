@@ -60,7 +60,7 @@ def parametric_area_quadrature(R: float, r: float, nu: int = 2048, nv: int = 102
     return float(2.0 * math.pi * integrand.sum() * dv)
 
 
-def run_benchmark(out_dir: str) -> dict:
+def run_benchmark(out_dir: str, mission_id: str = "m30398") -> dict:
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
@@ -129,7 +129,7 @@ def run_benchmark(out_dir: str) -> dict:
     order = float(np.polyfit(hs, es, 1)[0])
 
     output = {
-        "mission_id": "m30360",
+        "mission_id": mission_id,
         "round": 1,
         "verdict": verdict,
         "ref": {"surface_area": ref_area},
@@ -192,5 +192,6 @@ def run_benchmark(out_dir: str) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=str, default="runs/case_cad_torus_surface_ladder")
+    parser.add_argument("--mission-id", type=str, default="m30398")
     args = parser.parse_args()
-    run_benchmark(args.out)
+    run_benchmark(args.out, mission_id=args.mission_id)
