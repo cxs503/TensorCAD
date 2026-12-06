@@ -1,0 +1,10 @@
+{
+  "schema": "tensorcad.surface_ladder.reproduction_check/1",
+  "mission_id": 30391,
+  "artifact": "papers/tensorcad-surface-ladder/data/surface_ladder.json",
+  "sha256_before": "1b2af63db6a4a097427e0e47b762504f06ccf81551f1f7fbcf7ea0a0b8853b58",
+  "sha256_after_run_1": "1b2af63db6a4a097427e0e47b762504f06ccf81551f1f7fbcf7ea0a0b8853b58",
+  "sha256_after_run_2": "1b2af63db6a4a097427e0e47b762504f06ccf81551f1f7fbcf7ea0a0b8853b58",
+  "bit_identical": true,
+  "verdict": "PASS"
+}

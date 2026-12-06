@@ -1,0 +1,1023 @@
+{
+  "schema": "tensorcad.surface_ladder/1",
+  "mission_id": 30391,
+  "subject": "tensorcad-surface-ladder",
+  "title": "Unified surface-area convergence ladder for sphere, torus, cylinder and cone",
+  "reproduction": {
+    "run_py": "papers/tensorcad-surface-ladder/run.py",
+    "command": "python papers/tensorcad-surface-ladder/run.py",
+    "run_py_sha256": "bfa54e64eb65b1e7bc25f78e16c640af99a3e787ee620adc708e470d9b5ee78b",
+    "module": "tensorcad/surface_ladder.py",
+    "module_sha256": "04e3cbc200a3d0838f2c6fad7b935d64be323a782496992353a8cb3d2ef140ba",
+    "independent_check": "papers/tensorcad-surface-ladder/independent_check.py",
+    "determinism": "no timestamp, no environment string and no random number enters this file; two runs on the same checkout produce byte-identical output",
+    "figures": [
+      "papers/tensorcad-surface-ladder/figures/convergence.png",
+      "papers/tensorcad-surface-ladder/figures/deficit_field.png",
+      "papers/tensorcad-surface-ladder/figures/anchor_reconciliation.png"
+    ]
+  },
+  "geometry_specs": {
+    "sphere": {
+      "params": {
+        "r": 1.0
+      },
+      "levels": 6,
+      "smooth": true,
+      "anchor_formula": "4*pi*r**2",
+      "anchor_scope": "total",
+      "note": "inscribed icosphere; all vertices on the sphere, area strictly below the analytic value",
+      "level_labels": [
+        "icosphere_sub0",
+        "icosphere_sub1",
+        "icosphere_sub2",
+        "icosphere_sub3",
+        "icosphere_sub4",
+        "icosphere_sub5"
+      ]
+    },
+    "torus": {
+      "params": {
+        "R": 2.0,
+        "r": 0.5
+      },
+      "levels": 5,
+      "smooth": true,
+      "anchor_formula": "4*pi**2*R*r",
+      "anchor_scope": "total",
+      "note": "Pappus first theorem: perimeter of the generating circle (2*pi*r) times the distance its centroid travels (2*pi*R)",
+      "level_labels": [
+        "torus_16x16",
+        "torus_32x32",
+        "torus_64x64",
+        "torus_128x128",
+        "torus_256x256"
+      ]
+    },
+    "cylinder": {
+      "params": {
+        "r": 1.0,
+        "h": 2.0
+      },
+      "levels": 5,
+      "smooth": true,
+      "anchor_formula": "2*pi*r*h",
+      "anchor_scope": "lateral",
+      "note": "lateral anchor 2*pi*r*h; total adds the two flat caps 2*pi*r**2",
+      "level_labels": [
+        "cylinder_nr16_na5",
+        "cylinder_nr32_na10",
+        "cylinder_nr64_na20",
+        "cylinder_nr128_na41",
+        "cylinder_nr256_na81"
+      ]
+    },
+    "cone": {
+      "params": {
+        "r": 1.0,
+        "h": 2.0
+      },
+      "levels": 5,
+      "smooth": false,
+      "anchor_formula": "pi*r*l",
+      "anchor_scope": "lateral",
+      "note": "lateral anchor pi*r*l with l = sqrt(r**2+h**2); total adds the base pi*r**2; apex is a true geometric singularity (the surface pinches)",
+      "level_labels": [
+        "cone_nr16",
+        "cone_nr32",
+        "cone_nr64",
+        "cone_nr128",
+        "cone_nr256"
+      ]
+    }
+  },
+  "ladder": [
+    {
+      "geometry": "sphere",
+      "level": 0,
+      "label": "icosphere_sub0",
+      "refinement_parameter": 1,
+      "h_model_m": 1.0514622242382674,
+      "mean_edge_length_m": 1.0514622242382674,
+      "faces": 20,
+      "vertices": 12,
+      "area_total_m2": 9.57454138327394,
+      "area_total_reference_m2": 12.566370614359172,
+      "area_total_rel_error": -0.23808220550701953,
+      "area_lateral_m2": 9.57454138327394,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -0.23808220550701953,
+      "area_total_second_route_m2": 9.574541383273937,
+      "summation_route_rel_diff": 3.71058365783122e-16,
+      "observed_order_vs_previous": NaN,
+      "observed_order_vs_next": 2.031808916138174,
+      "in_order_fit": false,
+      "note": "20-triangle icosahedron: closed-form area 5*sqrt(3)*a^2 available; deficit far outside the asymptotic window, excluded from the order fit"
+    },
+    {
+      "geometry": "sphere",
+      "level": 1,
+      "label": "icosphere_sub1",
+      "refinement_parameter": 2,
+      "h_model_m": 0.5822835232876192,
+      "mean_edge_length_m": 0.5822835232876192,
+      "faces": 80,
+      "vertices": 42,
+      "area_total_m2": 11.665931391718317,
+      "area_total_reference_m2": 12.566370614359172,
+      "area_total_rel_error": -0.07165467661855791,
+      "area_lateral_m2": 11.665931391718317,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -0.07165467661855791,
+      "area_total_second_route_m2": 11.665931391718317,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": 2.031808916138174,
+      "observed_order_vs_next": 2.009067500837472,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "sphere",
+      "level": 2,
+      "label": "icosphere_sub2",
+      "refinement_parameter": 4,
+      "h_model_m": 0.29933207531855877,
+      "mean_edge_length_m": 0.29933207531855877,
+      "faces": 320,
+      "vertices": 162,
+      "area_total_m2": 12.329848595234669,
+      "area_total_reference_m2": 12.566370614359172,
+      "area_total_rel_error": -0.018821824246870282,
+      "area_lateral_m2": 12.329848595234669,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -0.018821824246870282,
+      "area_total_second_route_m2": 12.329848595234669,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": 2.009067500837472,
+      "observed_order_vs_next": 2.0023370871459494,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "sphere",
+      "level": 3,
+      "label": "icosphere_sub3",
+      "refinement_parameter": 8,
+      "h_model_m": 0.1507297051948821,
+      "mean_edge_length_m": 0.1507297051948821,
+      "faces": 1280,
+      "vertices": 642,
+      "area_total_m2": 12.506492733969928,
+      "area_total_reference_m2": 12.566370614359172,
+      "area_total_rel_error": -0.0047649303229067505,
+      "area_lateral_m2": 12.506492733969928,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -0.0047649303229067505,
+      "area_total_second_route_m2": 12.506492733969928,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": 2.0023370871459494,
+      "observed_order_vs_next": 2.000588672249489,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "sphere",
+      "level": 4,
+      "label": "icosphere_sub4",
+      "refinement_parameter": 16,
+      "h_model_m": 0.07549909830150697,
+      "mean_edge_length_m": 0.07549909830150697,
+      "faces": 5120,
+      "vertices": 2562,
+      "area_total_m2": 12.55135388009611,
+      "area_total_reference_m2": 12.566370614359172,
+      "area_total_rel_error": -0.0011949937435318777,
+      "area_lateral_m2": 12.55135388009611,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -0.0011949937435318777,
+      "area_total_second_route_m2": 12.551353880096109,
+      "summation_route_rel_diff": 1.415271098536382e-16,
+      "observed_order_vs_previous": 2.000588672249489,
+      "observed_order_vs_next": 2.0001474431157305,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "sphere",
+      "level": 5,
+      "label": "icosphere_sub5",
+      "refinement_parameter": 32,
+      "h_model_m": 0.03776637041792051,
+      "mean_edge_length_m": 0.03776637041792051,
+      "faces": 20480,
+      "vertices": 10242,
+      "area_total_m2": 12.56261346805837,
+      "area_total_reference_m2": 12.566370614359172,
+      "area_total_rel_error": -0.00029898420284609866,
+      "area_lateral_m2": 12.56261346805837,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -0.00029898420284609866,
+      "area_total_second_route_m2": 12.56261346805837,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": 2.0001474431157305,
+      "observed_order_vs_next": NaN,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "torus",
+      "level": 0,
+      "label": "torus_16x16",
+      "refinement_parameter": 16,
+      "h_model_m": 0.9754516100806412,
+      "mean_edge_length_m": 0.5933566799769545,
+      "faces": 512,
+      "vertices": 256,
+      "area_total_m2": 38.60015325427396,
+      "area_total_reference_m2": 39.47841760435743,
+      "area_total_rel_error": -0.022246695875331412,
+      "area_lateral_m2": 38.60015325427396,
+      "area_lateral_reference_m2": 39.47841760435743,
+      "area_lateral_rel_error": -0.022246695875331412,
+      "area_total_second_route_m2": 38.60015325427396,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": NaN,
+      "observed_order_vs_next": 2.002207409233034,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "torus",
+      "level": 1,
+      "label": "torus_32x32",
+      "refinement_parameter": 32,
+      "h_model_m": 0.490085701647803,
+      "mean_edge_length_m": 0.2981745713041742,
+      "faces": 2048,
+      "vertices": 1024,
+      "area_total_m2": 39.25705819372693,
+      "area_total_reference_m2": 39.47841760435743,
+      "area_total_rel_error": -0.005607099373863269,
+      "area_lateral_m2": 39.25705819372693,
+      "area_lateral_reference_m2": 39.47841760435743,
+      "area_lateral_rel_error": -0.005607099373863269,
+      "area_total_second_route_m2": 39.25705819372692,
+      "summation_route_rel_diff": 1.809974482177682e-16,
+      "observed_order_vs_previous": 2.002207409233034,
+      "observed_order_vs_next": 2.0005429900826406,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "torus",
+      "level": 2,
+      "label": "torus_64x64",
+      "refinement_parameter": 64,
+      "h_model_m": 0.24533837163709007,
+      "mean_edge_length_m": 0.14927477874668518,
+      "faces": 8192,
+      "vertices": 4096,
+      "area_total_m2": 39.42296503030026,
+      "area_total_reference_m2": 39.47841760435743,
+      "area_total_rel_error": -0.0014046301098717276,
+      "area_lateral_m2": 39.42296503030026,
+      "area_lateral_reference_m2": 39.47841760435743,
+      "area_lateral_rel_error": -0.0014046301098717276,
+      "area_total_second_route_m2": 39.42296503030026,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": 2.0005429900826406,
+      "observed_order_vs_next": 2.0001351986281586,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "torus",
+      "level": 3,
+      "label": "torus_128x128",
+      "refinement_parameter": 128,
+      "h_model_m": 0.12270614261456145,
+      "mean_edge_length_m": 0.07466084056194865,
+      "faces": 32768,
+      "vertices": 16384,
+      "area_total_m2": 39.4645474057374,
+      "area_total_reference_m2": 39.47841760435743,
+      "area_total_rel_error": -0.00035133623538401935,
+      "area_lateral_m2": 39.4645474057374,
+      "area_lateral_reference_m2": 39.47841760435743,
+      "area_lateral_rel_error": -0.00035133623538401935,
+      "area_total_second_route_m2": 39.46454740573739,
+      "summation_route_rel_diff": 1.800458341647675e-16,
+      "observed_order_vs_previous": 2.0001351986281586,
+      "observed_order_vs_next": 2.000033765429414,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "torus",
+      "level": 4,
+      "label": "torus_256x256",
+      "refinement_parameter": 256,
+      "h_model_m": 0.06135769142859963,
+      "mean_edge_length_m": 0.037333352134655336,
+      "faces": 131072,
+      "vertices": 65536,
+      "area_total_m2": 39.47494961360163,
+      "area_total_reference_m2": 39.47841760435743,
+      "area_total_rel_error": -8.784523205962362e-05,
+      "area_lateral_m2": 39.47494961360163,
+      "area_lateral_reference_m2": 39.47841760435743,
+      "area_lateral_rel_error": -8.784523205962362e-05,
+      "area_total_second_route_m2": 39.47494961360162,
+      "summation_route_rel_diff": 1.7999838953949494e-16,
+      "observed_order_vs_previous": 2.000033765429414,
+      "observed_order_vs_next": NaN,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "cylinder",
+      "level": 0,
+      "label": "cylinder_nr16_na5",
+      "refinement_parameter": 16,
+      "h_model_m": 0.3901806440322565,
+      "mean_edge_length_m": 0.5075005567694313,
+      "faces": 192,
+      "vertices": 98,
+      "area_total_m2": 18.608715526873645,
+      "area_total_reference_m2": 18.84955592153876,
+      "area_total_rel_error": -0.012776979769051913,
+      "area_lateral_m2": 12.48578060903221,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -0.006413148855794154,
+      "area_total_second_route_m2": 18.608715526873645,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": NaN,
+      "observed_order_vs_next": 2.007727737198039,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "cylinder",
+      "level": 1,
+      "label": "cylinder_nr32_na10",
+      "refinement_parameter": 32,
+      "h_model_m": 0.1960342806591212,
+      "mean_edge_length_m": 0.2714212950846714,
+      "faces": 704,
+      "vertices": 354,
+      "area_total_m2": 18.789084266699863,
+      "area_total_reference_m2": 18.84955592153876,
+      "area_total_rel_error": -0.0032081209281857284,
+      "area_lateral_m2": 12.546193962183757,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -0.0016056069643815862,
+      "area_total_second_route_m2": 18.78908426669986,
+      "summation_route_rel_diff": 1.8908391853332741e-16,
+      "observed_order_vs_previous": 2.007727737198039,
+      "observed_order_vs_next": 2.0019169143432016,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "cylinder",
+      "level": 2,
+      "label": "cylinder_nr64_na20",
+      "refinement_parameter": 64,
+      "h_model_m": 0.09813534865483603,
+      "mean_edge_length_m": 0.14068291073427563,
+      "faces": 2688,
+      "vertices": 1346,
+      "area_total_m2": 18.83442160891089,
+      "area_total_reference_m2": 18.84955592153876,
+      "area_total_rel_error": -0.0008029002216744409,
+      "area_lateral_m2": 12.561324627819012,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -0.0004015468503208683,
+      "area_total_second_route_m2": 18.834421608910887,
+      "summation_route_rel_diff": 1.886287645339558e-16,
+      "observed_order_vs_previous": 2.0019169143432016,
+      "observed_order_vs_next": 2.000478297663341,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "cylinder",
+      "level": 3,
+      "label": "cylinder_nr128_na41",
+      "refinement_parameter": 128,
+      "h_model_m": 0.049082457045824576,
+      "mean_edge_length_m": 0.07062427247345009,
+      "faces": 10752,
+      "vertices": 5378,
+      "area_total_m2": 18.845771317640597,
+      "area_total_reference_m2": 18.84955592153876,
+      "area_total_rel_error": -0.0002007794726790738,
+      "area_lateral_m2": 12.565109003731092,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -0.00010039578385817655,
+      "area_total_second_route_m2": 18.845771317640597,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": 2.000478297663341,
+      "observed_order_vs_next": 2.000119516356766,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "cylinder",
+      "level": 4,
+      "label": "cylinder_nr256_na81",
+      "refinement_parameter": 256,
+      "h_model_m": 0.02454307657143985,
+      "mean_edge_length_m": 0.03590438730205159,
+      "faces": 41984,
+      "vertices": 20994,
+      "area_total_m2": 18.84860970644275,
+      "area_total_reference_m2": 18.84955592153876,
+      "area_total_rel_error": -5.019826991925867e-05,
+      "area_lateral_m2": 12.566055204577204,
+      "area_lateral_reference_m2": 12.566370614359172,
+      "area_lateral_rel_error": -2.5099512949941093e-05,
+      "area_total_second_route_m2": 18.84860970644275,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": 2.000119516356766,
+      "observed_order_vs_next": NaN,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "cone",
+      "level": 0,
+      "label": "cone_nr16",
+      "refinement_parameter": 16,
+      "h_model_m": 0.3901806440322565,
+      "mean_edge_length_m": 1.2087495405106818,
+      "faces": 32,
+      "vertices": 18,
+      "area_total_m2": 10.014615117086167,
+      "area_total_reference_m2": 10.16640738463052,
+      "area_total_rel_error": -0.014930767753201724,
+      "area_lateral_m2": 6.953147658165449,
+      "area_lateral_reference_m2": 7.024814731040727,
+      "area_lateral_rel_error": -0.010201987613794403,
+      "area_total_second_route_m2": 10.014615117086166,
+      "summation_route_rel_diff": 1.7737644618708978e-16,
+      "observed_order_vs_previous": NaN,
+      "observed_order_vs_next": 2.005629936392614,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "cone",
+      "level": 1,
+      "label": "cone_nr32",
+      "refinement_parameter": 32,
+      "h_model_m": 0.1960342806591212,
+      "mean_edge_length_m": 1.1440340860529705,
+      "faces": 64,
+      "vertices": 34,
+      "area_total_m2": 10.128239395900385,
+      "area_total_reference_m2": 10.16640738463052,
+      "area_total_rel_error": -0.0037543241467814493,
+      "area_lateral_m2": 7.006794243642333,
+      "area_lateral_reference_m2": 7.024814731040727,
+      "area_lateral_rel_error": -0.002565261588859559,
+      "area_total_second_route_m2": 10.128239395900385,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": 2.005629936392614,
+      "observed_order_vs_next": 2.001394722770669,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "cone",
+      "level": 2,
+      "label": "cone_nr64",
+      "refinement_parameter": 64,
+      "h_model_m": 0.09813534865483603,
+      "mean_edge_length_m": 1.1114011087182085,
+      "faces": 128,
+      "vertices": 66,
+      "area_total_m2": 10.156851584779771,
+      "area_total_reference_m2": 10.16640738463052,
+      "area_total_rel_error": -0.0009399387108169798,
+      "area_lateral_m2": 7.0203030942338325,
+      "area_lateral_reference_m2": 7.024814731040727,
+      "area_lateral_rel_error": -0.0006422428177299218,
+      "area_total_second_route_m2": 10.156851584779773,
+      "summation_route_rel_diff": 1.7489246786495865e-16,
+      "observed_order_vs_previous": 2.001394722770669,
+      "observed_order_vs_next": 2.0003478904403913,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "cone",
+      "level": 3,
+      "label": "cone_nr128",
+      "refinement_parameter": 128,
+      "h_model_m": 0.049082457045824576,
+      "mean_edge_length_m": 1.0950501448485381,
+      "faces": 256,
+      "vertices": 130,
+      "area_total_m2": 10.164017571100235,
+      "area_total_reference_m2": 10.16640738463052,
+      "area_total_rel_error": -0.0002350696209458098,
+      "area_lateral_m2": 7.023686414145482,
+      "area_lateral_reference_m2": 7.024814731040727,
+      "area_lateral_rel_error": -0.00016061874062799227,
+      "area_total_second_route_m2": 10.164017571100235,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": 2.0003478904403913,
+      "observed_order_vs_next": 2.000086923328513,
+      "in_order_fit": true,
+      "note": ""
+    },
+    {
+      "geometry": "cone",
+      "level": 4,
+      "label": "cone_nr256",
+      "refinement_parameter": 256,
+      "h_model_m": 0.02454307657143985,
+      "mean_edge_length_m": 1.0868703513570768,
+      "faces": 512,
+      "vertices": 258,
+      "area_total_m2": 10.165809877260891,
+      "area_total_reference_m2": 10.16640738463052,
+      "area_total_rel_error": -5.8772715574346345e-05,
+      "area_lateral_m2": 7.024532626328119,
+      "area_lateral_reference_m2": 7.024814731040727,
+      "area_lateral_rel_error": -4.015831355114151e-05,
+      "area_total_second_route_m2": 10.165809877260891,
+      "summation_route_rel_diff": 0.0,
+      "observed_order_vs_previous": 2.000086923328513,
+      "observed_order_vs_next": NaN,
+      "in_order_fit": true,
+      "note": ""
+    }
+  ],
+  "summaries": [
+    {
+      "geometry": "sphere",
+      "levels": 6,
+      "smooth": true,
+      "observed_order": 2.002658620728307,
+      "observed_order_global_mean_h": 2.006708312425622,
+      "global_mean_h_degenerate": false,
+      "finest_area_total_rel_error": -0.00029898420284609866,
+      "finest_area_lateral_rel_error": -0.00029898420284609866,
+      "monotonic": true,
+      "reference_route_spread": 1.272221872585405e-15,
+      "notes": [
+        "inscribed icosphere; all vertices on the sphere, area strictly below the analytic value"
+      ]
+    },
+    {
+      "geometry": "torus",
+      "levels": 5,
+      "smooth": true,
+      "observed_order": 2.000649068059112,
+      "observed_order_global_mean_h": 2.0008245377815532,
+      "global_mean_h_degenerate": false,
+      "finest_area_total_rel_error": -8.784523205962362e-05,
+      "finest_area_lateral_rel_error": -8.784523205962362e-05,
+      "monotonic": true,
+      "reference_route_spread": 1.799825775391955e-16,
+      "notes": [
+        "Pappus first theorem: perimeter of the generating circle (2*pi*r) times the distance its centroid travels (2*pi*R)"
+      ]
+    },
+    {
+      "geometry": "cylinder",
+      "levels": 5,
+      "smooth": true,
+      "observed_order": 2.0022788347023246,
+      "observed_order_global_mean_h": 2.0840501552033737,
+      "global_mean_h_degenerate": false,
+      "finest_area_total_rel_error": -5.019826991925867e-05,
+      "finest_area_lateral_rel_error": -2.5099512949941093e-05,
+      "monotonic": true,
+      "reference_route_spread": 0.0,
+      "notes": [
+        "lateral anchor 2*pi*r*h; total adds the two flat caps 2*pi*r**2"
+      ]
+    },
+    {
+      "geometry": "cone",
+      "levels": 5,
+      "smooth": false,
+      "observed_order": 2.0016594676908674,
+      "observed_order_global_mean_h": 47.57736129780368,
+      "global_mean_h_degenerate": true,
+      "finest_area_total_rel_error": -5.8772715574346345e-05,
+      "finest_area_lateral_rel_error": -4.015831355114151e-05,
+      "monotonic": true,
+      "reference_route_spread": 1.7472807966418207e-16,
+      "notes": [
+        "lateral anchor pi*r*l with l = sqrt(r**2+h**2); total adds the base pi*r**2; apex is a true geometric singularity (the surface pinches)",
+        "global mean edge length is degenerate for this solid: it moved by a factor 0.8992 while the model h moved by 0.0629, so the global-h regression returns 47.5774 instead of the order 2.0017 read off the model h. The order quoted for this solid is the model-h one; the global-h number is reported so the degeneracy is visible rather than hidden"
+      ]
+    }
+  ],
+  "reference_validation": {
+    "sphere": {
+      "params": {
+        "r": 1.0
+      },
+      "routes": {
+        "geometry": "sphere",
+        "params": {
+          "r": 1.0
+        },
+        "routes": [
+          {
+            "route": "closed_form",
+            "available": true,
+            "description": "elementary closed form evaluated in float64",
+            "total": 12.566370614359172,
+            "lateral": 12.566370614359172
+          },
+          {
+            "route": "independent_quadrature",
+            "available": true,
+            "description": "tensor-product Gauss-Legendre quadrature of the exact parametric area element",
+            "total": 12.566370614359188,
+            "lateral": 12.566370614359188
+          },
+          {
+            "route": "symbolic_exact",
+            "available": true,
+            "description": "SymPy exact symbolic integration evaluated at 30 digits",
+            "total": 12.566370614359172,
+            "lateral": 12.566370614359172
+          },
+          {
+            "route": "extended_precision_50digit",
+            "available": true,
+            "description": "mpmath 50-digit evaluation of the closed form",
+            "total": 12.566370614359172,
+            "lateral": 12.566370614359172
+          }
+        ],
+        "routes_available": 4,
+        "max_pairwise_rel_diff": 1.272221872585405e-15,
+        "within_tolerance": true,
+        "tolerance": 1e-12,
+        "quadrature_order_doubling_rel_change": {
+          "total": 5.371603462027266e-15,
+          "lateral": 5.371603462027266e-15
+        }
+      }
+    },
+    "torus": {
+      "params": {
+        "R": 2.0,
+        "r": 0.5
+      },
+      "routes": {
+        "geometry": "torus",
+        "params": {
+          "R": 2.0,
+          "r": 0.5
+        },
+        "routes": [
+          {
+            "route": "closed_form",
+            "available": true,
+            "description": "elementary closed form evaluated in float64",
+            "total": 39.47841760435743,
+            "lateral": 39.47841760435743
+          },
+          {
+            "route": "independent_quadrature",
+            "available": true,
+            "description": "tensor-product Gauss-Legendre quadrature of the exact parametric area element",
+            "total": 39.478417604357425,
+            "lateral": 39.478417604357425
+          },
+          {
+            "route": "symbolic_exact",
+            "available": true,
+            "description": "SymPy exact symbolic integration evaluated at 30 digits",
+            "total": 39.47841760435743,
+            "lateral": 39.47841760435743
+          },
+          {
+            "route": "extended_precision_50digit",
+            "available": true,
+            "description": "mpmath 50-digit evaluation of the closed form",
+            "total": 39.47841760435743,
+            "lateral": 39.47841760435743
+          }
+        ],
+        "routes_available": 4,
+        "max_pairwise_rel_diff": 1.799825775391955e-16,
+        "within_tolerance": true,
+        "tolerance": 1e-12,
+        "quadrature_order_doubling_rel_change": {
+          "total": 1.4398606203135641e-15,
+          "lateral": 1.4398606203135641e-15
+        }
+      }
+    },
+    "cylinder": {
+      "params": {
+        "r": 1.0,
+        "h": 2.0
+      },
+      "routes": {
+        "geometry": "cylinder",
+        "params": {
+          "r": 1.0,
+          "h": 2.0
+        },
+        "routes": [
+          {
+            "route": "closed_form",
+            "available": true,
+            "description": "elementary closed form evaluated in float64",
+            "total": 18.84955592153876,
+            "lateral": 12.566370614359172
+          },
+          {
+            "route": "independent_quadrature",
+            "available": true,
+            "description": "tensor-product Gauss-Legendre quadrature of the exact parametric area element",
+            "total": 18.84955592153876,
+            "lateral": 12.566370614359172
+          },
+          {
+            "route": "symbolic_exact",
+            "available": true,
+            "description": "SymPy exact symbolic integration evaluated at 30 digits",
+            "total": 18.84955592153876,
+            "lateral": 12.566370614359172
+          },
+          {
+            "route": "extended_precision_50digit",
+            "available": true,
+            "description": "mpmath 50-digit evaluation of the closed form",
+            "total": 18.84955592153876,
+            "lateral": 12.566370614359172
+          }
+        ],
+        "routes_available": 4,
+        "max_pairwise_rel_diff": 0.0,
+        "within_tolerance": true,
+        "tolerance": 1e-12,
+        "quadrature_order_doubling_rel_change": {
+          "total": 0.0,
+          "lateral": 0.0
+        }
+      }
+    },
+    "cone": {
+      "params": {
+        "r": 1.0,
+        "h": 2.0
+      },
+      "routes": {
+        "geometry": "cone",
+        "params": {
+          "r": 1.0,
+          "h": 2.0
+        },
+        "routes": [
+          {
+            "route": "closed_form",
+            "available": true,
+            "description": "elementary closed form evaluated in float64",
+            "total": 10.16640738463052,
+            "lateral": 7.024814731040727
+          },
+          {
+            "route": "independent_quadrature",
+            "available": true,
+            "description": "tensor-product Gauss-Legendre quadrature of the exact parametric area element",
+            "total": 10.16640738463052,
+            "lateral": 7.024814731040727
+          },
+          {
+            "route": "symbolic_exact",
+            "available": true,
+            "description": "SymPy exact symbolic integration evaluated at 30 digits",
+            "total": 10.16640738463052,
+            "lateral": 7.024814731040727
+          },
+          {
+            "route": "extended_precision_50digit",
+            "available": true,
+            "description": "mpmath 50-digit evaluation of the closed form",
+            "total": 10.166407384630519,
+            "lateral": 7.024814731040727
+          }
+        ],
+        "routes_available": 4,
+        "max_pairwise_rel_diff": 1.7472807966418207e-16,
+        "within_tolerance": true,
+        "tolerance": 1e-12,
+        "quadrature_order_doubling_rel_change": {
+          "total": 0.0,
+          "lateral": 0.0
+        }
+      }
+    }
+  },
+  "anchor_reconciliation": {
+    "sphere": {
+      "params": {
+        "r": 1.0
+      },
+      "anchor_formula": "4*pi*r**2",
+      "anchor_value": 12.566370614359172,
+      "anchor_scope": "total",
+      "exact_total": 12.566370614359172,
+      "exact_lateral": 12.566370614359172,
+      "anchor_vs_exact_total_rel_diff": 0.0,
+      "anchor_vs_exact_lateral_rel_diff": 0.0
+    },
+    "torus": {
+      "params": {
+        "R": 2.0,
+        "r": 0.5
+      },
+      "anchor_formula": "8*pi**2*R*r",
+      "anchor_value": 78.95683520871486,
+      "anchor_scope": "task-stated",
+      "exact_total": 39.47841760435743,
+      "exact_lateral": 39.47841760435743,
+      "anchor_vs_exact_total_rel_diff": 1.0,
+      "anchor_vs_exact_lateral_rel_diff": 1.0
+    },
+    "cylinder": {
+      "params": {
+        "r": 1.0,
+        "h": 2.0
+      },
+      "anchor_formula": "2*pi*r*h",
+      "anchor_value": 12.566370614359172,
+      "anchor_scope": "lateral",
+      "exact_total": 18.84955592153876,
+      "exact_lateral": 12.566370614359172,
+      "anchor_vs_exact_total_rel_diff": -0.3333333333333333,
+      "anchor_vs_exact_lateral_rel_diff": 0.0
+    },
+    "cone": {
+      "params": {
+        "r": 1.0,
+        "h": 2.0
+      },
+      "anchor_formula": "pi*r*l",
+      "anchor_value": 7.024814731040727,
+      "anchor_scope": "lateral",
+      "exact_total": 10.16640738463052,
+      "exact_lateral": 7.024814731040727,
+      "anchor_vs_exact_total_rel_diff": -0.30901699437494745,
+      "anchor_vs_exact_lateral_rel_diff": 0.0
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "requirement": "unified table has >= 12 rows and >= 3 levels per geometry",
+      "measured": {
+        "rows": 21,
+        "levels_per_geometry": {
+          "sphere": 6,
+          "torus": 5,
+          "cylinder": 5,
+          "cone": 5
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "C2",
+      "requirement": "smooth geometries converge at order 2.0 within 0.5",
+      "measured": [
+        {
+          "geometry": "sphere",
+          "observed_order": 2.002658620728307,
+          "deviation_from_2": 0.002658620728306804,
+          "verdict": "PASS"
+        },
+        {
+          "geometry": "torus",
+          "observed_order": 2.000649068059112,
+          "deviation_from_2": 0.0006490680591118014,
+          "verdict": "PASS"
+        },
+        {
+          "geometry": "cylinder",
+          "observed_order": 2.0022788347023246,
+          "deviation_from_2": 0.0022788347023245947,
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "C3",
+      "requirement": "finest level error < 0.02",
+      "measured": [
+        {
+          "geometry": "sphere",
+          "abs_rel_error_total": 0.00029898420284609866,
+          "abs_rel_error_lateral": 0.00029898420284609866,
+          "gate": 0.02,
+          "verdict": "PASS"
+        },
+        {
+          "geometry": "torus",
+          "abs_rel_error_total": 8.784523205962362e-05,
+          "abs_rel_error_lateral": 8.784523205962362e-05,
+          "gate": 0.02,
+          "verdict": "PASS"
+        },
+        {
+          "geometry": "cylinder",
+          "abs_rel_error_total": 5.019826991925867e-05,
+          "abs_rel_error_lateral": 2.5099512949941093e-05,
+          "gate": 0.02,
+          "verdict": "PASS"
+        },
+        {
+          "geometry": "cone",
+          "abs_rel_error_total": 5.8772715574346345e-05,
+          "abs_rel_error_lateral": 4.015831355114151e-05,
+          "gate": 0.02,
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "C4",
+      "requirement": "cone apex singularity: order reported honestly, including the degenerate global-h statistic",
+      "measured": {
+        "model_h_order": 2.0016594676908674,
+        "global_mean_h_order": 47.57736129780368,
+        "global_mean_h_degenerate": true,
+        "notes": [
+          "lateral anchor pi*r*l with l = sqrt(r**2+h**2); total adds the base pi*r**2; apex is a true geometric singularity (the surface pinches)",
+          "global mean edge length is degenerate for this solid: it moved by a factor 0.8992 while the model h moved by 0.0629, so the global-h regression returns 47.5774 instead of the order 2.0017 read off the model h. The order quoted for this solid is the model-h one; the global-h number is reported so the degeneracy is visible rather than hidden"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "C5",
+      "requirement": "reference values recomputed by four independent routes (closed form / quadrature / symbolic / 50-digit)",
+      "measured": [
+        {
+          "geometry": "sphere",
+          "routes_available": 4,
+          "max_pairwise_rel_diff": 1.272221872585405e-15,
+          "verdict": "PASS"
+        },
+        {
+          "geometry": "torus",
+          "routes_available": 4,
+          "max_pairwise_rel_diff": 1.799825775391955e-16,
+          "verdict": "PASS"
+        },
+        {
+          "geometry": "cylinder",
+          "routes_available": 4,
+          "max_pairwise_rel_diff": 0.0,
+          "verdict": "PASS"
+        },
+        {
+          "geometry": "cone",
+          "routes_available": 4,
+          "max_pairwise_rel_diff": 1.7472807966418207e-16,
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "C6",
+      "requirement": "artifact ships a bit-reproducible run.py whose sha256 is recorded",
+      "measured": {
+        "run_py": "papers/tensorcad-surface-ladder/run.py",
+        "run_py_sha256": "bfa54e64eb65b1e7bc25f78e16c640af99a3e787ee620adc708e470d9b5ee78b"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "gates": {
+    "order_target": 2.0,
+    "order_tolerance": 0.5,
+    "finest_error_gate": 0.02,
+    "report_error_gate": 0.03,
+    "min_rows": 12,
+    "min_levels_per_geometry": 3
+  },
+  "verdict": "PASS",
+  "limitations": [
+    "triangular facets on closed surfaces only: curved facets, exact NURBS area and trimmed patches are out of scope",
+    "the cone apex is a genuine geometric singularity: the area deficit lives in the base rim polygon, not at the apex, and every global mesh statistic degenerates there (see the cone summary)",
+    "the task anchor list mixes total and lateral areas and states 8*pi^2*R*r for the torus, where Pappus's first theorem gives 4*pi^2*R*r; the anchor reconciliation block reports the difference instead of hiding it",
+    "the float64 mesh vertices come from libm transcendentals, so a different platform may move the last digit of a measured area; the orders and the gates are unaffected"
+  ]
+}
