@@ -1,0 +1,33 @@
+{
+  "mission_id": "m30692",
+  "case": "BENCH-CAD-SUBOFF-WETTED",
+  "round": "R1-independent-review",
+  "verdict": "PASS",
+  "rerun_got": {
+    "wetted_surface_area_m2": 5.984291643284925,
+    "cells": [218, 26, 26],
+    "triangles": 131700,
+    "coarse_wetted_area_m2": 5.96629326992905,
+    "coarse_cells": [109, 13, 13]
+  },
+  "rel_error": {
+    "wetted_surface_area_vs_experimental": 0.0022854879484954203,
+    "wetted_surface_area_vs_analytic": 0.0006633515441990999,
+    "coarse_vs_experimental": 0.00528621708418642
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "wetted_surface_area"
+  },
+  "ref_check": "PASS. Reference 5.998 m^2 is the published experimental wetted area of the DARPA SUBOFF bare hull (AFF-1), cited in docs/suboff.md (pre-existing in origin/main, 'Radius convention' section lines 48-49: 'Against the published experimental wetted area of 5.998 m^2, the offset-table value is -0.162 %'), source Groves, Huang & Chang 1989, Geometric Characteristics of DARPA SUBOFF Models, DTRC/SHD-1298-01. Independent second source: TensorLBM src/tensorlbm/suboff_cad.py::suboff_analytic_wetted_area (different repo, /opt/mm-verify/TensorLBM) states 'matching the experimental WSA = 5.998 m^2 to 0.08%'. Geometry independently verified: L = 14.291667 ft x 0.3048 = 4.3561 m, R = 0.8333333 ft x 0.3048 = 0.2540 m, L/D = 8.575 (all match the published SUBOFF dimensions); analytic volume 0.699210785 m^3 matches the published displacement 0.699211 m^3 (knowledge/sediment_line.json voxel.suboff_published_volume).",
+  "tamper_check": "PASS. git diff origin/main...HEAD touches only new files under benchmarks/CAD-SUBOFF-WETTED/ (case.json, run.py, README.md, runs/results.json, runs/suboff_wetted_fig.png, verdict.json, audit_independent.json, audit_independent.py, this audit) plus one index row in benchmarks/README.md and publish_report_m30661.py. No modification of tensorcad/suboff.py, tensorcad/geometry_field.py, docs/suboff.md, tests, ref values or tolerances. run.py computes got from the mesh at runtime via to_mesh(...).report.surface_area (no hardcoded results); independent triangle-sum of the regenerated fine mesh gives 5.984291643284924 m^2, matching the report value to 1.5e-16 relative. case.json ref/tolerance match the task spec exactly (5.998 m^2, rel_tol 0.02).",
+  "evidence": [
+    "rerun: python benchmarks/CAD-SUBOFF-WETTED/run.py (verdict.json repro_cmd) -> fine (218,26,26) wetted_area 5.984291643284925 m^2, rel_error_vs_experimental 0.0022854879484954203 (0.2285%), rel_error_vs_analytic 0.0006633515441990999 (0.0663%); coarse (109,13,13) 5.96629326992905 m^2 (0.5286%). Runtime 9.5 s, deterministic (bit-identical to committed runs/results.json).",
+    "independent mesh area: triangle-sum of regenerated fine mesh = 5.984291643284924 m^2, matches report.surface_area to 1.5e-16 (no report tampering).",
+    "independent analytic: surface-of-revolution quadrature (trapezoid + central-difference derivative, 2M samples, no module quadrature path) = 5.988263968 m^2, matches module suboff_reference_geometry fine value 5.988263967434794 to 2.3e-11 relative; sits -0.162% below the experimental 5.998 m^2 (published radius-convention residual).",
+    "convergence: mesh-vs-experimental error 0.53% (coarse) -> 0.23% (fine), monotone; both rungs watertight, edge-manifold, Euler=2 (closed valid shell).",
+    "reference provenance: docs/suboff.md pre-existing in origin/main (git show origin/main:docs/suboff.md lines 48-49); TensorLBM suboff_cad.py independent confirmation of experimental WSA 5.998 m^2.",
+    "tests: python -m pytest -q tests/test_suboff.py -> 19 passed (geometry pinned to published values)."
+  ],
+  "notes": "Independent review R1 of m30661 (PASS claim) confirms: rerun reproduces the committed got bit-for-bit; reference 5.998 m^2 is a genuine published experimental value with two independent in-repo/ecosystem sources; no tampering (only new benchmark files added, no ref/tolerance/code changes); fine rung passes the 2% gate by a factor ~9. Verdict: PASS."
+}
