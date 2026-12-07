@@ -1,0 +1,38 @@
+{
+  "mission_id": "m30724",
+  "round": 1,
+  "verdict": "PASS",
+  "reviewed_mission": "m30671",
+  "rerun_got": {
+    "2": {"surface_area": 12.32478325159474},
+    "3": {"surface_area": 12.581758277967822},
+    "4": {"surface_area": 12.565428325039624},
+    "6": {"surface_area": 12.566366949179487},
+    "8": {"surface_area": 12.566370598413117},
+    "12": {"surface_area": 12.566370614358812},
+    "16": {"surface_area": 12.566370614359153},
+    "24": {"surface_area": 12.566370614359151}
+  },
+  "rel_error": {
+    "2": {"surface_area": 0.019224911486247182},
+    "3": {"surface_area": 0.0012245113629759125},
+    "4": {"surface_area": 7.498500151438894e-05},
+    "6": {"surface_area": 2.9166573210073037e-07},
+    "8": {"surface_area": 1.2689467494114143e-09},
+    "12": {"surface_area": 2.8695671126093064e-14},
+    "16": {"surface_area": 1.5549378442710527e-15},
+    "24": {"surface_area": 1.6962958301138756e-15}
+  },
+  "ref_check": "Reference 12.566370614359172 m^2 = 4*pi*r^2 at r=1 verified by three independent routes: (1) direct evaluation 4*math.pi*1.0*1.0 in Python = 12.566370614359172 (computed, not transcribed); (2) in-repo analytic anchor docs/nurbs_pole_surface.md line 40040 'A = 4 pi R^2 = 1809.5573684677208 m^2' at R=12, and 4*math.pi*144 = 1809.5573684677208 matches to the digit; (3) independent audit docs/board_audit/m29076/audit_report.md pins expected_area=12.566370614359172 for the unit sphere. The Archimedes circumscribed-cylinder cross-check 2*pi*r*(2r) = 12.566370614359172 agrees to 0.0e+00. The patch is a true sphere: max |S(u,v)|-1 deviation over 40k samples = 6.66e-16 (round-off), so the analytic area is the correct target.",
+  "tamper_check": "git diff --stat $(git merge-base agent/m30671 origin/main) agent/m30671 shows the m30671 branch added exactly 3 files (benchmarks/CAD-NURBS-SPHERE-AREA/case.json, run.py, verdict.json), 280 insertions, 0 deletions. No modification to any existing test, no change to tensorcad/nurbs.py source, no change to ref value or tolerance, no loosening of acceptance criteria, no hardcoding of 'got'. The rerun (python benchmarks/CAD-NURBS-SPHERE-AREA/run.py --out runs/case_cad_nurbs_sphere_area, rc=0, 2.3s) reproduced the m30671 verdict.json numbers bit-for-bit at every quadrature order, and the independent uniform-grid midpoint integration (n=200/400/800) converges to 4*pi with O(1/n^2) (rel err 1.35e-05 -> 3.38e-06 -> 8.44e-07), confirming the got values are genuine quadrature results, not hardcoded.",
+  "evidence": [
+    "runs/case_cad_nurbs_sphere_area/results.json (rerun output, mission_id m30671, verdict PASS)",
+    "runs/case_cad_nurbs_sphere_area/convergence.png (quadrature-order convergence figure)",
+    "benchmarks/CAD-NURBS-SPHERE-AREA/verdict.json (m30671 original, bit-for-bit identical to rerun)",
+    "independent uniform-grid midpoint area: n=200 -> 12.5665403644783 (rel 1.351e-05), n=400 -> 12.566413051254061 (rel 3.377e-06), n=800 -> 12.566381223543617 (rel 8.443e-07)",
+    "independent |S(u,v)|-radius check: max deviation 6.661338147750939e-16 over 40k samples",
+    "docs/nurbs_pole_surface.md: 'A = 4 pi R^2 = 1809.5573684677208 m^2' at R=12 (4*pi*144 = 1809.5573684677208)",
+    "docs/board_audit/m29076/audit_report.md: expected_area=12.566370614359172 for unit sphere"
+  ],
+  "notes": "Independent review R1 of m30671: PASS. The NURBS rational biquadratic sphere (r=1, arcs=3) area integrated by Gauss-Legendre per knot span converges monotonically to 4*pi*r^2 = 12.566370614359172; finest order (24) relative error 1.696296e-15 vs tolerance 0.01 (margin ~5.9e12). Reference provenance confirmed by three independent in-repo/analytic sources. No tampering found: the reviewed branch added only the benchmark files and the rerun reproduces every digit."
+}

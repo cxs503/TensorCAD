@@ -1,0 +1,74 @@
+{
+  "mission_id": "m30671",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "surface_area": 12.566370614359172,
+    "surface_area_archimedes_cylinder": 12.566370614359172,
+    "unit": "m^2"
+  },
+  "got": {
+    "2": {
+      "surface_area": 12.32478325159474
+    },
+    "3": {
+      "surface_area": 12.581758277967822
+    },
+    "4": {
+      "surface_area": 12.565428325039624
+    },
+    "6": {
+      "surface_area": 12.566366949179487
+    },
+    "8": {
+      "surface_area": 12.566370598413117
+    },
+    "12": {
+      "surface_area": 12.566370614358812
+    },
+    "16": {
+      "surface_area": 12.566370614359153
+    },
+    "24": {
+      "surface_area": 12.566370614359151
+    }
+  },
+  "rel_error": {
+    "2": {
+      "surface_area": 0.019224911486247182
+    },
+    "3": {
+      "surface_area": 0.0012245113629759125
+    },
+    "4": {
+      "surface_area": 7.498500151438894e-05
+    },
+    "6": {
+      "surface_area": 2.9166573210073037e-07
+    },
+    "8": {
+      "surface_area": 1.2689467494114143e-09
+    },
+    "12": {
+      "surface_area": 2.8695671126093064e-14
+    },
+    "16": {
+      "surface_area": 1.5549378442710527e-15
+    },
+    "24": {
+      "surface_area": 1.6962958301138756e-15
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "surface_area_at_order_24"
+  },
+  "monotonicity": true,
+  "repro_cmd": "python benchmarks/CAD-NURBS-SPHERE-AREA/run.py --out runs/case_cad_nurbs_sphere_area",
+  "artifacts": [
+    "runs/case_cad_nurbs_sphere_area/results.json",
+    "/root/tp-agent/work/m30724/benchmarks/CAD-NURBS-SPHERE-AREA/verdict.json",
+    "runs/case_cad_nurbs_sphere_area/convergence.png"
+  ],
+  "notes": "Verdict: PASS. NURBS sphere (r=1.0, arcs=3) area integrated via Gauss-Legendre quadrature per knot span. Monotonicity of relative error (above machine epsilon 1e-10): True. Finest order (24) relative error 1.696296e-15 vs tolerance 0.01. Reference provenance: 4*pi*r^2 vs Archimedes circumscribed-cylinder lateral area 2*pi*r*(2r) agree to 0.0e+00."
+}
