@@ -1,0 +1,38 @@
+[
+  {
+    "grid": [
+      41,
+      13
+    ],
+    "volume_m3": 0.6943312691981111,
+    "wetted_area_m2": 5.9621714798059005,
+    "rel_error_volume": 0.006978910231516624,
+    "rel_error_area": 0.004357276197926407,
+    "passes_vol": true,
+    "passes_area": true
+  },
+  {
+    "grid": [
+      81,
+      25
+    ],
+    "volume_m3": 0.6979301266611828,
+    "wetted_area_m2": 5.9814025273547635,
+    "rel_error_volume": 0.001831883850250085,
+    "rel_error_area": 0.0011458199981224126,
+    "passes_vol": true,
+    "passes_area": true
+  },
+  {
+    "grid": [
+      161,
+      41
+    ],
+    "volume_m3": 0.6987774854479915,
+    "wetted_area_m2": 5.986082700466417,
+    "rel_error_volume": 0.000620005337456896,
+    "rel_error_area": 0.00036426241955649194,
+    "passes_vol": true,
+    "passes_area": true
+  }
+]
