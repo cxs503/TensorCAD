@@ -1,0 +1,70 @@
+{
+  "abs_rel_error": {
+    "box_GM_T": 0.0,
+    "hemisphere_KM_T": 0.00030095447369038464,
+    "hull_GM_T_finest": 0.007359444389915204
+  },
+  "artifacts": [
+    "runs/case_cad_stability_km_gm/result.json",
+    "runs/case_cad_stability_km_gm/results.json",
+    "benchmarks/CAD-STABILITY-KM-GM-LADDER/verdict.json"
+  ],
+  "got": {
+    "box_GM_T": 0.2666666666666666,
+    "hemisphere_KM_T": 0.9996990455263096,
+    "hull_GM_T_finest": 0.31768049044616176
+  },
+  "hull_ladder": {
+    "monotonic": true,
+    "rungs": [
+      {
+        "gm_transverse": 0.32631061168744047,
+        "gm_transverse_error": 0.03472541239891225,
+        "grid": "21x9",
+        "km_transverse": 0.9263106116874404,
+        "km_transverse_error": 0.011963596157654521
+      },
+      {
+        "gm_transverse": 0.3216229964990912,
+        "gm_transverse_error": 0.01986106418219502,
+        "grid": "41x13",
+        "km_transverse": 0.9216229964990912,
+        "km_transverse_error": 0.006842532160812764
+      },
+      {
+        "gm_transverse": 0.31768049044616176,
+        "gm_transverse_error": 0.007359444389915204,
+        "grid": "81x25",
+        "km_transverse": 0.9176804904461617,
+        "km_transverse_error": 0.0025354751619428573
+      }
+    ]
+  },
+  "max_abs_rel_error_KM_GM_at_finest_rung": 0.007359444389915204,
+  "mission_id": "m30551",
+  "notes": "Verdict: PASS. Box GM is exact (rel err 0.00e+00); hemisphere KM at 32x64 is -0.0301%; hull GM at the finest rung (81x25) is +0.7359%. Max abs rel error of KM/GM at the finest rung = 0.0074 (bar 0.02). Hull ladder monotonic: True.",
+  "ref": {
+    "box_GM_T": 0.266667,
+    "hemisphere_KM_T": 1.0,
+    "hull_GM_T_finest": 0.31536
+  },
+  "reference_consistency": {
+    "consistent": true,
+    "mismatch": {},
+    "tolerance_rel": 0.0001
+  },
+  "reference_source": "case.json (closed forms in docs/stability.md, independently re-derived in this harness)",
+  "rel_error": {
+    "box_GM_T": 0.0,
+    "hemisphere_KM_T": -0.00030095447369038464,
+    "hull_GM_T_finest": 0.007359444389915204
+  },
+  "repro_cmd": "python run.py --out runs/case_cad_stability_km_gm",
+  "round": 1,
+  "tolerance": {
+    "note": "Box is exact (2.2e-16); hemisphere KM at 32\u00d764 is \u22120.03 %; the hull's finest rung (81\u00d725) must be < 2 %.",
+    "quantity": "abs_rel_error_KM_GM_at_finest_rung",
+    "rel_tol": 0.02
+  },
+  "verdict": "PASS"
+}

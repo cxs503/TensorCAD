@@ -1,0 +1,21 @@
+{
+  "mission_id": "m30571",
+  "verdict": "PASS",
+  "rerun_got": {
+    "box_GM_T": 0.266666667,
+    "hemisphere_KM_T": 0.999699046,
+    "hull_GM_T_finest": 0.317680
+  },
+  "rel_error": {
+    "box_GM_T": 0.0,
+    "hemisphere_KM_T": -0.000301,
+    "hull_GM_T_finest": 0.007359
+  },
+  "ref_check": "Independent calculation confirms: Box GM = T/2 + B^2/(12T) - KG = 0.4 + 0.416667 - 0.55 = 0.266667. Hemisphere KM = R = 1.0. Hull GM ref 0.315360 matches spec derivation (KM 0.915360 - KG 0.6).",
+  "tamper_check": "git diff main...HEAD shows only new files added (spec.json, verdict.json). No modifications to run.py, case.json, or tolerances. Results are reproducible.",
+  "evidence": [
+    "benchmarks/CAD-STABILITY-KM-GM-LADDER/run.py output log",
+    "benchmarks/CAD-STABILITY-KM-GM-LADDER/verdict.json (m30551)",
+    "benchmarks/CAD-STABILITY-KM-GM-LADDER/case.json"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "code": "CAD-STABILITY-KM-GM-LADDER",
+  "title": "Metacentric height (KM/GM) of box and hemisphere vs analytic closed forms: 3-rung resolution ladder",
+  "physics": "Mesh-integrated initial stability KM = KB + BM (BM = I_T/∇, waterplane second moment) must converge to the analytic closed forms: box GM = T/2 + B²/(12T) − KG (10×2×0.8 m, KG=0.55), hemisphere KM = R (KB=5R/8, BM=3R/8). GM is the difference of two nearly equal numbers, so its relative error is amplified by the KM/GM ratio — a distinct error-analysis regime.",
+  "params": {
+    "box": {
+      "B_m": 2.0,
+      "L_m": 10.0,
+      "T_m": 0.8,
+      "KG_m": 0.55
+    },
+    "grids": [
+      [21, 9],
+      [41, 13],
+      [81, 25]
+    ],
+    "hemisphere": {
+      "R_m": 1.0,
+      "n_lat": 32,
+      "n_lon": 64
+    },
+    "hull": {
+      "L_m": 10.0,
+      "B_m": 2.0,
+      "T_m": 0.8,
+      "breadth_exponent": 0.7,
+      "KG_m": 0.6
+    },
+    "grid_meaning": "[nx, nz] parametric-hull grid (box is an exact 12-triangle triangulation, hemisphere is a lat/lon grid)"
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 0.266667,
+      "source": "closed form GM = T/2 + B²/(12T) − KG @ L=10, B=2, T=0.8, KG=0.55 (= 0.4 + 0.416667 − 0.55 = 4/15)",
+      "locator": "docs/stability.md §The box (worst rel err 2.2e-16, i.e. one ulp)",
+      "quantity": "box_GM_T"
+    },
+    {
+      "unit": "m",
+      "value": 1.0,
+      "source": "KM = R for a hemisphere (KB=5R/8=0.625, BM=3R/8=0.375, two independent integration paths summing to the sphere centre)",
+      "locator": "docs/stability.md §The hemisphere (KM_T = 0.999699 vs R = 1, −0.030 %)",
+      "quantity": "hemisphere_KM_T"
+    },
+    {
+      "unit": "m",
+      "value": 0.315360,
+      "source": "analytic GM of the sine-taper hull = KM_T − KG = 0.915360 − 0.6 (I_T = (B³L/12)·taper_integral(3e), e=0.7; KB=0.6T)",
+      "locator": "docs/stability.md §The hull (GM_T = 0.3177 m at 81×25, +0.74 %)",
+      "quantity": "hull_GM_T_finest"
+    }
+  ],
+  "tolerance": {
+    "note": "Box is exact (2.2e-16); hemisphere KM at 32×64 is −0.03 %; the hull's finest rung (81×25) must be < 2 %.",
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_KM_GM_at_finest_rung"
+  },
+  "suggested_command": "python benchmarks/CAD-STABILITY-KM-GM-LADDER/run.py --out runs/case_cad_stability_km_gm",
+  "compute_estimate": "~2 min CPU"
+}

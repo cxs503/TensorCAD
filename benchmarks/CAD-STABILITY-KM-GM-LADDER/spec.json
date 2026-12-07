@@ -1,0 +1,106 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.geometry.stability_km_gm_ladder",
+    "name": "Metacentric height (KM/GM) of box and hemisphere vs analytic closed forms: 3-rung resolution ladder",
+    "domain": "naval_architecture",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Mesh-integrated initial stability KM = KB + BM (BM = I_T/∇, waterplane second moment) must converge to the analytic closed forms: box GM = T/2 + B²/(12T) − KG (10×2×0.8 m, KG=0.55), hemisphere KM = R (KB=5R/8, BM=3R/8), and a parametric sine-taper hull on a 3-rung grid ladder. GM is the difference of two nearly equal numbers, so its relative error is amplified by the KM/GM ratio — a distinct error-analysis regime. Reference: docs/stability.md (box worst rel err 2.2e-16; hemisphere KM_T = 0.999699 vs R = 1, −0.03 %; hull GM_T = 0.3177 m at 81×25, +0.74 %), pinned by tests/test_stability.py.",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "stability_km_gm_ladder",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/CAD-STABILITY-KM-GM-LADDER/run.py",
+      "--out",
+      "runs/case_cad_stability_km_gm"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "result.json"
+    },
+    "configuration": {
+      "case": "box (10x2x0.8, KG=0.55) + hemisphere (R=1, 32x64) + sine-taper hull (10x2x0.8, e=0.7, KG=0.6)",
+      "box": {
+        "L_m": 10.0,
+        "B_m": 2.0,
+        "T_m": 0.8,
+        "KG_m": 0.55
+      },
+      "hemisphere": {
+        "R_m": 1.0,
+        "n_lat": 32,
+        "n_lon": 64
+      },
+      "hull": {
+        "L_m": 10.0,
+        "B_m": 2.0,
+        "T_m": 0.8,
+        "breadth_exponent": 0.7,
+        "KG_m": 0.6
+      },
+      "grids": [
+        [21, 9],
+        [41, 13],
+        [81, 25]
+      ]
+    },
+    "primary_metric": "max_abs_rel_error_KM_GM_at_finest_rung"
+  },
+  "metrics": [
+    {
+      "name": "box_GM_T",
+      "unit": "m",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Transverse metacentric height of the exact 12-triangle box (10x2x0.8, KG=0.55)"
+    },
+    {
+      "name": "hemisphere_KM_T",
+      "unit": "m",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Transverse metacentre height of the 32x64 lat/lon hemisphere (R=1)"
+    },
+    {
+      "name": "hull_GM_T_finest",
+      "unit": "m",
+      "kind": "measured",
+      "aggregation": "ladder_finest_rung",
+      "better": "target",
+      "description": "Transverse metacentric height of the parametric sine-taper hull at the finest rung (81x25)"
+    },
+    {
+      "name": "max_abs_rel_error_KM_GM_at_finest_rung",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Max over |got-ref|/|ref| of box_GM_T, hemisphere_KM_T and hull_GM_T_finest"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "max_rel_err_finest_rung",
+        "metric": "max_abs_rel_error_KM_GM_at_finest_rung",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Predeclared rel_tol = 0.02 in case.json; box is exact (2.2e-16), hemisphere KM at 32x64 is -0.03 %, hull finest rung must be < 2 %."
+      },
+      {
+        "criterion_id": "hull_ladder_monotonic",
+        "metric": "hull_ladder.monotonic",
+        "comparator": "==",
+        "threshold": true,
+        "unit": "boolean",
+        "rationale": "The 3-rung ladder must show |GM error| decreasing rung-to-rung (convergence)."
+      }
+    ]
+  }
+}
