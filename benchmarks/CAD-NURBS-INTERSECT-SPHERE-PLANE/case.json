@@ -1,0 +1,46 @@
+{
+  "code": "CAD-NURBS-INTERSECT-SPHERE-PLANE",
+  "title": "NURBS x NURBS surface intersection (sphere x plane) vs the analytic circle",
+  "physics": "有理双二次 NURBS 球面（R=2）与 NURBS 平面（z=0.5）的求交曲线必须落在解析圆 r=√(R²−h²)=√3.75 上，弧长收敛到 2πr；度量 marching-squares 零水平集种子 + 4 参数 Gauss-Newton 抛光链的精度（顶点双面残差 ~1e-15 m）。",
+  "params": {
+    "R_m": 2.0,
+    "plane_z_m": 0.5,
+    "patch_scale_m": 8.5,
+    "refine_levels": [
+     0,
+     1,
+     2
+    ],
+    "analytic_radius": 1.9364916731037085,
+    "samples": [
+     128,
+     40
+    ],
+    "plane_patch_m": "6 x 6 m（对角线 6*sqrt(2) = 8.485 ≈ patch_scale_m 8.5，与 docs/nurbs_intersect.md §2 一致）",
+    "samples_note": "marching-squares 网格（球面参数域 u x v 单元数），取模块默认 (128, 40)，与 docs/nurbs_intersect.md §3.1 头条配置一致"
+  },
+  "ref": [
+   {
+    "unit": "m",
+    "value": 1.936491673104,
+    "source": "解析 r = sqrt(R²−h²) = sqrt(3.75) @ R=2, h=0.5",
+    "locator": "docs/nurbs_intersect.md §3.1（r measured = r analytic = 1.936491673104，|r−r_analytic|/R = 5.55e-16）",
+    "quantity": "intersection_radius"
+   },
+   {
+    "unit": "m",
+    "value": 12.167336028,
+    "source": "2*pi*r（解析圆周长）",
+    "locator": "docs/nurbs_intersect.md §3.1（length analytic = 12.167336028，measured 12.167258038，rel err 6.41e-06）",
+    "quantity": "arc_length"
+   }
+  ],
+  "tolerance": {
+   "note": "半径判据为 1e-12 R（顶点双面残差）；弧长判据为 1e-4（实测 6.41e-06，留 15 倍余量）。",
+   "rel_tol": 0.0001,
+   "quantity": "abs_rel_error_arc_length",
+   "radius_bound_over_R": 1e-12
+  },
+  "suggested_command": "python benchmarks/CAD-NURBS-INTERSECT-SPHERE-PLANE/run.py --out runs/case_cad_nurbs_intersect",
+  "compute_estimate": "~2 min CPU"
+}
