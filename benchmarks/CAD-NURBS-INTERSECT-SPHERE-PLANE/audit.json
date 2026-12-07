@@ -1,0 +1,90 @@
+{
+  "mission_id": "m30572",
+  "case": "CAD-NURBS-INTERSECT-SPHERE-PLANE",
+  "audited_mission": "m30552",
+  "round": "R1-independent-recheck",
+  "verdict": "PASS",
+  "repro_cmd": "python benchmarks/CAD-NURBS-INTERSECT-SPHERE-PLANE/run.py --out runs/case_cad_nurbs_intersect",
+  "rerun": {
+    "exit_code": 0,
+    "wall_s": 5.6,
+    "config_touched": false,
+    "determinism_vs_m30552": "got identical at all 3 rungs (bit-for-bit), cross_check and convergence orders identical"
+  },
+  "rerun_got": {
+    "finest_rung_refine_levels_2": {
+      "vertices": 513,
+      "closed_by": "seam",
+      "intersection_radius_mean": 1.936491673103688,
+      "max_radius_dev_over_R": 5.551115123125783e-16,
+      "arc_length_m": 12.167258037748171,
+      "on_sphere_residual_m": 1.1102230246251565e-15,
+      "on_plane_residual_m": 6.661338147750939e-16,
+      "independent_recompute_from_raw_points": {
+        "method": "auditor recomputed per-vertex hypot(x,y) and closed chord sum (incl. closing segment) from the 513 raw points in results.json, no module code reused",
+        "max_radius_dev_over_R": 5.551115123125783e-16,
+        "arc_length_m": 12.167258037748171,
+        "agrees_with_module_length": true,
+        "length_diff_m": 0.0
+      }
+    },
+    "ladder": [
+      {
+        "refine_levels": 0,
+        "vertices": 129,
+        "arc_length_m": 12.166088224559093,
+        "abs_rel_error_arc_length": 0.00010255353833240921
+      },
+      {
+        "refine_levels": 1,
+        "vertices": 257,
+        "arc_length_m": 12.167024069201478,
+        "abs_rel_error_arc_length": 2.5639032130140152e-05
+      },
+      {
+        "refine_levels": 2,
+        "vertices": 513,
+        "arc_length_m": 12.167258037748171,
+        "abs_rel_error_arc_length": 6.40979853649868e-06
+      }
+    ],
+    "convergence_orders": [
+      1.999963562403874,
+      1.9999908834806932
+    ],
+    "cross_check_implicit_marcher": {
+      "implicit_length_m": 12.167258034541828,
+      "relative_difference": 2.635222846380133e-10
+    }
+  },
+  "rel_error": {
+    "intersection_radius": {
+      "ref": 1.9364916731037085,
+      "got_finest": 1.936491673103688,
+      "abs_rel": 1.054902736574218e-14,
+      "criterion": "max vertex |r-r_ref|/R <= 1e-12",
+      "measured": 5.551115123125783e-16,
+      "pass": true
+    },
+    "arc_length": {
+      "ref": 12.167336027920836,
+      "got_finest": 12.167258037748171,
+      "abs_rel": 6.40979853649868e-06,
+      "criterion": "abs_rel_error_arc_length <= 1e-4",
+      "pass": true,
+      "margin_factor": 15.6
+    }
+  },
+  "ref_check": "PASS. Two independent sources agree. (1) Closed form computed by the auditor in a fresh process: r = sqrt(R^2-h^2) = sqrt(3.75) = 1.9364916731037085 m, L = 2*pi*r = 12.167336027920836 m; identity checks r^2+h^2==R^2 and L/(2*pi)==r hold exactly. case.json spec values 1.936491673104 / 12.167336028 are the closed form rounded to 10/9 dp (diffs 2.92e-13 / 7.92e-11). (2) In-repo docs/nurbs_intersect.md section 3.1 table lists r analytic = 1.936491673104 and length analytic = 12.167336028 for the same pair (sphere R=2 x plane z=0.5), matching the spec. run.py additionally asserts in-process that the spec values equal the closed form (tolerances 1e-12 / 1e-8), so a tampered spec would abort the run. Refs are analytic, not fitted to got (got differs from ref by 6.41e-06 on length).",
+  "tamper_check": "PASS. git diff cf24439a...HEAD (cf24439a = origin/main, the true base of agent/m30552; local 'main' ref is stale at 9f12643d and was not used) shows the m30552 branch adds exactly 4 files: benchmarks/CAD-NURBS-INTERSECT-SPHERE-PLANE/{case.json,run.py,verdict.json} and gen_report_m30552.py (3280 insertions, 0 deletions). Zero changes under tensorcad/, tests/, docs/: the module under test (tensorcad/nurbs_intersect.py, 1237 lines: _march marching-squares + _polish 4-parameter Gauss-Newton) is untouched, no tolerance was loosened (rel_tol 1e-4 and radius_bound 1e-12 R are predeclared in case.json), no test was edited, and got is not hardcoded anywhere (run.py derives every reported number from live module output; the only constants are the closed-form reference, which is asserted against the spec).",
+  "evidence": [
+    "runs/case_cad_nurbs_intersect/results.json (this rerun, m30572)",
+    "runs/case_cad_nurbs_intersect/curve_vs_analytic.png",
+    "runs/case_cad_nurbs_intersect/convergence.png",
+    "benchmarks/CAD-NURBS-INTERSECT-SPHERE-PLANE/verdict.json (m30552; rerun overwrote it — all result numbers bit-identical, only wall_s timing fields differ)",
+    "benchmarks/CAD-NURBS-INTERSECT-SPHERE-PLANE/case.json (predeclared spec + tolerances)",
+    "docs/nurbs_intersect.md section 3.1 (independent in-repo reference table)",
+    "git diff cf24439a...HEAD --stat (tamper audit: 4 files added, 0 modified)"
+  ],
+  "notes": "Rerun wall time 5.6 s (case estimate ~2 min; machine faster). Convergence orders 2.00/2.00 confirm O(h^2) chord refinement. Independent implicit-field marcher (tensorcad.surface_intersection, different algorithm, no 4-D Newton) agrees to 2.64e-10 relative. All predeclared criteria met at the finest rung with >=15x margin on the binding quantity."
+}
