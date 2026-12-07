@@ -1,0 +1,31 @@
+{
+  "mission_id": "m30661",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "wetted_surface_area_m2": 5.998,
+    "source": "published experimental wetted area, as cited in docs/suboff.md (geometry source: Groves, Huang & Chang 1989, Geometric Characteristics of DARPA SUBOFF Models, DTRC/SHD-1298-01)"
+  },
+  "got": {
+    "wetted_surface_area_m2": 5.984291643284925,
+    "cells": [
+      218,
+      26,
+      26
+    ],
+    "triangles": 131700
+  },
+  "rel_error": {
+    "wetted_surface_area_vs_experimental": 0.0022854879484954203,
+    "wetted_surface_area_vs_analytic": 0.0006633515441990999
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "wetted_surface_area"
+  },
+  "repro_cmd": "python benchmarks/CAD-SUBOFF-WETTED/run.py",
+  "artifacts": [
+    "/root/tp-agent/work/m30692/benchmarks/CAD-SUBOFF-WETTED/runs/results.json"
+  ],
+  "notes": "fine mesh wetted area 5.984292 m^2 vs experimental 5.998 m^2: rel_error 0.2285% (<= 2%); analytic offset-table cross-check 0.0663%; coarse rung 0.5286%."
+}

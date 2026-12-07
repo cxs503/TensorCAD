@@ -21,6 +21,7 @@ read from the case's own `verdict.json` (zero hand-transcription).
 | CAD-S60-PARENTS-TODD1951 | Series 60 five-Cb parent forms vs published Todd 1951 coefficient table (Cb/Cm/Cp/Cwp/LCB) | Todd (1951) Series 60 parent-form particulars, `docs/data/series60_published_parents.json` | rel_tol 0.03 (25 comparisons) | PASS (m28985) |
 | CAD-DTMB5415-PRINCIPALS | DTMB 5415 parametric reconstruction (v=0 reference hull) vs published README principal particulars (Lpp/B/T/displacement/Cb) at full scale | Zenodo DTMB 5415 design-space dataset README (Serani et al.), model-scale table scaled by lambda=142/5.720; `tensorcad.dtmb5415.readme_reference()` | rel_tol 0.03 (max abs rel err over 5 particulars, predeclared `README_PARTICULARS_TOLERANCE`) | PASS (m29821) |
 | CAD-BOXGZ-ALLREGIMES | box-girder section modulus across all load regimes vs closed-form section properties | closed-form section properties (in-repo derivation) | — | PASS (m28970) |
+| CAD-SUBOFF-WETTED | SUBOFF bare-hull mesh-integrated wetted surface area vs published experimental 5.998 m^2 (Groves, Huang & Chang 1989, DTRC/SHD-1298-01) on the examples/suboff default-resolution ladder (coarse (109,13,13), fine (218,26,26)) | published experimental wetted area, `docs/suboff.md`; analytic offset-table cross-check `suboff_reference_geometry()` (5.988264 m^2, -0.162 %); independently re-derived by surface-of-revolution quadrature (m30661) | rel_tol 0.02 (wetted_surface_area @ fine default rung) | PASS (m30661) |
 
 ## How to run a case
 

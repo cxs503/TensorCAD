@@ -1,0 +1,31 @@
+{
+  "code": "CAD-SUBOFF-WETTED",
+  "title": "SUBOFF bare-hull mesh-integrated wetted surface area vs the published experimental value",
+  "physics": "Mesh-integrated wetted surface area of the DARPA SUBOFF model hull (L=4.3561 m, R=0.254 m) must reproduce the published experimental wetted area.",
+  "params": {
+    "hull": "SUBOFF bare hull, offset-table radius convention R=0.254000 m, L=4.356100 m",
+    "mesh": "examples/suboff pipeline (analytic SDF -> mesh) at the example's default resolution",
+    "quantity": "wetted surface area of the bare hull",
+    "grids": [
+      [109, 13, 13],
+      [218, 26, 26]
+    ],
+    "grid_meaning": "[n_axial, n_radial, n_radial] cells per axis (to_mesh on SuboffHullField, margin=2, the examples/suboff default coarse/fine export)",
+    "reference_route": "suboff_reference_geometry() offset-table quadrature (analytic wetted area 5.988264 m^2, cross-check)"
+  },
+  "ref": [
+    {
+      "unit": "m^2",
+      "value": 5.998,
+      "source": "published experimental wetted area, as cited in docs/suboff.md (geometry source: Groves, Huang & Chang 1989, Geometric Characteristics of DARPA SUBOFF Models, DTRC/SHD-1298-01)",
+      "locator": "docs/suboff.md, 'Radius convention' section, lines 48-49: 'Against the published experimental wetted area of 5.998 m^2, the offset-table value is -0.162 %'",
+      "quantity": "wetted_surface_area"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "wetted_surface_area"
+  },
+  "suggested_command": "python benchmarks/CAD-SUBOFF-WETTED/run.py --out runs/case_cad_suboff_wetted",
+  "compute_estimate": "~2 min CPU"
+}

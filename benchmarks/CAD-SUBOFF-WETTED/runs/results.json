@@ -1,0 +1,51 @@
+{
+  "case": "CAD-SUBOFF-WETTED",
+  "ref": {
+    "wetted_surface_area_m2": 5.998,
+    "source": "published experimental wetted area, as cited in docs/suboff.md (geometry source: Groves, Huang & Chang 1989, Geometric Characteristics of DARPA SUBOFF Models, DTRC/SHD-1298-01)"
+  },
+  "analytic_offset_table_wetted_area_m2": 5.988263967434794,
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "wetted_surface_area"
+  },
+  "rungs": [
+    {
+      "cells": [
+        109,
+        13,
+        13
+      ],
+      "triangles": 31304,
+      "vertices": 15654,
+      "wetted_area_m2": 5.96629326992905,
+      "signed_volume_m3": 0.6952482485307524,
+      "watertight": true,
+      "edge_manifold": true,
+      "euler_characteristic": 2,
+      "rel_error_vs_experimental": 0.00528621708418642,
+      "rel_error_vs_analytic": 0.003668959422167215,
+      "passes": true,
+      "elapsed_s": 1.437
+    },
+    {
+      "cells": [
+        218,
+        26,
+        26
+      ],
+      "triangles": 131700,
+      "vertices": 65852,
+      "wetted_area_m2": 5.984291643284925,
+      "signed_volume_m3": 0.6982481819246776,
+      "watertight": true,
+      "edge_manifold": true,
+      "euler_characteristic": 2,
+      "rel_error_vs_experimental": 0.0022854879484954203,
+      "rel_error_vs_analytic": 0.0006633515441990999,
+      "passes": true,
+      "elapsed_s": 6.73
+    }
+  ],
+  "primary_rung": "fine (218,26,26) = example default export resolution"
+}
