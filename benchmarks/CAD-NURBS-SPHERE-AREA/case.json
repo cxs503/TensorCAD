@@ -1,0 +1,35 @@
+{
+ "code": "CAD-NURBS-SPHERE-AREA",
+ "title": "NURBS-exact rational sphere surface area vs 4*pi*r^2 with quadrature-order convergence",
+ "physics": "Gauss-Legendre quadrature over the exact rational NURBS sphere patch (singular pole rings) must recover the analytic surface area and converge monotonically in quadrature order.",
+ "params": {
+  "arcs": 3,
+  "radius_m": 1.0,
+  "monotonicity": "relative error must decrease from order to order; the finest order (24) must be within tolerance",
+  "quadrature_orders": [
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24
+  ]
+ },
+ "ref": [
+  {
+   "unit": "m^2",
+   "value": 12.566370614359172,
+   "source": "standard analytic result 4*pi*r^2 at r=1 (computed, not transcribed)",
+   "locator": "4*pi = 12.566370614359172; the repo pins |S(u,v)| == r to round-off in tests/test_nurbs_edge_alignment.py, so the patch is the true sphere",
+   "quantity": "surface_area"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.01,
+  "quantity": "surface_area_at_order_24"
+ },
+ "suggested_command": "python benchmarks/CAD-NURBS-SPHERE-AREA/run.py --out runs/case_cad_nurbs_sphere_area",
+ "compute_estimate": "~1 min CPU"
+}
