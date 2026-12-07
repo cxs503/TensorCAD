@@ -1,0 +1,30 @@
+{
+  "mission_id": 30554,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "wetted_surface_area_m2": 14.879063105,
+    "source": "tensorcad.wigley.analytic_wetted_surface_area (composite Gauss-Legendre, no elementary primitive; same-source reference, not an external anchor)"
+  },
+  "got": {
+    "wetted_surface_area_m2@41x13": 14.876074557091307,
+    "wetted_surface_area_m2@81x25": 14.878316269999544,
+    "wetted_surface_area_m2@161x41": 14.87879518241892
+  },
+  "rel_error": {
+    "abs_rel_error@41x13": 0.0002008559200000013,
+    "abs_rel_error@81x25": 5.01936845878982e-05,
+    "abs_rel_error@161x41": 1.800668356536832e-05
+  },
+  "tolerance": {
+    "quantity": "abs_rel_error_wetted_surface_at_finest_rung",
+    "rel_tol": 0.02,
+    "note": "Same-source analytic quadrature as reference (not an external anchor); tolerance 2% consistent with the existing Wigley case."
+  },
+  "repro_cmd": "python benchmarks/CAD-WIGLEY-WETTED-SURFACE/run.py --out runs/case_cad_wigley_wetted",
+  "artifacts": [
+    "runs/case_cad_wigley_wetted/results.json",
+    "benchmarks/CAD-WIGLEY-WETTED-SURFACE/verdict.json"
+  ],
+  "notes": "ladder |err| = ['2.009e-04', '5.019e-05', '1.801e-05'] (monotone); observed order 2.00 (h = 1/(nz-1)); all signed errors negative as expected for a chord loft reference is same-source analytic quadrature (composite Gauss-Legendre, 4 panels x 24 nodes), not an external anchor; 2% tolerance per case spec"
+}
