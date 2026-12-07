@@ -1,0 +1,49 @@
+{
+  "reference_independent": {
+    "method": "Simpson quadrature of the published offset table (constants re-declared from Groves et al. 1989; no tensorcad import)",
+    "runs": {
+      "simpson_n10000": {
+        "volume_m3": 0.6992107845908421,
+        "wetted_area_m2": 5.988402113999004
+      },
+      "simpson_n100000": {
+        "volume_m3": 0.6992107853486458,
+        "wetted_area_m2": 5.98827952395281
+      },
+      "simpson_n1000000": {
+        "volume_m3": 0.6992107853569847,
+        "wetted_area_m2": 5.988265695423751
+      }
+    },
+    "ref_used_by_benchmark": {
+      "volume_m3": 0.699211,
+      "wetted_area_m2": 5.988264
+    },
+    "delta_vs_benchmark_ref": {
+      "volume_m3": -2.1464301536155972e-07,
+      "wetted_area_m2": 1.6954237507249559e-06
+    }
+  },
+  "mesh_independent": {
+    "method": "divergence theorem (signed tetrahedra) + flat triangle areas on the regenerated finest mesh",
+    "grid": [
+      161,
+      41
+    ],
+    "volume_m3": 0.6987774854480026,
+    "wetted_area_m2": 5.986082700465994,
+    "delta_vs_rerun": {
+      "volume_m3": 1.1102230246251565e-14,
+      "wetted_area_m2": -4.227729277772596e-13
+    }
+  },
+  "rel_error_vs_ref": {
+    "displacement_volume": 0.0006200053374410177,
+    "wetted_area": 0.00036426241962709215
+  },
+  "tolerance": {
+    "note": "\u4e3b\u5224\u636e\u4e3a\u6392\u6c34\u4f53\u79ef vs \u516c\u5f00\u503c <2%\uff1b\u6e7f\u9762\u79ef\u4e3a\u6b21\u5224\u636e\uff08<3%\uff09\u3002",
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_displacement_volume_at_finest_rung"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "mission_id": "m30550",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "displacement_volume_m3": 0.699211,
+    "wetted_area_m2": 5.988264
+  },
+  "got": {
+    "volume_m3": 0.6987774854479915,
+    "wetted_area_m2": 5.986082700466417
+  },
+  "rel_error": {
+    "displacement_volume": 0.000620005337456896,
+    "wetted_area": 0.00036426241955649194
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_displacement_volume_at_finest_rung"
+  },
+  "repro_cmd": "python CAD-SUBOFF-VOLUME/run.py --out runs/case_cad_suboff_volume",
+  "artifacts": [
+    "/root/tp-agent/work/m30568/benchmarks/CAD-SUBOFF-VOLUME/runs/results.json"
+  ],
+  "notes": "All tolerances met."
+}

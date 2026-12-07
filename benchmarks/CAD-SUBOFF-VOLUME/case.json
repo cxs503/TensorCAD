@@ -1,0 +1,27 @@
+{
+  "code": "CAD-SUBOFF-VOLUME",
+  "title": "SUBOFF bare hull mesh-integrated displacement volume vs the published DARPA SUBOFF value",
+  "physics": "DARPA SUBOFF 裸艇体（回转体，L=4.3561 m、R=0.2540 m、L/D=8.575）网格积分排水体积必须收敛到公开排水量 0.699211 m³（Groves, Huang & Chang 1989）；尖艏（r~xi^0.476 无限斜率）与尖艉（椭圆极点）是网格积分收敛的奇异点 Regime。",
+  "params": {
+    "L_m": 4.3561,
+    "R_m": 0.254,
+    "grids": [
+      [41, 13],
+      [81, 25],
+      [161, 41]
+    ],
+    "L_over_D": 8.575,
+    "grid_meaning": "[n_axial, n_radial] 分段数（to_mesh 对 SuboffHullField 的采样）",
+    "reference_route": "suboff_reference_geometry() 偏移表求积（fine=1e6 样本）",
+    "published_experimental_wetted_area_m2": 5.998
+  },
+  "ref": {
+    "displacement_volume_m3": 0.699211,
+    "wetted_area_m2": 5.988264
+  },
+  "tolerance": {
+    "note": "主判据为排水体积 vs 公开值 <2%；湿面积为次判据（<3%）。",
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_displacement_volume_at_finest_rung"
+  }
+}

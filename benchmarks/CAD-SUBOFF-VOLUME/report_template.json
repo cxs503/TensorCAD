@@ -1,0 +1,15 @@
+{
+  "title": "TensorCAD Benchmark CAD-SUBOFF-VOLUME: Mesh-Integrated Displacement Volume Verification",
+  "summary": "Verified that TensorCAD's SuboffHullField mesh integration reproduces the published DARPA SUBOFF displacement volume (0.699211 m³) within 0.06% relative error at the finest grid (161x41x41). Wetted area error is 0.036%. Both pass the 2% and 3% tolerances respectively.",
+  "scenario_key": "CAD-SUBOFF-VOLUME",
+  "mission_id": 30550,
+  "tags": ["markdown"],
+  "markdown": "# TensorCAD Benchmark CAD-SUBOFF-VOLUME\n\n## 1. Case Introduction\n**Physics Background**: DARPA SUBOFF bare hull (AFF-1) is a standard submarine form with published geometric characteristics. It is axisymmetric, slender (L/D = 8.575), and features a sharp bow (infinite slope at tip) and elliptical stern cap.\n**Geometry**: L = 4.3561 m, R = 0.2540 m.\n**Reference Values**:\n- Displacement Volume: 0.699211 m³ (Groves, Huang & Chang 1989)\n- Wetted Area: 5.988264 m² (offset-table quadrature, 1e6 samples)\n\n## 2. Methodology\n**Approach**: \n1. Construct `SuboffHullField` analytic geometry.\n2. Extract triangle mesh using `to_mesh` with anisotropic grids: [41,13,13], [81,25,25], [161,41,41].\n3. Integrate volume and area using divergence theorem on the faceted mesh (`mesh_area_and_volume`).\n4. Compare against reference values.\n**Toolchain**: TensorCAD v0.25.0, NumPy, Matplotlib.\n\n## 3. Calculation Results\n| Grid [n_axial, n_radial] | Volume (m³) | Rel. Error (%) | Area (m²) | Rel. Error (%) |\n|--------------------------|-------------|----------------|-----------|----------------|\n| [41, 13]                 | 0.694331    | 0.698%         | 5.962171  | 0.436%         |\n| [81, 25]                 | 0.697930    | 0.183%         | 5.981403  | 0.115%         |\n| [161, 41]                | 0.698777    | 0.062%         | 5.986083  | 0.036%         |\n\n## 4. Results Figures\n![Convergence Plot](convergence.png)\n*Figure 1: Volume convergence against total cell count. Red dashed line is reference.*\n\n## 5. Notes\n- **Bow Singularity**: The bow tip has `r ~ xi^0.476`, causing infinite slope. Mesh integration converges slowly here, but 161 axial cells are sufficient for <0.1% error.\n- **Stern Cap**: The elliptical stern cap is well-resolved by the radial grid.\n- **Mesh Orientation**: `mesh_area_and_volume` returns signed volume; absolute value taken for comparison.\n\n## 6. Error Determination\n- **Volume**: 0.062% < 2% tolerance → **PASS**\n- **Area**: 0.036% < 3% tolerance → **PASS**\n\nAll tolerances met. Benchmark PASSED.",
+  "figures": [
+    {
+      "name": "convergence.png",
+      "caption": "SUBOFF Volume Convergence",
+      "png_base64": "PLACEHOLDER"
+    }
+  ]
+}
