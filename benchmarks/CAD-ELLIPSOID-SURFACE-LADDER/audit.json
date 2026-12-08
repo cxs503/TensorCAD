@@ -1,0 +1,54 @@
+{
+  "mission_id": "m30915",
+  "case": "CAD-ELLIPSOID-SURFACE-LADDER",
+  "verdict": "PASS",
+  "rerun_got": {
+    "surface_area": {
+      "0": 10.642830749124188,
+      "1": 12.980103908181515,
+      "2": 13.720700488454492,
+      "3": 13.917535735660167,
+      "4": 13.967515371797937,
+      "5": 13.980059122492683
+    },
+    "unit": "m^2",
+    "repro_cmd": "python benchmarks/CAD-ELLIPSOID-SURFACE-LADDER/run.py --out runs/case_cad_ellipsoid_surface_ladder",
+    "bit_identical_to_m30895_verdict": true,
+    "independent_mesh_recompute_rel_diff": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    }
+  },
+  "rel_error": {
+    "surface_area": {
+      "0": -0.23894132609771473,
+      "1": -0.0718051521877844,
+      "2": -0.018845797241216152,
+      "3": -0.0047702964889462015,
+      "4": -0.0011963003879313975,
+      "5": -0.0002993087421429767
+    },
+    "finest_abs_rel_error": 0.0002993087421429767,
+    "tolerance": 0.02,
+    "pass": true,
+    "monotonic_abs_error_decreasing": true,
+    "all_errors_negative_inscribed": true,
+    "observed_order_area": 2.0074682930315775
+  },
+  "ref_check": "PASS. Spec ref 13.984244729192397 m^2 independently re-derived by 3 code-disjoint routes written from scratch for this audit (no tensorcad imports): (A) 2D Gauss-Legendre 256x256 of the exact area element |r_th x r_ph| = 13.984244729192518; (B) scipy dblquad adaptive = 13.984244729192563; (C) mpmath 50-digit quad = 13.984244729192563; max pairwise rel diff 3.2e-15; rel diff vs spec 8.6e-15..1.2e-14. Quadrature code itself validated against the oblate-spheroid elementary closed form 2*pi*a^2*(1+(1-e^2)/e*atanh(e)) at a=b=1.5,c=1.0: 22.250184342985275 vs 22.25018434298534 (rel diff 2.9e-15). Note: first audit pass had a theta/phi role-swap bug in my own integrand (gave 16.5416); the oblate validator caught it and the corrected integrand agrees with spec to 1e-14.",
+  "tamper_check": "PASS. git diff main...HEAD restricted to the case: case.json/run.py/verdict.json are new files from m30859 (844f01e1) and m30895 (348e590b). m30895's run.py diff is pure mission_id/round parameterization (10 lines, verified line-by-line): gates, tolerance (0.02), reference value, and mesh construction untouched. No hardcoded got values in run.py (grep for the ref literal and got-list patterns: no match). Reference is computed in code (tensorcad/analytic_solids.py::ellipsoid_surface_area, converged order-doubling + panel-split quadrature with a convergence gate), not transcribed. Rerun results bit-identical to the m30895 verdict.json got table.",
+  "evidence": [
+    "runs/case_cad_ellipsoid_surface_ladder/results.json",
+    "runs/case_cad_ellipsoid_surface_ladder/convergence.png",
+    "docs/m30915/independent_audit.py",
+    "docs/m30915/independent_audit.json",
+    "benchmarks/CAD-ELLIPSOID-SURFACE-LADDER/case.json",
+    "benchmarks/CAD-ELLIPSOID-SURFACE-LADDER/verdict.json",
+    "git commit 348e590b (m30895) diff of run.py: parameterization only"
+  ],
+  "audit_notes": "Independent recompute of the mesh side (own icosphere: canonical golden-ratio icosahedron, midpoint subdivision + renormalize, axis scaling) reproduces all 6 rung areas bit-for-bit (rel diff 0.0 at every level). Finest level (5, 20480 faces): got 13.980059122492683 vs ref 13.984244729192397, abs rel error 2.99e-4 <= 0.02 tolerance. Verdict PASS confirmed independently."
+}
