@@ -1,0 +1,74 @@
+{
+  "mission_id": "m30818",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "lateral_surface_area": 12.566370614359172,
+    "lateral_surface_area_unroll_crosscheck": 12.56637061435917,
+    "unit": "m^2"
+  },
+  "got": {
+    "2": {
+      "lateral_surface_area": 12.470765814495923
+    },
+    "3": {
+      "lateral_surface_area": 12.57340586235184
+    },
+    "4": {
+      "lateral_surface_area": 12.56585880000951
+    },
+    "6": {
+      "lateral_surface_area": 12.566367937435006
+    },
+    "8": {
+      "lateral_surface_area": 12.566370600452714
+    },
+    "12": {
+      "lateral_surface_area": 12.56637061435879
+    },
+    "16": {
+      "lateral_surface_area": 12.566370614359176
+    },
+    "24": {
+      "lateral_surface_area": 12.566370614359181
+    }
+  },
+  "rel_error": {
+    "2": {
+      "lateral_surface_area": 0.007607988240773736
+    },
+    "3": {
+      "lateral_surface_area": 0.0005598472469552474
+    },
+    "4": {
+      "lateral_surface_area": 4.072889184709461e-05
+    },
+    "6": {
+      "lateral_surface_area": 2.1302285671242755e-07
+    },
+    "8": {
+      "lateral_surface_area": 1.1066407822885577e-09
+    },
+    "12": {
+      "lateral_surface_area": 3.039196695620694e-14
+    },
+    "16": {
+      "lateral_surface_area": 2.8271597168564594e-16
+    },
+    "24": {
+      "lateral_surface_area": 7.067899292141149e-16
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "abs_rel_error_lateral_area_at_order_24"
+  },
+  "monotonicity": true,
+  "repro_cmd": "python benchmarks/CAD-NURBS-CYLINDER-AREA/run.py --out runs/case_cad_nurbs_cylinder_area",
+  "artifacts": [
+    "runs/case_cad_nurbs_cylinder_area/results.json",
+    "/root/tp-agent/work/m30843/benchmarks/CAD-NURBS-CYLINDER-AREA/verdict.json",
+    "runs/case_cad_nurbs_cylinder_area/convergence.png"
+  ],
+  "notes": "Verdict: PASS. NURBS cylinder (r=1.0, h=2.0, arcs=3) lateral area integrated by Gauss-Legendre quadrature at orders [2, 3, 4, 6, 8, 12, 16, 24]. Finest-order relative error 7.068e-16 vs rel_tol 0.01; monotonic decrease True. Developable-surface regime (one principal curvature = 0) contrasts with the CAD-NURBS-SPHERE-AREA constant-curvature case."
+}

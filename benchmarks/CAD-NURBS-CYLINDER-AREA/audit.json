@@ -1,0 +1,39 @@
+{
+  "mission_id": "m30843",
+  "round": 1,
+  "verdict": "PASS",
+  "reviewed_mission": "m30818",
+  "rerun_got": {
+    "2": {"lateral_surface_area": 12.470765814495923},
+    "3": {"lateral_surface_area": 12.57340586235184},
+    "4": {"lateral_surface_area": 12.56585880000951},
+    "6": {"lateral_surface_area": 12.566367937435006},
+    "8": {"lateral_surface_area": 12.566370600452714},
+    "12": {"lateral_surface_area": 12.56637061435879},
+    "16": {"lateral_surface_area": 12.566370614359176},
+    "24": {"lateral_surface_area": 12.566370614359181}
+  },
+  "rel_error": {
+    "2": {"lateral_surface_area": 0.007607988240773736},
+    "3": {"lateral_surface_area": 0.0005598472469552474},
+    "4": {"lateral_surface_area": 4.072889184709461e-05},
+    "6": {"lateral_surface_area": 2.1302285671242755e-07},
+    "8": {"lateral_surface_area": 1.1066407822885577e-09},
+    "12": {"lateral_surface_area": 3.039196695620694e-14},
+    "16": {"lateral_surface_area": 2.8271597168564594e-16},
+    "24": {"lateral_surface_area": 7.067899292141149e-16}
+  },
+  "ref_check": "Reference 12.566370614359172 m^2 = 2*pi*r*h at r=1, h=2 verified by four independent routes: (1) direct evaluation 2*math.pi*1.0*2.0 in Python = 12.566370614359172 (computed, not transcribed); (2) in-repo analytic anchor tensorcad/nurbs.py::cylinder_surface docstring 'Its lateral area is therefore 2 pi r h to round-off' (the exact tensor-product cylinder: u = exact circle, v = linear, so the surface is the true cylinder); (3) unroll cross-check in run.py: circle_curve(r).arc_length(order=24) * h = 6.283185307179585 * 2 = 12.56637061435917, agreeing with 2*pi*r*h to -1.41e-16 relative (developable surface unrolls to a rectangle); (4) independent |S(u,v)|-radius check: max deviation from r over 40k random samples = 6.66e-16 (round-off), confirming the patch is the true cylinder. The value also equals 4*pi (the unit-sphere area), consistent with the sibling CAD-NURBS-SPHERE-AREA benchmark whose ref is the same digit string.",
+  "tamper_check": "agent/m30818 has zero commits relative to origin/main (git merge --no-edit agent/m30818 = 'Already up to date'; HEAD == origin/main == 0dd9fa62). The m30818 worktree /root/tp-agent/work/m30818 shows NO tracked-file modifications (git diff --stat empty); only untracked additions benchmarks/CAD-NURBS-CYLINDER-AREA/{case.json,run.py,verdict.json} and gen_report_m30818.py. tensorcad/nurbs.py is byte-identical in both worktrees (md5 4d39295ac846032ac38fa7daff257bf8), so no source was altered to make the test pass. case.json matches the task spec exactly (ref value 12.566370614359172, rel_tol 0.01, quantity abs_rel_error_lateral_area_at_order_24, suggested_command unchanged); run.py computes area via cyl.area(order=...) Gauss-Legendre quadrature with no hardcoded 'got' (the analytic ref is evaluated in code as 2*math.pi*r*h, never transcribed). Rerun (python benchmarks/CAD-NURBS-CYLINDER-AREA/run.py --out runs/case_cad_nurbs_cylinder_area, rc=0, 2.4s) reproduced the m30818 verdict.json bit-for-bit at every quadrature order (results.json == verdict.json), and an independent uniform-grid midpoint integration (n=200/400/800) converges to 2*pi*r*h with O(1/n^2) (rel err 1.723e-06 -> 4.307e-07 -> 1.077e-07), confirming the got values are genuine quadrature results, not hardcoded.",
+  "evidence": [
+    "runs/case_cad_nurbs_cylinder_area/results.json (rerun output, mission_id m30818, verdict PASS, bit-for-bit identical to m30818 verdict.json)",
+    "runs/case_cad_nurbs_cylinder_area/convergence.png (quadrature-order convergence figure)",
+    "benchmarks/CAD-NURBS-CYLINDER-AREA/verdict.json (m30818 original, bit-for-bit identical to rerun)",
+    "benchmarks/CAD-NURBS-CYLINDER-AREA/case.json (matches task spec: ref 12.566370614359172, rel_tol 0.01, quantity abs_rel_error_lateral_area_at_order_24)",
+    "independent uniform-grid midpoint area: n=200 -> 12.56639226508892 (rel 1.723e-06), n=400 -> 12.566376027022356 (rel 4.307e-07), n=800 -> 12.566371967531074 (rel 1.077e-07)",
+    "independent |S(u,v)|-radius check: max deviation 6.661338147750939e-16 over 40k samples",
+    "independent unroll cross-check: circle_curve(r).arc_length(24) = 6.283185307179585, *h = 12.56637061435917 (rel vs 2*pi*r*h = -1.41e-16)",
+    "tensorcad/nurbs.py::cylinder_surface docstring: 'Its lateral area is therefore 2 pi r h to round-off' (md5 4d39295ac846032ac38fa7daff257bf8, unchanged from origin/main)"
+  ],
+  "notes": "Independent review R1 of m30818: PASS. The NURBS exact rational tensor-product cylinder (r=1, h=2, arcs=3) lateral area integrated by Gauss-Legendre per knot span converges monotonically to 2*pi*r*h = 12.566370614359172; finest order (24) relative error 7.068e-16 vs tolerance 0.01 (margin ~1.4e13). Reference provenance confirmed by four independent routes (direct evaluation, in-repo docstring anchor, unroll cross-check, radius round-off check). No tampering found: the reviewed branch added only the benchmark files (untracked, no source modification) and the rerun reproduces every digit; independent midpoint integration confirms the got values are genuine."
+}

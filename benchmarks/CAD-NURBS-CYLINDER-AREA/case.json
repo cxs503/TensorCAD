@@ -1,0 +1,27 @@
+{
+  "code": "CAD-NURBS-CYLINDER-AREA",
+  "title": "NURBS-exact rational cylinder surface area vs 2*pi*r*h with quadrature-order convergence",
+  "physics": "Gauss-Legendre quadrature over the exact rational NURBS cylinder patch (developable surface, one principal curvature = 0) must recover the analytic lateral area 2*pi*r*h and converge monotonically in quadrature order; the developable regime contrasts with the sphere case's constant-positive-curvature regime.",
+  "params": {
+    "arcs": 3,
+    "height_m": 2.0,
+    "radius_m": 1.0,
+    "monotonicity": "relative error must decrease from order to order; the finest order (24) must be within tolerance",
+    "quadrature_orders": [2, 3, 4, 6, 8, 12, 16, 24]
+  },
+  "ref": [
+    {
+      "unit": "m^2",
+      "value": 12.566370614359172,
+      "source": "standard analytic result 2*pi*r*h at r=1, h=2 (computed, not transcribed)",
+      "locator": "2*pi*1*2 = 12.566370614359172; tensorcad/nurbs.py::cylinder_surface pins the surface to the true cylinder (lateral area 2*pi*r*h to round-off)",
+      "quantity": "lateral_surface_area"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "abs_rel_error_lateral_area_at_order_24"
+  },
+  "suggested_command": "python benchmarks/CAD-NURBS-CYLINDER-AREA/run.py --out runs/case_cad_nurbs_cylinder_area",
+  "compute_estimate": "~1 min CPU"
+}
