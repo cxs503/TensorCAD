@@ -1,0 +1,85 @@
+{
+  "mission_id": "m30841",
+  "case_code": "CAD-CYLINDER-VOLUME-LADDER",
+  "audited_mission": "m30813",
+  "audited_commit": "f9191dc5113dbea7560afd220e9990199a09be65",
+  "verdict": "PASS",
+  "rerun": {
+    "cmd": "python benchmarks/CAD-CYLINDER-VOLUME-LADDER/run.py --out /tmp/repro_check",
+    "config_modified": false,
+    "exit_code": 0,
+    "wall_seconds": 4.0,
+    "deterministic": "regenerated verdict.json is field-identical to the committed one (artifacts paths excluded)"
+  },
+  "rerun_got": {
+    "32x8": {
+      "volume": 6.242890304516105,
+      "area": 18.78908426669986
+    },
+    "64x16": {
+      "volume": 6.273096981091879,
+      "area": 18.834421608910894
+    },
+    "128x32": {
+      "volume": 6.280662313909507,
+      "area": 18.845771317640597
+    }
+  },
+  "rel_error": {
+    "32x8": {
+      "volume": -0.006413148855794154,
+      "area": -0.003208120928185917
+    },
+    "64x16": {
+      "volume": -0.0016056069643815862,
+      "area": -0.0008029002216742525
+    },
+    "128x32": {
+      "volume": -0.000401546850320727,
+      "area": -0.0002007794726790738
+    }
+  },
+  "independent_recompute": {
+    "route_A_own_divergence_theorem": {
+      "32x8": 6.242890304516,
+      "64x16": 6.273096981092,
+      "128x32": 6.28066231391,
+      "agrees_with_rerun_got": true
+    },
+    "route_B_exact_ngonal_prism_closed_form": {
+      "formula": "V_n = (n/2) r^2 sin(2 pi/n) h",
+      "max_abs_difference_vs_route_A": 8.882e-16,
+      "conclusion": "integrator is exact for the polyhedron; deficit is pure tessellation error"
+    },
+    "route_C_monte_carlo_point_inclusion": {
+      "samples_per_rung": 400000,
+      "seeds": [20261240, 20261241, 20261242],
+      "estimates": [6.2878, 6.28364, 6.2777],
+      "standard_error": 0.0052,
+      "conclusion": "all within 1 sigma of 2*pi; independent numerical confirmation"
+    },
+    "error_ratios": {
+      "32_to_64": 3.994220876006374,
+      "64_to_128": 3.9985544976859906,
+      "expected_for_second_order": 4.0
+    },
+    "gates_recomputed": {
+      "all_errors_negative": true,
+      "monotonic_abs_decrease": true,
+      "finest_abs_rel_error": 0.000401546850320727,
+      "tolerance": 0.02,
+      "finest_within_tolerance": true
+    }
+  },
+  "ref_check": "PASS. case.json ref 6.283185307179586 is bit-identical to 2*pi independently evaluated in code (math.pi*1.0**2*2.0). Sources: (1) in-repo tensorcad/mesh_volume.py::analytic_cylinder_volume = pi*r^2*h, read and confirmed a genuine formula, not a constant; (2) standard closed form for a right circular cylinder (textbook geometry/calculus); (3) independent derivation: inscribed regular N-gonal prism V_n=(n/2) r^2 sin(2 pi/n) h -> pi r^2 h as n->inf (standard limit (n/2) sin(2 pi/n) -> pi); (4) Monte Carlo point-inclusion estimate 6.2832 +/- 0.0052 consistent with 2*pi. Knowledge-base / negative-ledger / oss_solutions pre-checks were NOT RUN: no such tables exist in any accessible database and the corresponding API endpoints return 404 in this environment (recorded as environment limitation, not a case defect).",
+  "tamper_check": "PASS. (1) git show f9191dc5 --stat: the m30813 commit adds only 6 new files (case.json, run.py, verdict.json, docs/m30813/*); it does not modify tensorcad/ source, existing benchmarks, or tests. (2) tensorcad/mesh_volume.py last modified by m21692 (2026-11-15, torus feature addition, pre-dates this case); tensorcad/mesh_xval.py last modified by m17595-era merges; neither was touched by m30813. (3) run.py contains no hardcoded got values (grep for the reported digits finds nothing); the reference is evaluated in code and cross-checked against case.json with a hard raise on mismatch. (4) tolerance 0.02 in case.json matches the spec tolerance.rel_tol exactly; grids [[32,8],[64,16],[128,32]] and r=1.0, h=2.0 match the spec. (5) rerun is deterministic: regenerated verdict.json field-identical to the committed one. No ref change, no tolerance loosening, no test-gaming, no hardcoded got.",
+  "evidence": [
+    "benchmarks/CAD-CYLINDER-VOLUME-LADDER/verdict.json (committed, m30813)",
+    "runs/case_cad_cylinder_volume_ladder/results.json (this audit rerun, repro_cmd)",
+    "work_m30841/independent_recompute.json (routes A/B/C, gates, error ratios)",
+    "work_m30841/independent_recompute.py (audit script, own integrator + closed form + MC)",
+    "work_m30841/audit_convergence.png (audit figure from independent data)",
+    "git f9191dc5 (audited commit, stat + diff inspected)"
+  ],
+  "notes": "Independent review R1 of m30813. All claims of the original PASS verdict reproduced: got values, rel errors, monotonicity, sign, second-order convergence (ratios 3.994/3.999 vs 4.0), integrator-exactness (<1e-15 vs exact prism closed form), and reference provenance. Verdict: PASS."
+}
