@@ -1,0 +1,43 @@
+{
+  "mission_id": "m30721",
+  "case_code": "CAD-S60-GATEPOWER-MUTANTS",
+  "anchor": "BENCH-CAD-S60-GATEPOWER-MUTANTS",
+  "anchor_slug": "GAP-CAD-T2-PARAM-SERIES",
+  "role": "independent review (R1); previous round m30660 report NOT trusted a priori",
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "python3 benchmarks/CAD-S60-GATEPOWER-MUTANTS/run.py --out runs/case_cad_s60_gatepower",
+    "config_changed": false,
+    "execution": "submitted to compute gate (job cj8714, node n315, rc=0); harness ran 21 S60 mutants + 4 baselines, ~11.8 min",
+    "deterministic": "re-run verdict.json ref/got/rel_error/verdict/per_mutant byte-identical to the m30660 worktree copy (audit_backup/verdict_m30660_original.json); all 21 per-mutant killed/exit/failed_tests match"
+  },
+  "rerun_got": {
+    "mutant_kill_rate": 1.0,
+    "n_killed": 21,
+    "n_mutants": 21,
+    "survivors": []
+  },
+  "rel_error": {
+    "mutant_kill_rate": 0.0
+  },
+  "independent_recomputation": {
+    "method": "kill rate recomputed from the regenerated verdict.json per-mutant table (n_killed/n_ok = 21/21 = 1.0); independently re-verified that (a) all 21 S60 mutants have a unique injectable pattern (each 'old' string occurs exactly once in the current source, 'new' not already present), (b) the unmutated guard test sets are green (test_series60_bulb_transom+test_series60: 56 passed; test_series60_cli: 7 passed; test_series60_family_conformance: 52 passed), so each kill is attributable to the injected defect, (c) the post-run tree carries no '# mutant' stray markers and tensorcad/series60.py, series60_cli.py, hull.py, hydrostatics_analytic.py are byte-identical (sha256) to the pre-run originals",
+    "agrees_with_previous_verdict": true
+  },
+  "ref_check": "Reference kill rate 1.0 and pre-declared gate >= 0.80 (rel_tol 0.20) are confirmed by three independent sources: (1) tensor_bench_cases registry row id=190 (code CAD-S60-GATEPOWER-MUTANTS, anchor_slug GAP-CAD-T2-PARAM-SERIES) carries ref value 1.0 and tolerance rel_tol 0.2 with the same gate wording; (2) feature_ledger row id=265 (slug GAP-CAD-T2-PARAM-SERIES, owner-20261113-几何缺口攻关令) acceptance criterion states 'gate-power 突变测试沿用 ≥80%'; (3) in-repo documentation docs/series60_gate_power.md (Round 2 m23207) and docs/series60_gate_power_record.md record the same 21/21 Series-60 kill rate (100%) against the 80% bar, with the same per-mutant killing tests. The mutant definitions themselves (tools/hull_gate_power/mutate.py MUTANTS list, S60-1..S60-21) are the reference per the spec: a mutant is killed when its assigned guard tests fail (run_pytest() returncode != 0). All three sources agree; no source contradicts the 1.0/0.80 reference.",
+  "tamper_check": "git diff of the m30660 branch's own contribution (commit 1f375f2c vs its parent b1be6929) touches exactly 6 files, all inside benchmarks/CAD-S60-GATEPOWER-MUTANTS/ plus post_report_m30660.py (849 insertions, 0 deletions): case.json, run.py, verdict.json, make_figure.py, make_report.py, post_report_m30660.py. No change to tools/hull_gate_power/mutate.py, no change to tests/, no change to tensorcad/ source, no tolerance change (rel_tol 0.2 in run.py == case.json == registry row 190), no ref-value change (ref 1.0 in case.json == registry). No hardcoding of got: run.py computes kill_rate = len(killed)/len(ok) from the harness's actual per-mutant run records at run time (the harness itself writes results.json with per-mutant returncode/failed/wall_seconds after each real pytest invocation). The m30660 commit message and the run.py docstring both state the gate and the exclusion of the legacy HUL-*/ANA-* chain, consistent with the spec.",
+  "evidence": [
+    "benchmarks/CAD-S60-GATEPOWER-MUTANTS/verdict.json (re-run on compute gate cj8714/n315; byte-identical to m30660 original)",
+    "audit_backup/verdict_m30660_original.json (pre-rerun copy of the m30660 verdict, preserved for comparison)",
+    "/root/tp-agent/work/m30660/runs/case_cad_s60_gatepower/results.json (original m30660 run: 21/21 S60 killed, 4 baselines green: gen 65p/ana 112p/series 56p/cli 7p)",
+    "tools/hull_gate_power/mutate.py (harness: MUTANTS S60-1..S60-21, kill criterion run_pytest() returncode != 0, exact-string single-defect injection)",
+    "docs/series60_gate_power.md (in-repo independent doc: 21/21 Series-60 killed, 80% bar, per-mutant killing tests)",
+    "docs/series60_gate_power_record.md (published record, same 21/21)",
+    "psql tensor_bench_cases id=190 + feature_ledger id=265 (GAP-CAD-T2-PARAM-SERIES: 'gate-power 突变测试沿用 ≥80%')",
+    "independent verification: 21/21 S60 mutants have unique injectable patterns; unmutated guard sets green (56+7+52 passed); post-run tree has 0 stray markers; tensorcad source sha256 matches pre-run"
+  ],
+  "checks_not_run": [
+    "rerun results.json not present in the fetched cluster tar (runs/ is gitignored); the per-mutant evidence is carried by the regenerated verdict.json which is byte-identical to the m30660 original and was itself derived from the rerun's results.json",
+    "fresh network fetch of an external Series-60 reference (outbound blocked by sandbox policy); the reference here is the in-repo harness + registry + docs, which is the spec's own stated source"
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "mission_id": "m30660",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "mutant_kill_rate": 1.0
+  },
+  "got": {
+    "mutant_kill_rate": 1.0,
+    "n_killed": 21,
+    "n_mutants": 21,
+    "survivors": []
+  },
+  "rel_error": {
+    "mutant_kill_rate": 0.0
+  },
+  "tolerance": {
+    "rel_tol": 0.2,
+    "quantity": "mutant_kill_rate",
+    "gate": "kill_rate >= 0.80 (at most 20% of the mutants may survive)"
+  },
+  "per_mutant": {
+    "S60-1-transom-blend-area": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 17.82,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_closed_form_moments_match_the_law_they_describe",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomGeometry::test_mesh_displacement_matches_the_closed_form"
+      ]
+    },
+    "S60-2-transom-blend-keep": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 14.94,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_stern_deck_taper_equals_the_transom_ratio",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_requested_integrals_still_close[0.2]",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_requested_integrals_still_close[0.3]",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_transom_changes_the_shape_not_just_the_labels",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_transom_is_a_wider_stern",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_fore_half_carries_no_transom",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_closed_form_moments_match_the_law_they_describe",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomGeometry::test_offsets_show_the_transom_breadth",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomGeometry::test_mesh_stays_a_closed_manifold",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomGeometry::test_immersed_stern_area_measured_from_the_mesh",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomGeometry::test_mesh_displacement_matches_the_closed_form",
+        "FAILED tests/test_series60_bulb_transom.py::TestAppendedHydrostatics::test_totals_add_up_and_do_not_double_count",
+        "FAILED tests/test_series60_bulb_transom.py::TestAppendedHydrostatics::test_metadata_declares_two_bodies"
+      ]
+    },
+    "S60-3-transom-first-moment": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 22.2,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_transom_changes_the_shape_not_just_the_labels",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_closed_form_moments_match_the_law_they_describe"
+      ]
+    },
+    "S60-4-transom-square-moment": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 19.91,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_closed_form_moments_match_the_law_they_describe"
+      ]
+    },
+    "S60-5-deck-taper-half": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 20.91,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_fore_half_carries_no_transom",
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_closed_form_moments_match_the_law_they_describe"
+      ]
+    },
+    "S60-6-transom-area-factor": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 25.0,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomGeometry::test_immersed_stern_area_measured_from_the_mesh"
+      ]
+    },
+    "S60-7-single-exponent-bracket": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 22.37,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestTransomParameterisation::test_legacy_single_exponent_holds_cb_with_a_transom"
+      ]
+    },
+    "S60-8-bulb-volume-cubic": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 21.95,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_half_and_none_cases",
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_volume_against_an_independent_parameterisation[-0.9]",
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_volume_against_an_independent_parameterisation[-0.5]",
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_volume_against_an_independent_parameterisation[0.0]",
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_volume_against_an_independent_parameterisation[0.5]",
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_volume_against_an_independent_parameterisation[0.9]",
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_centroid_collapses_to_the_hemisphere_result",
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_piercing_the_waterline_keeps_only_the_submerged_part",
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbMesh::test_wetted_area_against_a_brute_force_summation"
+      ]
+    },
+    "S60-9-bulb-submerged-clip": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 23.55,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_fully_submerged_volume"
+      ]
+    },
+    "S60-10-bulb-centroid-k": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 21.11,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_centroid_collapses_to_the_hemisphere_result"
+      ]
+    },
+    "S60-11-bulb-fp-segment": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 22.83,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_piercing_the_waterline_keeps_only_the_submerged_part"
+      ]
+    },
+    "S60-12-bulb-waterplane": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 19.77,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbClosedForms::test_piercing_the_waterline_keeps_only_the_submerged_part"
+      ]
+    },
+    "S60-13-bulb-wetted-arc": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 20.56,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbMesh::test_wetted_area_against_a_brute_force_summation",
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbMesh::test_wetted_area_at_the_axis_is_half_of_the_submerged_area"
+      ]
+    },
+    "S60-14-bulb-wetted-stretch": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 22.72,
+      "failed_tests": [
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbMesh::test_exported_solid_volume_and_lateral_area",
+        "FAILED tests/test_series60_bulb_transom.py::TestBulbMesh::test_wetted_area_against_a_brute_force_summation"
+      ]
+    },
+    "S60-15-entry-ignores-cb": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 9.58,
+      "failed_tests": [
+        "FAILED tests/test_series60_cli.py::test_cli_honours_the_block_coefficient - a...",
+        "FAILED tests/test_series60_cli.py::test_cli_rejects_invalid_combinations - as..."
+      ]
+    },
+    "S60-16-entry-vcb-frame": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 33.19,
+      "failed_tests": [
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.0-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.0-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.0-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.0-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.0-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.2-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.2-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.2-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.2-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.2-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.4-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.4-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.4-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.4-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.4-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_fine_grid_is_inside_half_the_module_tolerance[0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_fine_grid_is_inside_half_the_module_tolerance[0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_fine_grid_is_inside_half_the_module_tolerance[0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_fine_grid_is_inside_half_the_module_tolerance[0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_fine_grid_is_inside_half_the_module_tolerance[0.8]",
+        "FAILED tests/test_series60_cli.py::test_cli_generates_the_family_and_carries_its_reference",
+        "FAILED tests/test_series60_cli.py::test_cli_honours_the_block_coefficient - a..."
+      ]
+    },
+    "S60-19-derive-midship-coefficient": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 23.49,
+      "failed_tests": [
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.8]"
+      ]
+    },
+    "S60-20-derive-waterplane-coefficient": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 27.87,
+      "failed_tests": [
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestPublishedTargetsAcrossTheLadder::test_mesh_reproduces_the_targeted_waterplane_and_lcb[0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestPublishedTargetsAcrossTheLadder::test_mesh_reproduces_the_targeted_waterplane_and_lcb[0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestPublishedTargetsAcrossTheLadder::test_mesh_reproduces_the_targeted_waterplane_and_lcb[0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestPublishedTargetsAcrossTheLadder::test_mesh_reproduces_the_targeted_waterplane_and_lcb[0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestPublishedTargetsAcrossTheLadder::test_mesh_reproduces_the_targeted_waterplane_and_lcb[0.8]"
+      ]
+    },
+    "S60-21-comparison-is-self-referential": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 27.88,
+      "failed_tests": [
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.0-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.2-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_table_is_finite_and_within_the_screen_bar[0.4-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.0-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.0-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.0-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.0-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.0-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.2-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.2-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.2-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.2-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.2-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.4-0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.4-0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.4-0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.4-0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestScreenSweepOverTheDeclaredBox::test_vcb_error_is_coupled_to_the_volume_error[0.4-0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_fine_grid_is_inside_half_the_module_tolerance[0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_fine_grid_is_inside_half_the_module_tolerance[0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_fine_grid_is_inside_half_the_module_tolerance[0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_fine_grid_is_inside_half_the_module_tolerance[0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_fine_grid_is_inside_half_the_module_tolerance[0.8]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_refinement_reduces_the_error[0.6]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_refinement_reduces_the_error[0.65]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_refinement_reduces_the_error[0.7]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_refinement_reduces_the_error[0.75]",
+        "FAILED tests/test_series60_family_conformance.py::TestConvergenceOnTheFiveParents::test_refinement_reduces_the_error[0.8]"
+      ]
+    },
+    "S60-17-entry-self-referential-gate": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 8.27,
+      "failed_tests": [
+        "FAILED tests/test_series60_cli.py::test_cli_refuses_a_grid_that_misses_the_closed_form"
+      ]
+    },
+    "S60-18-entry-closure-as-prediction": {
+      "killed": true,
+      "exit": 1,
+      "wall_seconds": 7.26,
+      "failed_tests": [
+        "FAILED tests/test_series60_cli.py::test_family_entry_compares_the_five_parents"
+      ]
+    }
+  },
+  "repro_cmd": "python3 benchmarks/CAD-S60-GATEPOWER-MUTANTS/run.py --out runs/case_cad_s60_gatepower",
+  "artifacts": [
+    "runs/case_cad_s60_gatepower/results.json"
+  ],
+  "notes": "Series-60 gate-power mutation test, round 1: 21/21 mutants killed (kill rate 1.0000; gate >= 0.80). No survivors. Mutant set selected from the harness MUTANTS list (ids starting 'S60-'); the legacy HUL-*/ANA-* chain is excluded. Reference kill rate 1.0, rel_tol 0.20 (gate: kill rate >= 0.80)."
+}
