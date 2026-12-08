@@ -1,0 +1,29 @@
+{
+  "schema": "tensor_bench_case/1.0",
+  "code": "CAD-S60-GATEPOWER-MUTANTS",
+  "title": "Series 60 gate-power mutation test: single-defect mutant kill rate of the closed-form claim guards",
+  "physics": "Robustness of the test suite that guards the Series 60 generator's closed-form claims: a mutant the suite does not kill is a documented number with no teeth. Each of the 21 Series-60 single-defect mutants (S60-1..S60-21) is injected by exact-string replacement into tensorcad/series60.py or tensorcad/series60_cli.py, and the test files that guard its documented claim are run against it; a mutant is KILLED when its assigned guard tests fail (pytest returncode != 0). The gate-power is the fraction of mutants killed.",
+  "params": {
+    "note": "The 11-11 GAP ledger named S60-1..S60-18; the tool has since grown to 21 Series-60 mutants (S60-19/20/21 added). The gate is a rate, so it is invariant to set growth. The legacy hull/analytic mutants (HUL-*, ANA-*) are a separate chain audited in docs/hull_gate_power.md and are NOT part of this Series-60 rate (mixing the two chains is what made the earlier 80.0% figure unreadable).",
+    "n_mutants": 21,
+    "mutant_set": "S60-1..S60-21 (21 single-defect mutants, exact-string injection into tensorcad/series60.py and tensorcad/series60_cli.py)",
+    "guard_tests": "per-mutant assignment from tools/hull_gate_power/mutate.py (subsets of tests/test_series60_bulb_transom.py, tests/test_series60.py, tests/test_series60_cli.py, tests/test_series60_family_conformance.py)",
+    "kill_criterion": "pytest returncode != 0 on the mutant's assigned guard tests"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "tools/hull_gate_power/mutate.py (the mutant definitions are the reference; a mutant is killed when its assigned guard tests fail). Pre-declared gate from the 11-11 GAP ledger (anchor BENCH-CAD-S60-GATEPOWER-MUTANTS): kill rate >= 0.80.",
+      "locator": "MUTANTS list (S60-1..S60-21); per-mutant 'tests' field; kill criterion in run_pytest(): returncode != 0",
+      "quantity": "mutant_kill_rate"
+    }
+  ],
+  "tolerance": {
+    "note": "GAP pre-declared gate: kill rate >= 0.80, i.e. at most 20% of the 21 mutants may survive (rel_tol 0.20 against ref 1.0 encodes the same gate).",
+    "rel_tol": 0.2,
+    "quantity": "mutant_kill_rate"
+  },
+  "suggested_command": "python3 benchmarks/CAD-S60-GATEPOWER-MUTANTS/run.py --out runs/case_cad_s60_gatepower",
+  "compute_estimate": "~7-15 min CPU (21 mutants x one pytest guard subset each + 3 baselines; the m17308 audit re-ran the 14-mutant predecessor in a few minutes)"
+}
