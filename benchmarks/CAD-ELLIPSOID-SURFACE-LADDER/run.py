@@ -158,7 +158,7 @@ def _verify_reference(semi_axes: tuple[float, float, float]) -> dict[str, Any]:
     }
 
 
-def run_benchmark(out_dir: str) -> dict:
+def run_benchmark(out_dir: str, mission_id: str = "m30895", round_no: int = 2) -> dict:
     bench_dir = Path(__file__).resolve().parent
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
@@ -235,8 +235,8 @@ def run_benchmark(out_dir: str) -> dict:
     verdict = "PASS" if (all_negative and monotonic and pass_tol and watertight_all) else "FAIL"
 
     output = {
-        "mission_id": "m30859",
-        "round": 1,
+        "mission_id": mission_id,
+        "round": round_no,
         "verdict": verdict,
         "ref": {
             "surface_area": ref_area,
@@ -323,5 +323,7 @@ def run_benchmark(out_dir: str) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=str, default="runs/case_cad_ellipsoid_surface_ladder")
+    parser.add_argument("--mission", type=str, default="m30895")
+    parser.add_argument("--round", type=int, default=2, dest="round_no")
     args = parser.parse_args()
-    run_benchmark(args.out)
+    run_benchmark(args.out, mission_id=args.mission, round_no=args.round_no)

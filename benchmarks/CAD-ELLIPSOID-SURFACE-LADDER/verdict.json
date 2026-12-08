@@ -1,6 +1,6 @@
 {
-  "mission_id": "m30859",
-  "round": 1,
+  "mission_id": "m30895",
+  "round": 2,
   "verdict": "PASS",
   "ref": {
     "surface_area": 13.984244729192397,
@@ -108,11 +108,11 @@
   "all_errors_negative": true,
   "watertight_all_rungs": true,
   "observed_order_area": 2.0074682930315775,
-  "repro_cmd": "python benchmarks/CAD-ELLIPSOID-SURFACE-LADDER/run.py --out /root/tp-agent/work/m30859/runs/test_ellipsoid_surface_ladder",
+  "repro_cmd": "python benchmarks/CAD-ELLIPSOID-SURFACE-LADDER/run.py --out runs/case_cad_ellipsoid_surface_ladder",
   "artifacts": [
-    "/root/tp-agent/work/m30859/runs/test_ellipsoid_surface_ladder/results.json",
-    "/root/tp-agent/work/m30859/benchmarks/CAD-ELLIPSOID-SURFACE-LADDER/verdict.json",
-    "/root/tp-agent/work/m30859/runs/test_ellipsoid_surface_ladder/convergence.png"
+    "runs/case_cad_ellipsoid_surface_ladder/results.json",
+    "/root/tp-agent/work/m30915/benchmarks/CAD-ELLIPSOID-SURFACE-LADDER/verdict.json",
+    "runs/case_cad_ellipsoid_surface_ladder/convergence.png"
   ],
   "notes": "Verdict: PASS. Semi-axes a=1.5, b=1.0, c=0.7; icosphere subdivision levels 0..5 (faces = 20*4**level). Monotonicity: True; all area errors negative (inscribed polyhedron): True; watertight at all rungs: True. Finest level (5, 20480 faces) abs rel area error 0.000299 vs tolerance 0.02. Observed order of the area deficit: 2.007 (second order expected for a piecewise-linear inscribed polyhedron). Reference provenance: converged Gauss-Legendre quadrature of the exact area element, independently re-derived by 4 routes sharing no code; max pairwise rel diff 1.2e-14; oblate-spheroid cross-check (a=b=1.5, c=1.0) agrees to 0.0e+00."
 }
