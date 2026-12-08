@@ -185,6 +185,93 @@ def _samples(
     return points, labels, weights
 
 
+def _sharp_features(mesh: Mesh, angle_degrees: float) -> tuple[Array, Array, Array]:
+    """Reference creases only; no feature geometry is used by the learned runtime."""
+    vertices = np.asarray(mesh.vertices, dtype=np.float64)
+    triangles = vertices[np.asarray(mesh.faces, dtype=np.int64)]
+    normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+    normals /= np.linalg.norm(normals, axis=1)[:, None]
+    incident: dict[tuple[int, int], list[int]] = defaultdict(list)
+    for index, face in enumerate(mesh.faces):
+        for a, b in ((face[0], face[1]), (face[1], face[2]), (face[2], face[0])):
+            incident[min(a, b), max(a, b)].append(index)
+    threshold = math.cos(math.radians(angle_degrees))
+    selected = [
+        edge for edge, faces in incident.items()
+        if len(faces) == 2 and float(np.dot(normals[faces[0]], normals[faces[1]])) < threshold
+    ]
+    if not selected:
+        return (np.empty((0, 2, 3), dtype=np.float64), np.empty(0, dtype=np.float64),
+                np.empty(0, dtype=np.int64))
+    segments = vertices[np.asarray(selected, dtype=np.int64)]
+    lengths = np.linalg.norm(segments[:, 1] - segments[:, 0], axis=1)
+    adjacent = np.asarray(sorted({face for edge in selected for face in incident[edge]}), dtype=np.int64)
+    return segments, lengths, adjacent
+
+
+def _sharp_edges(mesh: Mesh, angle_degrees: float) -> tuple[Array, Array]:
+    segments, lengths, _ = _sharp_features(mesh, angle_degrees)
+    return segments, lengths
+
+
+def _adjacent_surface_samples(
+    mesh: Mesh, faces: Array, count: int, rng: np.random.Generator,
+) -> tuple[Array, Array]:
+    """Area-uniform reference-face samples near features; no validation queries."""
+    adjacent = Mesh(mesh.vertices, tuple(mesh.faces[int(i)] for i in faces),
+                    units=mesh.units, coordinate_frame=mesh.coordinate_frame)
+    return _surface_samples(adjacent, count, rng)
+
+
+def _training_samples(
+    mesh: Mesh,
+    oracle: MeshSDFField,
+    count: int,
+    rng: np.random.Generator,
+    low: Array,
+    high: Array,
+    truncation_m: float,
+    feature_fraction: float,
+    feature_angle_degrees: float,
+) -> tuple[Array, Array, Array, dict[str, Any]]:
+    """Add length-uniform crease and nearby samples without consulting validation."""
+    segments, lengths, adjacent = _sharp_features(mesh, feature_angle_degrees)
+    feature_count = int(count * feature_fraction) if len(segments) else 0
+    base, labels, weights = _samples(mesh, oracle, count - feature_count, rng, low, high, truncation_m)
+    metadata = {
+        "reference_feature_edges": len(segments), "feature_samples": feature_count,
+        "feature_fraction_requested": feature_fraction, "feature_angle_degrees": feature_angle_degrees,
+        "feature_surface_weight": 16.0, "feature_near_sigma_m": truncation_m * 0.1,
+        "feature_adjacent_faces": len(adjacent),
+        "feature_face_samples": feature_count // 4, "feature_face_weight": 8.0,
+        "selection": "reference dihedral angle; independent of held-out probes",
+    }
+    if feature_count == 0:
+        return base, labels, weights, metadata
+    chosen = rng.choice(len(segments), size=feature_count, p=lengths / lengths.sum())
+    t = rng.random(feature_count)[:, None]
+    points = (1.0 - t) * segments[chosen, 0] + t * segments[chosen, 1]
+    surface_count = feature_count // 2
+    face_count = feature_count // 4
+    labelled_start = surface_count + face_count
+    points[surface_count:labelled_start], _ = _adjacent_surface_samples(mesh, adjacent, face_count, rng)
+    points[labelled_start:] += rng.normal(
+        0.0, truncation_m * 0.1, size=(feature_count - labelled_start, 3)
+    )
+    points = np.clip(points, low, high)
+    expected = np.zeros(feature_count, dtype=np.float64)
+    expected[labelled_start:] = np.clip(
+        oracle.signed_distance(points[labelled_start:]), -truncation_m, truncation_m
+    )
+    importance = np.ones(feature_count, dtype=np.float32)
+    importance[:surface_count] = 16.0
+    importance[surface_count:labelled_start] = 8.0
+    return (
+        np.concatenate((base, points)), np.concatenate((labels, expected)),
+        np.concatenate((weights, importance)), metadata,
+    )
+
+
 def measure_normal_roots(
     evaluate: Callable[[Array], Array],
     points: Array,
@@ -229,7 +316,7 @@ def measure_normal_roots(
         indices = indices[finite_bisection]
     return {
         "normal_samples": len(points),
-        "normal_roots_found": int(len(indices)),
+        "normal_roots_found": len(indices),
         "normal_missing_roots": int(np.count_nonzero(counts == 0)),
         "normal_multiple_roots": int(np.count_nonzero(counts > 1)),
         "normal_nonfinite_segments": int(np.count_nonzero(~finite)),
@@ -264,6 +351,10 @@ def fit_mesh(
     batch: int = 1024,
     truncation_m: float = 0.30,
     search_distance_m: float = 0.15,
+    feature_fraction: float = 0.25,
+    feature_angle_degrees: float = 30.0,
+    normal_loss_weight: float = 0.05,
+    surface_anchor_weight: float = 4.0,
     tolerance: MeshFitTolerances | None = None,
     config: FieldConfig | None = None,
     coordinate_frame: str | None = None,
@@ -287,6 +378,24 @@ def fit_mesh(
     _count("batch", batch)
     _positive("truncation_m", truncation_m)
     _positive("search_distance_m", search_distance_m)
+    if (
+        isinstance(feature_fraction, bool) or not isinstance(feature_fraction, (int, float))
+        or not math.isfinite(feature_fraction) or not 0.0 <= feature_fraction <= 0.5
+    ):
+        raise ValueError("feature_fraction must be finite and in [0, 0.5]")
+    _positive("feature_angle_degrees", feature_angle_degrees)
+    if feature_angle_degrees >= 180.0:
+        raise ValueError("feature_angle_degrees must be less than 180")
+    if (
+        isinstance(normal_loss_weight, bool) or not isinstance(normal_loss_weight, (int, float))
+        or not math.isfinite(normal_loss_weight) or not 0.0 <= normal_loss_weight <= 1.0
+    ):
+        raise ValueError("normal_loss_weight must be finite and in [0, 1]")
+    if (
+        isinstance(surface_anchor_weight, bool) or not isinstance(surface_anchor_weight, (int, float))
+        or not math.isfinite(surface_anchor_weight) or not 0.0 <= surface_anchor_weight <= 16.0
+    ):
+        raise ValueError("surface_anchor_weight must be finite and in [0, 16]")
     reference = _validated_mesh(mesh, coordinate_frame)
     config = config or FieldConfig()
     if config.state_dim != 1 or min(config.width, config.layers, config.bands) < 1:
@@ -317,12 +426,25 @@ def fit_mesh(
     # Independent random streams; labels are computed once, not inside SGD.
     streams = np.random.SeedSequence(seed).spawn(3)
     rng_train, rng_holdout, rng_surface = (np.random.default_rng(s) for s in streams)
-    train, labels, weights = _samples(
-        reference, oracle, training_samples, rng_train, low, high, truncation_m
+    train, labels, weights, feature_sampling = _training_samples(
+        reference, oracle, training_samples, rng_train, low, high, truncation_m,
+        feature_fraction, feature_angle_degrees,
     )
     holdout, expected, _ = _samples(
         reference, oracle, validation_samples, rng_holdout, low, high, truncation_m
     )
+    normal_count = min(8192, training_samples)
+    _, _, normal_feature_faces = _sharp_features(reference, feature_angle_degrees)
+    normal_feature_count = int(normal_count * feature_fraction) if len(normal_feature_faces) else 0
+    normal_points, normal_targets = _surface_samples(
+        reference, normal_count - normal_feature_count, rng_train
+    )
+    if normal_feature_count:
+        feature_points, feature_targets = _adjacent_surface_samples(
+            reference, normal_feature_faces, normal_feature_count, rng_train
+        )
+        normal_points = np.concatenate((normal_points, feature_points))
+        normal_targets = np.concatenate((normal_targets, feature_targets))
     if log:
         log(f"labelled {training_samples} training and {validation_samples} independent holdout points")
     torch.manual_seed(seed)
@@ -333,22 +455,49 @@ def fit_mesh(
     x = torch.tensor(((train - center) / normalization.scale_m).tolist(), dtype=torch.float32)
     y = torch.tensor((labels / normalization.scale_m).tolist(), dtype=torch.float32)
     w = torch.tensor(weights.tolist(), dtype=torch.float32)
+    normal_x = torch.tensor(
+        ((normal_points - center) / normalization.scale_m).tolist(), dtype=torch.float32
+    )
+    normal_y = torch.tensor(normal_targets.tolist(), dtype=torch.float32)
+    normal_batch = min(128, batch)
+    normal_state = torch.zeros(normal_batch, dtype=torch.float32)
+    # grad_u f equals grad_x F for F(x)=scale*f((x-center)/scale).
+    # Scale this dimensionless normal loss to the same normalized-distance units.
+    normal_coefficient = normal_loss_weight * (truncation_m / normalization.scale_m) ** 2
     state = torch.zeros(batch, dtype=torch.float32)
     final_loss = float("nan")
+    final_distance_loss = float("nan")
+    final_normal_loss: float | None = None
+    final_anchor_loss: float | None = None
     model.train()
     for step in range(steps):
         indices = torch.randint(training_samples, (batch,))
         prediction = model(x[indices], state)
-        loss = torch.mean(w[indices] * (prediction - y[indices]) ** 2)
+        distance_loss = torch.mean(w[indices] * (prediction - y[indices]) ** 2)
+        loss = distance_loss
+        if normal_loss_weight > 0.0 or surface_anchor_weight > 0.0:
+            normal_indices = torch.randint(normal_count, (normal_batch,))
+            normal_query = normal_x[normal_indices].detach().requires_grad_(normal_loss_weight > 0.0)
+            normal_prediction = model(normal_query, normal_state)
+            if surface_anchor_weight > 0.0:
+                anchor_loss = torch.mean(normal_prediction ** 2)
+                loss = loss + surface_anchor_weight * anchor_loss
+                final_anchor_loss = float(anchor_loss.detach())
+            if normal_loss_weight > 0.0:
+                gradient = torch.autograd.grad(normal_prediction.sum(), normal_query, create_graph=True)[0]
+                normal_loss = torch.mean((gradient - normal_y[normal_indices]) ** 2)
+                loss = loss + normal_coefficient * normal_loss
+                final_normal_loss = float(normal_loss.detach())
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         optimizer.step()
         final_loss = float(loss.detach())
+        final_distance_loss = float(distance_loss.detach())
         if step == 3 * steps // 4:
             for group in optimizer.param_groups:
                 group["lr"] = 1e-4
         if log and (step % 100 == 0 or step == steps - 1):
-            log(f"step {step + 1}/{steps}: normalized weighted MSE {final_loss:.8g}")
+            log(f"step {step + 1}/{steps}: normalized objective {final_loss:.8g}")
         if not math.isfinite(final_loss):
             break
     model.eval()
@@ -361,7 +510,10 @@ def fit_mesh(
     metrics: dict[str, Any] = {
         "field_mae_m": float(np.mean(field_error)) if np.isfinite(field_error).all() else None,
         "holdout_samples": validation_samples,
-        "final_weighted_mse_normalized": final_loss if math.isfinite(final_loss) else None,
+        "final_weighted_mse_normalized": (
+            final_distance_loss if math.isfinite(final_distance_loss) else None
+        ),
+        "final_objective_normalized": final_loss if math.isfinite(final_loss) else None,
         **roots,
     }
     checks = tuple(
@@ -383,9 +535,23 @@ def fit_mesh(
         "surface_samples": surface_samples, "truncation_m": truncation_m,
         "normal_search_distance_m": search_distance_m, "source_sha256": source_sha,
         "elapsed_seconds": elapsed, "final_weighted_mse_normalized": metrics["final_weighted_mse_normalized"],
-        "sampling": "independent SeedSequence streams; 1/3 surface, 1/3 near, 1/3 volume",
+        "sampling": "independent streams; base surface/near/volume plus reference crease samples",
+        "feature_sampling": feature_sampling,
         "source_role": "training and independent-sample validation oracle; never a runtime fallback",
         "surface_loss_weight": 4.0,
+        "normal_training_samples": normal_count,
+        "normal_feature_face_samples": normal_feature_count,
+        "normal_training_batch": normal_batch,
+        "normal_loss_weight": normal_loss_weight,
+        "surface_anchor_weight": surface_anchor_weight,
+        "final_training_surface_anchor_mse_normalized": (
+            final_anchor_loss if final_anchor_loss is not None and math.isfinite(final_anchor_loss) else None
+        ),
+        "normal_loss_coefficient_normalized": normal_coefficient,
+        "final_training_normal_mse": (
+            final_normal_loss if final_normal_loss is not None and math.isfinite(final_normal_loss) else None
+        ),
+        "normal_training_scope": "reference area and crease-adjacent face samples; never held-out probes",
         "environment": {**environment(), "device": "cpu"},
     }
     validation = {

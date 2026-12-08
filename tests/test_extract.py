@@ -77,8 +77,8 @@ def test_sampling_rejects_bad_inputs() -> None:
         sample_grid(sphere_field, (0.0, 0.0, 0.0), (1.0, 0.0, 1.0), 16)
     with pytest.raises(ExtractionError, match="at least 2 cells"):
         sample_grid(sphere_field, (-1.0,) * 3, (1.0,) * 3, 1)
-    with pytest.raises(ExtractionError, match="at least 1 cell"):
-        sample_grid(sphere_field, (-1.0,) * 3, (1.0,) * 3, 8, margin=0)
+    with pytest.raises(ExtractionError, match="non-negative"):
+        sample_grid(sphere_field, (-1.0,) * 3, (1.0,) * 3, 8, margin=-1)
 
 
 def test_a_field_without_a_surface_is_reported_precisely() -> None:

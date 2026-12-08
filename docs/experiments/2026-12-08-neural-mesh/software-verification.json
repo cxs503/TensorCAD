@@ -1,0 +1,179 @@
+{
+  "schema_version": "tensorcad.software-verification.v1",
+  "verified_at_utc": "2026-12-08T16:28:37.753067+00:00",
+  "execution": {
+    "kind": "native_local",
+    "device": "cpu",
+    "remote_ci_verified": false,
+    "remote_ci_note": "This record reports local commands, not GitHub Actions results for the eventual commit."
+  },
+  "scope": "Generic neural mesh fitting, normalized coordinates, feature and surface supervision, bounded-domain extraction, and existing neural runtime regressions.",
+  "runtime": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "safetensors": "0.8.0",
+    "pytest": "9.2.0",
+    "coverage": "7.18.0",
+    "ruff": "0.17.6",
+    "mypy": "2.4.1"
+  },
+  "source": {
+    "repository": "cxs503/TensorCAD",
+    "upstream_commit": "49f6e3a6ed5473f7cc45de7b009d9cae4771cbca",
+    "local_changes": "Domain-safe extraction, crease and incident-face sampling, separate normal and zero-surface anchor supervision, and objective reporting.",
+    "unchanged_during_final_verification": true,
+    "production": [
+      {
+        "path": "tensorcad/cli_neural.py",
+        "sha256": "174e908034c09c9ba9bde305d6b7788b5db0322bafca31b08365c6b5df49648f",
+        "upstream_blob_sha1": "111d741be9b0ebffbbc0ccbf55bf591b5e2a5819"
+      },
+      {
+        "path": "tensorcad/geometry_field.py",
+        "sha256": "f96084be121231b6d5c381afbe10e6d0b4cc8a348bda9b1bcd0b3b54b7fab6f7",
+        "upstream_blob_sha1": "cff4f2ee5eb8ec3fb53c8564b9390d099740d3fa"
+      },
+      {
+        "path": "tensorcad/neural_geometry.py",
+        "sha256": "fd50e1542b308764b9468531e093743e8cb2a4667658fd25f094ee706929fa2f",
+        "upstream_blob_sha1": "e63ffd3636460b0ea4bb4f3d51e66b8a6e9ed65c"
+      },
+      {
+        "path": "tensorcad/neural/field.py",
+        "sha256": "de4e5e56da05209c33de223228fac1ed00127945da54b077708c3c8abdb834f7",
+        "upstream_blob_sha1": "7b63e6b6da621d3762b5a9a013767ae115c936bb"
+      },
+      {
+        "path": "tensorcad/neural/__init__.py",
+        "sha256": "56fe1b2de9f40fd6388fdc8b648085ebc055359246d1e5449ccea76d56365a65",
+        "upstream_blob_sha1": "618e685d30e2bbe05d4b50dc3776ef197fdd9454"
+      },
+      {
+        "path": "tensorcad/neural/objects.py",
+        "sha256": "0e07ae2389f3eb667950a90b49105f9c4ec6165ea281bca0096959f2433e7e27",
+        "upstream_blob_sha1": "7a96e3777e9f9148e4c3ad7065420598d6e4fafa"
+      },
+      {
+        "path": "tensorcad/neural/mesh_fit.py",
+        "sha256": "8755cd35edc21f0a74c1d21e50d034c1be29887cb85e4ab3624113a31f008b92",
+        "upstream_blob_sha1": "5a47ba35f2fb7c927c597dd6a1db7e3d6e4902ee"
+      },
+      {
+        "path": "tensorcad/neural/extract.py",
+        "sha256": "2e4467ce01af5c2f0423a32fddbc11230050e6b94a169f5ad78c777d307f3b1e",
+        "upstream_blob_sha1": "80524143da82281f317fa57f8bc281820b7318e6"
+      }
+    ],
+    "tests": [
+      {
+        "path": "tests/test_extract.py",
+        "sha256": "672e96bc527a254e5f2e571b7a4c1faa30557eb1742cea9ec7722b6ab9fae129"
+      },
+      {
+        "path": "tests/test_neural_pipeline.py",
+        "sha256": "f18644a7af23e17c6c3b01fb5b0f599098517709b6f0864d6ee8214ca215abad"
+      },
+      {
+        "path": "tests/test_cli_neural.py",
+        "sha256": "0f9fa92d033608ea2fc48e029b8c95a3424892c0dbee691b1a77a4ed08ebd532"
+      },
+      {
+        "path": "tests/test_neural_mesh_fit.py",
+        "sha256": "eeb25f13817c2aad5b37f7f515bacac0beb65e1f5e7c593fd78981da7b0c7fbd"
+      },
+      {
+        "path": "tests/test_neural_normalization_contract.py",
+        "sha256": "0f7a58ccfd73648e3fa88f95ac46ef35269dc90f55d155de0ba80efaf5fde0b0"
+      },
+      {
+        "path": "tests/test_neural_feature_samples.py",
+        "sha256": "c7af3a6ff06853096574b08035a05d4cb00968f21f37d9c48fea2a5fca8fc715"
+      },
+      {
+        "path": "tests/test_field_validity_domain.py",
+        "sha256": "233f5e3086b73291322079f877544eba40e27b0919f75ec2f5a9559bf381ac2f"
+      }
+    ]
+  },
+  "checks": {
+    "focused": {
+      "command": "python -m pytest -q tests/test_neural_feature_samples.py tests/test_neural_mesh_fit.py",
+      "exit_code": 0,
+      "passed": 28,
+      "failed": 0,
+      "seconds": 3.11,
+      "log": "focused-tests.log"
+    },
+    "workflow_tests": {
+      "command": "coverage run --rcfile=/dev/null --branch --data-file=results/neural-mesh-20261208/.coverage-anchored -m pytest tests/test_extract.py tests/test_neural_pipeline.py tests/test_cli_neural.py tests/test_neural_mesh_fit.py tests/test_neural_normalization_contract.py tests/test_neural_feature_samples.py tests/test_field_validity_domain.py -q",
+      "exit_code": 0,
+      "passed": 82,
+      "failed": 0,
+      "seconds": 111.5,
+      "log": "coverage-tests.log"
+    },
+    "coverage_gate": {
+      "command": "coverage report --data-file=results/neural-mesh-20261208/.coverage-anchored --include='tensorcad/neural/*,tensorcad/cli_neural.py' --fail-under=85",
+      "exit_code": 0,
+      "required_percent": 85,
+      "totals": {
+        "covered_lines": 1198,
+        "num_statements": 1261,
+        "percent_covered": 92.45411284840245,
+        "percent_covered_display": "92",
+        "missing_lines": 63,
+        "excluded_lines": 10,
+        "percent_statements_covered": 95.0039651070579,
+        "percent_statements_covered_display": "95",
+        "num_branches": 210,
+        "num_partial_branches": 44,
+        "covered_branches": 162,
+        "missing_branches": 48,
+        "percent_branches_covered": 77.14285714285714,
+        "percent_branches_covered_display": "77"
+      },
+      "module_percent": {
+        "tensorcad/cli_neural.py": 86.66666666666667,
+        "tensorcad/neural/__init__.py": 100.0,
+        "tensorcad/neural/extract.py": 93.72549019607843,
+        "tensorcad/neural/field.py": 95.68345323741008,
+        "tensorcad/neural/mesh_fit.py": 92.13197969543147,
+        "tensorcad/neural/objects.py": 92.26519337016575
+      },
+      "log": "coverage-report.log"
+    },
+    "ruff": {
+      "command": "python -m ruff check tensorcad/neural/mesh_fit.py tensorcad/neural/objects.py tensorcad/neural/extract.py tensorcad/neural_geometry.py tensorcad/geometry_field.py tests/test_neural_mesh_fit.py tests/test_neural_normalization_contract.py tests/test_neural_feature_samples.py tests/test_field_validity_domain.py tests/test_extract.py",
+      "exit_code": 0,
+      "log": "ruff.log"
+    },
+    "mypy": {
+      "command": "python -m mypy --follow-imports=silent tensorcad/neural/mesh_fit.py tensorcad/neural/objects.py tensorcad/neural/extract.py tensorcad/neural_geometry.py tensorcad/geometry_field.py",
+      "exit_code": 0,
+      "scope": "Five modified production modules; imported modules are silenced. This is not a repository-wide type-check claim.",
+      "log": "mypy.log"
+    }
+  },
+  "new_behavior_checks": [
+    "Incident-face samples remain on the selected analytic box planes, have outward normals, and follow an 8:2 physical face-area probability.",
+    "Feature labels match an independent analytic box SDF, including half edge points, one quarter incident-face points and remaining noisy samples.",
+    "Invalid anchor and normal weights reject before creating a candidate directory.",
+    "Either anchor or normal supervision changes the actual first-step optimizer gradient while the same distance minibatch loss stays separate.",
+    "Both objectives disabled leave the distance objective and null disabled loss reports; the joint objective reconciles with separate recorded terms.",
+    "Eightfold scaling of all physical lengths preserves normalized model parameters and joint training terms.",
+    "Bounded extraction queries only the declared domain and rejects nonpositive or nonfinite sampled boundaries; existing analytic extraction remains covered."
+  ],
+  "review": "No production correctness defect found in adjacent-face sampling or joint surface supervision. Reference-only training streams remain separate from held-out streams. Production code was not edited by the reviewer.",
+  "limits": [
+    "Software verification does not establish fit convergence, engineering accuracy, or solver readiness.",
+    "No proprietary model, input geometry, training outcome, or downstream case metrics are included."
+  ],
+  "logs_sha256": {
+    "coverage-tests.log": "31e7957fe2b9b7ff89725ea49e4872563834b5be98d68246070e6f47bc8205a2",
+    "coverage-report.log": "03a596b088c8f017eaf6176440912a8c87d26c5d090f8a16e1c82232c2af97fb",
+    "ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "mypy.log": "e317872697c2cbfdefa321527a6efe73290dff3a390b0fa8723b87092eccba6a",
+    "focused-tests.log": "e89220da3c5ed786c13ff090dc366ffe5d8eed7a6b4bff1fdc307d24a7cd0be1"
+  }
+}

@@ -14,7 +14,8 @@ Install the optional runtime in the TensorCAD checkout:
 
 ~~~sh
 python -m pip install -e '.[neural,test]'
-python -m pytest tests/test_neural_normalization_contract.py tests/test_neural_mesh_fit.py -q
+python -m pytest tests/test_neural_normalization_contract.py tests/test_neural_mesh_fit.py \
+  tests/test_neural_feature_samples.py tests/test_field_validity_domain.py -q
 ~~~
 
 The public entry point accepts a TensorCAD Mesh with vertices in metres and an
@@ -72,6 +73,30 @@ no exposed editable controls. Requesting radius or another conditioned edit
 raises instead of pretending that such an edit was trained. The sphere dent
 operation also rejects these objects.
 
+## Extraction stays inside the validated domain
+
+`GeometryField.validity_bounds()` declares an optional query domain, separately
+from the geometric surface enclosure returned by `bounds()`. Its default is
+`None`, preserving the padded extraction of existing analytic fields and legacy
+sphere bundles. Normalized mesh-fit objects return their declared physical box.
+
+For such objects, both `to_mesh(field, ...)` and `extract_object(...)` sample the
+exact declared box. They do not expand it by margin cells or irrational grid
+offsets. All actual grid samples on its six boundary faces must be finite and
+strictly above the zero isovalue. A failed boundary check raises an extraction
+error; no cap is invented and no disconnected component is discarded.
+
+The lower-level equivalent is:
+
+~~~python
+extract_surface(evaluate, minimum, maximum, resolution,
+                margin=0, require_positive_boundary=True)
+~~~
+
+The boundary condition concerns the sampled grid used for extraction. It is not
+a proof about the continuous network between samples or outside its domain.
+Topology, shape error and resolution refinement remain required downstream.
+
 ## Evidence and gates
 
 Before sampling the oracle, the fitter checks finite vertices, integer triangle
@@ -83,6 +108,48 @@ MeshSDFField uses its spatial triangle index for nearest-surface distance and
 ray-parity sign. Training labels are cached once. Separate seeded random streams
 generate the training corpus, held-out field queries and area-weighted surface
 probes; holdout errors are not training losses.
+
+The training corpus gives extra coverage to reference creases, selected by the
+dihedral angle between adjacent triangles. Coplanar triangulation diagonals are
+excluded. The default `feature_fraction=0.25` allocates half of that fraction to
+length-uniform edge points with zero-distance labels, one quarter to area-uniform
+samples on incident reference triangles, and the remainder to noisy nearby
+signed-distance samples. Counts use integer rounding. Edge samples have weight
+16, incident-face samples weight 8, and ordinary surface samples weight 4. The
+incident-face sampler covers the selected triangles; it does not project points
+onto a model prediction. This sampling uses only reference geometry and the
+training random stream; failed validation coordinates are never inserted into
+the training set.
+
+An additional reference surface corpus supplies both zero-distance anchors and
+outward-normal targets. Its size is `min(8192, training_samples)`. The requested
+feature fraction is sampled by area on crease-adjacent reference triangles, and
+the remaining points are sampled by area on the complete reference surface.
+When no creases are selected, the entire corpus comes from the complete surface.
+
+The default `surface_anchor_weight=4.0` penalizes squared normalized field values
+at these surface points, whose reference distance is zero. Independently,
+`normal_loss_weight=0.05` supervises the physical field gradient there. Because
+the normalization is isotropic, the normalized network gradient equals the
+physical field gradient. Its squared error is scaled by
+`(truncation_m / scale_m)**2` to combine it with the normalized distance loss.
+Setting either weight to zero disables that objective; setting both to zero
+leaves the original sampled-distance objective. Training records keep the
+distance, anchor and normal losses separate. None is an independent accuracy
+measurement. Reference normals and feature edges are not dependencies of the
+saved field at inference time.
+
+The synthetic surface-supervision tests check incident-face positions, outward
+normals and area probabilities against an analytic box. Real small training runs
+verify that either extra objective changes the optimizer gradient, disabling
+both preserves the distance-only objective, and scaling all physical lengths
+together preserves the joint normalized training result. These are
+implementation checks, not convergence guarantees.
+
+`FieldConfig(width=..., layers=..., bands=...)` controls the persisted network
+capacity. More optimization steps, a larger training corpus or a wider model
+change the computational budget, not the acceptance tolerances. Record these
+choices and retain unsuccessful runs when comparing experiments.
 
 The field report measures:
 
@@ -107,6 +174,12 @@ clamped and is not certified to be an exact or globally bounded SDF. Do not
 replace actual zero-root finding with q = F / grid_spacing.
 
 ## Execution status
+
+The [native software verification record](experiments/2026-12-08-neural-mesh/software-verification.json)
+includes exact commands, runtime versions, source hashes and logs: 82 tests
+passed, and the unchanged 85% neural coverage gate measured 92.45% combined
+statement/branch coverage. Focused Ruff and type checks also passed. This is
+local execution evidence; it does not claim that remote CI has run.
 
 This document defines reproducible commands and acceptance behavior. It contains
 no claimed ship training score or solver result. Unit tests use a small translated

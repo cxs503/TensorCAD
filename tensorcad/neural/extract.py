@@ -136,18 +136,21 @@ def sample_grid(
     margin: int = 3,
     *,
     isovalue: float = 0.0,
+    require_positive_boundary: bool = False,
 ) -> tuple[Array, Array, tuple[int, int, int]]:
     """Sample ``field`` on a padded grid; returns ``(points, values, counts)``.
 
-    ``resolution`` is cells per axis, either one number or three.
+    ``resolution`` is cells per axis, either one number or three. ``margin=0``
+    samples exactly the supplied box. With ``require_positive_boundary``, all
+    grid points on its six boundary faces must be finite and above ``isovalue``.
     """
     low = np.asarray(minimum, dtype=np.float64).reshape(3)
     high = np.asarray(maximum, dtype=np.float64).reshape(3)
-    if np.any(high <= low):
+    if not np.isfinite(low).all() or not np.isfinite(high).all() or np.any(high <= low):
         raise ExtractionError("bounds must have positive extent on every axis")
     cells = np.asarray(cells_per_axis(resolution), dtype=np.float64)
-    if margin < 1:
-        raise ExtractionError("margin must be at least 1 cell")
+    if margin < 0:
+        raise ExtractionError("margin must be non-negative")
     spacing = (high - low) / cells
     origin = low - spacing * margin
     counts: tuple[int, int, int] = (
@@ -155,16 +158,35 @@ def sample_grid(
         int(cells[1]) + 1 + 2 * margin,
         int(cells[2]) + 1 + 2 * margin,
     )
-    axes = [origin[axis] + spacing[axis] * np.arange(counts[axis]) for axis in range(3)]
+    axes = (
+        [np.linspace(low[axis], high[axis], counts[axis]) for axis in range(3)]
+        if margin == 0
+        else [origin[axis] + spacing[axis] * np.arange(counts[axis]) for axis in range(3)]
+    )
     points = np.stack(np.meshgrid(*axes, indexing="ij"), axis=-1).reshape(-1, 3)
     values = _evaluate(field, points)
+    boundary = np.zeros(counts, dtype=bool)
+    if require_positive_boundary:
+        boundary[[0, -1], :, :] = True
+        boundary[:, [0, -1], :] = True
+        boundary[:, :, [0, -1]] = True
+        boundary_values = values.reshape(counts)[boundary]
+        if not np.all(boundary_values > isovalue):
+            raise ExtractionError(
+                "field reaches the extraction domain boundary; every boundary sample "
+                "must be strictly above the isovalue"
+            )
     if not np.any(values < isovalue):
         raise ExtractionError("the field has no inside (negative) samples in the given bounds")
     if np.all(values < isovalue):
         raise ExtractionError("the field is inside everywhere in the given bounds; enlarge them")
     # Treat an exact isovalue sample as inside so interpolation never divides by
     # a zero difference and never lands exactly on a grid point.
-    values = np.where(np.abs(values) < 1e-12, -1e-12, values)
+    near_isovalue = np.abs(values - isovalue) < 1e-12
+    if require_positive_boundary:
+        # Never flip a small positive boundary value to inside after checking it.
+        near_isovalue &= ~boundary.reshape(-1)
+    values = np.where(near_isovalue, isovalue - 1e-12, values)
     return points, values, counts
 
 
@@ -299,6 +321,7 @@ def extract_surface(
     *,
     isovalue: float = 0.0,
     margin: int = 3,
+    require_positive_boundary: bool = False,
     units: str = "m",
     coordinate_frame: str = "object_local",
     cell_chunk: int = 60_000,
@@ -308,8 +331,13 @@ def extract_surface(
     ``minimum``/``maximum`` bound the region of interest; sampling is extended by
     ``margin`` cells on every side so the surface closes inside the grid instead
     of hitting its boundary. ``resolution`` is cells per axis (one number or three).
+    A limited query domain must use ``margin=0, require_positive_boundary=True``;
+    failure is reported rather than inventing a cap or removing components.
     """
-    points, values, counts = sample_grid(field, minimum, maximum, resolution, margin, isovalue=isovalue)
+    points, values, counts = sample_grid(
+        field, minimum, maximum, resolution, margin, isovalue=isovalue,
+        require_positive_boundary=require_positive_boundary,
+    )
     corners = np.arange(len(values)).reshape(counts)
     strides = (counts[1] * counts[2], counts[2], 1)
 
