@@ -1,0 +1,51 @@
+name: Neural mesh contract
+
+on:
+  pull_request:
+    paths:
+      - 'tensorcad/neural/**'
+      - 'tensorcad/neural_geometry.py'
+      - 'tests/test_neural_mesh_fit.py'
+      - 'tests/test_neural_normalization_contract.py'
+      - 'schemas/neural-geometry-manifest-v0.2.schema.json'
+      - '.github/workflows/neural-mesh-contract.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TORCH_DEVICE_BACKEND_AUTOLOAD: "0"
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+
+jobs:
+  normalized-mesh-object:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU neural dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[neural,test,dev]'
+          mkdir -p results
+          python -m pip freeze > results/environment.txt
+      - name: Check changed neural code
+        run: |
+          python -m compileall -q tensorcad/neural tensorcad/neural_geometry.py
+          ruff check tensorcad/neural/mesh_fit.py tensorcad/neural/objects.py tensorcad/neural_geometry.py tests/test_neural_mesh_fit.py tests/test_neural_normalization_contract.py
+      - name: Real training, normalized reload and legacy contracts
+        run: |
+          pytest -q tests/test_neural_mesh_fit.py tests/test_neural_normalization_contract.py tests/test_neural_geometry.py tests/test_neural_store.py tests/test_neural_format_contract.py tests/test_neural_pipeline.py tests/test_extract.py --junitxml=results/neural-mesh-tests.xml
+      - name: Preserve executed test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neural-mesh-contract-evidence
+          path: results/
+          if-no-files-found: warn
+          retention-days: 14

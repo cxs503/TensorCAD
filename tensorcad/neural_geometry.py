@@ -38,7 +38,8 @@ _FORMAT = "tensorcad.neural-geometry"
 CURRENT_FORMAT_VERSION = "0.2.0"
 _FORMAT_VERSION_RE = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-_ALLOWED_ARCHITECTURES = frozenset({"tensorcad.mlp_fourier.v1"})
+ISOTROPIC_ARCHITECTURE_ID = "tensorcad.mlp_fourier_isotropic.v1"
+_ALLOWED_ARCHITECTURES = frozenset({"tensorcad.mlp_fourier.v1", ISOTROPIC_ARCHITECTURE_ID})
 
 MANIFEST_FILE = "manifest.json"
 HISTORY_FILE = "history.json"
@@ -58,6 +59,60 @@ class NeuralGeometryFormatError(ValueError):
 
 class TransactionError(RuntimeError):
     """Raised when a revision cannot be published safely."""
+
+
+@dataclass(frozen=True)
+class IsotropicNormalization:
+    """Physical metres to network coordinates, with one scale for every axis.
+
+    The runtime evaluates F(x) = scale_m * f((x - center_m) / scale_m).
+    Consequently its spatial gradient is grad(f), without a further scale.
+    This maps the same learned architecture to SI without anisotropic SDF drift.
+    """
+
+    center_m: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    scale_m: float = 1.0
+
+    def __post_init__(self) -> None:
+        if (
+            not isinstance(self.center_m, (tuple, list))
+            or len(self.center_m) != 3
+            or any(
+                isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) for value in self.center_m
+            )
+        ):
+            raise NeuralGeometryFormatError("normalization.center_m must contain 3 finite numbers")
+        if (
+            isinstance(self.scale_m, bool) or not isinstance(self.scale_m, (int, float))
+            or not math.isfinite(self.scale_m) or self.scale_m <= 0.0
+        ):
+            raise NeuralGeometryFormatError("normalization.scale_m must be one finite positive number")
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"kind": "isotropic.v1", "center_m": list(self.center_m), "scale_m": self.scale_m}
+
+    @classmethod
+    def from_coordinates(
+        cls, coordinates: Mapping[str, Any], architecture_id: str
+    ) -> IsotropicNormalization:
+        raw = coordinates.get("normalization")
+        if architecture_id != ISOTROPIC_ARCHITECTURE_ID:
+            if "normalization" in coordinates:
+                raise NeuralGeometryFormatError(
+                    "coordinate normalization requires the isotropic architecture contract"
+                )
+            return cls()
+        if not isinstance(raw, dict) or set(raw) != {"kind", "center_m", "scale_m"}:
+            raise NeuralGeometryFormatError("isotropic architecture requires explicit normalization")
+        if raw["kind"] != "isotropic.v1":
+            raise NeuralGeometryFormatError("unknown coordinate normalization kind")
+        if coordinates.get("units") != "m":
+            raise NeuralGeometryFormatError("isotropic normalization requires physical coordinates in m")
+        center = raw["center_m"]
+        if not isinstance(center, (list, tuple)) or len(center) != 3:
+            raise NeuralGeometryFormatError("normalization.center_m must contain 3 finite numbers")
+        return cls((center[0], center[1], center[2]), raw["scale_m"])
 
 
 @dataclass(frozen=True)
@@ -351,6 +406,24 @@ def parse_manifest(data: dict[str, Any]) -> NeuralGeometryManifest:
         raise NeuralGeometryFormatError("coordinates.dimension must be 3")
     if not isinstance(coordinates.get("frame"), str) or not coordinates["frame"]:
         raise NeuralGeometryFormatError("coordinates.frame is required")
+    IsotropicNormalization.from_coordinates(coordinates, architecture_id)
+    if architecture_id == ISOTROPIC_ARCHITECTURE_ID:
+        if state_dim != 1 or field_spec["length_unit"] != "m":
+            raise NeuralGeometryFormatError("isotropic architecture requires state_dim=1 and length_unit=m")
+        bounds = coordinates.get("bounds")
+        if not isinstance(bounds, dict):
+            raise NeuralGeometryFormatError("isotropic coordinates require physical bounds")
+        low, high = bounds.get("min"), bounds.get("max")
+        if (
+            not isinstance(low, list) or not isinstance(high, list)
+            or len(low) != 3 or len(high) != 3
+            or any(
+                isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+                for v in [*low, *high]
+            )
+            or any(a >= b for a, b in zip(low, high, strict=True))
+        ):
+            raise NeuralGeometryFormatError("physical bounds require three finite min < max pairs")
     paths = {
         key: _safe_relative_path(data.get(key), key)
         for key in ("state_file", "training_file", "validation_file")
@@ -481,6 +554,7 @@ def build_manifest(
     lineage: Lineage,
     provenance: Mapping[str, Any],
     derived: list[Mapping[str, Any]] | None = None,
+    architecture_id: str = "tensorcad.mlp_fourier.v1",
 ) -> dict[str, Any]:
     """Assemble a v0.2 manifest.
 
@@ -496,7 +570,7 @@ def build_manifest(
         "lineage": lineage.to_dict(),
         "model": {
             "family": "conditional_implicit_field",
-            "architecture_id": "tensorcad.mlp_fourier.v1",
+            "architecture_id": architecture_id,
             "architecture_config": dict(architecture_config),
             "weights": weights.to_dict(),
         },

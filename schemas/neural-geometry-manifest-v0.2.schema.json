@@ -76,6 +76,17 @@
         "dimension": { "const": 3 },
         "frame": { "type": "string", "minLength": 1 },
         "units": { "type": "string", "minLength": 1 },
+        "normalization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "center_m", "scale_m"],
+          "properties": {
+            "kind": { "const": "isotropic.v1" },
+            "center_m": { "$ref": "#/$defs/vec3" },
+            "scale_m": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "description": "Only valid with tensorcad.mlp_fourier_isotropic.v1; physical F(x)=scale*f((x-center)/scale)."
+        },
         "bounds": {
           "type": "object",
           "required": ["min", "max"],
@@ -127,6 +138,23 @@
     "training_file": { "$ref": "#/$defs/relativePath" },
     "validation_file": { "$ref": "#/$defs/relativePath" }
   },
+  "allOf": [
+    {
+      "if": { "properties": { "model": { "properties": {
+        "architecture_id": { "const": "tensorcad.mlp_fourier_isotropic.v1" }
+      } } } },
+      "then": { "properties": {
+        "coordinates": { "required": ["normalization", "bounds", "units"], "properties": {
+          "units": { "const": "m" }
+        } },
+        "field": { "properties": { "length_unit": { "const": "m" } } },
+        "model": { "properties": { "architecture_config": { "properties": {
+          "state_dim": { "const": 1 }
+        } } } }
+      } },
+      "else": { "properties": { "coordinates": { "not": { "required": ["normalization"] } } } }
+    }
+  ],
   "$defs": {
     "relativePath": {
       "type": "string",

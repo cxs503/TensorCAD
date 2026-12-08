@@ -113,6 +113,7 @@ branch = true
 omit = [
   "tensorcad/neural/field.py",
   "tensorcad/neural/objects.py",
+  "tensorcad/neural/mesh_fit.py",
   "tensorcad/cli_neural.py",
 ]
 

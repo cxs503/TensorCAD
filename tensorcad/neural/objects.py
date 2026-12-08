@@ -37,6 +37,7 @@ from ..neural_geometry import (
     TRAINING_FILE,
     VALIDATION_FILE,
     WEIGHTS_FILE,
+    IsotropicNormalization,
     Lineage,
     NeuralGeometryFormatError,
     ObjectStore,
@@ -186,13 +187,40 @@ def _weights_bytes(model: ConditionalTSDF) -> tuple[bytes, str]:
 
 
 def field_state_value(manifest_state: dict[str, Any]) -> float:
-    """Read the numeric state the field is conditioned on from ``state.json``."""
-    try:
-        return float(manifest_state["field_state"]["radius"])
-    except (KeyError, TypeError, ValueError) as exc:
-        raise NeuralGeometryFormatError(
-            "state.field_state.radius is required to evaluate a field"
-        ) from exc
+    """Read a single finite scalar; its name does not select a geometry kernel."""
+    values = manifest_state.get("field_state")
+    if not isinstance(values, dict) or len(values) != 1:
+        raise NeuralGeometryFormatError("state.field_state requires exactly one scalar")
+    value = next(iter(values.values()))
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise NeuralGeometryFormatError("state.field_state requires one finite scalar")
+    return float(value)
+
+
+def _physical_callables(
+    model: ConditionalTSDF,
+    state_value: float,
+    coordinates: dict[str, Any],
+    architecture_id: str,
+) -> tuple[Callable[[Any], Any], Callable[[Any], Any]]:
+    """One SI transform for queries, gradients and derived mesh extraction."""
+    import numpy as np
+
+    transform = IsotropicNormalization.from_coordinates(coordinates, architecture_id)
+    local_value = field_callable(model, state_value)
+    local_gradient = gradient_callable(model, state_value)
+    center = np.asarray(transform.center_m, dtype=np.float64)
+    scale = transform.scale_m
+
+    def evaluate(points: Any) -> Any:
+        local = (np.asarray(points, dtype=np.float64) - center) / scale
+        return scale * local_value(local)
+
+    def gradient(points: Any) -> Any:
+        local = (np.asarray(points, dtype=np.float64) - center) / scale
+        return local_gradient(local)
+
+    return evaluate, gradient
 
 
 def _state_document(radius: float, *, controls_extra: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -404,6 +432,11 @@ def apply_dent_edit(
     gates = tolerance or Tolerances()
     store = ObjectStore(target)
     parent_manifest = store.manifest()
+    if (
+        parent_manifest.architecture_id != ARCHITECTURE_ID
+        or "radius" not in parent_manifest.raw.get("state", {}).get("field_state", {})
+    ):
+        raise NeuralObjectError("dent editing requires a trained radius-conditioned sphere object")
     parent_revision = parent_manifest.revision
     parent_path = store.root / parent_manifest.weights.path
     parent_hash_before = store.active_weights_sha256()
@@ -635,7 +668,8 @@ def build_field(manifest: Any, weights_path: str | Path) -> Any:
     config = FieldConfig.from_dict(manifest.architecture_config)
     model = load_weights(weights_path, config)
     radius = field_state_value(manifest.raw.get("state", {}))
-    return field_callable(model, radius)
+    evaluate, _gradient = _physical_callables(model, radius, manifest.coordinates, manifest.architecture_id)
+    return evaluate
 
 
 def _extract_and_write(
@@ -649,6 +683,8 @@ def _extract_and_write(
     resolution: int,
     directory: Path,
     formats: Sequence[str],
+    coordinates: dict[str, Any] | None = None,
+    architecture_id: str = ARCHITECTURE_ID,
 ) -> tuple[Mesh, ExtractionReport, tuple[dict[str, Any], ...], dict[str, bytes]]:
     """Extract a mesh, write it under ``directory`` and return the file bytes.
 
@@ -665,14 +701,15 @@ def _extract_and_write(
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
     radius = field_state_value(manifest_state)
-    field = field_callable(model, radius)
+    coordinates = coordinates or _coordinates(bounds_min, bounds_max)
+    field, _gradient = _physical_callables(model, radius, coordinates, architecture_id)
     mesh = extract_surface(
         field,
         bounds_min,
         bounds_max,
         resolution,
         units="m",
-        coordinate_frame="object_local",
+        coordinate_frame=str(coordinates["frame"]),
     )
     report = summarise(mesh, resolution, expected_units="m")
     metrics = report.to_dict()
@@ -759,6 +796,8 @@ def extract_object(
             resolution=resolution,
             directory=scratch,
             formats=formats,
+            coordinates=manifest.coordinates,
+            architecture_id=manifest.architecture_id,
         )
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
@@ -783,8 +822,8 @@ class NeuralGeometryField(GeometryField):
     * ``quantity`` is ``"truncated_signed_distance"`` -- outside the truncation
       band the magnitude is meaningless, so a comparison against an exact SDF has
       to compare *surfaces*, not values;
-    * ``gradient`` is a central difference of the network (torch autograd would be
-      exact but is not available on the NumPy-only extraction path).
+    * ``gradient`` uses torch autograd in physical coordinates; isotropic input
+      normalization and output scaling cancel in the chain rule.
 
     ``with_state`` edits the conditioning value of the frozen weights, which is the
     cheap parameter edit the format was designed around -- no retraining happens.
@@ -803,8 +842,10 @@ class NeuralGeometryField(GeometryField):
         self._state_value = (
             field_state_value(manifest.raw.get("state", {})) if state_value is None else state_value
         )
-        self._evaluate = field_callable(self._model, self._state_value)
-        self._gradient: Callable[[Any], Any] | None = gradient_callable(self._model, self._state_value)
+        self._gradient: Callable[[Any], Any] | None
+        self._evaluate, self._gradient = _physical_callables(
+            self._model, self._state_value, manifest.coordinates, manifest.architecture_id
+        )
         bounds = manifest.raw["coordinates"]["bounds"]
         self._bounds = BoundingBox(tuple(bounds["min"]), tuple(bounds["max"]))
         self.units = str(manifest.field.get("length_unit", "m"))
@@ -814,7 +855,7 @@ class NeuralGeometryField(GeometryField):
     def signed_distance(self, points: Iterable[Sequence[float]]) -> list[float]:
         import numpy as np
 
-        batch = [(float(x), float(y), float(z)) for x, y, z in points]
+        batch = _points(points)
         if not batch:
             return []
         values = np.asarray(self._evaluate(np.asarray(batch, dtype=np.float64)), dtype=np.float64)
@@ -841,15 +882,23 @@ class NeuralGeometryField(GeometryField):
         return self._bounds
 
     def state(self) -> dict[str, float]:
-        return {"radius": self._state_value}
+        document = self.manifest.raw.get("state", {})
+        controls = document.get("controls", {})
+        name = next(iter(document.get("field_state", {})))
+        control = controls.get(name, {})
+        editable = control.get("edit_mode") == "conditioned" or (
+            name == "radius" and self.manifest.architecture_id == ARCHITECTURE_ID
+        )
+        return {name: self._state_value} if editable else {}
 
     def with_state(self, **values: float) -> NeuralGeometryField:
-        unknown = set(values) - {"radius"}
+        unknown = set(values) - set(self.state())
         if unknown:
-            raise FieldError(f"{self.kind} has no control(s) {sorted(unknown)}")
-        return NeuralGeometryField(
-            self.manifest, self._weights_path, state_value=float(values.get("radius", self._state_value))
-        )
+            raise FieldError(f"{self.kind} has no conditioned control(s) {sorted(unknown)}")
+        value = next(iter(values.values()), self._state_value)
+        if not math.isfinite(value):
+            raise FieldError("conditioning value must be finite")
+        return NeuralGeometryField(self.manifest, self._weights_path, state_value=float(value))
 
     def parameters(self) -> dict[str, Any]:
         return {
@@ -857,6 +906,8 @@ class NeuralGeometryField(GeometryField):
             "weights_sha256": self.manifest.weights.sha256,
             "revision": self.manifest.revision,
             "truncation_distance": self.truncation_distance,
+            "normalization": self.manifest.coordinates.get("normalization"),
+            "conditioning_value": self._state_value,
         }
 
     def provenance(self) -> dict[str, Any]:
