@@ -1,0 +1,52 @@
+{
+  "code": "CAD-CYL-CURVATURE",
+  "title": "Discrete principal curvatures of a cylinder vs the exact (1/r, 0) developable-surface pair",
+  "physics": "Cotangent-weighted discrete principal curvatures on a cylinder mesh must recover kappa_max = 1/r and kappa_min = 0 (developable surface, Gaussian curvature 0) away from the rim edges.",
+  "params": {
+    "mesh": "open parametric cylinder grid (side only, no caps), nu x nv = 64x32 / 128x64 / 256x128; interior vertices only (rim excluded). Rim rings are boundary vertices of the open mesh, so the `interior` flag of tensorcad.geometry_audit.gaussian_curvature excludes them automatically.",
+    "height_m": 2.0,
+    "radius_m": 1.0,
+    "convention": "H = (kappa_max + kappa_min)/2 per tensorcad/curvature.py; outward normals, convex positive (field convention)",
+    "estimator": "tensorcad.fairness_energy.principal_curvature_field: H from the cotangent Laplacian (tensorcad.curvature.vertex_mean_curvature), K from the angle deficit over the mixed area (tensorcad.geometry_audit.gaussian_curvature), kappa_max/min = H +/- sqrt(H^2 - K)"
+  },
+  "ref": [
+    {
+      "unit": "1/m",
+      "value": 1.0,
+      "source": "standard differential geometry: a cylinder of radius r has principal curvatures (1/r, 0)",
+      "locator": "r = 1 m; do Carmo, Differential Geometry of Curves and Surfaces (standard example)",
+      "quantity": "kappa_max"
+    },
+    {
+      "unit": "1/m",
+      "value": 0.0,
+      "source": "standard differential geometry (developable surface, K = kappa_max*kappa_min = 0)",
+      "locator": "r = 1 m",
+      "quantity": "kappa_min"
+    },
+    {
+      "unit": "1/m",
+      "value": 0.5,
+      "source": "H = (kappa_max + kappa_min)/2 = 1/(2r) at r = 1",
+      "locator": "convention pinned in tensorcad/curvature.py CurvatureSample.mean_curvature",
+      "quantity": "mean_curvature"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "kappa_max_interior"
+  },
+  "predeclared_acceptance": {
+    "level": "finest resolution 256x128, mean over interior vertices",
+    "checks": [
+      "rel_error(kappa_max) = |got - 1.0| / 1.0 <= 0.02 (declared quantity kappa_max_interior)",
+      "rel_error(mean_curvature) = |got - 0.5| / 0.5 <= 0.02",
+      "|kappa_min| <= 0.02 1/m absolute (ref = 0 makes a relative error undefined; the absolute tolerance is rel_tol * |kappa_max_ref|, i.e. 2% of the curvature scale)",
+      "convergence guard (well-posed at the round-off floor): if rel_error(kappa_max) at 128x64 exceeds ROUND_OFF_FLOOR = 1e-10 then rel_error at 256x128 must be strictly smaller; below the floor the guard is vacuous because the cotangent estimator is exact on the regular cylinder grid family (grid develops to a flat rectangle -> K = 0 to round-off; cotangent sums cancel analytically to 1/(2r)). First-draft strict monotonicity was ill-posed on round-off digits; correction disclosed in verdict.json notes and the mission report."
+    ],
+    "verdict_rule": "PASS iff all four checks hold; otherwise honest FAIL with the failing check named"
+  },
+  "ref_verification": "Step-0 check (2026-12-07): all three design reference values re-verified against standard differential geometry (do Carmo, cylinder example; developable-surface K = 0). No correction needed; values used as designed.",
+  "suggested_command": "python benchmarks/CAD-CYL-CURVATURE/run.py --out runs/case_cad_cyl_curvature",
+  "compute_estimate": "~1 min CPU"
+}

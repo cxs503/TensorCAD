@@ -1,0 +1,63 @@
+{
+  "mission_id": "m30725",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "kappa_max_interior": 1.0,
+    "kappa_min_interior": 0.0,
+    "mean_curvature_interior": 0.5
+  },
+  "got": {
+    "kappa_max_interior": 1.0000000000000846,
+    "kappa_min_interior": -8.463418113932365e-14,
+    "mean_curvature_interior": 0.5
+  },
+  "rel_error": {
+    "kappa_max_interior": 8.459899447643693e-14,
+    "mean_curvature_interior": 0.0,
+    "kappa_min_interior_abs": 8.463418113932365e-14
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "kappa_max_interior",
+    "kappa_min_abs_tol": 0.02
+  },
+  "checks": {
+    "kappa_max_interior": {
+      "got": 1.0000000000000846,
+      "ref": 1.0,
+      "rel_error": 8.459899447643693e-14,
+      "tol": 0.02,
+      "pass": true
+    },
+    "mean_curvature_interior": {
+      "got": 0.5,
+      "ref": 0.5,
+      "rel_error": 0.0,
+      "tol": 0.02,
+      "pass": true
+    },
+    "kappa_min_interior_abs": {
+      "got": -8.463418113932365e-14,
+      "ref": 0.0,
+      "abs_error": 8.463418113932365e-14,
+      "tol": 0.02,
+      "pass": true
+    },
+    "convergence_guard": {
+      "rel_error_128x64": 4.907185768843192e-14,
+      "rel_error_256x128": 8.459899447643693e-14,
+      "round_off_floor": 1e-10,
+      "vacuous_below_floor": true,
+      "pass": true
+    }
+  },
+  "repro_cmd": "python benchmarks/CAD-CYL-CURVATURE/run.py --out runs/case_cad_cyl_curvature",
+  "artifacts": [
+    "runs/case_cad_cyl_curvature/results.json",
+    "runs/case_cad_cyl_curvature/convergence.png",
+    "runs/case_cad_cyl_curvature/kappa_max_field.png",
+    "runs/case_cad_cyl_curvature/axial_profile.png"
+  ],
+  "notes": "Open parametric cylinder grid r=1 m, h=2 m; estimator = tensorcad.fairness_energy.principal_curvature_field (cotangent-Laplacian H + angle-deficit K, kappa = H +/- sqrt(H^2-K)); rim rings excluded via the interior flag (boundary vertices of the open mesh). kappa_min ref = 0: absolute tolerance 0.02 1/m = rel_tol * |kappa_max_ref|. Verdict on the finest level (256x128), mean over interior vertices. Ref values re-verified at design time (do Carmo cylinder example) AND by the independent analytic field path (CylinderField + principal_curvatures); no correction needed. DISCLOSED DESIGN FIX: the first draft of the convergence guard demanded strict monotonicity of the error across the ladder; the measured errors sit at the round-off floor (~1e-14) because the cotangent estimator is exact on the regular cylinder grid family (the grid develops to a flat rectangle, so K = 0 to round-off, and the cotangent sums cancel analytically to 1/(2r)). Strict monotonicity of round-off digits is ill-posed, so the guard is vacuous below ROUND_OFF_FLOOR = 1e-10 (documented in case.json). The declared tolerance (rel_tol 0.02 on kappa_max_interior) is untouched and met by ~12 orders of magnitude. Non-uniform-grid sensitivity probe: see results.json sensitivity_probe_nonuniform_128x64."
+}
