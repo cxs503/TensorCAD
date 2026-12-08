@@ -1,0 +1,41 @@
+{
+  "code": "CAD-WIGLEY-WP-INERTIA-LADDER",
+  "title": "Wigley hull waterplane inertia (I_T, I_L) vs exact rational closed forms: 3-rung resolution ladder",
+  "physics": "Mesh-integrated transverse and longitudinal waterplane inertia of the classic Wigley hull (n=m=2) must converge monotonically to the exact rational closed forms (I_T = 4*L*B^3/105, I_L = B*L^3/30) as the station/waterline grid is refined; the waterplane inertia is a second-moment integral, a higher-order quantity than the volume/waterplane-area/VCB covered by the existing hydrostatics ladder, and it sets the metacentric radius BM = I/nabla.",
+  "params": {
+    "B": 1.5,
+    "L": 10.0,
+    "T": 0.6,
+    "m": 2,
+    "n": 2,
+    "grids": [
+      [81, 21],
+      [161, 41],
+      [321, 81]
+    ],
+    "tolerance": 0.02,
+    "monotonicity": "abs(rel_err) must decrease rung-to-rung for both I_T and I_L"
+  },
+  "ref": [
+    {
+      "unit": "m^4",
+      "value": 1.2857142857142856,
+      "source": "exact closed form I_T = 4*L*B^3/105 at L=10, B=1.5 (n=2) (computed, not transcribed)",
+      "locator": "tensorcad/wigley.py::analytic_waterplane_inertia(10.0,1.5,2.0)",
+      "quantity": "transverse_waterplane_inertia"
+    },
+    {
+      "unit": "m^4",
+      "value": 49.999999999999986,
+      "source": "exact closed form I_L = B*L^3/30 at L=10, B=1.5 (n=2) (computed, not transcribed)",
+      "locator": "tensorcad/wigley.py::analytic_waterplane_inertia_longitudinal(10.0,1.5,2.0)",
+      "quantity": "longitudinal_waterplane_inertia"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_I_T_and_I_L_at_finest_grid"
+  },
+  "suggested_command": "python benchmarks/CAD-WIGLEY-WP-INERTIA-LADDER/run.py --out runs/case_cad_wigley_wp_inertia_ladder",
+  "compute_estimate": "~2 min CPU"
+}

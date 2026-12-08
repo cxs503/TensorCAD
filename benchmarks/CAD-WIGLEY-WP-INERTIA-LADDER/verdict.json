@@ -1,0 +1,71 @@
+{
+  "mission_id": "m30815",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "transverse_waterplane_inertia": 1.2857142857142856,
+    "longitudinal_waterplane_inertia": 49.999999999999986
+  },
+  "got": {
+    "81x21": {
+      "transverse_waterplane_inertia": 1.2852456089515685,
+      "longitudinal_waterplane_inertia": 49.98697998046873,
+      "displacement_volume": 3.9968753906250005,
+      "bm_transverse": 0.32156259160999057,
+      "bm_longitudinal": 12.506514488221798
+    },
+    "161x41": {
+      "transverse_waterplane_inertia": 1.2855971027918458,
+      "longitudinal_waterplane_inertia": 49.99674484252927,
+      "displacement_volume": 3.9992187744140626,
+      "bm_transverse": 0.32146205929436866,
+      "bm_longitudinal": 12.501627858519553
+    },
+    "321x81": {
+      "transverse_waterplane_inertia": 1.2856849891253868,
+      "longitudinal_waterplane_inertia": 49.9991862010956,
+      "displacement_volume": 3.9998046890258774,
+      "bm_transverse": 0.32143694232192765,
+      "bm_longitudinal": 12.500406916936868
+    }
+  },
+  "rel_error": {
+    "81x21": {
+      "transverse_waterplane_inertia": 0.00036452637100219896,
+      "longitudinal_waterplane_inertia": 0.00026040039062507963
+    },
+    "161x41": {
+      "transverse_waterplane_inertia": 9.114227300872143e-05,
+      "longitudinal_waterplane_inertia": 6.510314941436947e-05
+    },
+    "321x81": {
+      "transverse_waterplane_inertia": 2.2786235810201564e-05,
+      "longitudinal_waterplane_inertia": 1.6275978087776372e-05
+    }
+  },
+  "tolerance": 0.02,
+  "monotonicity": true,
+  "max_abs_rel_error_at_321x81": 2.2786235810201564e-05,
+  "reference_source": "case.json (declared) + tensorcad/wigley.py analytic closed forms",
+  "reference_consistency": {
+    "consistent": true,
+    "tolerance_rel": 1e-08,
+    "closed_form": {
+      "transverse_waterplane_inertia": 1.2857142857142856,
+      "longitudinal_waterplane_inertia": 49.999999999999986
+    },
+    "independent_quadrature": {
+      "transverse_waterplane_inertia": 1.2857142857143147,
+      "longitudinal_waterplane_inertia": 49.9999999999992
+    },
+    "mismatch": {}
+  },
+  "unmeasured": [],
+  "repro_cmd": "python run.py --out /tmp/repro_check",
+  "artifacts": [
+    "/tmp/repro_check/result.json",
+    "/tmp/repro_check/results.json",
+    "benchmarks/CAD-WIGLEY-WP-INERTIA-LADDER/verdict.json"
+  ],
+  "notes": "Verdict: PASS. Monotonicity: PASS. Tolerance: 0.02. Finest-rung max abs rel error: 2.279e-05. Reference cross-checked against the analytic closed forms and an independent composite-Simpson quadrature of the analytic half-breadth (both agree to 1e-8)."
+}

@@ -1,0 +1,99 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.geometry.wigley_wp_inertia_ladder",
+    "name": "Wigley hull waterplane inertia (I_T, I_L) vs exact rational closed forms: 3-rung resolution ladder",
+    "domain": "naval_architecture",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Mesh-integrated transverse and longitudinal waterplane inertia of the classic Wigley hull (n=m=2) must converge monotonically to the exact rational closed forms (I_T = 4*L*B^3/105, I_L = B*L^3/30) as the station/waterline grid is refined. The waterplane inertia is a second-moment integral, a higher-order quantity than the volume/waterplane-area/VCB covered by the existing hydrostatics ladder, and it sets the metacentric radius BM = I/nabla. Reference: hand-derived closed forms in tensorcad/wigley.py (Beta-integral K(n) = 1 - 3/(n+1) + 3/(2n+1) - 1/(3n+1) for I_T; 1/3 - 1/(n+3) for I_L), independently re-derived by composite-Simpson quadrature of the analytic half-breadth (agreement 1e-15 relative).",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "wigley_wp_inertia_ladder",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/CAD-WIGLEY-WP-INERTIA-LADDER/run.py",
+      "--out",
+      "runs/case_cad_wigley_wp_inertia_ladder"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "result.json"
+    },
+    "configuration": {
+      "case": "Wigley n=m=2 (classic parabolic hull)",
+      "L_m": 10.0,
+      "B_m": 1.5,
+      "T_m": 0.6,
+      "n": 2,
+      "m": 2,
+      "grids": [
+        [81, 21],
+        [161, 41],
+        [321, 81]
+      ]
+    },
+    "primary_metric": "max_abs_rel_error_at_321x81"
+  },
+  "metrics": [
+    {
+      "name": "transverse_waterplane_inertia",
+      "unit": "m^4",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Mesh-integrated transverse waterplane inertia I_T = int y^2 dA about the centreline"
+    },
+    {
+      "name": "longitudinal_waterplane_inertia",
+      "unit": "m^4",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Mesh-integrated longitudinal waterplane inertia I_L = int (x-L/2)^2 dA about the centre of flotation"
+    },
+    {
+      "name": "max_abs_rel_error_at_321x81",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Maximum absolute relative error over I_T and I_L at the finest rung (321x81); the predeclared acceptance quantity"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "max_rel_err_321x81",
+        "metric": "max_abs_rel_error_at_321x81",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Predeclared rel_tol = 0.02 (2%). The finest-rung (321x81) mesh-integrated I_T and I_L must sit within 2% of the exact rational closed forms I_T = 4*L*B^3/105 = 1.2857142857142856 m^4 and I_L = B*L^3/30 = 50.0 m^4 at L=10, B=1.5, n=2. Reference values are hand-derived in the tensorcad/wigley.py module (Beta-integral K(n) and 1/3 - 1/(n+3)) and independently re-derived by composite-Simpson quadrature of the analytic half-breadth (agreement 1e-15 relative); the observed finest-rung error is ~2e-5, so 2% is a wide but honest gate."
+      },
+      {
+        "criterion_id": "monotonic_ladder",
+        "metric": "monotonicity",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "abs(rel_err) must decrease rung-to-rung (81x21 -> 161x41 -> 321x81) for both I_T and I_L. A mesh-integrated second-moment quantity that does not converge monotonically toward the closed form on a uniform refinement ladder is a discretisation defect, not a tolerance matter."
+      }
+    ],
+    "reference": {
+      "source": "tensorcad/wigley.py analytic closed forms (hand-derived Beta integrals, n=m=2); independently re-derived by composite-Simpson quadrature of the analytic half-breadth in the harness (agreement 1e-15 relative)",
+      "transverse_waterplane_inertia": 1.2857142857142856,
+      "longitudinal_waterplane_inertia": 49.999999999999986,
+      "tolerance_pct": 2
+    }
+  },
+  "execution": {
+    "timeout_seconds": 300,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}
