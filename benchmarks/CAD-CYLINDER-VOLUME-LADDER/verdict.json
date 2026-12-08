@@ -1,0 +1,70 @@
+{
+  "mission_id": "m30813",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 6.283185307179586,
+    "volume_case_json": 6.283185307179586,
+    "area": 18.84955592153876
+  },
+  "got": {
+    "32x8": {
+      "volume": 6.242890304516105,
+      "tet_volume": 6.242890304516105,
+      "area": 18.78908426669986
+    },
+    "64x16": {
+      "volume": 6.273096981091879,
+      "tet_volume": 6.273096981091878,
+      "area": 18.834421608910894
+    },
+    "128x32": {
+      "volume": 6.280662313909507,
+      "tet_volume": 6.280662313909507,
+      "area": 18.845771317640597
+    }
+  },
+  "rel_error": {
+    "32x8": {
+      "volume": -0.006413148855794154,
+      "area": -0.003208120928185917
+    },
+    "64x16": {
+      "volume": -0.0016056069643815862,
+      "area": -0.0008029002216742525
+    },
+    "128x32": {
+      "volume": -0.000401546850320727,
+      "area": -0.0002007794726790738
+    }
+  },
+  "abs_rel_error": {
+    "32x8": {
+      "volume": 0.006413148855794154,
+      "area": 0.003208120928185917
+    },
+    "64x16": {
+      "volume": 0.0016056069643815862,
+      "area": 0.0008029002216742525
+    },
+    "128x32": {
+      "volume": 0.000401546850320727,
+      "area": 0.0002007794726790738
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_level"
+  },
+  "monotonicity": true,
+  "all_errors_negative": true,
+  "integrator_reproduces_prism_closed_form": true,
+  "observed_order_volume": 1.998696332725634,
+  "repro_cmd": "python benchmarks/CAD-CYLINDER-VOLUME-LADDER/run.py --out /tmp/repro_check",
+  "artifacts": [
+    "/tmp/repro_check/results.json",
+    "/root/tp-agent/work/m30813/benchmarks/CAD-CYLINDER-VOLUME-LADDER/verdict.json",
+    "/tmp/repro_check/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Cylinder r=1.0, h=2.0; radial ladder [[32, 8], [64, 16], [128, 32]] ([n_radial, n_axial]). Monotonicity: True; all volume errors negative (inscribed prism): True. Finest rung (128x32, 8448 faces) abs rel errors: Vol=0.000402, Area=0.000201; tolerance 0.02. Observed order of the volume deficit against 2*pi*r/n_radial: 1.999 (second order expected for a piecewise-linear inscribed prism). The divergence-theorem integrator reproduces the exact N-gonal-prism closed form to <1e-10 at every rung, so the measured deficit is pure tessellation error. Reference provenance: pi*r^2*h evaluated in code agrees with case.json to 0.0e+00."
+}
