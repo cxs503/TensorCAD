@@ -1,0 +1,68 @@
+{
+  "mission_id": "m30811",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 2.0943951023931953,
+    "source": "analytic_cone_volume(r=1.0, h=2.0) = pi*r^2*h/3 = 2*pi/3"
+  },
+  "got": {
+    "16": {
+      "volume": 2.0409783059471454,
+      "tet_volume": 2.0409783059471454,
+      "area": 10.014615117086166
+    },
+    "32": {
+      "volume": 2.080963434838701,
+      "tet_volume": 2.080963434838702,
+      "area": 10.128239395900385
+    },
+    "64": {
+      "volume": 2.091032327030626,
+      "tet_volume": 2.091032327030626,
+      "area": 10.156851584779773
+    }
+  },
+  "rel_error": {
+    "16": {
+      "volume": -0.02550464159556729,
+      "area": -0.014930767753201728
+    },
+    "32": {
+      "volume": -0.006413148855794296,
+      "area": -0.0037543241467812754
+    },
+    "64": {
+      "volume": -0.001605606964381657,
+      "area": -0.0009399387108166306
+    }
+  },
+  "abs_rel_error": {
+    "16": {
+      "volume": 0.02550464159556729,
+      "area": 0.014930767753201728
+    },
+    "32": {
+      "volume": 0.006413148855794296,
+      "area": 0.0037543241467812754
+    },
+    "64": {
+      "volume": 0.001605606964381657,
+      "area": 0.0009399387108166306
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_level"
+  },
+  "monotonicity": true,
+  "all_errors_negative": true,
+  "observed_order_volume": 31.902878148769943,
+  "repro_cmd": "python benchmarks/CAD-CONE-VOLUME-LADDER/run.py --out runs/case_cad_cone_volume_ladder",
+  "artifacts": [
+    "runs/case_cad_cone_volume_ladder/results.json",
+    "/root/tp-agent/work/m30837/benchmarks/CAD-CONE-VOLUME-LADDER/verdict.json",
+    "runs/case_cad_cone_volume_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Cone r=1.0, h=2.0; radial ladder n_radial=[16, 32, 64]. Monotonicity: True; all volume errors negative (inscribed pyramid): True. Finest level (n=64, 128 faces) abs rel errors: Vol=0.001606, Area=0.000940; tolerance 0.02. Observed order of volume deficit: 31.903 (second order expected for a piecewise-linear inscribed polyhedron). Reference provenance: pi*r^2*h/3 evaluated in code agrees with case.json to 0.0e+00."
+}
