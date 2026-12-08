@@ -1,0 +1,26 @@
+{
+  "code": "CAD-ELLIPSOID-SURFACE-LADDER",
+  "title": "Triaxial ellipsoid mesh surface area vs converged-quadrature exact value: 6-rung subdivision ladder",
+  "physics": "Mesh-integrated surface area of a triaxial ellipsoid (semi-axes 1.5, 1.0, 0.7) must converge monotonically to the exact surface area as the icosphere subdivision is refined; the non-uniform curvature exposes the skewed-triangle area deficit the sphere's symmetry hides, and the reference has no elementary closed form (it is a converged-quadrature value, a harder reference class than the volume's 4/3*pi*a*b*c).",
+  "params": {
+    "levels": [0, 1, 2, 3, 4, 5],
+    "semi_axes": [1.5, 1.0, 0.7],
+    "tolerance": 0.02,
+    "monotonicity": "abs(rel_err) must decrease level-to-level for surface_area (inscribed polyhedron, all errors negative)"
+  },
+  "ref": [
+    {
+      "unit": "m^2",
+      "value": 13.984244729192397,
+      "source": "exact triaxial-ellipsoid surface area at a=1.5, b=1.0, c=0.7; no elementary closed form, evaluated by converged tensor Gauss-Legendre quadrature of the exact area element (computed, not transcribed)",
+      "locator": "tensorcad/analytic_solids.py::ellipsoid_surface_area([1.5,1.0,0.7]); independently cross-checked by a 2D Gauss-Legendre quadrature of |r_th x r_ph| to 1e-13 and against the oblate-spheroid elementary closed form (22.250184342985) to 1e-14",
+      "quantity": "surface_area"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_surface_area_at_finest_level"
+  },
+  "suggested_command": "python benchmarks/CAD-ELLIPSOID-SURFACE-LADDER/run.py --out runs/case_cad_ellipsoid_surface_ladder",
+  "compute_estimate": "~1 min CPU"
+}

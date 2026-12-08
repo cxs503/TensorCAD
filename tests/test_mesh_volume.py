@@ -189,6 +189,75 @@ def test_ellipsoid_volume_converges_at_second_order():
         assert row.route_difference <= mv.ROUTE_TOLERANCE
 
 
+def test_ellipsoid_surface_area_converges_at_second_order():
+    """Triaxial ellipsoid (a=1.5, b=1.0, c=0.7) surface area converges at O(h^2).
+
+    The surface-area functional is the harder reference class: the triaxial
+    ellipsoid has no elementary closed form, so the reference is a converged
+    Gauss-Legendre quadrature of the exact area element (not a transcribed
+    table).  The mesh is an inscribed polyhedron, so every area error is
+    strictly negative and must go to zero at the mesh's own order -- the same
+    ``O(h^2)`` the volume ladder shows, but on the skewed triangles the
+    sphere's symmetry hides.
+    """
+    semi_axes = (1.5, 1.0, 0.7)
+    rows = mv.ellipsoid_convergence_study(semi_axes, range(0, 6))
+    errors = [row.area_error for row in rows]
+    assert all(err < 0.0 for err in errors), "an inscribed polyhedron is below the ellipsoid"
+    pairs = list(itertools.pairwise(errors))
+    assert all(abs(later) < abs(earlier) for earlier, later in pairs)
+    assert mv.observed_order(rows, metric="area_error") == pytest.approx(2.0, abs=0.15)
+    # benchmark case tolerance: 2 % at the finest level
+    assert abs(rows[-1].area_error) <= 0.02
+    for row in rows:
+        assert row.topologically_closed and row.watertight
+        assert row.route_difference <= mv.ROUTE_TOLERANCE
+
+
+def test_ellipsoid_surface_ladder_verdict_is_independently_verified():
+    """The surface-ladder benchmark verdict must carry independent reference proof.
+
+    Regression guard for the CAD-ELLIPSOID-SURFACE-LADDER case: a benchmark that
+    computes its own reference and compares against itself proves nothing.  The
+    runner must (a) re-derive the reference by at least two routes that share no
+    code, (b) report the spread, and (c) gate the verdict on the reference having
+    stopped moving -- otherwise the verdict is a self-verification, not a
+    verification.
+    """
+    import json
+
+    script = _REPO_ROOT / "benchmarks" / "CAD-ELLIPSOID-SURFACE-LADDER" / "run.py"
+    spec = importlib.util.spec_from_file_location("ellipsoid_surface_ladder", script)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+
+    out = _REPO_ROOT / "runs" / "test_ellipsoid_surface_ladder"
+    result = module.run_benchmark(str(out))
+    assert result["verdict"] == "PASS", result["notes"]
+
+    # the committed verdict (benchmark dir) must exist and carry the proof
+    verdict_path = _REPO_ROOT / "benchmarks" / "CAD-ELLIPSOID-SURFACE-LADDER" / "verdict.json"
+    with open(verdict_path) as f:
+        verdict = json.load(f)
+    assert verdict["mission_id"] == "m30859"
+    assert verdict["verdict"] == "PASS"
+    assert verdict["monotonicity"] is True
+    assert verdict["all_errors_negative"] is True
+    assert verdict["watertight_all_rungs"] is True
+    assert verdict["observed_order_area"] == pytest.approx(2.0, abs=0.15)
+    # independent reference: at least two routes, spread below 1e-12
+    routes = verdict["ref"]["provenance"]["routes"]
+    assert len(routes) >= 3
+    assert verdict["ref"]["provenance"]["max_pairwise_rel_diff"] <= 1e-12
+    # the case.json reference must be reproduced by the evaluated quadrature
+    with open(_REPO_ROOT / "benchmarks" / "CAD-ELLIPSOID-SURFACE-LADDER" / "case.json") as f:
+        case = json.load(f)
+    assert verdict["ref"]["surface_area"] == pytest.approx(
+        float(case["ref"][0]["value"]), rel=1e-12
+    )
+
+
 def test_ellipsoid_reference_matches_analytic_solids():
     """The ellipsoid volume reference matches analytic_solids.ellipsoid_volume."""
     from tensorcad.analytic_solids import ellipsoid_volume as ev
