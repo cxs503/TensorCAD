@@ -1,0 +1,40 @@
+{
+ "code": "CAD-S60-BULB-VOLUME-LADDER",
+ "title": "Series 60 bulbous-bow (half-spheroid) mesh volume vs the (2/3)*pi*a*b^2 closed form: 3-rung resolution ladder",
+ "physics": "Mesh-integrated submerged volume of the half-spheroid bulb must converge monotonically to the closed-form volume as the mesh is refined.",
+ "params": {
+  "a_m": 1.0,
+  "b_m": 0.3,
+  "grids": [
+   [
+    24,
+    16
+   ],
+   [
+    48,
+    32
+   ],
+   [
+    96,
+    64
+   ]
+  ],
+  "waterline": "fully submerged (waterline_offset = b)",
+  "monotonicity": "abs(rel_err) must decrease from rung to rung"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 0.18849555921538758,
+   "source": "standard closed form: half of the spheroid volume (4/3)*pi*a*b^2 at a=1.0, b=0.3 (computed, not transcribed); same-source reference, not an external anchor",
+   "locator": "(2/3)*pi*1.0*0.3^2 = 0.18849555921538757; formula pinned in tensorcad/series60.py::bulb_volume docstring ('h = b is the fully submerged case 2/3 pi a b^2')",
+   "quantity": "submerged_bulb_volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "submerged_bulb_volume_at_finest_rung"
+ },
+ "suggested_command": "python benchmarks/CAD-S60-BULB-VOLUME-LADDER/run.py --out runs/case_cad_s60_bulb_ladder",
+ "compute_estimate": "~3 min CPU"
+}
