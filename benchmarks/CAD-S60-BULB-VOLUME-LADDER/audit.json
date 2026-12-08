@@ -1,0 +1,42 @@
+{
+ "mission_id": "m30790",
+ "verdict": "PASS",
+ "rerun_got": {
+  "1": {
+   "submerged_bulb_volume": 0.18558821287806682,
+   "tet_volume": 0.18558821287806682,
+   "area": 1.8007544364898174
+  },
+  "2": {
+   "submerged_bulb_volume": 0.18775967648490433,
+   "tet_volume": 0.18775967648490388,
+   "area": 1.8122447653353622
+  },
+  "3": {
+   "submerged_bulb_volume": 0.18830869904130934,
+   "tet_volume": 0.18830869904130654,
+   "area": 1.8152840884201868
+  }
+ },
+ "rel_error": {
+  "1": {
+   "submerged_bulb_volume": -0.015423951362157053,
+   "area": -0.008601682298454946
+  },
+  "2": {
+   "submerged_bulb_volume": -0.0039039791364121963,
+   "area": -0.0022757266564875124
+  },
+  "3": {
+   "submerged_bulb_volume": -0.000991324012385291,
+   "area": -0.0006024392097436864
+  }
+ },
+ "ref_check": "Reference value 0.18849555921538755 computed as (2/3)*pi*1.0*0.3^2. Matches case.json (0.18849555921538758) to 1.5e-16. Verified against tensorcad.series60.bulb_volume(a,b,b) and series60_bulb(p).volume. Source: standard closed form for half-spheroid volume.",
+ "tamper_check": "git diff main...HEAD shows only additions (new benchmark files). No modifications to existing reference values, tolerances, or test logic. Reference value is computed in code, not hardcoded. Tolerance 2% is consistent with spec.",
+ "evidence": [
+  "runs/case_cad_s60_bulb_ladder/results.json",
+  "runs/case_cad_s60_bulb_ladder/convergence.png",
+  "benchmarks/CAD-S60-BULB-VOLUME-LADDER/verdict.json"
+ ]
+}
