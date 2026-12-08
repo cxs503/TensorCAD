@@ -1,0 +1,386 @@
+{
+  "schema": "tensorcad.geometry-bench/1",
+  "mission_id": "m30738",
+  "title": "TensorCAD \u51e0\u4f55\u57fa\u51c6\u9a8c\u8bc1\u5957\u4ef6\uff1aSUBOFF \u6392\u6c34\u4f53\u79ef / Wigley \u6e7f\u8868\u9762\u79ef / KM-GM \u9759\u6c34\u529b\u5b66",
+  "generated_at": "2026-12-08T02:07:56Z",
+  "wall_seconds": 10.148228831589222,
+  "environment": {
+    "tensorcad": "repo checkout",
+    "python": "3.11.6",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "git_revision": "ec1ea6299f428b842ff81a3d34e2361c78be750c"
+  },
+  "gates": {
+    "displacement_volume_rel_tol": 0.01,
+    "wetted_surface_rel_tol": 0.02,
+    "km_gm_rel_tol": 0.05,
+    "all_pass": true,
+    "failures": []
+  },
+  "geometries": [
+    {
+      "name": "SUBOFF (DARPA AFF-1)",
+      "source": "DTRC/SHD-1298-01 (Groves, Huang & Chang 1989); tensorcad/suboff.py",
+      "params": {
+        "L_m": 4.3561001016,
+        "R_m": 0.25399998984000005,
+        "B_m": 0.5079999796800001,
+        "L_over_D": 8.57500054300002,
+        "grid": [
+          161,
+          41,
+          41
+        ]
+      },
+      "quantities": {
+        "Cb": {
+          "value": 0.7914505428057726,
+          "reference": 0.7919413076823996,
+          "rel_error": -0.0006196985456701687,
+          "unit": "-",
+          "note": "Cb = V / (L * pi * R^2) for a body of revolution (circular midship, Cm = 1)"
+        },
+        "L_m": {
+          "value": 4.3561001016,
+          "reference": 4.3561001016,
+          "rel_error": 0.0,
+          "unit": "m",
+          "note": "DTRC/SHD-1298-01 published length"
+        },
+        "B_m": {
+          "value": 0.5079999796800001,
+          "reference": 0.5079999796800001,
+          "rel_error": 0.0,
+          "unit": "m",
+          "note": "B = 2R (DTRC published diameter)"
+        },
+        "displacement_volume_m3": {
+          "value": 0.6987774854479915,
+          "reference": 0.699211,
+          "rel_error": -0.000620005337456896,
+          "unit": "m^3",
+          "note": "mesh-integrated (161x41x41) vs published DTRC displacement 0.699211 m^3; offset-table analytic 0.699210785 m^3"
+        },
+        "wetted_surface_m2": {
+          "value": 5.986082700466417,
+          "reference": 5.998,
+          "rel_error": -0.001986878881891168,
+          "unit": "m^2",
+          "note": "mesh-integrated (161x41x41) vs published experimental wetted area 5.998 m^2; offset-table analytic 5.988264 m^2"
+        },
+        "KM_m": {
+          "value": null,
+          "reference": null,
+          "rel_error": null,
+          "unit": "m",
+          "note": "not applicable -- fully submerged body (no waterplane)"
+        },
+        "GM_m": {
+          "value": null,
+          "reference": null,
+          "rel_error": null,
+          "unit": "m",
+          "note": "not applicable -- fully submerged body (no waterplane)"
+        }
+      },
+      "gates": {
+        "displacement_volume_m3": true,
+        "wetted_surface_m2": true
+      },
+      "notes": [
+        "finest rung of the CAD-SUBOFF-VOLUME ladder (rel err 0.062 % volume, 0.20 % wetted)"
+      ],
+      "sha256": "eb6743f8b26ad98f10f0580a90a8033d904872b4d8a97843dda20eec09c95076"
+    },
+    {
+      "name": "Wigley (ITTC reference)",
+      "source": "tensorcad/wigley.py analytic closed forms (n = m = 2)",
+      "params": {
+        "L_m": 10.0,
+        "B_m": 1.0,
+        "T_m": 0.625,
+        "n": 2.0,
+        "m": 2.0,
+        "grid": [
+          161,
+          41
+        ]
+      },
+      "quantities": {
+        "Cb": {
+          "value": 0.4443576416015624,
+          "reference": 0.4444444444444444,
+          "rel_error": -0.00019530639648458747,
+          "unit": "-",
+          "note": "Cb = V / (L B T) = 4/9 (n = m = 2)"
+        },
+        "L_m": {
+          "value": 10.0,
+          "reference": 10.0,
+          "rel_error": 0.0,
+          "unit": "m",
+          "note": "ITTC reference proportions (L/B = 10)"
+        },
+        "B_m": {
+          "value": 1.0,
+          "reference": 1.0,
+          "rel_error": 0.0,
+          "unit": "m",
+          "note": "ITTC reference proportions (B/T = 1.6)"
+        },
+        "displacement_volume_m3": {
+          "value": 2.777235260009765,
+          "reference": 2.7777777777777777,
+          "rel_error": -0.0001953063964845825,
+          "unit": "m^3",
+          "note": "mesh-integrated (161x41) vs analytic 4 L B T / 9 = 25/9 m^3"
+        },
+        "wetted_surface_m2": {
+          "value": 14.87879518241892,
+          "reference": 14.879063104957783,
+          "rel_error": -1.800668072808373e-05,
+          "unit": "m^2",
+          "note": "mesh-integrated (161x41) vs composite Gauss-Legendre quadrature 14.879063105 m^2"
+        },
+        "KM_m": {
+          "value": 0.5277943542378273,
+          "reference": 0.5277678571428571,
+          "rel_error": 5.0205965769879736e-05,
+          "unit": "m",
+          "note": "KB = 5T/8, BM = I_T/V (I_T = 4 L B^3 / 105); supplementary, not gated"
+        },
+        "GM_m": {
+          "value": null,
+          "reference": null,
+          "rel_error": null,
+          "unit": "m",
+          "note": "not gated -- no KG specified for the Wigley case"
+        }
+      },
+      "gates": {
+        "displacement_volume_m3": true,
+        "wetted_surface_m2": true,
+        "KM_m": true
+      },
+      "notes": [
+        "finest rung of the CAD-WIGLEY-WETTED-SURFACE ladder (rel err 1.8801e-05 wetted)"
+      ],
+      "sha256": "b595b60bbf57400ac58234e175a838a7125eaf956050743d8cd16665bdbe5900"
+    },
+    {
+      "name": "Box (10 x 2 x 0.8 m)",
+      "source": "docs/stability.md closed form (GM = T/2 + B^2/(12T) - KG = 4/15)",
+      "params": {
+        "L_m": 10.0,
+        "B_m": 2.0,
+        "T_m": 0.8,
+        "KG_m": 0.55
+      },
+      "quantities": {
+        "Cb": {
+          "value": 1.0,
+          "reference": 1.0,
+          "rel_error": 0.0,
+          "unit": "-",
+          "note": "full box, Cb = 1"
+        },
+        "L_m": {
+          "value": 10.0,
+          "reference": 10.0,
+          "rel_error": 0.0,
+          "unit": "m"
+        },
+        "B_m": {
+          "value": 2.0,
+          "reference": 2.0,
+          "rel_error": 0.0,
+          "unit": "m"
+        },
+        "displacement_volume_m3": {
+          "value": 16.0,
+          "reference": 16.0,
+          "rel_error": 0.0,
+          "unit": "m^3",
+          "note": "exact 12-triangle triangulation"
+        },
+        "wetted_surface_m2": {
+          "value": 39.2,
+          "reference": 39.2,
+          "rel_error": 0.0,
+          "unit": "m^2",
+          "note": "wetted = L B + 2 T (L + B) (bottom + 4 sides below the waterline)"
+        },
+        "KM_m": {
+          "value": 0.8166666666666667,
+          "reference": 0.8166666666666667,
+          "rel_error": 0.0,
+          "unit": "m",
+          "note": "KM = T/2 + B^2/(12T)"
+        },
+        "GM_m": {
+          "value": 0.2666666666666666,
+          "reference": 0.2666666666666666,
+          "rel_error": 0.0,
+          "unit": "m",
+          "note": "GM = KM - KG = 4/15 (KG = 0.55 m)"
+        }
+      },
+      "gates": {
+        "displacement_volume_m3": true,
+        "wetted_surface_m2": true,
+        "KM_m": true,
+        "GM_m": true
+      },
+      "notes": [
+        "exact 12-triangle triangulation; GM rel err 0.0 (one ulp)"
+      ],
+      "sha256": "abcd468bb05d17c041bcaa4b8d175ed38c4d756bcd5f84da5dd5d1cd23825117"
+    },
+    {
+      "name": "Hemisphere (R = 1 m)",
+      "source": "docs/stability.md closed form (KM = R, KB = 5R/8, BM = 3R/8)",
+      "params": {
+        "R_m": 1.0,
+        "n_lat": 32,
+        "n_lon": 64,
+        "KG_m": 0.5
+      },
+      "quantities": {
+        "Cb": {
+          "value": 0.522443239255868,
+          "reference": 0.5235987755982988,
+          "rel_error": -0.0022069118498423256,
+          "unit": "-",
+          "note": "Cb = V / (L B T) = pi/6 (L = B = 2R, T = R)"
+        },
+        "L_m": {
+          "value": 2.0,
+          "reference": 2.0,
+          "rel_error": 0.0,
+          "unit": "m",
+          "note": "L = 2R (diameter)"
+        },
+        "B_m": {
+          "value": 2.0,
+          "reference": 2.0,
+          "rel_error": 0.0,
+          "unit": "m",
+          "note": "B = 2R (diameter)"
+        },
+        "displacement_volume_m3": {
+          "value": 2.089772957023472,
+          "reference": 2.0943951023931953,
+          "rel_error": -0.0022069118498423256,
+          "unit": "m^3",
+          "note": "mesh-integrated (32x64) vs 2/3 pi R^3"
+        },
+        "wetted_surface_m2": {
+          "value": 6.276249778819795,
+          "reference": 6.283185307179586,
+          "rel_error": -0.001103823621414754,
+          "unit": "m^2",
+          "note": "wetted = curved part 2 pi R^2 (flat top is the waterplane)"
+        },
+        "KM_m": {
+          "value": 0.9996990455263096,
+          "reference": 1.0,
+          "rel_error": -0.00030095447369038464,
+          "unit": "m",
+          "note": "KM = KB + BM = R (KB = 5R/8, BM = 3R/8)"
+        },
+        "GM_m": {
+          "value": 0.4996990455263096,
+          "reference": 0.5,
+          "rel_error": -0.0006019089473807693,
+          "unit": "m",
+          "note": "GM = KM - KG with KG = 0.5 R"
+        }
+      },
+      "gates": {
+        "displacement_volume_m3": true,
+        "wetted_surface_m2": true,
+        "KM_m": true,
+        "GM_m": true
+      },
+      "notes": [
+        "KM rel err -0.0301 % at 32x64 (CAD-STABILITY-KM-GM-LADDER)"
+      ],
+      "sha256": "60a86748d87d5de55162ffc01dcd1bbd2d04da42dc83e4274c8b3ef26623fa62"
+    },
+    {
+      "name": "Sine-taper hull (L = 10, B = 2, T = 0.8)",
+      "source": "docs/stability.md + tensorcad/hydrostatics_analytic.py (I_T = (B^3 L/12) * taper_integral(3e))",
+      "params": {
+        "L_m": 10.0,
+        "B_m": 2.0,
+        "T_m": 0.8,
+        "breadth_exponent": 0.7,
+        "KG_m": 0.6,
+        "grid": [
+          81,
+          25
+        ]
+      },
+      "quantities": {
+        "Cb": {
+          "value": 0.4680971372757106,
+          "reference": 0.46954363882818095,
+          "rel_error": -0.0030806541348963974,
+          "unit": "-",
+          "note": "Cb = V / (L B T) of the sine-taper hull"
+        },
+        "L_m": {
+          "value": 10.0,
+          "reference": 10.0,
+          "rel_error": 0.0,
+          "unit": "m"
+        },
+        "B_m": {
+          "value": 2.0,
+          "reference": 2.0,
+          "rel_error": 0.0,
+          "unit": "m"
+        },
+        "displacement_volume_m3": {
+          "value": 7.48955419641137,
+          "reference": 7.512698221250895,
+          "rel_error": -0.0030806541348963974,
+          "unit": "m^3",
+          "note": "mesh-integrated (81x25) vs analytic_hydrostatics"
+        },
+        "wetted_surface_m2": {
+          "value": 22.880173788593694,
+          "reference": 22.912729522831285,
+          "rel_error": -0.0014208579647898413,
+          "unit": "m^2",
+          "note": "mesh-integrated (81x25) vs analytic_hydrostatics"
+        },
+        "KM_m": {
+          "value": 0.9176804904461617,
+          "reference": 0.9153596188682758,
+          "rel_error": 0.0025354751619428243,
+          "unit": "m",
+          "note": "KM = KB + BM, KB = 0.6 T, BM = I_T / V"
+        },
+        "GM_m": {
+          "value": 0.31768049044616176,
+          "reference": 0.3153596188682758,
+          "rel_error": 0.007359444389915312,
+          "unit": "m",
+          "note": "GM = KM - KG (KG = 0.6 m)"
+        }
+      },
+      "gates": {
+        "displacement_volume_m3": true,
+        "wetted_surface_m2": true,
+        "KM_m": true,
+        "GM_m": true
+      },
+      "notes": [
+        "finest rung of the CAD-STABILITY-KM-GM-LADDER hull ladder (GM rel err +0.736 %)"
+      ],
+      "sha256": "816a36f32bbe112ed3ce89f858f1b9940cb80a556be5e1509c9c0765802953dc"
+    }
+  ],
+  "verdict": "PASS"
+}
