@@ -46,6 +46,9 @@ def test_normalized_contract_and_legacy_contract_are_distinct():
     legacy["model"]["architecture_id"] = "tensorcad.mlp_fourier.v1"
     with pytest.raises(NeuralGeometryFormatError, match="requires the isotropic"):
         parse_manifest(legacy)
+    legacy["coordinates"]["normalization"] = None
+    with pytest.raises(NeuralGeometryFormatError, match="requires the isotropic"):
+        parse_manifest(legacy)
     legacy["coordinates"].pop("normalization")
     assert parse_manifest(legacy).architecture_id == "tensorcad.mlp_fourier.v1"
 

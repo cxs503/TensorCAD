@@ -98,7 +98,7 @@ class IsotropicNormalization:
     ) -> IsotropicNormalization:
         raw = coordinates.get("normalization")
         if architecture_id != ISOTROPIC_ARCHITECTURE_ID:
-            if raw is not None:
+            if "normalization" in coordinates:
                 raise NeuralGeometryFormatError(
                     "coordinate normalization requires the isotropic architecture contract"
                 )

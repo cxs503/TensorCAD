@@ -39,7 +39,7 @@ from ..neural_geometry import (
     sha256_bytes,
 )
 from ..validation import inspect_geometry
-from .field import ConditionalTSDF, FieldConfig, save_weights, set_threads
+from .field import ConditionalTSDF, FieldConfig, environment, save_weights, set_threads
 from .objects import NeuralObjectError, _physical_callables
 
 Array = npt.NDArray[Any]
@@ -386,6 +386,7 @@ def fit_mesh(
         "sampling": "independent SeedSequence streams; 1/3 surface, 1/3 near, 1/3 volume",
         "source_role": "training and independent-sample validation oracle; never a runtime fallback",
         "surface_loss_weight": 4.0,
+        "environment": {**environment(), "device": "cpu"},
     }
     validation = {
         "schema_version": "mesh_fit.v1", "revision": 1, "weights_sha256": digest,
