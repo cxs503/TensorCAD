@@ -1,0 +1,37 @@
+{
+  "mission_id": 30760,
+  "case": "CAD-CYL-CURVATURE",
+  "round": "R1-independent-review",
+  "reviewed_commit": "a8a7344a",
+  "verdict": "PASS",
+  "rerun_got": {
+    "kappa_max_interior": 1.0000000000000846,
+    "kappa_min_interior": -8.463418113932365e-14,
+    "mean_curvature_interior": 0.5,
+    "level": "256x128, mean over 32256 interior vertices (rim excluded)"
+  },
+  "rel_error": {
+    "kappa_max_interior": 8.459899447643693e-14,
+    "mean_curvature_interior": 0.0,
+    "kappa_min_interior_abs": 8.463418113932365e-14,
+    "tolerance": 0.02,
+    "margin": "all three quantities sit at the float round-off floor (~1e-14), ~12 orders of magnitude inside the 0.02 tolerance"
+  },
+  "ref_check": "PASS. Reference pair (kappa_max, kappa_min, H) = (1/r, 0, 1/(2r)) at r=1 m is standard differential geometry: a cylinder has principal curvatures (1/r, 0) because it is a developable surface (Gaussian curvature K = kappa_max*kappa_min = 0); do Carmo, 'Differential Geometry of Curves and Surfaces', cylinder example. Independently re-derived (not from the repo): (a) analytic signed-distance field d = sqrt(x^2+y^2) - r, shape operator = Hessian of d on the level set d=0, gives tangent-plane principal curvatures (1/r, 0) exactly; (b) the repo's own independent analytic path (CylinderField + tensorcad.curvature.principal_curvatures, finite-difference Hessian) reproduces (1.0, 0.0, 0.5) to worst rel err 1.44e-15 at three side probes. Sources agree; no correction needed.",
+  "tamper_check": "PASS. git show a8a7344a (the m30725 commit) touches ONLY 4 files: benchmarks/CAD-CYL-CURVATURE/{case.json,run.py,verdict.json} and publish_report_m30725.py (+745 lines, 0 deletions). No change to tensorcad/ estimator source (fairness_energy.py / curvature.py / geometry_audit.py), no change to reference values, no loosening of the 0.02 tolerance, no hard-coding of 'got' (run.py computes all quantities from the mesh via principal_curvature_field). Tolerance in case.json matches the task spec (rel_tol 0.02 on kappa_max_interior). Re-run of the unmodified repro_cmd reproduces the prior verdict.json values bit-for-bit.",
+  "checks": {
+    "kappa_max_interior": {"got": 1.0000000000000846, "ref": 1.0, "rel_error": 8.459899447643693e-14, "tol": 0.02, "pass": true},
+    "mean_curvature_interior": {"got": 0.5, "ref": 0.5, "rel_error": 0.0, "tol": 0.02, "pass": true},
+    "kappa_min_interior_abs": {"got": -8.463418113932365e-14, "ref": 0.0, "abs_error": 8.463418113932365e-14, "tol": 0.02, "pass": true},
+    "convergence_guard": {"rel_error_128x64": 4.907185768843192e-14, "rel_error_256x128": 8.459899447643693e-14, "round_off_floor": 1e-10, "vacuous_below_floor": true, "pass": true}
+  },
+  "independent_cross_check": "Reviewer built an independent cotangent-Laplacian H + angle-deficit K implementation (own mesh builder, own weight/area accumulation) and an independent finite-difference Hessian of the analytic signed distance for the reference. During that work a suspected factor-of-2 discrepancy in tensorcad.vertex_mean_curvature on a SPHERE test mesh was investigated and DISPROVEN: the reviewer had used the wrong sphere reference (1/(2R) instead of the correct H = (k1+k2)/2 = 1/R for k1=k2=1/R). With the correct reference, tensorcad's value (-1.0 on an inward-wound unit-sphere test mesh) is exactly right, and the cylinder (the benchmark subject) reads H = 0.5 = 1/(2R) correctly. No estimator defect found.",
+  "evidence": [
+    "runs/case_cad_cyl_curvature/results.json (fresh re-run, unmodified repro_cmd)",
+    "runs/case_cad_cyl_curvature/verdict.json (reproduced)",
+    "runs/case_cad_cyl_curvature/independent_check.py (reviewer's independent implementation)",
+    "runs/case_cad_cyl_curvature/independent_check.json",
+    "git show a8a7344a (tamper scope: 4 files, benchmark-only)"
+  ],
+  "notes": "The estimator is exact on the regular cylinder grid family (grid develops to a flat rectangle -> K = 0 to round-off; cotangent sums cancel analytically to 1/(2r)), so the measured errors sit at the float round-off floor and the strict-monotonicity convergence guard is vacuous below ROUND_OFF_FLOOR = 1e-10 (disclosed in case.json/verdict.json). This is a known property, not a defect; the declared 0.02 tolerance is met by ~12 orders of magnitude. Non-uniform-grid sensitivity probe (128x64, smooth reparametrisation) worst deviation 5.0e-7, confirming the result is not an artifact of the uniform grid."
+}
