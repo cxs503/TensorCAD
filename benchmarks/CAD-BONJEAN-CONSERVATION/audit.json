@@ -1,0 +1,58 @@
+{
+  "mission_id": "m30974",
+  "verdict": "PASS",
+  "rerun_got": {
+    "nx11": {
+      "simpson_m3": 7.469349629189106,
+      "trapezoid_m3": 7.365082629627473,
+      "surface_flux_m3": 7.365082629627473
+    },
+    "nx21": {
+      "simpson_m3": 7.493079578501445,
+      "trapezoid_m3": 7.461080342242929,
+      "surface_flux_m3": 7.461080342242929
+    },
+    "nx41": {
+      "simpson_m3": 7.500447607867436,
+      "trapezoid_m3": 7.490605792051818,
+      "surface_flux_m3": 7.490605792051819
+    },
+    "nx81": {
+      "simpson_m3": 7.5027203047625095,
+      "trapezoid_m3": 7.499691676948275,
+      "surface_flux_m3": 7.499691676948275
+    }
+  },
+  "rel_error": {
+    "nx11": {
+      "simpson_vs_analytic": -0.005770043037156669,
+      "trapezoid_vs_analytic": -0.01964881155559617,
+      "flux_vs_analytic": -0.01964881155559617,
+      "identity_trapezoid_vs_flux": 0.0
+    },
+    "nx21": {
+      "simpson_vs_analytic": -0.0026113976858480603,
+      "trapezoid_vs_analytic": -0.006870751025504496,
+      "flux_vs_analytic": -0.006870751025504496,
+      "identity_trapezoid_vs_flux": 0.0
+    },
+    "nx41": {
+      "simpson_vs_analytic": -0.0016306542633118815,
+      "trapezoid_vs_analytic": -0.0029406783752585763,
+      "flux_vs_analytic": -0.0029406783752584653,
+      "identity_trapezoid_vs_flux": -1.1102230246251565e-16
+    },
+    "nx81": {
+      "simpson_vs_analytic": -0.0013281401960431038,
+      "trapezoid_vs_analytic": -0.0017312746924704747,
+      "flux_vs_analytic": -0.0017312746924704747,
+      "identity_trapezoid_vs_flux": 0.0
+    }
+  },
+  "ref_check": "Reference value 7.512698 m^3 verified against tensorcad.analytic_volume (7.512698221250894), beta closed form (7.512698221250894), and Simpson-200k quadrature (7.512698219557108). All consistent within tolerance.",
+  "tamper_check": "No tampering detected. git diff shows only wall time update in verdict.json (26.7s -> 17.1s). No changes to ref, tolerance, or got values.",
+  "evidence": [
+    "runs/case_cad_bonjean/results.json",
+    "benchmarks/CAD-BONJEAN-CONSERVATION/verdict.json"
+  ]
+}
