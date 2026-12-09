@@ -1,0 +1,51 @@
+{
+  "mission_id": "m30982",
+  "round": 1,
+  "routes": {
+    "R1_high_precision": {
+      "hp_decay_50digit": [
+        "0.99800199866733306675553016507795442675646197292438",
+        "0.99004983374916805357390597718003655777207908125384",
+        "0.98019867330675530222081410422530886629971240046914"
+      ],
+      "case_ref_decay_t01": "0.9980019986673331",
+      "case_ref_vs_hp_rel_err": "3.3311025307879691136415044864569981086982942896279e-17",
+      "module_decay": [
+        "0.9980019986673331",
+        "0.9900498337491681",
+        "0.9801986733067553"
+      ],
+      "module_vs_hp_rel_err": [
+        "3.3311025307879691136415044864569981086982942896279e-17",
+        "4.6892684024814600038926900837883035466422648827801e-17",
+        "2.2656775250809794478864698711061860476585154761769e-18"
+      ],
+      "hp_fitted_rate_2nu": "0.02",
+      "case_ref_rate": "0.02",
+      "case_ref_rate_vs_2nu_rel_err": "0.0"
+    },
+    "R2_symbolic_ns": {
+      "continuity_residual": "0",
+      "momentum_residual_u": "0",
+      "momentum_residual_v": "0",
+      "momentum_residual_w": "0",
+      "exact_ns_solution": true,
+      "amplitude_decay_law": "exp(-2*nu*t)  ->  amplitude decay rate = 2*nu"
+    },
+    "R3_hand_lsq_fit": {
+      "my_lsq_rate": 0.020000000000000066,
+      "analytic_2nu": 0.02,
+      "rel_err": 3.2959746043559335e-15
+    },
+    "R4_tamper_probe": {
+      "ref0_literal_in_run_py": false,
+      "ref1_literal_in_run_py": true,
+      "note": "if both False, run.py computes got from the module and reads ref from case.json -- no hardcoded got"
+    }
+  },
+  "gate": {
+    "max_abs_rel_err_module_vs_hp": 4.68926840248146e-17,
+    "tolerance": 0.02,
+    "pass": true
+  }
+}
