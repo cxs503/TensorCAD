@@ -1,0 +1,32 @@
+{
+  "code": "CAD-SUBOFF-VOXEL-VOLUME",
+  "title": "SUBOFF bare-hull SDF voxel-grid volume vs the published DARPA SUBOFF displacement",
+  "physics": "SDF voxel-grid volume sampling of the SUBOFF bare hull (AFF-1) must converge to the published DARPA SUBOFF displacement volume as the cell grid is refined (cell-centred signed-distance integration, a new Regime vs all existing surface-mesh benchmarks).",
+  "params": {
+    "hull": "SUBOFF AFF-1 (L=4.3561 m, r=0.2540 m, L/D=8.576)",
+    "note": "module measured 0.700481556 (+0.1817%) / 0.698982292 (-0.0327%) / 0.699410899 (+0.0286%) on the three rungs (docs/voxel_export.md); the partial-fill estimator is the quantity under test.",
+    "grids": [
+      [109, 13, 13],
+      [218, 26, 26],
+      [436, 52, 52]
+    ],
+    "grid_meaning": "[n_axial, n_y, n_z] cells per axis (to_voxel_grid on SuboffHullField, cell-centred signed-distance sampling, no padding)",
+    "monotonicity": "abs(rel_err) must decrease from rung to rung for VoxelGrid.volume()",
+    "ref_volume_m3": 0.699211
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 0.699211,
+      "source": "Groves, Huang & Chang (1989), Geometric Characteristics of DARPA SUBOFF Models, DTRC/SHD-1298-01 (published bare-hull displacement, via the offset table)",
+      "locator": "docs/suboff.md offset-table row (0.254000 | 0.699211 | 5.988264); docs/voxel_export.md 'The published hull'; sediment ledger knowledge/sediment_line.json entry voxel.suboff_published_volume",
+      "quantity": "displacement_volume (published DARPA SUBOFF bare hull)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_err_voxel_volume_over_3_rungs"
+  },
+  "suggested_command": "python benchmarks/CAD-SUBOFF-VOXEL-VOLUME/run.py --out runs/case_cad_suboff_voxel",
+  "compute_estimate": "~3 min CPU (218x26x26 = 2.7 s, 436x52x52 = 21 s on the vectorised path)"
+}

@@ -1,0 +1,57 @@
+{
+  "mission_id": "m30938",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "displacement_volume_m3": 0.699211,
+    "source": "Groves, Huang & Chang (1989), Geometric Characteristics of DARPA SUBOFF Models, DTRC/SHD-1298-01 (published bare-hull displacement, via the offset table)",
+    "offset_table_quadrature_m3": 0.6992107853547926
+  },
+  "got": {
+    "volume_m3": [
+      0.7004815563266265,
+      0.6989822922666887,
+      0.6994108987193575
+    ],
+    "occupied_volume_m3": [
+      0.7167456395385665,
+      0.707469748758672,
+      0.7004022217787604
+    ],
+    "resolutions": [
+      [
+        109,
+        13,
+        13
+      ],
+      [
+        218,
+        26,
+        26
+      ],
+      [
+        436,
+        52,
+        52
+      ]
+    ]
+  },
+  "rel_error": {
+    "voxel_volume_over_3_rungs": [
+      0.001817128630165181,
+      0.0003270940149844542,
+      0.00028589184002745756
+    ],
+    "max_abs_rel_err": 0.001817128630165181,
+    "offset_table_quadrature": 3.0698202314594525e-07
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_err_voxel_volume_over_3_rungs"
+  },
+  "repro_cmd": "python benchmarks/CAD-SUBOFF-VOXEL-VOLUME/run.py --out runs/case_cad_suboff_voxel",
+  "artifacts": [
+    "runs/case_cad_suboff_voxel/results.json"
+  ],
+  "notes": "all 3 rungs within 2.00%; abs(rel_err) monotone 0.1817% -> 0.0286%; offset-table quadrature cross-check 3.07e-07"
+}

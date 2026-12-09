@@ -1,0 +1,63 @@
+{
+  "case": "CAD-SUBOFF-VOXEL-VOLUME",
+  "ref_volume_m3": 0.699211,
+  "ref_source": "Groves, Huang & Chang (1989), Geometric Characteristics of DARPA SUBOFF Models, DTRC/SHD-1298-01 (published bare-hull displacement, via the offset table)",
+  "offset_table_quadrature_m3": 0.6992107853547926,
+  "offset_table_quadrature_rel_err": 3.0698202314594525e-07,
+  "rows": [
+    {
+      "rung": 1,
+      "resolution": [
+        109,
+        13,
+        13
+      ],
+      "cells": 18421,
+      "cell_size_m": 0.039370477260362226,
+      "volume_m3": 0.7004815563266265,
+      "occupied_volume_m3": 0.7167456395385665,
+      "rel_error_volume": 0.001817128630165181,
+      "rel_error_occupied": 0.02507775126330462,
+      "inside_fraction": 0.6375875359643884,
+      "seconds": 0.13148833066225052
+    },
+    {
+      "rung": 2,
+      "resolution": [
+        218,
+        26,
+        26
+      ],
+      "cells": 147368,
+      "cell_size_m": 0.019685238630181113,
+      "volume_m3": 0.6989822922666887,
+      "occupied_volume_m3": 0.707469748758672,
+      "rel_error_volume": 0.0003270940149844542,
+      "rel_error_occupied": 0.011811525789313871,
+      "inside_fraction": 0.6293360838173824,
+      "seconds": 1.492515780031681
+    },
+    {
+      "rung": 3,
+      "resolution": [
+        436,
+        52,
+        52
+      ],
+      "cells": 1178944,
+      "cell_size_m": 0.009842619315090558,
+      "volume_m3": 0.6994108987193575,
+      "occupied_volume_m3": 0.7004022217787604,
+      "rel_error_volume": 0.00028589184002745756,
+      "rel_error_occupied": 0.0017036656728232386,
+      "inside_fraction": 0.6230491015688616,
+      "seconds": 10.19347620010376
+    }
+  ],
+  "gates": {
+    "all_rungs_within_rel_tol": true,
+    "monotone_abs_rel_err": true,
+    "max_abs_rel_err": 0.001817128630165181,
+    "rel_tol": 0.02
+  }
+}
