@@ -1,0 +1,38 @@
+{
+  "schema": "tensor_bench_case/1.0",
+  "code": "CAD-KOVASZNAY-EXACT",
+  "title": "Kovasznay (1948) exact steady Navier-Stokes solution: manufactured-solution reference fields",
+  "physics": "The Kovasznay flow is an exact steady 2-D incompressible Navier-Stokes solution (u = 1 - e^{lam x} cos(2 pi y), v = lam/(2 pi) e^{lam x} sin(2 pi y), lam = (Re - sqrt(Re^2 + 16 pi^2))/2); the reference-data module must reproduce the analytic velocity field and satisfy the momentum residual to round-off.",
+  "params": {
+    "Re": 40,
+    "lam": -0.9637405441957689,
+    "note": "module velocity(0,0.25) = (0.9999999999999999, -0.15338407146682986); ns_residual ~1e-16 (exact solution).",
+    "probe_points": [
+      [0, 0.25],
+      [0, 0.5],
+      [0.5, 0.25]
+    ]
+  },
+  "ref": [
+    {
+      "unit": "m/s (non-dimensional)",
+      "value": 1.0,
+      "source": "Kovasznay (1948) exact solution u = 1 - e^{lam x} cos(2 pi y) with lam = (Re - sqrt(Re^2 + 16 pi^2))/2 at Re=40",
+      "locator": "tensorcad/kovasznay.py KovasznayFlow.velocity; independently re-computed in m30910",
+      "quantity": "u at (0, 0.25)"
+    },
+    {
+      "unit": "m/s (non-dimensional)",
+      "value": -0.15338407146682986,
+      "source": "Kovasznay (1948) exact solution v = lam/(2 pi) e^{lam x} sin(2 pi y) at Re=40",
+      "locator": "tensorcad/kovasznay.py KovasznayFlow.velocity; independently re-computed in m30910",
+      "quantity": "v at (0, 0.25)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_err_velocity_over_probe_points"
+  },
+  "suggested_command": "python benchmarks/CAD-KOVASZNAY-EXACT/run.py --out runs/case_cad_kovasznay",
+  "compute_estimate": "~1 min CPU (probe-point evaluation + residual check)"
+}

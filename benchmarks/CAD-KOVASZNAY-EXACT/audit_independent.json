@@ -1,0 +1,100 @@
+{
+  "reynolds": 40.0,
+  "lam": -0.9637405441957689,
+  "lam_quadratic_residual": 8.526512829121202e-14,
+  "rows": [
+    {
+      "point": [
+        0.0,
+        0.25
+      ],
+      "indep": {
+        "u": 0.9999999999999999,
+        "v": -0.15338407146682986
+      },
+      "module": {
+        "u": 0.9999999999999999,
+        "v": -0.15338407146682986
+      },
+      "rel_err_module_vs_indep": {
+        "u": 0.0,
+        "v": 0.0
+      },
+      "ns_residual_scratch": {
+        "R_u": -5.90120886328937e-17,
+        "R_v": 3.0531133177191805e-16,
+        "div": 0.0
+      }
+    },
+    {
+      "point": [
+        0.0,
+        0.5
+      ],
+      "indep": {
+        "u": 2.0,
+        "v": -1.8784131216204206e-17
+      },
+      "module": {
+        "u": 2.0,
+        "v": -1.8784131216204206e-17
+      },
+      "rel_err_module_vs_indep": {
+        "u": 0.0,
+        "v": 0.0
+      },
+      "ns_residual_scratch": {
+        "R_u": -2.1094237467877974e-15,
+        "R_v": 3.697785493223493e-32,
+        "div": 0.0
+      }
+    },
+    {
+      "point": [
+        0.5,
+        0.25
+      ],
+      "indep": {
+        "u": 1.0,
+        "v": -0.09473417152405315
+      },
+      "module": {
+        "u": 1.0,
+        "v": -0.09473417152405315
+      },
+      "rel_err_module_vs_indep": {
+        "u": 0.0,
+        "v": 0.0
+      },
+      "ns_residual_scratch": {
+        "R_u": 1.9063681340291033e-17,
+        "R_v": 1.942890293094024e-16,
+        "div": 0.0
+      }
+    }
+  ],
+  "spec": {
+    "u_at_0_0.25": {
+      "spec_ref": 1.0,
+      "indep": 0.9999999999999999,
+      "module": 0.9999999999999999,
+      "rel_err_module_vs_spec": 1.1102230246251565e-16,
+      "rel_err_indep_vs_spec": 1.1102230246251565e-16
+    },
+    "v_at_0_0.25": {
+      "spec_ref": -0.15338407146682986,
+      "indep": -0.15338407146682986,
+      "module": -0.15338407146682986,
+      "rel_err_module_vs_spec": 0.0,
+      "rel_err_indep_vs_spec": 0.0
+    }
+  },
+  "worst": {
+    "velocity_rel_error_module_vs_indep": 0.0,
+    "ns_residual_scratch": 2.1094237467877974e-15
+  },
+  "gates": {
+    "velocity_within_2pct": true,
+    "residual_roundoff": true
+  }
+}
