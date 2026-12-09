@@ -1,0 +1,68 @@
+{
+  "code": "CAD-CAVITY-GHIA-RE5000",
+  "title": "Lid-driven cavity Re=5000: Ghia (1982) centreline reference data vs the published Table I/II",
+  "physics": "The cavity reference-data module must reproduce the published Ghia (1982) Re=5000 centreline velocity profiles (u along x=0.5, v along y=0.5) \u2014 the canonical CFD benchmark \u2014 so that downstream solver comparisons are anchored to the true published values.",
+  "params": {
+    "Re": 5000,
+    "nu": 0.0002,
+    "key_points": [
+      {
+        "y": 0.9766,
+        "u_published": 0.48223,
+        "quantity": "u(0.5, 0.9766)"
+      },
+      {
+        "y": 0.1016,
+        "u_published": -0.40435,
+        "quantity": "u(0.5, 0.1016)"
+      },
+      {
+        "x": 0.9531,
+        "v_published": -0.55408,
+        "quantity": "v(0.9531, 0.5)"
+      },
+      {
+        "x": 0.0938,
+        "v_published": 0.42951,
+        "quantity": "v(0.0938, 0.5)"
+      }
+    ],
+    "expected_status": "FAIL (red-flag) \u2014 current tensorcad/cavity_mesh.py GHIA_RE5000_U/V_CENTERLINE deviates 0.40-0.55 in absolute value from the published table at every key point (e.g. u(0.5,0.1016) = -0.00270 vs published -0.40435); the reference data must be re-digitised from the OCR witness before this case can pass."
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.48223,
+      "source": "Ghia, Ghia & Shin (1982), High-Re solutions for incompressible flow using the Navier-Stokes equations and a multigrid method, J. Comput. Phys. 48, 387-411, Table I (u along vertical centreline x=0.5), Re=5000 column",
+      "locator": "OCR witness TensorLBM benchmarks/verified/cavity/re5000/reference/ghia1982_tables_I_II.ocr.txt (journal p.398); TensorLBM benchmarks/verified/cavity/re5000/reference/ghia_re5000_reference.json",
+      "quantity": "u(0.5, 0.9766) at Re=5000"
+    },
+    {
+      "unit": "dimensionless",
+      "value": -0.40435,
+      "source": "Ghia, Ghia & Shin (1982), JCP 48, 387-411, Table I, Re=5000 column",
+      "locator": "OCR witness (journal p.398); TensorLBM ghia_re5000_reference.json",
+      "quantity": "u(0.5, 0.1016) at Re=5000"
+    },
+    {
+      "unit": "dimensionless",
+      "value": -0.55408,
+      "source": "Ghia, Ghia & Shin (1982), JCP 48, 387-411, Table II (v along horizontal centreline y=0.5), Re=5000 column",
+      "locator": "OCR witness (journal p.399); TensorLBM ghia_re5000_reference.json",
+      "quantity": "v(0.9531, 0.5) at Re=5000"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.42951,
+      "source": "Ghia, Ghia & Shin (1982), JCP 48, 387-411, Table II, Re=5000 column",
+      "locator": "OCR witness (journal p.399); TensorLBM ghia_re5000_reference.json",
+      "quantity": "v(0.0938, 0.5) at Re=5000"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_err_centreline_over_4_key_points"
+  },
+  "suggested_command": "python benchmarks/CAD-CAVITY-GHIA-RE5000/run.py --out runs/case_cad_cavity_ghia",
+  "compute_estimate": "~1 min CPU (four-point comparison against the published table)"
+}

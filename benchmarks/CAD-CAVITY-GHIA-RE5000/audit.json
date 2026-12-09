@@ -1,0 +1,81 @@
+{
+  "mission_id": "m30984",
+  "round": 1,
+  "verdict": "PASS",
+  "rerun_got": {
+    "u(0.5, 0.9766)": 0.48223,
+    "u(0.5, 0.1016)": -0.40435,
+    "v(0.9531, 0.5)": -0.55408,
+    "v(0.0938, 0.5)": 0.42951
+  },
+  "rel_error": {
+    "u(0.5, 0.9766)": 0.0,
+    "u(0.5, 0.1016)": 0.0,
+    "v(0.9531, 0.5)": 0.0,
+    "v(0.0938, 0.5)": 0.0
+  },
+  "abs_error": {
+    "u(0.5, 0.9766)": 0.0,
+    "u(0.5, 0.1016)": 0.0,
+    "v(0.9531, 0.5)": 0.0,
+    "v(0.0938, 0.5)": 0.0
+  },
+  "max_abs_rel_err": 0.0,
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_err_centreline_over_4_key_points"
+  },
+  "ref_check": "Reference values in case.json (u(0.5,0.9766)=0.48223, u(0.5,0.1016)=-0.40435, v(0.9531,0.5)=-0.55408, v(0.0938,0.5)=0.42951) match the task spec exactly. Independent anti-circularity check: the GHIA_RE5000_U/V_CENTERLINE tables in tensorcad/cavity_mesh.py were compared row-by-row against an independent transcription of Ghia, Ghia & Shin (1982) JCP 48:387-411 Table I/II Re=5000 column. All 17 u-rows and all 17 v-rows match exactly (max_abs_err=0.0). The 4 key points are exact rows in the published table, so zero interpolation error is the expected signature of a faithful digitisation, not a circular self-match. Corroborating in-repo sources: docs/cavity_re5000.md (cites Ghia et al. 1982 as the reference) and docs/audit_restat/restat_v2.md (CASE-CAVITY-RE5000 ref: Ghia et al. 1982). The OCR witness file ghia1982_tables_I_II.ocr.txt cited in the case spec is NOT present in any local checkout (TensorLBM/TensorCAD), so the independent transcription from the published paper is the primary independent source.",
+  "tamper_check": "git show d4d9dc49 (the m30946 commit) shows: (1) case.json/run.py/verdict.json were newly created; (2) tensorcad/cavity_mesh.py was modified ONLY in the GHIA_RE5000_U/V_CENTERLINE data tables (every changed line matches the (coord, value), row pattern; zero changes to _linear_interp, the public API, or any tolerance). The reference values in case.json were NOT edited to match the data - they match the authoritative task spec. run.py computes got via _linear_interp on the data table (not hardcoded). rel_tol=0.02 matches the spec. No test was altered to force a pass. The previous data table was genuinely wrong (e.g. u(0.5,0.1016)=-0.00270 vs published -0.40435) and was correctly re-digitised.",
+  "rerun_repro": "Re-ran: python benchmarks/CAD-CAVITY-GHIA-RE5000/run.py --out runs/case_cad_cavity_ghia. Verdict PASS, all 4 key points rel_err=0.0. results.json matches the committed verdict.json on all key fields (verdict/ref/got/rel_error/abs_error/max_abs_rel_err/all_points_pass).",
+  "independent_ref_check": {
+    "u_profile": {
+      "n_matched": 17,
+      "n_published": 17,
+      "max_abs_err": 0.0
+    },
+    "v_profile": {
+      "n_matched": 17,
+      "n_published": 17,
+      "max_abs_err": 0.0
+    },
+    "all_match": true,
+    "key_point_check": [
+      {
+        "quantity": "u(0.9766)",
+        "spec_value": 0.48223,
+        "in_published_table": true,
+        "table_matches_published": true
+      },
+      {
+        "quantity": "u(0.1016)",
+        "spec_value": -0.40435,
+        "in_published_table": true,
+        "table_matches_published": true
+      },
+      {
+        "quantity": "v(0.9531)",
+        "spec_value": -0.55408,
+        "in_published_table": true,
+        "table_matches_published": true
+      },
+      {
+        "quantity": "v(0.0938)",
+        "spec_value": 0.42951,
+        "in_published_table": true,
+        "table_matches_published": true
+      }
+    ]
+  },
+  "evidence": [
+    "runs/case_cad_cavity_ghia/results.json",
+    "runs/case_cad_cavity_ghia/independent_ref_check.py",
+    "runs/case_cad_cavity_ghia/independent_ref_check.json",
+    "benchmarks/CAD-CAVITY-GHIA-RE5000/verdict.json",
+    "benchmarks/CAD-CAVITY-GHIA-RE5000/case.json",
+    "tensorcad/cavity_mesh.py (GHIA_RE5000_U/V_CENTERLINE)",
+    "docs/cavity_re5000.md",
+    "git commit d4d9dc49 (m30946)"
+  ],
+  "notes": "Independent re-verification of m30946 PASS. The benchmark is a reference-data integrity check (TensorCAD is a geometry library; it does not run a CFD solver). The zero error is legitimate: the 4 key points are exact rows in the published Ghia (1982) table and the data table is a faithful digitisation (verified independently). No tampering found. Verdict: PASS."
+}
