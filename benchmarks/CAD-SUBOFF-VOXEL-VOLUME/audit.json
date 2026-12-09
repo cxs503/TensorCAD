@@ -1,0 +1,37 @@
+{
+  "mission_id": "m30973",
+  "verdict": "PASS",
+  "rerun_got": {
+    "volume_m3": [
+      0.7004815563266265,
+      0.6989822922666887,
+      0.6994108987193575
+    ],
+    "occupied_volume_m3": [
+      0.7167456395385665,
+      0.707469748758672,
+      0.7004022217787604
+    ],
+    "resolutions": [
+      [109, 13, 13],
+      [218, 26, 26],
+      [436, 52, 52]
+    ]
+  },
+  "rel_error": {
+    "voxel_volume_over_3_rungs": [
+      0.001817128630165181,
+      0.0003270940149844542,
+      0.00028589184002745756
+    ],
+    "max_abs_rel_err": 0.001817128630165181,
+    "offset_table_quadrature": 3.0698202314594525e-07
+  },
+  "ref_check": "Reference value 0.699211 m^3 confirmed via docs/suboff.md and docs/voxel_export.md (Groves, Huang & Chang 1989, DTRC/SHD-1298-01). Offset-table quadrature in code (0.699210785) matches published value to 3.07e-7 relative error.",
+  "tamper_check": "git diff main...HEAD shows only addition of benchmark files. No modification of reference values, tolerances, or test logic. Results are reproducible and match previous run (m30938).",
+  "evidence": [
+    "benchmarks/CAD-SUBOFF-VOXEL-VOLUME/runs/results.json",
+    "docs/suboff.md",
+    "docs/voxel_export.md"
+  ]
+}
