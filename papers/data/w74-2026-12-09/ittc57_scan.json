@@ -1,0 +1,221 @@
+{
+  "schema": "tensorcad.ittc57_scan/1",
+  "mission_id": 31056,
+  "work_package": "w74-2026-12-09",
+  "title": "ITTC-1957/Schoenherr multi-Re scan + friction resistance decomposition",
+  "subject": "tensorcad.resistance friction lines (ITTC-1957, Schoenherr 1932, Prandtl-Schlichting)",
+  "tiers": {
+    "Re": [
+      100000.0,
+      1000000.0,
+      10000000.0,
+      100000000.0,
+      1000000000.0
+    ],
+    "count": 5,
+    "note": "Five-tier scan over Re = 1e5 .. 1e9 (the five decade points of the module's verification surface: docs/resistance.md friction table, tests/test_resistance.py REYNOLDS_GRID). The task's primary range 1e5-1e8 is where the <2%/<5% acceptance criteria are the focus; 1e9 is the large-ship extension already present in the module's verification surface."
+  },
+  "acceptance": {
+    "ittc57_rel_tol": 0.02,
+    "schoenherr_rel_tol": 0.05,
+    "quantity": "max_abs_rel_err over the five tiers: ITTC-57 vs the exact 0.075/(log10 Re - 2)^2 formula (<2%); Schoenherr vs an independent Newton solve of 0.242/sqrt(Cf) = log10(Re Cf) (<5%)",
+    "all_within_bar": true
+  },
+  "reproduction": {
+    "run_py": "papers/data/w74-2026-12-09/run.py",
+    "command": "python papers/data/w74-2026-12-09/run.py",
+    "run_py_sha256": "4011583f364c485701995aba24b635de8425894a55e3d48503a53447a69b2b93",
+    "module": "tensorcad/resistance.py",
+    "module_sha256": "e16c724d6ca566ddbd7fd307730af1848610d97b4a9dc337700d275de87cefe5",
+    "figures": [
+      "papers/data/w74-2026-12-09/figures/ittc57_scan.png"
+    ]
+  },
+  "rows": [
+    {
+      "Re": 100000.0,
+      "log10_Re": 5.0,
+      "velocity_for_10m_hull": 0.011892,
+      "friction_coefficients": {
+        "ittc57": 0.008333333333333333,
+        "schoenherr": 0.007179391968135145,
+        "prandtl_schlichting": 0.007155974519135878
+      },
+      "references": {
+        "ittc57_exact_formula": 0.008333333333333333,
+        "schoenherr_independent_newton": 0.007179391968135408
+      },
+      "errors": {
+        "ittc57_vs_exact": 0.0,
+        "schoenherr_vs_independent": 3.6606248520338416e-14,
+        "ittc57_vs_schoenherr_pct": 16.072967882514508
+      },
+      "within_bar": {
+        "ittc57_2pct": true,
+        "schoenherr_5pct": true
+      },
+      "friction_resistance_decomposition": {
+        "dynamic_pressure_q": 0.0725412166488,
+        "wetted_surface": 14.879,
+        "R_F_ittc57": 0.00899450635431246,
+        "R_F_schoenherr": 0.0077490104012989695,
+        "R_F_prandtl_schlichting": 0.0077237349940398855,
+        "R_F_module": 0.00899450635431246,
+        "R_form": 0.001349175953146868,
+        "R_residual": 2.622798052917514e-05,
+        "R_total": 0.010369910287988504,
+        "friction_share_of_total": 0.8673658792140971
+      }
+    },
+    {
+      "Re": 1000000.0,
+      "log10_Re": 6.0,
+      "velocity_for_10m_hull": 0.11892,
+      "friction_coefficients": {
+        "ittc57": 0.0046875,
+        "schoenherr": 0.004409433162164799,
+        "prandtl_schlichting": 0.004470758085611552
+      },
+      "references": {
+        "ittc57_exact_formula": 0.0046875,
+        "schoenherr_independent_newton": 0.004409433162164666
+      },
+      "errors": {
+        "ittc57_vs_exact": 0.0,
+        "schoenherr_vs_independent": 3.009601031055836e-14,
+        "ittc57_vs_schoenherr_pct": 6.306181035266783
+      },
+      "within_bar": {
+        "ittc57_2pct": true,
+        "schoenherr_5pct": true
+      },
+      "friction_resistance_decomposition": {
+        "dynamic_pressure_q": 7.25412166488,
+        "wetted_surface": 14.879,
+        "R_F_ittc57": 0.5059409824300758,
+        "R_F_schoenherr": 0.4759280951520884,
+        "R_F_prandtl_schlichting": 0.4825471441155229,
+        "R_F_module": 0.5059409824300758,
+        "R_form": 0.07589114736451141,
+        "R_residual": 0.0026227980529175132,
+        "R_total": 0.5844549278475046,
+        "friction_share_of_total": 0.8656629593207663
+      }
+    },
+    {
+      "Re": 10000000.0,
+      "log10_Re": 7.0,
+      "velocity_for_10m_hull": 1.1892,
+      "friction_coefficients": {
+        "ittc57": 0.003,
+        "schoenherr": 0.00293427860890075,
+        "prandtl_schlichting": 0.003003713133159046
+      },
+      "references": {
+        "ittc57_exact_formula": 0.003,
+        "schoenherr_independent_newton": 0.002934278608900824
+      },
+      "errors": {
+        "ittc57_vs_exact": 0.0,
+        "schoenherr_vs_independent": 2.527347893041026e-14,
+        "ittc57_vs_schoenherr_pct": 2.2397801933290484
+      },
+      "within_bar": {
+        "ittc57_2pct": true,
+        "schoenherr_5pct": true
+      },
+      "friction_resistance_decomposition": {
+        "dynamic_pressure_q": 725.4121664880001,
+        "wetted_surface": 14.879,
+        "R_F_ittc57": 32.380222875524865,
+        "R_F_schoenherr": 31.67086511169711,
+        "R_F_prandtl_schlichting": 32.420300235277,
+        "R_F_module": 32.380222875524865,
+        "R_form": 4.857033431328723,
+        "R_residual": 0.2622798052917514,
+        "R_total": 37.49953611214534,
+        "friction_share_of_total": 0.8634832915983076
+      }
+    },
+    {
+      "Re": 100000000.0,
+      "log10_Re": 8.0,
+      "velocity_for_10m_hull": 11.892,
+      "friction_coefficients": {
+        "ittc57": 0.0020833333333333333,
+        "schoenherr": 0.002072030169595666,
+        "prandtl_schlichting": 0.002128331291412549
+      },
+      "references": {
+        "ittc57_exact_formula": 0.0020833333333333333,
+        "schoenherr_independent_newton": 0.0020720301695956915
+      },
+      "errors": {
+        "ittc57_vs_exact": 0.0,
+        "schoenherr_vs_independent": 1.2348841076793127e-14,
+        "ittc57_vs_schoenherr_pct": 0.545511542424744
+      },
+      "within_bar": {
+        "ittc57_2pct": true,
+        "schoenherr_5pct": true
+      },
+      "friction_resistance_decomposition": {
+        "dynamic_pressure_q": 72541.2166488,
+        "wetted_surface": 14.879,
+        "R_F_ittc57": 2248.626588578115,
+        "R_F_schoenherr": 2236.4266232106406,
+        "R_F_prandtl_schlichting": 2297.1947189630655,
+        "R_F_module": 2248.6265885781154,
+        "R_form": 337.29398828671674,
+        "R_residual": 26.227980529175138,
+        "R_total": 2612.1485573940076,
+        "friction_share_of_total": 0.86083411382293
+      }
+    },
+    {
+      "Re": 1000000000.0,
+      "log10_Re": 9.0,
+      "velocity_for_10m_hull": 118.92,
+      "friction_coefficients": {
+        "ittc57": 0.001530612244897959,
+        "schoenherr": 0.0015309369956983333,
+        "prandtl_schlichting": 0.0015706004671983895
+      },
+      "references": {
+        "ittc57_exact_formula": 0.001530612244897959,
+        "schoenherr_independent_newton": 0.0015309369956983735
+      },
+      "errors": {
+        "ittc57_vs_exact": 0.0,
+        "schoenherr_vs_independent": 2.6203220965121448e-14,
+        "ittc57_vs_schoenherr_pct": -0.02121255161294921
+      },
+      "within_bar": {
+        "ittc57_2pct": true,
+        "schoenherr_5pct": true
+      },
+      "friction_resistance_decomposition": {
+        "dynamic_pressure_q": 7254121.664880001,
+        "wetted_surface": 14.879,
+        "R_F_ittc57": 165205.21875267784,
+        "R_F_schoenherr": 165240.27043032827,
+        "R_F_prandtl_schlichting": 169521.3105876244,
+        "R_F_module": 165205.21875267784,
+        "R_form": 24780.782812901685,
+        "R_residual": 2622.798052917514,
+        "R_total": 192608.79961849703,
+        "friction_share_of_total": 0.8577241490518718
+      }
+    }
+  ],
+  "worst": {
+    "ittc57": {
+      "Re": 100000.0,
+      "rel_err": 0.0
+    },
+    "schoenherr": {
+      "Re": 100000.0,
+      "rel_err": 3.6606248520338416e-14
+    }
+  }
+}
