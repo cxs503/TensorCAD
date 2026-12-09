@@ -126,6 +126,15 @@ class GeometryField:
         """Axis-aligned region that contains the surface, or ``None`` if unbounded."""
         return None
 
+    def validity_bounds(self) -> BoundingBox | None:
+        """Explicit query domain, or ``None`` when no domain restriction is declared.
+
+        Unlike geometric ``bounds``, this box must never be enlarged by extraction.
+        A learned field may only be calibrated inside its training domain. A closed
+        extraction requires every sampled face of this box to be strictly outside.
+        """
+        return None
+
     def state(self) -> dict[str, float]:
         """The editable controls and their current values."""
         return {}
@@ -191,7 +200,7 @@ class GeometryField:
     def metadata(self) -> dict[str, Any]:
         """Everything a consumer needs to reproduce and interpret this field."""
         box = self.bounds()
-        return {
+        metadata = {
             "kind": self.kind,
             "quantity": self.quantity,
             "inside_sign": self.inside_sign,
@@ -203,6 +212,10 @@ class GeometryField:
             "parameters": self.parameters(),
             "provenance": dict(self.provenance()),
         }
+        domain = self.validity_bounds()
+        if domain is not None:
+            metadata["validity_bounds"] = {key: list(value) for key, value in domain.to_dict().items()}
+        return metadata
 
     def provenance(self) -> dict[str, Any]:
         return {"producer": "TensorCAD", "representation": "analytic", "kind": self.kind}
@@ -697,8 +710,14 @@ def to_mesh(
     :func:`~tensorcad.validation.inspect_geometry` checks as the hull model --
     one acceptance pipeline for every representation, which is the whole point of
     the protocol.
+
+    An explicit ``validity_bounds`` domain is sampled exactly: no irrational
+    offset or margin is applied outside it, even if ``margin`` is nonzero. All
+    actual grid-boundary samples must be strictly positive. A surface meeting that
+    boundary is rejected, not capped and not repaired by discarding components.
     """
-    box = field.bounds()
+    domain = field.validity_bounds()
+    box = domain if domain is not None else field.bounds()
     if box is None:
         raise FieldError(f"{field.kind} is unbounded and cannot be sampled into a closed mesh")
     if min(box.sizes) <= 0.0:
@@ -725,12 +744,17 @@ def to_mesh(
     # faces for a cylinder at 40 cells per axis. Shifting the sampling box by an
     # irrational fraction of one cell removes the coincidence without changing the
     # resolution, the units, or the margin. Each axis gets its own irrational offset.
-    cells = cells_per_axis(resolution)
-    pad = tuple(
-        _GRID_OFFSETS[axis] * box.sizes[axis] / cells[axis] for axis in range(3)
-    )
-    minimum = tuple(box.minimum[axis] - pad[axis] for axis in range(3))
-    maximum = tuple(box.maximum[axis] + pad[axis] for axis in range(3))
+    if domain is None:
+        cells = cells_per_axis(resolution)
+        pad = tuple(
+            _GRID_OFFSETS[axis] * box.sizes[axis] / cells[axis] for axis in range(3)
+        )
+        minimum = tuple(box.minimum[axis] - pad[axis] for axis in range(3))
+        maximum = tuple(box.maximum[axis] + pad[axis] for axis in range(3))
+        extraction_margin = margin
+    else:
+        minimum, maximum = box.minimum, box.maximum
+        extraction_margin = 0
 
     try:
         mesh = extract_surface(
@@ -738,7 +762,8 @@ def to_mesh(
             minimum,
             maximum,
             resolution,
-            margin=margin,
+            margin=extraction_margin,
+            require_positive_boundary=domain is not None,
             units=units or field.units,
             coordinate_frame=coordinate_frame or field.coordinate_frame,
         )

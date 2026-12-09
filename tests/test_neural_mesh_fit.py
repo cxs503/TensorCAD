@@ -8,6 +8,7 @@ torch = pytest.importorskip("torch")
 pytest.importorskip("safetensors")
 
 from tensorcad.geometry import Mesh  # noqa: E402
+from tensorcad.geometry_field import to_mesh  # noqa: E402
 from tensorcad.neural.field import (  # noqa: E402
     ConditionalTSDF,
     FieldConfig,
@@ -206,3 +207,8 @@ def test_extract_object_keeps_physical_scale_center_and_frame(tmp_path):
         assert 0.37 * scale < box_bounds.sizes[axis] < 0.41 * scale
     assert len(records) == 2
     assert ObjectStore(bundle).manifest().revision == 1
+    field = field_from_object(bundle)
+    assert field.validity_bounds() == field.bounds()
+    sampled = to_mesh(field, 20)
+    assert sampled.mesh.vertices == mesh.vertices
+    assert sampled.mesh.faces == mesh.faces

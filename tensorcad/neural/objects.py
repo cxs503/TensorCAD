@@ -32,6 +32,7 @@ from ..geometry_field import (
 from ..neural_geometry import (
     COMMITTED,
     HISTORY_FILE,
+    ISOTROPIC_ARCHITECTURE_ID,
     ROLLED_BACK,
     STATE_FILE,
     TRAINING_FILE,
@@ -708,6 +709,8 @@ def _extract_and_write(
         bounds_min,
         bounds_max,
         resolution,
+        margin=0 if architecture_id == ISOTROPIC_ARCHITECTURE_ID else 3,
+        require_positive_boundary=architecture_id == ISOTROPIC_ARCHITECTURE_ID,
         units="m",
         coordinate_frame=str(coordinates["frame"]),
     )
@@ -881,6 +884,10 @@ class NeuralGeometryField(GeometryField):
     def bounds(self) -> BoundingBox:
         return self._bounds
 
+    def validity_bounds(self) -> BoundingBox | None:
+        """Normalized mesh fits are calibrated only inside their declared domain."""
+        return self._bounds if self.manifest.architecture_id == ISOTROPIC_ARCHITECTURE_ID else None
+
     def state(self) -> dict[str, float]:
         document = self.manifest.raw.get("state", {})
         controls = document.get("controls", {})
@@ -892,9 +899,11 @@ class NeuralGeometryField(GeometryField):
         return {name: self._state_value} if editable else {}
 
     def with_state(self, **values: float) -> NeuralGeometryField:
-        unknown = set(values) - set(self.state())
+        controls = self.state()
+        unknown = set(values) - set(controls)
         if unknown:
-            raise FieldError(f"{self.kind} has no conditioned control(s) {sorted(unknown)}")
+            qualifier = "" if controls else "conditioned "
+            raise FieldError(f"{self.kind} has no {qualifier}control(s) {sorted(unknown)}")
         value = next(iter(values.values()), self._state_value)
         if not math.isfinite(value):
             raise FieldError("conditioning value must be finite")
