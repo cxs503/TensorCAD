@@ -1,0 +1,70 @@
+{
+  "artifacts": [
+    "benchmarks/CAD-BONJEAN-CONSERVATION/case.json",
+    "benchmarks/CAD-BONJEAN-CONSERVATION/run.py",
+    "runs/case_cad_bonjean/results.json",
+    "runs/case_cad_bonjean/convergence.png"
+  ],
+  "got": {
+    "nx11": {
+      "simpson_m3": 7.469349629189106,
+      "surface_flux_m3": 7.365082629627473,
+      "trapezoid_m3": 7.365082629627473
+    },
+    "nx21": {
+      "simpson_m3": 7.493079578501445,
+      "surface_flux_m3": 7.461080342242929,
+      "trapezoid_m3": 7.461080342242929
+    },
+    "nx41": {
+      "simpson_m3": 7.500447607867436,
+      "surface_flux_m3": 7.490605792051819,
+      "trapezoid_m3": 7.490605792051818
+    },
+    "nx81": {
+      "simpson_m3": 7.5027203047625095,
+      "surface_flux_m3": 7.499691676948275,
+      "trapezoid_m3": 7.499691676948275
+    }
+  },
+  "mission_id": "m30939",
+  "notes": "ref verified 3 ways (declared 7.512698 vs tensorcad analytic_volume 7.51269822125089 vs beta closed form 7.51269822125089 vs Simpson-200k 7.51269821955711); finest rung (nx=81, nz=41) Simpson rel err -1.328e-03 <= 0.02; conservation identity max |trapezoid/flux - 1| = 1.110e-16 <= 1e-12 at every grid; wall 17.1 s on loongarch64.",
+  "ref": {
+    "analytic_displacement_volume_m3": 7.512698,
+    "conservation_identity_relative": 1.1e-16
+  },
+  "rel_error": {
+    "nx11": {
+      "flux_vs_analytic": -0.01964881155559617,
+      "identity_trapezoid_vs_flux": 0.0,
+      "simpson_vs_analytic": -0.005770043037156669,
+      "trapezoid_vs_analytic": -0.01964881155559617
+    },
+    "nx21": {
+      "flux_vs_analytic": -0.006870751025504496,
+      "identity_trapezoid_vs_flux": 0.0,
+      "simpson_vs_analytic": -0.0026113976858480603,
+      "trapezoid_vs_analytic": -0.006870751025504496
+    },
+    "nx41": {
+      "flux_vs_analytic": -0.0029406783752584653,
+      "identity_trapezoid_vs_flux": -1.1102230246251565e-16,
+      "simpson_vs_analytic": -0.0016306542633118815,
+      "trapezoid_vs_analytic": -0.0029406783752585763
+    },
+    "nx81": {
+      "flux_vs_analytic": -0.0017312746924704747,
+      "identity_trapezoid_vs_flux": 0.0,
+      "simpson_vs_analytic": -0.0013281401960431038,
+      "trapezoid_vs_analytic": -0.0017312746924704747
+    }
+  },
+  "repro_cmd": "python benchmarks/CAD-BONJEAN-CONSERVATION/run.py --out runs/case_cad_bonjean",
+  "round": 1,
+  "tolerance": {
+    "identity_gate": 1e-12,
+    "quantity": "displacement_rel_err_vs_analytic (Bonjean Simpson integral, finest rung)",
+    "rel_tol": 0.02
+  },
+  "verdict": "PASS"
+}

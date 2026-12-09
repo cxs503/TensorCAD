@@ -1,0 +1,37 @@
+{
+  "code": "CAD-BONJEAN-CONSERVATION",
+  "title": "Bonjean sectional-area integral vs analytic displacement: conservation across two independent integration paths",
+  "physics": "The Bonjean sectional-area table (area under the waterline at each station) must recover the same displacement as the surface-flux hydrostatics (a tetrahedron sum that never builds a section) — a conservation identity — and converge to the analytic closed-form volume of the parametric hull as the station grid is refined.",
+  "params": {
+    "hull": "parametric hull L=10 m, B=2 m, T=0.8 m (half-breadth (B/2) sin(pi x/L)^0.7 sqrt(zeta/draft))",
+    "note": "module measured Simpson 7.500448 (-0.163%) @nx=41 and 7.502720 (-0.133%) @nx=81 vs analytic (docs/bonjean.md Result 3); independently re-derived by quadrature in m30910.",
+    "grids": {
+      "nx": [11, 21, 41, 81],
+      "nz": 41
+    },
+    "analytic_volume_m3": 7.512698,
+    "conservation_identity": "trapezoid-over-stations == surface-flux displacement (1.1e-16 relative)"
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 7.512698,
+      "source": "tensorcad/bonjean.py analytic_section_area closed form A(x,zeta) = (2/3) B sin(pi x/L)^0.7 zeta^(3/2)/sqrt(draft); V = (2/3) B T L * int_0^1 sin(pi u)^0.7 du = 7.512698221250897 (independently re-derived by quadrature in m30910)",
+      "locator": "docs/bonjean.md Result 3 (analytic_volume = 7.512698 m^3); tests/test_bonjean.py LENGTH=10.0 BEAM=2.0 DRAFT=0.8",
+      "quantity": "analytic_displacement_volume (parametric hull closed form)"
+    },
+    {
+      "unit": "relative",
+      "value": 1.1e-16,
+      "source": "two independent integration paths of the same piecewise-linear body (sectional-area trapezoid vs compute_hydrostatics tetrahedron sum)",
+      "locator": "docs/bonjean.md Result 3 ('sections - flux is 1.1e-16 relative at every grid')",
+      "quantity": "conservation_identity (trapezoid-over-stations vs surface-flux)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "displacement_rel_err_vs_analytic (Bonjean Simpson integral, finest rung)"
+  },
+  "suggested_command": "python benchmarks/CAD-BONJEAN-CONSERVATION/run.py --out runs/case_cad_bonjean",
+  "compute_estimate": "~2 min CPU (41x41 grid hydrostatics + 81-station Bonjean table)"
+}
