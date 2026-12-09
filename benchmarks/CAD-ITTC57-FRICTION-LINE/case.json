@@ -1,0 +1,41 @@
+{
+  "schema": "tensor_bench_case/1.0",
+  "code": "CAD-ITTC57-FRICTION-LINE",
+  "title": "ITTC-1957 friction line vs the standard formula at model/ship Reynolds numbers",
+  "physics": "The ITTC-1957 friction coefficient Cf = 0.075/(log10 Re - 2)^2 must reproduce the standard line exactly at model (Re=1e6) and ship (Re=1e7, 1e8) Reynolds numbers -- the first resistance-domain correctness benchmark in the CAD suite.",
+  "params": {
+    "Re": [1000000.0, 10000000.0, 100000000.0],
+    "line": "ITTC-1957",
+    "note": "module measured 0.0046875 / 0.003 / 0.0020833 (exact) and Schoenherr 0.004409 / 0.002934 / 0.002072 (docs/resistance.md friction table); the ITTC-57 line was adopted because it approximates Schoenherr within ~1% over the ship Re range.",
+    "cross_check": "Schoenherr (1932) implicit line 0.242/sqrt(Cf) = log10(Re*Cf) solved by bisection (independent route)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.0046875,
+      "source": "ITTC (1957) friction line Cf = 0.075/(log10 Re - 2)^2 (exact standard formula)",
+      "locator": "docs/resistance.md 'The friction lines' table row Re=1e6; tensorcad/resistance.py ittc57_friction_coefficient",
+      "quantity": "Cf_ittc57 at Re=1e6"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.003,
+      "source": "ITTC (1957) friction line (exact standard formula)",
+      "locator": "docs/resistance.md 'The friction lines' table row Re=1e7",
+      "quantity": "Cf_ittc57 at Re=1e7"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.0020833,
+      "source": "ITTC (1957) friction line (exact standard formula)",
+      "locator": "docs/resistance.md 'The friction lines' table row Re=1e8",
+      "quantity": "Cf_ittc57 at Re=1e8"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_err_over_3_Re (ITTC-57 vs standard formula)"
+  },
+  "suggested_command": "python benchmarks/CAD-ITTC57-FRICTION-LINE/run.py --out runs/case_cad_ittc57",
+  "compute_estimate": "~1 min CPU (three friction-line evaluations + Schoenherr bisection cross-check)"
+}

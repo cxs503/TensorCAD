@@ -1,0 +1,31 @@
+{
+  "mission_id": 30940,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "Re_1e+06": 0.0046875,
+    "Re_1e+07": 0.003,
+    "Re_1e+08": 0.0020833333333333333
+  },
+  "got": {
+    "Re_1e+06": 0.0046875,
+    "Re_1e+07": 0.003,
+    "Re_1e+08": 0.0020833333333333333
+  },
+  "rel_error": {
+    "Re_1e+06": 0.0,
+    "Re_1e+07": 0.0,
+    "Re_1e+08": 0.0
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_err_over_3_Re (ITTC-57 vs standard formula)",
+    "all_3_within_bar": true
+  },
+  "repro_cmd": "python benchmarks/CAD-ITTC57-FRICTION-LINE/run.py --out runs/case_cad_ittc57",
+  "artifacts": [
+    "runs/case_cad_ittc57/results.json",
+    "runs/case_cad_ittc57/figures/ittc57_friction_line.png"
+  ],
+  "notes": "Reference = exact standard formula 0.075/(log10 Re - 2)^2 (the spec's cited source); the spec's printed refs 0.0046875/0.003/0.0020833 agree with it to 5 significant figures (0.0020833 is the 5-decimal rounding of 0.075/36 = 0.00208333..., a 1.6e-5 relative difference in the reference, not the measurement). Worst module deviation 0.000e+00 % at Re=1e+06 (0.000e+00 rel) -- floating-point round-off, inside the predeclared 2 % bar. Cross-check (independent route, not part of the bar): Schoenherr solved by a bisection re-implemented in run.py agrees with the module's own solver to <1e-12 rel and with the docs/resistance.md table to <0.05 %; ITTC-57 sits +6.3/+2.2/+0.5 % above Schoenherr at Re=1e6/1e7/1e8, the published lines' own separation, not an implementation defect."
+}

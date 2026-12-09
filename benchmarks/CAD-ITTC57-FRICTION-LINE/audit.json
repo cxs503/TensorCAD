@@ -1,0 +1,72 @@
+{
+  "mission_id": 30976,
+  "audited_mission_id": 30940,
+  "benchmark": "CAD-ITTC57-FRICTION-LINE",
+  "round": 1,
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "python benchmarks/CAD-ITTC57-FRICTION-LINE/run.py --out runs/case_cad_ittc57",
+    "config_modified": false,
+    "console": "PASS (worst rel err 0.000e+00 at Re=1e+06, bar 0.02)",
+    "resistance_module_sha256_at_rerun": "e16c724d6ca566ddbd7fd307730af1848610d97b4a9dc337700d275de87cefe5",
+    "resistance_module_sha256_now": "e16c724d6ca566ddbd7fd307730af1848610d97b4a9dc337700d275de87cefe5",
+    "sha256_unchanged": true
+  },
+  "rerun_got": {
+    "Re_1e+06": 0.0046875,
+    "Re_1e+07": 0.003,
+    "Re_1e+08": 0.0020833333333333333
+  },
+  "rel_error": {
+    "Re_1e+06": 0.0,
+    "Re_1e+07": 0.0,
+    "Re_1e+08": 0.0
+  },
+  "independent_recompute": {
+    "method": "refs via 50-digit decimal arithmetic (0.075/(log10 Re - 2)^2, log10(10^k)=k exact); got via direct module call; Schoenherr cross-check via Newton iteration (different algorithm from run.py's bisection)",
+    "ref_decimal": {
+      "Re_1e+06": "0.0046875",
+      "Re_1e+07": "0.003",
+      "Re_1e+08": "0.0020833333333333333333333333333333333333333333333333"
+    },
+    "rel_error_vs_decimal_ref": {
+      "Re_1e+06": 0.0,
+      "Re_1e+07": 0.0,
+      "Re_1e+08": 0.0
+    },
+    "schoenherr_newton_vs_module_rel": [
+      2.989930436081525e-14,
+      2.5273478930410898e-14,
+      1.213953868566119e-14
+    ],
+    "schoenherr_newton_vs_docs_table_rel": [
+      9.824499085435617e-05,
+      9.495872557177429e-05,
+      1.456061568226217e-05
+    ],
+    "ittc57_vs_schoenherr_pct": [
+      6.306181035269961,
+      2.2397801933264643,
+      0.5455115424235234
+    ],
+    "docs_table_ittc57_vs_schoenherr_pct": [
+      6.31,
+      2.24,
+      0.55
+    ]
+  },
+  "ref_check": "Spec refs 0.0046875/0.003/0.0020833 = exact values of the standard formula Cf = 0.075/(log10 Re - 2)^2 (ITTC 1957 friction line, the line prescribed by the ITTC 1978 performance prediction procedure) at Re=1e6/1e7/1e8, verified by 50-digit decimal arithmetic: 0.075/16, 0.075/25, 0.075/36. The spec's third ref 0.0020833 is the 5-decimal rounding of 0.075/36 = 0.00208333... (1.6e-5 relative, inside the 2% bar). Independent in-repo source: docs/resistance.md 'The friction lines' table (0.004687/0.003000/0.002083) agrees to 4-5 significant figures. Sources agree.",
+  "tamper_check": "m30940 commit 120b258f adds only benchmarks/CAD-ITTC57-FRICTION-LINE/{case.json,run.py,verdict.json,README.md} + gen_report_m30940.py + report_m30940.json; it does not touch tensorcad/, tests/ or docs/. tensorcad/resistance.py last modified by 29e19528 (m13816, older mission). case.json refs and rel_tol=0.02 match the spec exactly. run.py computes got by calling the module function (no hardcoding); REF_EXACT is evaluated from the formula at import time. Module sha256 identical between the rerun and the audited worktree. No ref change, no tolerance loosening, no test bending, no got hardcoding.",
+  "caveats": [
+    "Structurally the bar compares the module against the exact standard formula it is supposed to implement (a regression guard); the independent physical anchor is the Schoenherr cross-check, which agrees with docs/resistance.md to <1e-4 rel.",
+    "The +6.31/+2.24/+0.55 % separation of ITTC-57 from Schoenherr at Re=1e6/1e7/1e8 is the published lines' own separation (docs/resistance.md table), not an implementation defect, and is outside the declared bar by design."
+  ],
+  "evidence": [
+    "runs/case_cad_ittc57/results.json (rerun, mission 30976)",
+    "runs/case_cad_ittc57/figures/ittc57_friction_line.png",
+    "benchmarks/CAD-ITTC57-FRICTION-LINE/verdict.json (m30940, unchanged by rerun)",
+    "docs/resistance.md 'The friction lines' table (in-repo independent source)",
+    "git show 120b258f --stat (tamper surface of the audited commit)",
+    "git log -- tensorcad/resistance.py (module history: last change 29e19528, m13816)"
+  ]
+}
