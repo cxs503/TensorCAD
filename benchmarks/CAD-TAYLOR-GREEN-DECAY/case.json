@@ -1,0 +1,38 @@
+{
+ "code": "CAD-TAYLOR-GREEN-DECAY",
+ "title": "Taylor-Green z-invariant mode: exact unsteady decay vs exp(-2 nu t)",
+ "physics": "The z-invariant Taylor-Green mode is an exact unsteady Navier-Stokes solution (u = A e^{-2 nu t} sin x cos y, v = -A e^{-2 nu t} cos x sin y); the reference-data module must reproduce the exact decay factor and recover the analytic decay rate 2 nu |k|^2 from a fitted time series.",
+ "params": {
+  "t": [
+   0.1,
+   0.5,
+   1.0
+  ],
+  "mode": "TaylorGreenMode (z-invariant, exact)",
+  "note": "decay(t) = exp(-2*nu*t); at t=0.1 -> 0.9980019986673331 (exact); fit_decay_rate recovers 2*nu*|k|^2 = 0.02 for k=1.",
+  "amplitude": 1.0,
+  "viscosity": 0.01
+ },
+ "ref": [
+  {
+   "unit": "dimensionless",
+   "value": 0.9980019986673331,
+   "source": "Taylor & Green (1937) exact z-invariant mode u = A e^{-2 nu t} sin x cos y (closed-form unsteady Navier-Stokes solution)",
+   "locator": "tensorcad/taylor_green.py TaylorGreenMode.decay (decay = exp(-2*nu*t)); independently re-computed in m30910",
+   "quantity": "decay_factor at t=0.1 (nu=0.01)"
+  },
+  {
+   "unit": "1/s",
+   "value": 0.02,
+   "source": "analytic decay rate of the exact mode (fit_decay_rate recovers 2 nu |k|^2 from the amplitude time series)",
+   "locator": "tensorcad/taylor_green.py fit_decay_rate",
+   "quantity": "fitted_decay_rate (2 nu |k|^2, k=1)"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "max_abs_rel_err_decay_over_3_t"
+ },
+ "suggested_command": "python benchmarks/CAD-TAYLOR-GREEN-DECAY/run.py --out runs/case_cad_tg",
+ "compute_estimate": "~1 min CPU (three decay evaluations + rate fit)"
+}

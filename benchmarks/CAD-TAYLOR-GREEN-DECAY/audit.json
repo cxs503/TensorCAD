@@ -1,0 +1,92 @@
+{
+  "mission_id": "m30982",
+  "round": 1,
+  "case": "CAD-TAYLOR-GREEN-DECAY",
+  "anchor": "BENCH-CAD-TAYLOR-GREEN-DECAY",
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "python benchmarks/CAD-TAYLOR-GREEN-DECAY/run.py --out runs/case_cad_tg",
+    "config_changed": false,
+    "exit_code": 0,
+    "rerun_got": {
+      "decay_factor_t0_1": 0.9980019986673331,
+      "decay_factor_t0_5": 0.9900498337491681,
+      "decay_factor_t1_0": 0.9801986733067553,
+      "fitted_decay_rate": 0.020000000000000066,
+      "fit_amplitude": 1.0,
+      "fit_max_log_residual": 4.683753385137379e-17,
+      "fit_samples": 3
+    },
+    "rerun_verdict": "PASS",
+    "rel_error": {
+      "decay@0.1": 0.0,
+      "decay@0.5": 0.0,
+      "decay@1": 0.0,
+      "fitted_decay_rate": 3.2959746043559335e-15
+    },
+    "max_abs_rel_err_decay_over_3_t": 0.0,
+    "tolerance": {
+      "rel_tol": 0.02,
+      "quantity": "max_abs_rel_err_decay_over_3_t"
+    },
+    "identical_to_m30944_numbers": true
+  },
+  "independent_verification": {
+    "R1_high_precision_mpmath_50digit": {
+      "hp_decay_50digit": [
+        "0.99800199866733306675553016507795442675646197292438",
+        "0.99004983374916805357390597718003655777207908125384",
+        "0.98019867330675530222081410422530886629971240046914"
+      ],
+      "case_ref_decay_t01": "0.9980019986673331",
+      "case_ref_vs_hp_rel_err": "3.3311025307879691136415044864569981086982942896279e-17",
+      "module_decay": [
+        "0.9980019986673331",
+        "0.9900498337491681",
+        "0.9801986733067553"
+      ],
+      "module_vs_hp_rel_err": [
+        "3.3311025307879691136415044864569981086982942896279e-17",
+        "4.6892684024814600038926900837883035466422648827801e-17",
+        "2.2656775250809794478864698711061860476585154761769e-18"
+      ],
+      "hp_fitted_rate_2nu": "0.02",
+      "case_ref_rate": "0.02",
+      "case_ref_rate_vs_2nu_rel_err": "0.0"
+    },
+    "R2_symbolic_ns_sympy": {
+      "continuity_residual": "0",
+      "momentum_residual_u": "0",
+      "momentum_residual_v": "0",
+      "momentum_residual_w": "0",
+      "exact_ns_solution": true,
+      "amplitude_decay_law": "exp(-2*nu*t)  ->  amplitude decay rate = 2*nu"
+    },
+    "R3_hand_lsq_fit": {
+      "my_lsq_rate": 0.020000000000000066,
+      "analytic_2nu": 0.02,
+      "rel_err": 3.2959746043559335e-15
+    },
+    "R4_tamper_probe": {
+      "ref0_literal_in_run_py": false,
+      "ref1_literal_in_run_py": true,
+      "note": "if both False, run.py computes got from the module and reads ref from case.json -- no hardcoded got"
+    },
+    "gate": {
+      "max_abs_rel_err_module_vs_hp": 4.68926840248146e-17,
+      "tolerance": 0.02,
+      "pass": true
+    }
+  },
+  "ref_check": "PASS. ref[0]=0.9980019986673331 is the exact double-precision value of exp(-2*nu*t) at t=0.1, nu=0.01: 50-digit mpmath gives 0.99800199866733306675553016507795442675646197292438 (rel diff 3.3e-17, i.e. pure double rounding). ref[1]=0.02 = 2*nu exactly (rel diff 0). Provenance: Taylor & Green (1937), Proc. R. Soc. Lond. A 158(895) 499-521, z-invariant mode u=A e^{-2 nu t} sin x cos y, v=-A e^{-2 nu t} cos x sin y; independently re-derived here symbolically (sympy): continuity and all three momentum residuals of the closed form (with p=(A^2/4)e^{-4 nu t}(cos 2x+cos 2y)) are IDENTICALLY zero, so the mode is an exact unsteady NS solution and the amplitude decay law e^{-2 nu t} (rate 2 nu = 0.02) follows without any numerical input. The spec phrase '2 nu |k|^2 = 0.02 for k=1' is read as the amplitude decay rate 2 nu (the scored quantity, consistent with ref[0]); the energy decay rate of the same mode is 4 nu = 0.04 (|k|^2 = 2), which is what TaylorGreenMode.decay_rate() returns -- not the scored quantity.",
+  "tamper_check": "PASS. git diff origin/main...HEAD shows the previous mission (m30944) added exactly 4 new files (case.json, run.py, verdict.json, post_report_m30944.py) and modified nothing else: tensorcad/taylor_green.py (module under test), tests, and all other repo files are untouched. No ref value was altered (case.json refs match the task spec byte-for-byte), no tolerance was loosened (rel_tol=0.02 as specified), no test was edited to force a pass. run.py contains no hardcoded got literals (0.9980019986673331 etc. absent; the only '0.02' occurrences are in the docstring and the notes text); got is computed from TaylorGreenMode.decay and ref is read from case.json. The re-run reproduced m30944's numbers exactly (max rel err 3.3e-15; only the worktree path string in verdict.json artifacts differs, as expected).",
+  "evidence": [
+    "runs/case_cad_tg/results.json (re-run, zero config change)",
+    "runs/case_cad_tg/decay.png (decay curve + fitted exponential + mode field)",
+    "benchmarks/CAD-TAYLOR-GREEN-DECAY/audit_independent.py (this audit's independent routes)",
+    "benchmarks/CAD-TAYLOR-GREEN-DECAY/audit_independent.json (R1-R4 raw outputs)",
+    "benchmarks/CAD-TAYLOR-GREEN-DECAY/verdict.json (re-run artifact, numbers identical to m30944)",
+    "git diff origin/main...HEAD (tamper check: 4 new files, 0 modifications)"
+  ],
+  "notes": "Independent re-verification R1 of m30944's PASS: confirmed. The benchmark is structurally a closed-form-vs-closed-form check (TaylorGreenMode.decay IS math.exp(-2 nu t)), so the meaningful independent content is (a) the 50-digit reference re-computation, (b) the symbolic proof that the closed form is an exact NS solution, and (c) the hand-rolled LSQ rate fit (0.020000000000000066, rel err 3.3e-15 vs 0.02). All agree; max rel error 3.3e-15 << tolerance 0.02. Caveat recorded: as a reference-data-module benchmark it validates the module against the analytic solution, not a numerical solver against the module."
+}
