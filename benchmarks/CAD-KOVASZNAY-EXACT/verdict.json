@@ -1,0 +1,50 @@
+{
+  "mission_id": 30945,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "u_at_0_0.25": 1.0,
+    "v_at_0_0.25": -0.15338407146682986,
+    "p1_u": 0.9999999999999999,
+    "p1_v": -0.15338407146682986,
+    "p2_u": 2.0,
+    "p2_v": -1.8784131216204206e-17,
+    "p3_u": 1.0,
+    "p3_v": -0.09473417152405315
+  },
+  "got": {
+    "u_at_0_0.25": 0.9999999999999999,
+    "v_at_0_0.25": -0.15338407146682986,
+    "p1_u": 0.9999999999999999,
+    "p1_v": -0.15338407146682986,
+    "p2_u": 2.0,
+    "p2_v": -1.8784131216204206e-17,
+    "p3_u": 1.0,
+    "p3_v": -0.09473417152405315
+  },
+  "rel_error": {
+    "u_at_0_0.25": 1.1102230246251565e-16,
+    "v_at_0_0.25": 0.0,
+    "p1_u": 0.0,
+    "p1_v": 0.0,
+    "p2_u": 0.0,
+    "p2_v": 0.0,
+    "p3_u": 0.0,
+    "p3_v": 0.0
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_err_velocity_over_probe_points",
+    "residual_bar": 1e-12,
+    "all_within_bar": {
+      "velocity": true,
+      "ns_residual_roundoff": true
+    }
+  },
+  "repro_cmd": "python benchmarks/CAD-KOVASZNAY-EXACT/run.py --out runs/case_cad_kovasznay",
+  "artifacts": [
+    "benchmarks/CAD-KOVASZNAY-EXACT/case.json",
+    "runs/case_cad_kovasznay/results.json"
+  ],
+  "notes": "Reference-data module tensorcad/kovasznay.py (KovasznayFlow) reproduces the Kovasznay (1948) exact steady 2-D incompressible NS velocity field at all three probe points to machine round-off: worst velocity relative error 0.00e+00 % vs the independent closed-form re-computation (lam from the quadratic, u/v from the exponentials), and the analytic steady NS momentum/continuity residual is 2.11e-15 (round-off, exact solution). lam = -0.9637405441957689, quadratic residual 8.53e-14. Both gates (2 % velocity bar, 1e-12 residual bar) are inside the predeclared tolerance."
+}
