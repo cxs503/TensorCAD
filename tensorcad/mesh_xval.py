@@ -326,6 +326,84 @@ def cone(radius: float = 1.0, height: float = 2.0, n_radial: int = 64) -> TriMes
 
 
 
+def paraboloid(radius: float = 1.0, height: float = 2.0, n_axial: int = 32, n_circumferential: int = 16) -> TriMesh:
+    """Closed paraboloid of revolution (side + base cap) as a triangle mesh.
+
+    The surface of revolution ``r(z) = R * sqrt(z/H)`` (apex at ``z=0``, base
+    ring at ``z=H``) is triangulated on an ``(n_axial+1) x n_circumferential``
+    grid; the base disc at ``z=H`` closes the solid.  The mesh is consistently
+    oriented with outward normals (side: radial-out + downward; base: +z).
+
+    Unlike the cone (whose side is a single flat-faced pyramid), the paraboloid
+    has a *curved* generatrix: every axial segment is a frustum-like band of
+    ``2 * n_circumferential`` triangles, so the volume deficit comes from both
+    the axial and the circumferential discretisation and converges at
+    ``O(h^2)`` for a piecewise-linear approximation of the smooth surface.  The
+    apex is a single point (no cap), and the base disc is triangulated from the
+    centre vertex.
+
+    Parameters
+    ----------
+    radius : float
+        Base radius (at ``z = H``).
+    height : float
+        Height (apex at ``z=0``, base at ``z=H``).
+    n_axial : int
+        Number of axial divisions (rings = n_axial + 1, including the apex).
+    n_circumferential : int
+        Number of circumferential divisions (side faces = 2 * n_axial * n_circumferential).
+    """
+    r = float(radius)
+    h = float(height)
+    na = int(n_axial)
+    nc = int(n_circumferential)
+    if na < 1:
+        raise ValueError(f"n_axial must be >= 1, got {na}")
+    if nc < 3:
+        raise ValueError(f"n_circumferential must be >= 3, got {nc}")
+
+    z = np.linspace(0.0, h, na + 1)
+    ring_r = r * np.sqrt(z / h)  # r(z) = R*sqrt(z/H); ring 0 is the apex (r=0)
+    theta = np.linspace(0, 2 * np.pi, nc, endpoint=False)
+    cos_t, sin_t = np.cos(theta), np.sin(theta)
+
+    pts = [(0.0, 0.0, 0.0)]  # apex (single point at z=0)
+    for i in range(1, na + 1):
+        for ct, st in zip(cos_t, sin_t):
+            pts.append((ring_r[i] * ct, ring_r[i] * st, z[i]))
+    base_idx = len(pts)
+    pts.append((0.0, 0.0, h))  # base disc centre
+
+    points = np.array(pts, dtype=np.float64)
+    faces = []
+
+    # Apex segment: cone from the apex to ring 1 (outward: radial-out, -z)
+    for j in range(nc):
+        jn = (j + 1) % nc
+        faces.append((0, 1 + jn, 1 + j))
+
+    # Side segments between ring i and ring i+1 (i = 1 .. na-1)
+    for i in range(1, na):
+        for j in range(nc):
+            jn = (j + 1) % nc
+            v0 = (i - 1) * nc + 1 + j
+            v1 = (i - 1) * nc + 1 + jn
+            v2 = i * nc + 1 + jn
+            v3 = i * nc + 1 + j
+            faces.append((v0, v1, v2))
+            faces.append((v0, v2, v3))
+
+    # Base disc at z=H (outward: +z, the disc is the top of the bowl)
+    for j in range(nc):
+        jn = (j + 1) % nc
+        v0 = (na - 1) * nc + 1 + j
+        v1 = (na - 1) * nc + 1 + jn
+        faces.append((base_idx, v0, v1))
+
+    return TriMesh(points, np.array(faces, dtype=np.int64), f"paraboloid_r{r:g}_h{h:g}_na{na}_nc{nc}")
+
+
+
 def torus(major: float = 1.0, minor: float = 0.3, nu: int = 64, nv: int = 32) -> TriMesh:
     u = np.linspace(0, 2 * np.pi, nu, endpoint=False)
     v = np.linspace(0, 2 * np.pi, nv, endpoint=False)

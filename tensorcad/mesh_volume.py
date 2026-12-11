@@ -204,6 +204,30 @@ def analytic_cone_area(radius: float, height: float) -> float:
     return math.pi * r * (r + slant)
 
 
+def analytic_paraboloid_volume(radius: float, height: float) -> float:
+    """``V = 1/2 pi R^2 H`` -- volume of a paraboloid of revolution.
+
+    The paraboloid ``r(z) = R * sqrt(z/H)`` (apex at ``z=0``, base ring of
+    radius ``R`` at ``z=H``) has ``r^2`` *linear* in ``z``, so
+    ``V = int_0^H pi r(z)^2 dz = pi R^2 H / 2`` -- exactly half the
+    circumscribed cylinder ``pi R^2 H`` (Archimedes' paraboloid result).
+    """
+    return 0.5 * math.pi * float(radius) ** 2 * float(height)
+
+
+def analytic_paraboloid_area(radius: float, height: float) -> float:
+    """Total surface area of the paraboloid of revolution (side + base disc).
+
+    ``A = pi R / (6 H^2) * [(4 H^2 + R^2)^(3/2) - R^3] + pi R^2`` -- the first
+    term is the curved side (``int_0^H 2 pi r(z) sqrt(1 + (dr/dz)^2) dz``,
+    evaluated in closed form), the second is the base disc ``pi R^2``.
+    """
+    r, h = float(radius), float(height)
+    side = math.pi * r / (6.0 * h * h) * ((4.0 * h * h + r * r) ** 1.5 - r ** 3)
+    return side + math.pi * r * r
+
+
+
 def analytic_torus_volume(major: float, minor: float) -> float:
     """Volume of a torus: ``V = 2 pi^2 R r^2`` (Pappus's centroid theorem).
 
@@ -273,6 +297,19 @@ def cone_mesh(radius: float, height: float, n_radial: int = 64) -> TriMesh:
     """
     from .mesh_xval import cone
     return cone(float(radius), float(height), int(n_radial))
+
+
+def paraboloid_mesh(radius: float, height: float, n_axial: int = 32, n_circumferential: int = 16) -> TriMesh:
+    """Closed paraboloid-of-revolution mesh for volume verification.
+
+    The surface ``r(z) = R * sqrt(z/H)`` is an inscribed polyhedron (vertices
+    on the surface, chords inside), so the volume deficit is negative and
+    converges at ``O(h^2)`` -- the curved generatrix is resolved by both the
+    axial and the circumferential divisions.
+    """
+    from .mesh_xval import paraboloid
+    return paraboloid(float(radius), float(height), int(n_axial), int(n_circumferential))
+
 
 
 def torus_mesh(major: float = 1.0, minor: float = 0.3, nu: int = 64, nv: int = 32) -> TriMesh:
@@ -575,6 +612,41 @@ def cone_convergence_study(
         )
         rows.append(row)
     return rows
+
+
+def paraboloid_convergence_study(
+    radius: float = 1.0,
+    height: float = 2.0,
+    axial_levels: Sequence[int] = (32, 64, 128),
+    circumferential_levels: Sequence[int] = (16, 32, 64),
+) -> list[ClosedBodyCheck]:
+    """Volume/area deficit of an inscribed paraboloid at each resolution rung.
+
+    The paraboloid ``r(z) = R * sqrt(z/H)`` is a *curved* surface of revolution
+    (smooth apex, curved generatrix), so unlike the cone the volume deficit
+    comes from both the axial and the circumferential discretisation and
+    converges at ``O(h^2)``.  Each rung doubles both ``n_axial`` and
+    ``n_circumferential`` (``h`` halves, the deficit quarters).
+
+    ``mean_edge_length`` is a usable ``h`` here (the mesh is a regular grid on
+    the surface), so :func:`observed_order` reports the true second-order slope.
+    """
+    volume = analytic_paraboloid_volume(radius, height)
+    area = analytic_paraboloid_area(radius, height)
+    rows: list[ClosedBodyCheck] = []
+    for na, nc in zip(axial_levels, circumferential_levels):
+        mesh = paraboloid_mesh(radius, height, n_axial=na, n_circumferential=nc)
+        row = check_closed_body(
+            mesh,
+            name=f"paraboloid_r{radius:g}_h{height:g}_na{na}_nc{nc}",
+            family="paraboloid",
+            reference_volume=volume,
+            reference_area=area,
+            length=2.0 * max(radius, height),
+        )
+        rows.append(row)
+    return rows
+
 
 
 def torus_convergence_study(

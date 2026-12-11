@@ -341,6 +341,95 @@ def test_cone_sphere_limit():
 
 
 # ---------------------------------------------------------------------------
+# paraboloid: smooth apex, curved generatrix, r^2 linear in z
+# ---------------------------------------------------------------------------
+def test_paraboloid_volume_converges_monotonically():
+    """Paraboloid (R=1, H=2) volume error decreases monotonically at O(h^2).
+
+    The surface ``r(z) = R * sqrt(z/H)`` is an inscribed polyhedron (vertices on
+    the curved surface, chords inside), so every volume error is negative and
+    must shrink rung-to-rung as both ``n_axial`` and ``n_circumferential``
+    double.  Because ``r^2`` is *linear* in ``z``, the reference is exactly half
+    the circumscribed cylinder (Archimedes' paraboloid result).
+    """
+    rows = mv.paraboloid_convergence_study(
+        1.0, 2.0, axial_levels=(32, 64, 128), circumferential_levels=(16, 32, 64)
+    )
+    errors = [row.volume_error for row in rows]
+    assert all(err < 0.0 for err in errors), "an inscribed polyhedron is below the paraboloid"
+    pairs = list(itertools.pairwise(errors))
+    assert all(abs(later) < abs(earlier) for earlier, later in pairs)
+    # ratios approach 4 (each rung doubles both divisions -> h halves -> err quarters)
+    ratios = [abs(earlier / later) for earlier, later in pairs]
+    assert all(r > 3.0 for r in ratios), f"ratios {ratios} should approach 4"
+    assert mv.observed_order(rows) == pytest.approx(2.0, abs=0.15)
+    # benchmark case tolerance: 2 % at the finest rung
+    assert abs(rows[-1].volume_error) <= 0.02
+    for row in rows:
+        assert row.topologically_closed and row.watertight
+        assert row.euler_characteristic == 2, "paraboloid is genus 0, chi=2"
+        assert row.route_difference <= mv.ROUTE_TOLERANCE
+
+
+def test_paraboloid_reference_matches_closed_form():
+    """Paraboloid volume reference matches 0.5*pi*R^2*H (half the cylinder)."""
+    r, h = 1.5, 3.0
+    ref = mv.analytic_paraboloid_volume(r, h)
+    assert ref == pytest.approx(0.5 * math.pi * r**2 * h, rel=1e-15)
+    # area: side (closed form) + base disc pi*R^2; cross-checked by quadrature
+    area_ref = mv.analytic_paraboloid_area(r, h)
+    assert area_ref > math.pi * r**2  # side + base > base alone
+    assert area_ref == pytest.approx(
+        math.pi * r**2
+        + math.pi * r / (6.0 * h**2) * ((4.0 * h**2 + r**2) ** 1.5 - r**3),
+        rel=1e-15,
+    )
+
+
+def test_paraboloid_volume_ladder_verdict_is_independently_verified():
+    """"The volume-ladder benchmark verdict must carry independent reference proof.
+
+    Regression guard for the CAD-PARABOLOID-VOLUME-LADDER case: a benchmark that
+    computes its own reference and compares against itself proves nothing.  The
+    runner must (a) re-derive the reference by at least two routes that share no
+    code, (b) report the spread, and (c) gate the verdict on the reference having
+    stopped moving -- otherwise the verdict is a self-verification, not a
+    verification.
+    """
+    import json
+
+    script = _REPO_ROOT / "benchmarks" / "CAD-PARABOLOID-VOLUME-LADDER" / "run.py"
+    spec = importlib.util.spec_from_file_location("paraboloid_volume_ladder", script)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+
+    out = _REPO_ROOT / "runs" / "test_paraboloid_volume_ladder"
+    result = module.run_benchmark(str(out))
+    assert result["verdict"] == "PASS", result["notes"]
+
+    # the committed verdict (benchmark dir) must exist and carry the proof
+    verdict_path = _REPO_ROOT / "benchmarks" / "CAD-PARABOLOID-VOLUME-LADDER" / "verdict.json"
+    with open(verdict_path) as f:
+        verdict = json.load(f)
+    assert verdict["mission_id"] == "m31545"
+    assert verdict["verdict"] == "PASS"
+    assert verdict["monotonicity"] is True
+    assert verdict["all_errors_negative"] is True
+    assert verdict["watertight_all_rungs"] is True
+    assert verdict["observed_order_volume"] == pytest.approx(2.0, abs=0.15)
+    # independent reference: at least two routes, spread below 1e-12
+    routes = verdict["ref"]["provenance"]["routes"]
+    assert len(routes) >= 2
+    assert verdict["ref"]["provenance"]["max_pairwise_rel_diff"] <= 1e-12
+    # the case.json reference must be reproduced by the evaluated closed form
+    with open(_REPO_ROOT / "benchmarks" / "CAD-PARABOLOID-VOLUME-LADDER" / "case.json") as f:
+        case = json.load(f)
+    assert case["ref"][0]["value"] == pytest.approx(verdict["ref"]["volume"], rel=1e-15)
+
+
+
+# ---------------------------------------------------------------------------
 # torus: genus-1 body, Pappus's centroid theorem
 # ---------------------------------------------------------------------------
 def test_torus_volume_converges_at_second_order():

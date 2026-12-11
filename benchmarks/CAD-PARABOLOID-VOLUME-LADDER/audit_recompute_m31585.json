@@ -1,0 +1,65 @@
+{
+  "mission_id": "m31585",
+  "case": "CAD-PARABOLOID-VOLUME-LADDER",
+  "reference": {
+    "gauss_legendre_n400": 3.1415926535897936,
+    "closed_form_0_5_pi_R2_H": 3.141592653589793,
+    "case_json_value": 3.141592653589793,
+    "gl_vs_closed_rel_diff": 1.4135798584282297e-16,
+    "case_vs_closed_rel_diff": 0.0,
+    "area_gl_side_plus_base": 12.185818452942673
+  },
+  "rungs": [
+    {
+      "grid": "32x16",
+      "faces": 1024,
+      "got_volume": 3.059609758388675,
+      "got_area": 12.016803941076049,
+      "rel_error_volume": -0.02609596604048555,
+      "rel_error_area": -0.013869771039122137,
+      "max_vertex_dev_from_paraboloid": 1.1102230246251565e-16,
+      "base_disc_at_z_H": true,
+      "apex_at_z_0": true,
+      "bench_volume": 3.0596097583886768,
+      "bench_area": 12.016803941076002,
+      "my_vs_bench_vol_rel_diff": 5.805828127361435e-16,
+      "my_vs_bench_area_rel_diff": 3.843391142176779e-15
+    },
+    {
+      "grid": "64x32",
+      "faces": 4096,
+      "got_volume": 3.1209276100031715,
+      "got_area": 12.143073831796817,
+      "rel_error_volume": -0.006577887672040588,
+      "rel_error_area": -0.003507734938848807,
+      "max_vertex_dev_from_paraboloid": 1.1102230246251565e-16,
+      "base_disc_at_z_H": true,
+      "apex_at_z_0": true,
+      "bench_volume": 3.1209276100031835,
+      "bench_area": 12.143073831796915,
+      "my_vs_bench_vol_rel_diff": 3.841937450750247e-15,
+      "my_vs_bench_area_rel_diff": 8.045707991265365e-15
+    },
+    {
+      "grid": "128x64",
+      "faces": 16384,
+      "got_volume": 3.136407420978968,
+      "got_area": 12.175050343664191,
+      "rel_error_volume": -0.0016505108021882694,
+      "rel_error_area": -0.0008836590927449448,
+      "max_vertex_dev_from_paraboloid": 1.1102230246251565e-16,
+      "base_disc_at_z_H": true,
+      "apex_at_z_0": true,
+      "bench_volume": 3.1364074209789714,
+      "bench_area": 12.175050343664319,
+      "my_vs_bench_vol_rel_diff": 1.1327334755800275e-15,
+      "my_vs_bench_area_rel_diff": 1.0504900499518158e-14
+    }
+  ],
+  "gate": {
+    "finest_abs_rel_error_volume": 0.0016505108021882694,
+    "tolerance": 0.02,
+    "pass": true,
+    "monotonic_abs_err": true
+  }
+}
