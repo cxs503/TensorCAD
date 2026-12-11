@@ -1,0 +1,48 @@
+{
+  "mission_id": "m31585",
+  "case": "CAD-PARABOLOID-VOLUME-LADDER",
+  "round": "R1-independent-review",
+  "reviewed_mission": "m31545",
+  "reviewed_commit": "a5d80661",
+  "verdict": "PASS",
+  "rerun_got": {
+    "32x16": {"volume": 3.0596097583886768, "area": 12.016803941076002},
+    "64x32": {"volume": 3.1209276100031835, "area": 12.143073831796915},
+    "128x64": {"volume": 3.1364074209789714, "area": 12.175050343664319},
+    "rerun_cmd": "python benchmarks/CAD-PARABOLOID-VOLUME-LADDER/run.py --out runs/case_cad_paraboloid_volume_ladder",
+    "rerun_wall_s": 2.4,
+    "rerun_matches_m31545_verdict_bitwise": true,
+    "independent_recompute": {
+      "32x16": {"volume": 3.059609758388675, "rel_diff_vs_rerun": 5.805828127361435e-16},
+      "64x32": {"volume": 3.1209276100031715, "rel_diff_vs_rerun": 3.841937450750247e-15},
+      "128x64": {"volume": 3.136407420978968, "rel_diff_vs_rerun": 1.1327334755800275e-15},
+      "method": "hand-rolled divergence-theorem loop (no einsum) + Gauss-Legendre n=400 reference, zero shared code with run.py/mesh_volume.py",
+      "artifact": "benchmarks/CAD-PARABOLOID-VOLUME-LADDER/audit_recompute_m31585.json"
+    }
+  },
+  "rel_error": {
+    "32x16": {"volume": -0.026095966040484985, "area": -0.013869771039123483},
+    "64x32": {"volume": -0.006577887672036772, "area": -0.0035077349388383202},
+    "128x64": {"volume": -0.0016505108021871385, "area": -0.0008836590927319733},
+    "independent_recompute_volume": {
+      "32x16": -0.02609596604048555,
+      "64x32": -0.006577887672040588,
+      "128x64": -0.0016505108021882694
+    },
+    "gate": {"quantity": "abs_rel_error_volume_at_finest_rung", "value": 0.0016505108021871385, "tolerance": 0.02, "pass": true, "margin_factor": 12.1},
+    "monotonic_abs_err": true,
+    "all_volume_errors_negative_inscribed": true,
+    "observed_order_volume": 1.9971380501167237
+  },
+  "ref_check": "PASS. ref=3.141592653589793 m^3 = 0.5*pi*R^2*H at R=1.0,H=2.0 = pi exactly (case value equals closed form to 0.0 rel diff). Independent sources: (1) textbook Archimedes paraboloid result -- paraboloid of revolution is exactly half the circumscribed cylinder pi*R^2*H, cited in-repo in tensorcad/mesh_volume.py docstring; (2) my own 400-point Gauss-Legendre quadrature of pi*r(z)^2 dz with r(z)=R*sqrt(z/H) gives 3.1415926535897936, rel diff 1.4e-16 vs closed form -- a third route sharing no code with the benchmark's Simpson route. Reference provenance is sound.",
+  "tamper_check": "PASS. (1) git diff a5d80661^ a5d80661 over tensorcad/ tests/ benchmarks/: 930 insertions, 0 deletions -- purely additive, no existing function, ref value, or tolerance modified. (2) case.json (new file in m31545) matches the task spec injected for this audit exactly (ref value, 0.02 tolerance, 3-rung grid). (3) run.py computes every got value from the mesh at runtime; no hardcoded results; gates (monotonicity, all-negative, tolerance, watertight) are evaluated before the verdict, not after. (4) tests/test_mesh_volume.py asserts invariants (two independent reference derivations, box exactness, rotation/translation invariance, second-order convergence, coarse-rung-must-fail control), not mere execution. (5) Mesh generator geometry independently verified: max vertex deviation from r(z)=R*sqrt(z/H) is 1.1e-16, base disc at z=H, apex at z=0. Minor cosmetic note (non-blocking): run.py hardcodes mission_id 'm31545' in its output dict and rewrites the committed verdict.json on each run.",
+  "evidence": [
+    "runs/case_cad_paraboloid_volume_ladder/results.json (this audit's rerun, 2026-12-11)",
+    "runs/case_cad_paraboloid_volume_ladder/convergence.png",
+    "benchmarks/CAD-PARABOLOID-VOLUME-LADDER/audit_recompute_m31585.py (independent recompute, zero shared code)",
+    "benchmarks/CAD-PARABOLOID-VOLUME-LADDER/audit_recompute_m31585.json",
+    "git diff a5d80661^ a5d80661 --stat (tamper check: +930/-0)",
+    "benchmarks/CAD-PARABOLOID-VOLUME-LADDER/verdict.json (m31545 committed artifact, reproduced bitwise)"
+  ],
+  "notes": "Independent R1 review of m31545 PASS verdict. Rerun reproduces the committed verdict bitwise; independent zero-shared-code recompute agrees to <=1.1e-15 relative; reference has three mutually independent derivations agreeing to 1.4e-16; no tamper indicators. Verdict: PASS."
+}

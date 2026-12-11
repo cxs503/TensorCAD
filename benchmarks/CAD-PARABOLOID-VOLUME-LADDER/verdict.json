@@ -1,0 +1,77 @@
+{
+  "mission_id": "m31545",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 3.141592653589793,
+    "area": 12.185818452942643,
+    "source": "analytic_paraboloid_volume(R=1.0, H=2.0) = 0.5*pi*R^2*H = pi",
+    "provenance": {
+      "routes": {
+        "composite_simpson_pi_r2_dz": 3.141592653589793,
+        "closed_form_0_5_pi_R2_H": 3.141592653589793
+      },
+      "max_pairwise_rel_diff": 0.0
+    }
+  },
+  "got": {
+    "32x16": {
+      "volume": 3.0596097583886768,
+      "tet_volume": 3.0596097583886768,
+      "area": 12.016803941076002
+    },
+    "64x32": {
+      "volume": 3.1209276100031835,
+      "tet_volume": 3.120927610003184,
+      "area": 12.143073831796915
+    },
+    "128x64": {
+      "volume": 3.1364074209789714,
+      "tet_volume": 3.1364074209789714,
+      "area": 12.175050343664319
+    }
+  },
+  "rel_error": {
+    "32x16": {
+      "volume": -0.026095966040484985,
+      "area": -0.013869771039123483
+    },
+    "64x32": {
+      "volume": -0.006577887672036772,
+      "area": -0.0035077349388383202
+    },
+    "128x64": {
+      "volume": -0.0016505108021871385,
+      "area": -0.0008836590927319733
+    }
+  },
+  "abs_rel_error": {
+    "32x16": {
+      "volume": 0.026095966040484985,
+      "area": 0.013869771039123483
+    },
+    "64x32": {
+      "volume": 0.006577887672036772,
+      "area": 0.0035077349388383202
+    },
+    "128x64": {
+      "volume": 0.0016505108021871385,
+      "area": 0.0008836590927319733
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_rung"
+  },
+  "monotonicity": true,
+  "all_errors_negative": true,
+  "watertight_all_rungs": true,
+  "observed_order_volume": 1.9971380501167237,
+  "repro_cmd": "python benchmarks/CAD-PARABOLOID-VOLUME-LADDER/run.py --out runs/case_cad_paraboloid_volume_ladder",
+  "artifacts": [
+    "runs/case_cad_paraboloid_volume_ladder/results.json",
+    "/root/tp-agent/work/m31585/benchmarks/CAD-PARABOLOID-VOLUME-LADDER/verdict.json",
+    "runs/case_cad_paraboloid_volume_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Paraboloid R=1.0, H=2.0; resolution ladder (n_axial, n_circumferential)=[[32, 16], [64, 32], [128, 64]]. Monotonicity: True; all volume errors negative (inscribed polyhedron): True; watertight all rungs: True. Finest rung (128x64, 16384 faces) abs rel errors: Vol=0.001651, Area=0.000884; tolerance 0.02. Observed order of volume deficit: 1.997 (second order expected for a piecewise-linear inscribed polyhedron). Reference provenance: 0.5*pi*R^2*H evaluated in code agrees with case/ref to 0.0e+00; independent composite-Simpson quadrature of pi*r(z)^2 dz agrees to 0.0e+00."
+}

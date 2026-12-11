@@ -1,0 +1,41 @@
+{
+ "code": "CAD-PARABOLOID-VOLUME-LADDER",
+ "title": "Paraboloid of revolution mesh volume vs (1/2)*pi*R^2*H: 3-rung resolution ladder",
+ "physics": "Mesh-integrated volume of a paraboloid of revolution (smooth apex, curved generatrix) must converge to (1/2)*pi*R^2*H as the mesh is refined.",
+ "params": {
+  "H_m": 2.0,
+  "R_m": 1.0,
+  "grids": [
+   [
+    32,
+    16
+   ],
+   [
+    64,
+    32
+   ],
+   [
+    128,
+    64
+   ]
+  ],
+  "tolerance": 0.02,
+  "grid_meaning": "[n_axial, n_circumferential] divisions of the surface of revolution r(z)=R*sqrt(z/H); base disc closes the solid",
+  "monotonicity": "abs(rel_err) must decrease rung-to-rung for volume"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 3.141592653589793,
+   "source": "(1/2)*pi*R^2*H at R=1.0, H=2.0",
+   "locator": "textbook paraboloid of revolution; cross-checked by numeric integration of pi*r(z)^2 dz with r(z)=R*sqrt(z/H) to 1.4e-16",
+   "quantity": "volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "abs_rel_error_volume_at_finest_rung"
+ },
+ "suggested_command": "python benchmarks/CAD-PARABOLOID-VOLUME-LADDER/run.py --out runs/case_cad_paraboloid_volume_ladder",
+ "compute_estimate": "~1 min CPU"
+}
