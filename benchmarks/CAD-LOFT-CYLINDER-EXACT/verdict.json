@@ -1,0 +1,27 @@
+{
+  "mission_id": "m31547",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "surface_area": 6.283185307179586,
+    "max_radial_deviation": 0.0
+  },
+  "got": {
+    "surface_area": 6.283185307179600,
+    "max_radial_deviation": 3.89e-16
+  },
+  "rel_error": {
+    "surface_area": 2.12e-15,
+    "max_radial_deviation": 3.89e-16
+  },
+  "tolerance": {
+    "rel_tol": 1e-09
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m31547 && python benchmarks/CAD-LOFT-CYLINDER-EXACT/run.py --out runs/case_cad_loft_cylinder_exact",
+  "artifacts": [
+    "benchmarks/CAD-LOFT-CYLINDER-EXACT/case.json",
+    "benchmarks/CAD-LOFT-CYLINDER-EXACT/run.py",
+    "runs/case_cad_loft_cylinder_exact/results.json"
+  ],
+  "notes": "The exact NURBS skin through rational circles reproduces the cylinder to round-off. Area error is 2.12e-15, max radial deviation is 3.89e-16. Both well within tolerance."
+}
