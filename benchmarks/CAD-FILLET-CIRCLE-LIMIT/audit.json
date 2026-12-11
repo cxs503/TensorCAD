@@ -1,0 +1,92 @@
+{
+  "mission_id": "m31577",
+  "role": "R1 independent re-audit of m31546 (BENCH-CAD-FILLET-CIRCLE-LIMIT)",
+  "verdict": "PASS",
+  "rerun_got": {
+    "area": 3.141592653589793,
+    "perimeter": 6.283185307179587,
+    "second_moment_u": 0.7853981633974486,
+    "second_moment_v": 0.7853981633974485,
+    "polar_second_moment": 1.570796326794897,
+    "centroid": [
+      0.0,
+      3.533949646070574e-17
+    ],
+    "area_crosscheck_error": 1.4135798584282295e-16,
+    "g1_error_deg": 0.0,
+    "clamped": false,
+    "arc_points": 64
+  },
+  "rel_error": {
+    "area": 0.0,
+    "perimeter": 1.4135798584282297e-16,
+    "second_moment_u": 4.240739575284689e-16,
+    "second_moment_v": 2.8271597168564594e-16,
+    "polar_second_moment": 2.8271597168564594e-16
+  },
+  "max_rel_error": 4.240739575284689e-16,
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "abs_rel_error_area_perimeter_second_moment"
+  },
+  "gate": true,
+  "ref_check": "Reference values are the textbook circle closed forms at r=1.0: A=pi*r^2=3.141592653589793, P=2*pi*r=6.283185307179586, I_u=pi*r^4/4=0.7853981633974483. case.json refs match the task spec bit-for-bit and the closed forms evaluated in code (rel 0.0). Independently re-derived by three routes sharing no code with the kernel: (N1) 200x200 Gauss-Legendre quadrature of the circle indicator over [-1,1]^2 gives area 3.149416 (rel 2.49e-3) and I_u 0.789308 (rel 4.98e-3) -- the expected O(h) boundary error of indicator quadrature, a consistency confirmation, not round-off; (N2) polar quadrature with exact inner integral and 4096-point periodic trapezoid in theta gives all three quantities to machine precision (rel 0.0); (N3) direct kernel call (bypassing run.py) reproduces the reported got values exactly. Pinned in-repo by tests/test_fillet.py::test_the_circle_limit (rel 1e-15) and re-derived in docs/fillet_independent_verification.md (R1 hand closed form, R2 midpoint grid, R4 Richardson limit). Provenance: textbook circle (standard closed forms; also the analytic limit of the fillet bubble test documented in tensorcad/fillet.py module docstring). Sources agree: PASS.",
+  "tamper_check": "git diff origin/main...HEAD (local main is stale at 9f12643d; origin/main=71efd1f5 is the correct base) shows m31546 added exactly 9 files, all new: benchmarks/CAD-FILLET-CIRCLE-LIMIT/* (7), benchmarks/README.md (+1 table row), post_report_m31546.py. Zero modifications to tensorcad/, tests/, or any pre-existing file: no ref change, no tolerance loosening (case.json rel_tol=1e-9 == task spec), no test edits, no got hardcoding (run.py computes got from tensorcad.fillet.fillet_section; my independent N3 direct kernel call reproduces the same got values). The fillet kernel itself predates m31546 (last touched by m16453 on origin/main) and is a real Green's-theorem implementation with closed-form arc integrals, not a mock. Re-run of the unmodified repro_cmd reproduces the previous verdict bit-for-bit (only the artifacts[] absolute worktree path changed, m31546 -> m31577). No tampering found.",
+  "independent_routes": {
+    "n1_gauss_legendre_200": {
+      "area": 3.14941609082418,
+      "second_moment_u": 0.78930790922186,
+      "vs_ref": {
+        "area": 0.0024902774156437732,
+        "second_moment_u": 0.004978042993504189
+      }
+    },
+    "n2_polar_trapz_4096": {
+      "area": 3.141592653589793,
+      "perimeter": 6.283185307179586,
+      "second_moment_u": 0.7853981633974483,
+      "vs_ref": {
+        "area": 0.0,
+        "perimeter": 0.0,
+        "second_moment_u": 0.0
+      }
+    },
+    "n3_kernel_direct": {
+      "got": {
+        "area": 3.141592653589793,
+        "perimeter": 6.283185307179587,
+        "second_moment_u": 0.7853981633974486,
+        "second_moment_v": 0.7853981633974485,
+        "polar_second_moment": 1.570796326794897,
+        "centroid": [
+          0.0,
+          3.533949646070574e-17
+        ],
+        "area_crosscheck_error": 1.4135798584282295e-16,
+        "clamped": false
+      },
+      "rel_error": {
+        "area": 0.0,
+        "perimeter": 1.4135798584282297e-16,
+        "second_moment_u": 4.240739575284689e-16
+      },
+      "max_rel_error": 4.240739575284689e-16
+    },
+    "ref_vs_closed_form": {
+      "area": 0.0,
+      "perimeter": 0.0,
+      "second_moment_u": 0.0
+    }
+  },
+  "tests": "pytest tests/test_fillet.py: 66 passed (0.74 s)",
+  "evidence": [
+    "runs/case_cad_fillet_circle_limit/results.json (R1 re-run, unmodified repro_cmd)",
+    "runs/case_cad_fillet_circle_limit/convergence.png",
+    "benchmarks/CAD-FILLET-CIRCLE-LIMIT/audit_r1_independent.py (R1 reviewer script, no shared code)",
+    "benchmarks/CAD-FILLET-CIRCLE-LIMIT/audit_r1_results.json (R1 route outputs, zero hand transcription)",
+    "benchmarks/CAD-FILLET-CIRCLE-LIMIT/audit_m31546.json (previous-round audit, preserved)",
+    "git diff origin/main...HEAD --stat: 9 files, all additions",
+    "tests/test_fillet.py::test_the_circle_limit (pinned, unmodified)"
+  ],
+  "notes": "R1 verdict: PASS. Max abs rel error over area/perimeter/second_moment_u = 4.241e-16 <= 1e-9 (7 orders under the gate). Sensitivities reproduced: sampled-area ladder [4,8,16,32,64] doubling ratios 3.977/3.994/3.999/4.000 (observed order -1.998, second order); translation by 1e3 m keeps centroidal I_u to 3.9e-11 rel and area exact (parallel-axis theorem); at 1e8 m the kernel honestly refuses the section as degenerate (documented F2). Known cosmetic issue carried from m31546: case.json source text for second_moment_u says 'polar second moment' while the value is the centroidal I_u = pi*r^4/4 (polar J = pi*r^4/2); the quantity name and value are correct as filed, only the prose label is imprecise. Non-blocking."
+}

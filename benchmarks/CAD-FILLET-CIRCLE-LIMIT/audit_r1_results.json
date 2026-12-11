@@ -1,0 +1,50 @@
+{
+  "mission_id": "m31577",
+  "role": "R1 independent re-audit",
+  "n1_gauss_legendre_200": {
+    "area": 3.14941609082418,
+    "second_moment_u": 0.78930790922186,
+    "vs_ref": {
+      "area": 0.0024902774156437732,
+      "second_moment_u": 0.004978042993504189
+    }
+  },
+  "n2_polar_trapz_4096": {
+    "area": 3.141592653589793,
+    "perimeter": 6.283185307179586,
+    "second_moment_u": 0.7853981633974483,
+    "vs_ref": {
+      "area": 0.0,
+      "perimeter": 0.0,
+      "second_moment_u": 0.0
+    }
+  },
+  "n3_kernel_direct": {
+    "got": {
+      "area": 3.141592653589793,
+      "perimeter": 6.283185307179587,
+      "second_moment_u": 0.7853981633974486,
+      "second_moment_v": 0.7853981633974485,
+      "polar_second_moment": 1.570796326794897,
+      "centroid": [
+        0.0,
+        3.533949646070574e-17
+      ],
+      "area_crosscheck_error": 1.4135798584282295e-16,
+      "clamped": false
+    },
+    "rel_error": {
+      "area": 0.0,
+      "perimeter": 1.4135798584282297e-16,
+      "second_moment_u": 4.240739575284689e-16
+    },
+    "max_rel_error": 4.240739575284689e-16
+  },
+  "ref_vs_closed_form": {
+    "area": 0.0,
+    "perimeter": 0.0,
+    "second_moment_u": 0.0
+  },
+  "tolerance": 1e-09,
+  "gate": true
+}

@@ -1,0 +1,41 @@
+{
+  "code": "CAD-FILLET-CIRCLE-LIMIT",
+  "title": "Fillet of a square section to its circle limit: exact area/perimeter/second-moment vs closed form",
+  "physics": "Fillet a square of side 2r with radius r (the bubble test): the exact section moments must equal the circle's closed form, exercising the fillet kernel end-to-end against an independent reference.",
+  "params": {
+    "side": 2.0,
+    "radius": 1.0,
+    "arc_points": 64,
+    "centred": true,
+    "allow_clamp": true
+  },
+  "ref": [
+    {
+      "unit": "m^2",
+      "value": 3.141592653589793,
+      "source": "pi*r^2 at r=1.0 (circle limit of the filleted square)",
+      "locator": "textbook circle; tensorcad/fillet.py fillet_section moments (Green's-theorem path sum and per-corner closed form agree to ~1e-16)",
+      "quantity": "area"
+    },
+    {
+      "unit": "m",
+      "value": 6.283185307179586,
+      "source": "2*pi*r at r=1.0",
+      "locator": "textbook circle; tensorcad/fillet.py fillet_section moments",
+      "quantity": "perimeter"
+    },
+    {
+      "unit": "m^4",
+      "value": 0.7853981633974483,
+      "source": "pi*r^4/4 at r=1.0 (second moment int u^2 dA of a circle about its centroid; the polar second moment is 2x this = pi*r^4/2)",
+      "locator": "textbook circle; tensorcad/fillet.py fillet_section moments",
+      "quantity": "second_moment_u"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "abs_rel_error_area_perimeter_second_moment"
+  },
+  "suggested_command": "python benchmarks/CAD-FILLET-CIRCLE-LIMIT/run.py --out runs/case_cad_fillet_circle_limit",
+  "compute_estimate": "~1 min CPU"
+}

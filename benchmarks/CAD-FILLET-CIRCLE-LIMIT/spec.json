@@ -1,0 +1,95 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.geometry.fillet_circle_limit",
+    "name": "Fillet of a square section to its circle limit: exact area/perimeter/second-moment vs closed form",
+    "domain": "geometry",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "A square of side 2r=2.0 filleted with radius r=1.0 (the bubble test: r is exactly the largest feasible radius, where the four fillet arcs meet tangentially on the vanished edges) must be the circle of radius r=1.0 to round-off in area, perimeter and centroidal second moment. The fillet kernel (tensorcad/fillet.py::fillet_section) evaluates the section moments by Green's theorem over the exact path (straight lines plus circular arcs, integrated in closed form) and independently by a per-corner closed form; the two agree to ~1e-16 (area_crosscheck_error). The reference is the textbook circle: A = pi*r^2, P = 2*pi*r, I_u = int u^2 dA = pi*r^4/4 about the centroid. Reference values are pinned by tests/test_fillet.py::TestFilletExactArea::test_the_circle_limit and independently re-derived in docs/fillet_independent_verification.md (R1 hand closed form, R2 brute-force midpoint integration, R4 Richardson limit).",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "fillet_circle_limit",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/CAD-FILLET-CIRCLE-LIMIT/run.py",
+      "--out",
+      "runs/case_cad_fillet_circle_limit"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "result.json"
+    },
+    "configuration": {
+      "case": "Square of side 2.0 (centred at the origin) filleted with radius 1.0, arc_points=64, allow_clamp=True",
+      "side": 2.0,
+      "radius": 1.0,
+      "arc_points": 64,
+      "centred": true,
+      "allow_clamp": true
+    },
+    "primary_metric": "abs_rel_error_area_perimeter_second_moment"
+  },
+  "metrics": [
+    {
+      "name": "area",
+      "unit": "m^2",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Exact section area of the filleted square at the circle limit (Green's-theorem path sum over lines and arcs)"
+    },
+    {
+      "name": "perimeter",
+      "unit": "m",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Exact section perimeter of the filleted square at the circle limit"
+    },
+    {
+      "name": "second_moment_u",
+      "unit": "m^4",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Exact second moment int u^2 dA of the filleted square at the circle limit (about the centroid, which sits at the origin for the centred square)"
+    },
+    {
+      "name": "abs_rel_error_area_perimeter_second_moment",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Maximum absolute relative error over the three predeclared quantities (area, perimeter, second_moment_u) against the circle closed forms; the predeclared acceptance quantity"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "max_rel_err_circle_limit",
+        "metric": "abs_rel_error_area_perimeter_second_moment",
+        "comparator": "<=",
+        "threshold": 1e-09,
+        "unit": "dimensionless",
+        "rationale": "Predeclared rel_tol = 1e-09. The fillet kernel's section moments are exact (Green's theorem over the closed-form arc path), so at the circle limit every quantity must equal the textbook circle to round-off: observed errors are ~1e-16 (area 0.0, perimeter 1.4e-16, second_u 4.2e-16), 7 orders under the gate. The gate is tight because the case is an exact-oracle benchmark, not a discretisation ladder."
+      }
+    ],
+    "reference": {
+      "source": "Textbook circle closed forms A = pi*r^2, P = 2*pi*r, I_u = pi*r^4/4 at r=1.0; pinned by tests/test_fillet.py::test_the_circle_limit and independently re-derived in docs/fillet_independent_verification.md (R1 hand closed form, R2 brute-force midpoint integration, R4 Richardson limit)",
+      "area": 3.141592653589793,
+      "perimeter": 6.283185307179586,
+      "second_moment_u": 0.7853981633974483,
+      "tolerance": 1e-09
+    }
+  },
+  "execution": {
+    "timeout_seconds": 300,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}
