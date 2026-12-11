@@ -1,0 +1,259 @@
+{
+  "checks": [
+    {
+      "name": "oblate: closed form vs case.json ref",
+      "ok": true,
+      "detail": "cf=9.389438372880468 ref=9.389438372880468 rel=0.000e+00"
+    },
+    {
+      "name": "oblate: independent quadrature vs case.json ref",
+      "ok": true,
+      "detail": "quad=9.389438372880468 ref=9.389438372880468 rel=0.000e+00"
+    },
+    {
+      "name": "oblate: closed form vs quadrature (two independent methods)",
+      "ok": true,
+      "detail": "rel=0.000e+00"
+    },
+    {
+      "name": "oblate: volume formula vs case.json ref",
+      "ok": true,
+      "detail": "vol=2.513274122871834 ref=2.513274122871834 rel=0.000e+00"
+    },
+    {
+      "name": "oblate rung1: my mesh area vs verdict got",
+      "ok": true,
+      "detail": "mine=9.224786394780793 got=9.224786394780793 rel=0.000e+00"
+    },
+    {
+      "name": "oblate rung1: my mesh volume vs verdict got",
+      "ok": true,
+      "detail": "mine=2.4432772460970233 got=2.4432772460970233 rel=0.000e+00"
+    },
+    {
+      "name": "oblate rung1: my mean edge vs verdict got",
+      "ok": true,
+      "detail": "mine=0.2030785495558796 got=0.20307854955587964"
+    },
+    {
+      "name": "oblate rung2: my mesh area vs verdict got",
+      "ok": true,
+      "detail": "mine=9.34801227566845 got=9.34801227566845 rel=0.000e+00"
+    },
+    {
+      "name": "oblate rung2: my mesh volume vs verdict got",
+      "ok": true,
+      "detail": "mine=2.495652154850823 got=2.495652154850823 rel=0.000e+00"
+    },
+    {
+      "name": "oblate rung2: my mean edge vs verdict got",
+      "ok": true,
+      "detail": "mine=0.10097878324619884 got=0.10097878324619883"
+    },
+    {
+      "name": "oblate rung3: my mesh area vs verdict got",
+      "ok": true,
+      "detail": "mine=9.379065345371245 got=9.379065345371245 rel=0.000e+00"
+    },
+    {
+      "name": "oblate rung3: my mesh volume vs verdict got",
+      "ok": true,
+      "detail": "mine=2.508860924531231 got=2.508860924531231 rel=0.000e+00"
+    },
+    {
+      "name": "oblate rung3: my mean edge vs verdict got",
+      "ok": true,
+      "detail": "mine=0.05028687627405461 got=0.05028687627405461"
+    },
+    {
+      "name": "oblate: monotonic decrease of |area rel err|",
+      "ok": true,
+      "detail": "errors=['1.753587e-02', '4.411989e-03', '1.104755e-03']"
+    },
+    {
+      "name": "oblate: finest rung |area rel err| <= 0.02",
+      "ok": true,
+      "detail": "finest=1.104755e-03 tol=0.02"
+    },
+    {
+      "name": "oblate: observed order ~ 2 (O(h^2))",
+      "ok": true,
+      "detail": "order=1.9806"
+    },
+    {
+      "name": "prolate: closed form vs case.json ref",
+      "ok": true,
+      "detail": "cf=17.817798575578347 ref=17.817798575578347 rel=0.000e+00"
+    },
+    {
+      "name": "prolate: independent quadrature vs case.json ref",
+      "ok": true,
+      "detail": "quad=17.817798575578344 ref=17.817798575578347 rel=1.994e-16"
+    },
+    {
+      "name": "prolate: closed form vs quadrature (two independent methods)",
+      "ok": true,
+      "detail": "rel=1.994e-16"
+    },
+    {
+      "name": "prolate: volume formula vs case.json ref",
+      "ok": true,
+      "detail": "vol=6.702064327658225 ref=6.702064327658225 rel=0.000e+00"
+    },
+    {
+      "name": "prolate rung1: my mesh area vs verdict got",
+      "ok": true,
+      "detail": "mine=17.616174301088847 got=17.616174301088847 rel=0.000e+00"
+    },
+    {
+      "name": "prolate rung1: my mesh volume vs verdict got",
+      "ok": true,
+      "detail": "mine=6.515405989592064 got=6.515405989592064 rel=0.000e+00"
+    },
+    {
+      "name": "prolate rung1: my mean edge vs verdict got",
+      "ok": true,
+      "detail": "mine=0.22559196575664212 got=0.22559196575664214"
+    },
+    {
+      "name": "prolate rung2: my mesh area vs verdict got",
+      "ok": true,
+      "detail": "mine=17.767143274864104 got=17.767143274864104 rel=0.000e+00"
+    },
+    {
+      "name": "prolate rung2: my mesh volume vs verdict got",
+      "ok": true,
+      "detail": "mine=6.655072412935529 got=6.655072412935529 rel=0.000e+00"
+    },
+    {
+      "name": "prolate rung2: my mean edge vs verdict got",
+      "ok": true,
+      "detail": "mine=0.11204768030089753 got=0.11204768030089753"
+    },
+    {
+      "name": "prolate rung3: my mesh area vs verdict got",
+      "ok": true,
+      "detail": "mine=17.80511910868099 got=17.80511910868099 rel=0.000e+00"
+    },
+    {
+      "name": "prolate rung3: my mesh volume vs verdict got",
+      "ok": true,
+      "detail": "mine=6.6902957987499505 got=6.6902957987499505 rel=0.000e+00"
+    },
+    {
+      "name": "prolate rung3: my mean edge vs verdict got",
+      "ok": true,
+      "detail": "mine=0.0557764718746581 got=0.055776471874658104"
+    },
+    {
+      "name": "prolate: monotonic decrease of |area rel err|",
+      "ok": true,
+      "detail": "errors=['1.131589e-02', '2.842961e-03', '7.116180e-04']"
+    },
+    {
+      "name": "prolate: finest rung |area rel err| <= 0.02",
+      "ok": true,
+      "detail": "finest=7.116180e-04 tol=0.02"
+    },
+    {
+      "name": "prolate: observed order ~ 2 (O(h^2))",
+      "ok": true,
+      "detail": "order=1.9797"
+    }
+  ],
+  "regimes": {
+    "oblate": {
+      "rows": [
+        {
+          "rung": 1,
+          "grid": [
+            32,
+            16
+          ],
+          "area": 9.224786394780793,
+          "vol": 2.4432772460970233,
+          "h": 0.2030785495558796,
+          "rel_err_area": -0.017535870790231688,
+          "abs_rel_err_area": 0.017535870790231688,
+          "rel_err_vol": -0.027850872349263523
+        },
+        {
+          "rung": 2,
+          "grid": [
+            64,
+            32
+          ],
+          "area": 9.34801227566845,
+          "vol": 2.495652154850823,
+          "h": 0.10097878324619884,
+          "rel_err_area": -0.004411988829030347,
+          "abs_rel_err_area": 0.004411988829030347,
+          "rel_err_vol": -0.00701155829387802
+        },
+        {
+          "rung": 3,
+          "grid": [
+            128,
+            64
+          ],
+          "area": 9.379065345371245,
+          "vol": 2.508860924531231,
+          "h": 0.05028687627405461,
+          "rel_err_area": -0.0011047548423325617,
+          "abs_rel_err_area": 0.0011047548423325617,
+          "rel_err_vol": -0.0017559558268798149
+        }
+      ],
+      "monotonic": true,
+      "finest_abs_rel_err": 0.0011047548423325617,
+      "observed_order": 1.980603090700447
+    },
+    "prolate": {
+      "rows": [
+        {
+          "rung": 1,
+          "grid": [
+            32,
+            16
+          ],
+          "area": 17.616174301088847,
+          "vol": 6.515405989592064,
+          "h": 0.22559196575664212,
+          "rel_err_area": -0.01131589144608768,
+          "abs_rel_err_area": 0.01131589144608768,
+          "rel_err_vol": -0.027850872349263433
+        },
+        {
+          "rung": 2,
+          "grid": [
+            64,
+            32
+          ],
+          "area": 17.767143274864104,
+          "vol": 6.655072412935529,
+          "h": 0.11204768030089753,
+          "rel_err_area": -0.002842960677739023,
+          "abs_rel_err_area": 0.002842960677739023,
+          "rel_err_vol": -0.007011558293878019
+        },
+        {
+          "rung": 3,
+          "grid": [
+            128,
+            64
+          ],
+          "area": 17.80511910868099,
+          "vol": 6.6902957987499505,
+          "h": 0.0557764718746581,
+          "rel_err_area": -0.0007116180398815121,
+          "abs_rel_err_area": 0.0007116180398815121,
+          "rel_err_vol": -0.0017559558268797704
+        }
+      ],
+      "monotonic": true,
+      "finest_abs_rel_err": 0.0007116180398815121,
+      "observed_order": 1.9797235362166095
+    }
+  },
+  "all_ok": true
+}

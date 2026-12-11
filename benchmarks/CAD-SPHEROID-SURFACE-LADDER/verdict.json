@@ -1,0 +1,122 @@
+{
+  "mission_id": "m31543",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "surface_area_oblate": 9.389438372880468,
+    "surface_area_prolate": 17.817798575578347,
+    "volume_oblate": 2.513274122871834,
+    "volume_prolate": 6.702064327658225,
+    "unit_area": "m^2",
+    "unit_volume": "m^3"
+  },
+  "got": {
+    "oblate": {
+      "1": {
+        "surface_area": 9.224786394780793,
+        "volume": 2.4432772460970233,
+        "triangles": 992,
+        "mean_edge_length": 0.20307854955587964
+      },
+      "2": {
+        "surface_area": 9.34801227566845,
+        "volume": 2.495652154850823,
+        "triangles": 4032,
+        "mean_edge_length": 0.10097878324619883
+      },
+      "3": {
+        "surface_area": 9.379065345371245,
+        "volume": 2.508860924531231,
+        "triangles": 16256,
+        "mean_edge_length": 0.05028687627405461
+      }
+    },
+    "prolate": {
+      "1": {
+        "surface_area": 17.616174301088847,
+        "volume": 6.515405989592064,
+        "triangles": 992,
+        "mean_edge_length": 0.22559196575664214
+      },
+      "2": {
+        "surface_area": 17.767143274864104,
+        "volume": 6.655072412935529,
+        "triangles": 4032,
+        "mean_edge_length": 0.11204768030089753
+      },
+      "3": {
+        "surface_area": 17.80511910868099,
+        "volume": 6.6902957987499505,
+        "triangles": 16256,
+        "mean_edge_length": 0.055776471874658104
+      }
+    }
+  },
+  "rel_error": {
+    "oblate": {
+      "1": {
+        "surface_area": -0.017535870790231688
+      },
+      "2": {
+        "surface_area": -0.004411988829030347
+      },
+      "3": {
+        "surface_area": -0.0011047548423325617
+      }
+    },
+    "prolate": {
+      "1": {
+        "surface_area": -0.01131589144608768
+      },
+      "2": {
+        "surface_area": -0.002842960677739023
+      },
+      "3": {
+        "surface_area": -0.0007116180398815121
+      }
+    }
+  },
+  "abs_rel_error": {
+    "oblate": {
+      "1": {
+        "surface_area": 0.017535870790231688
+      },
+      "2": {
+        "surface_area": 0.004411988829030347
+      },
+      "3": {
+        "surface_area": 0.0011047548423325617
+      }
+    },
+    "prolate": {
+      "1": {
+        "surface_area": 0.01131589144608768
+      },
+      "2": {
+        "surface_area": 0.002842960677739023
+      },
+      "3": {
+        "surface_area": 0.0007116180398815121
+      }
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_surface_area_at_finest_rung_in_both_regimes"
+  },
+  "regime_verdicts": {
+    "oblate": "PASS",
+    "prolate": "PASS"
+  },
+  "observed_order_area": {
+    "oblate": 1.980603090700447,
+    "prolate": 1.9797235362166095
+  },
+  "repro_cmd": "python benchmarks/CAD-SPHEROID-SURFACE-LADDER/run.py --out runs/case_cad_spheroid_surface_ladder",
+  "artifacts": [
+    "runs/case_cad_spheroid_surface_ladder/results.json",
+    "/root/tp-agent/work/m31553/benchmarks/CAD-SPHEROID-SURFACE-LADDER/verdict.json",
+    "runs/case_cad_spheroid_surface_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Oblate (a=1.0, c=0.6): finest rung 128x64, abs rel area error 1.104755e-03 vs tolerance 0.02. Monotonic: True. Prolate (a=1.0, c=1.6): finest rung 128x64, abs rel area error 7.116180e-04 vs tolerance 0.02. Monotonic: True. Observed order of area deficit: oblate=1.981, prolate=1.980 (O(h^2) expected for piecewise-linear inscribed polyhedron). Reference provenance: spheroid_surface_area closed form (atanh for oblate, asin for prolate) cross-checked against ellipsoid_surface_area quadrature to ~1e-13."
+}
