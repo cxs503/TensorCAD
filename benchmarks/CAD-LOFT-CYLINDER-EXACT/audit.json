@@ -1,0 +1,19 @@
+{
+  "mission_id": "m31569",
+  "verdict": "PASS",
+  "rerun_got": {
+    "surface_area": 6.283185307179600,
+    "max_radial_deviation": 3.89e-16
+  },
+  "rel_error": {
+    "surface_area": 2.12e-15,
+    "max_radial_deviation": 3.89e-16
+  },
+  "ref_check": "Reference values match spec: surface_area = 2*pi*0.5*2.0 = 6.283185307179586; max_radial_deviation = 0.0 (exact skin). Source: textbook cylinder formula and NURBS exactness property.",
+  "tamper_check": "No tampering detected. case.json and verdict.json are new files created by m31547. Content matches spec. No modifications to ref/tolerance after creation.",
+  "evidence": [
+    "benchmarks/CAD-LOFT-CYLINDER-EXACT/run.py",
+    "runs/case_cad_loft_cylinder_exact/results.json",
+    "git diff main...HEAD"
+  ]
+}

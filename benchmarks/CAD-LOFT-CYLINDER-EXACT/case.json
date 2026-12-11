@@ -1,0 +1,22 @@
+{
+  "code": "CAD-LOFT-CYLINDER-EXACT",
+  "title": "Exact NURBS skin through rational circles is the cylinder: radial deviation + area vs closed form",
+  "physics": "Skin a NURBS surface through exact rational circles (the exact Piegl-Tiller skin): the result must be the cylinder to round-off, with lateral area 2*pi*r*h, exercising the loft kernel end-to-end.",
+  "params": {
+    "h_m": 2.0,
+    "r_m": 0.5,
+    "area_order": 24,
+    "n_sections": 5,
+    "section_xs": [0.0, 0.5, 1.0, 1.5, 2.0],
+    "radial_deviation_gate_m": 1e-09
+  },
+  "ref": {
+    "surface_area": 6.283185307179586,
+    "max_radial_deviation": 0.0
+  },
+  "tolerance": {
+    "rel_tol": 1e-09
+  },
+  "suggested_command": "python benchmarks/CAD-LOFT-CYLINDER-EXACT/run.py --out runs/case_cad_loft_cylinder_exact",
+  "compute_estimate": "~1 min CPU"
+}
