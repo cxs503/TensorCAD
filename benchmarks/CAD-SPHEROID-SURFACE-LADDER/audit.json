@@ -1,0 +1,113 @@
+{
+  "mission_id": "m31553",
+  "reviewed_mission": "m31543",
+  "anchor": "BENCH-CAD-SPHEROID-SURFACE-LADDER",
+  "verdict": "PASS",
+  "rerun_got": {
+    "oblate": {
+      "1": {
+        "surface_area": 9.224786394780793,
+        "volume": 2.4432772460970233,
+        "triangles": 992,
+        "mean_edge_length": 0.20307854955587964
+      },
+      "2": {
+        "surface_area": 9.34801227566845,
+        "volume": 2.495652154850823,
+        "triangles": 4032,
+        "mean_edge_length": 0.10097878324619883
+      },
+      "3": {
+        "surface_area": 9.379065345371245,
+        "volume": 2.508860924531231,
+        "triangles": 16256,
+        "mean_edge_length": 0.05028687627405461
+      }
+    },
+    "prolate": {
+      "1": {
+        "surface_area": 17.616174301088847,
+        "volume": 6.515405989592064,
+        "triangles": 992,
+        "mean_edge_length": 0.22559196575664214
+      },
+      "2": {
+        "surface_area": 17.767143274864104,
+        "volume": 6.655072412935529,
+        "triangles": 4032,
+        "mean_edge_length": 0.11204768030089753
+      },
+      "3": {
+        "surface_area": 17.80511910868099,
+        "volume": 6.6902957987499505,
+        "triangles": 16256,
+        "mean_edge_length": 0.055776471874658104
+      }
+    }
+  },
+  "rel_error": {
+    "oblate": {
+      "1": {
+        "surface_area": -0.017535870790231688
+      },
+      "2": {
+        "surface_area": -0.004411988829030347
+      },
+      "3": {
+        "surface_area": -0.0011047548423325617
+      }
+    },
+    "prolate": {
+      "1": {
+        "surface_area": -0.01131589144608768
+      },
+      "2": {
+        "surface_area": -0.002842960677739023
+      },
+      "3": {
+        "surface_area": -0.0007116180398815121
+      }
+    }
+  },
+  "rerun_meta": {
+    "repro_cmd": "python benchmarks/CAD-SPHEROID-SURFACE-LADDER/run.py --out runs/case_cad_spheroid_surface_ladder",
+    "rerun_verdict": "PASS",
+    "bit_identical_to_previous_verdict": true,
+    "max_rel_diff_got_vs_previous": 0.0,
+    "observed_order_area": {
+      "oblate": 1.980603090700447,
+      "prolate": 1.9797235362166095
+    },
+    "regime_verdicts": {
+      "oblate": "PASS",
+      "prolate": "PASS"
+    }
+  },
+  "ref_check": "Reference values verified by four independent routes, none reusing the repo's spheroid_surface_area code: (1) reviewer's own closed-form implementation of the standard textbook formulas (oblate 2*pi*a^2*(1+(1-e^2)/e*atanh(e)), prolate 2*pi*a^2*(1+c/(a*e)*asin(e))) matches case.json refs to 0.0 relative; (2) reviewer's own adaptive Gauss-Kronrod quadrature of the surface of revolution S=2*pi*a*Int_0^pi sin(t)*sqrt(c^2 sin^2 t + a^2 cos^2 t) dt matches to <=2.0e-16; (3) reviewer's own composite Simpson rule (200000 panels) matches to <=6.7e-15; (4) hand computation of the oblate value using only ln(9) (e=0.8 exactly) matches to 0.0. In-repo doc docs/golden/analytic_reference.md independently cross-checks the same closed form against a different quadrature over an aspect-ratio sweep 1.1..10 (worst 1.138e-14). Volume refs (4/3)*pi*a^2*c verified to 0.0. Provenance: PASS.",
+  "tamper_check": "git diff a31778c8^..a31778c8 (the only m31543 commit) touches exactly 3 files, all new: benchmarks/CAD-SPHEROID-SURFACE-LADDER/{case.json,run.py,verdict.json}. No change to tensorcad/analytic_solids.py, no test modification, no tolerance relaxation (0.02 in case.json matches the task spec exactly), no ref edit. run.py evaluates refs in code (spheroid_surface_area/ellipsoid_volume) and computes got from the mesh (triangle_area/mesh.volume) -- grep confirms no hardcoded ref or got constants in run.py. Reviewer's own from-scratch mesh builder + triangle-area sum + divergence-theorem volume reproduce every got value to 0.0 relative, and the re-run is bit-identical to the previous verdict (max rel diff 0.0). No tampering found.",
+  "independent_recompute": {
+    "checks_total": 32,
+    "checks_failed": 0,
+    "all_ok": true,
+    "detail": "benchmarks/CAD-SPHEROID-SURFACE-LADDER/independent_check.json"
+  },
+  "gates": {
+    "tolerance": 0.02,
+    "oblate_finest_abs_rel_err": 0.0011047548423325617,
+    "prolate_finest_abs_rel_err": 0.0007116180398815121,
+    "oblate_monotonic": true,
+    "prolate_monotonic": true,
+    "oblate_observed_order": 1.980603090700447,
+    "prolate_observed_order": 1.9797235362166095
+  },
+  "evidence": [
+    "runs/case_cad_spheroid_surface_ladder/results.json (reviewer re-run, bit-identical to m31543 verdict)",
+    "runs/case_cad_spheroid_surface_ladder/convergence.png",
+    "benchmarks/CAD-SPHEROID-SURFACE-LADDER/independent_check.py (reviewer's from-scratch implementations)",
+    "benchmarks/CAD-SPHEROID-SURFACE-LADDER/independent_check.json (32/32 checks OK)",
+    "docs/golden/analytic_reference.md (in-repo doc cross-check of closed form vs quadrature)",
+    "tests/test_analytic_solids.py (40 passed)",
+    "git diff a31778c8^..a31778c8 --name-status (3 added files only)"
+  ],
+  "notes": "Independent re-review of m31543 (PASS). Re-run with the exact repro_cmd is deterministic and bit-identical. All refs independently confirmed; no tampering. Knowledge-base pre-checks (knowledge_base / negative_knowledge_ledger / oss_solutions, keywords=TensorCAD) returned no entries (local DBs empty, no API endpoint) -- recorded honestly, no prior knowledge available for this domain."
+}

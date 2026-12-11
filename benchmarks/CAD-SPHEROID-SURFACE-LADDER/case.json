@@ -1,0 +1,59 @@
+{
+ "code": "CAD-SPHEROID-SURFACE-LADDER",
+ "title": "Oblate/prolate spheroid mesh surface area vs elementary closed form: 3-rung resolution ladder, two regimes",
+ "physics": "Mesh-integrated surface area of a spheroid (surface of revolution, two-parameter family) must converge to the elementary closed form as the mesh is refined, in both the oblate (atanh branch) and prolate (asin branch) regimes.",
+ "params": {
+  "grids": [
+   [32, 16],
+   [64, 32],
+   [128, 64]
+  ],
+  "oblate": {
+   "a_m": 1.0,
+   "c_m": 0.6
+  },
+  "prolate": {
+   "a_m": 1.0,
+   "c_m": 1.6
+  },
+  "tolerance": 0.02,
+  "grid_meaning": "[n_theta, n_phi] UV-sphere divisions, scaled by (a, a, c) so every vertex lies exactly on the spheroid",
+  "monotonicity": "abs(rel_err) must decrease rung-to-rung for area in each regime"
+ },
+ "ref": [
+  {
+   "unit": "m^2",
+   "value": 9.389438372880468,
+   "source": "elementary closed form spheroid_surface_area(a=1.0, c=0.6), oblate branch",
+   "locator": "tensorcad/analytic_solids.py spheroid_surface_area; cross-checked against the independent ellipsoid_surface_area quadrature to 1.1e-14",
+   "quantity": "surface_area_oblate"
+  },
+  {
+   "unit": "m^2",
+   "value": 17.817798575578347,
+   "source": "elementary closed form spheroid_surface_area(a=1.0, c=1.6), prolate branch",
+   "locator": "tensorcad/analytic_solids.py spheroid_surface_area; cross-checked against the independent ellipsoid_surface_area quadrature to 1.2e-14",
+   "quantity": "surface_area_prolate"
+  },
+  {
+   "unit": "m^3",
+   "value": 2.513274122871834,
+   "source": "(4/3)*pi*a^2*c at a=1.0, c=0.6",
+   "locator": "tensorcad/analytic_solids.py ellipsoid_volume([1.0, 1.0, 0.6])",
+   "quantity": "volume_oblate"
+  },
+  {
+   "unit": "m^3",
+   "value": 6.702064327658225,
+   "source": "(4/3)*pi*a^2*c at a=1.0, c=1.6",
+   "locator": "tensorcad/analytic_solids.py ellipsoid_volume([1.0, 1.0, 1.6])",
+   "quantity": "volume_prolate"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "abs_rel_error_surface_area_at_finest_rung_in_both_regimes"
+ },
+ "suggested_command": "python benchmarks/CAD-SPHEROID-SURFACE-LADDER/run.py --out runs/case_cad_spheroid_surface_ladder",
+ "compute_estimate": "~1 min CPU"
+}
