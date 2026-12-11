@@ -1,0 +1,50 @@
+{
+  "schema": "tensorbench.audit/1.0",
+  "benchmark": "CAD-FILLET-CIRCLE-LIMIT",
+  "mission_id": "m31546",
+  "round": 1,
+  "independent_routes": {
+    "R2_brute_force_midpoint": {
+      "n_cells": 2000,
+      "h": 0.0012,
+      "area": 3.1415904000489157,
+      "area_rel_err_vs_pi": 7.173243402153045e-07,
+      "second_moment_u": 0.7853970318576258,
+      "second_moment_u_rel_err_vs_pi_over_4": 1.4407212484592539e-06,
+      "note": "Midpoint rule on the circle indicator 1_{u^2+v^2<=1}; shares no code with the fillet kernel. Boundary residual is O(h) on the curved edge (h=1.2e-3), so agreement to ~1e-4 is a consistency check, not round-off.",
+      "ok": true
+    },
+    "R4_richardson_limit": {
+      "ladder": [
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "sampled_area_rel_errs": [
+        0.025504641595567434,
+        0.0064131488557940125,
+        0.0016056069643817276,
+        0.0004015468503210097,
+        0.00010039578385817655
+      ],
+      "doubling_ratios": [
+        3.9769296127478864,
+        3.994220876005934,
+        3.9985544976835277,
+        3.999638579327716
+      ],
+      "note": "The chorded outline is what a mesh receives; the exact value must be the arc_points->inf limit of sampled_moments(). Ratios ~4 per doubling = second order, so the exact pi is the mesh's own limit.",
+      "ok": true
+    }
+  },
+  "mutation_check": {
+    "mutated_ref_second_moment_u": 0.7853989487956116,
+    "kernel_got_second_moment_u": 0.7853981633974486,
+    "mutated_rel_err": 9.999989994315485e-07,
+    "gate_trips": true,
+    "note": "A 1e-6 relative slip in the reference second_moment_u must trip the predeclared rel_tol=1e-9 gate (kernel error is ~4e-16, so the mutated ref is 1e-6 away -> FAIL). Proves the PASS gate is live."
+  },
+  "verdict": "PASS"
+}
