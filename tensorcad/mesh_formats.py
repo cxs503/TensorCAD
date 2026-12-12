@@ -46,6 +46,7 @@ import numpy as np
 __all__ = [
     "MESH_FORMATS",
     "TriMesh",
+    "vertex_angle_defects",
     "weld",
     "cube",
     "icosphere",
@@ -149,6 +150,49 @@ class TriMesh:
         )
         _uniq, counts = np.unique(edges, axis=0, return_counts=True)
         return int((counts != 2).sum())
+
+    def gauss_bonnet(self) -> float:
+        """Sum of vertex angle defects = 2*pi*Euler characteristic (rad).
+
+        Discrete Gauss-Bonnet: for a closed triangulated surface the sum over
+        vertices of ``2*pi - (sum of incident face angles)`` equals ``2*pi*chi``
+        (chi = 2 for a sphere, 0 for a torus).  The identity is topological, so
+        on a valid closed triangulation the residual is at the round-off level.
+        """
+        if not len(self.faces):
+            return 0.0
+        return float(np.sum(2 * np.pi - _vertex_angle_sums(self)))
+
+
+def _vertex_angle_sums(mesh: TriMesh) -> np.ndarray:
+    """Per-vertex sum of incident face angles (rad), vectorised over faces."""
+    v0 = mesh.points[mesh.faces[:, 0]]
+    v1 = mesh.points[mesh.faces[:, 1]]
+    v2 = mesh.points[mesh.faces[:, 2]]
+
+    def _angle(p: np.ndarray, q: np.ndarray, r: np.ndarray) -> np.ndarray:
+        # angle at p between the vectors (q-p) and (r-p)
+        a = q - p
+        b = r - p
+        cos = np.sum(a * b, axis=1) / (
+            np.linalg.norm(a, axis=1) * np.linalg.norm(b, axis=1)
+        )
+        return np.arccos(np.clip(cos, -1.0, 1.0))
+
+    sums = np.zeros(len(mesh.points))
+    np.add.at(sums, mesh.faces[:, 0], _angle(v0, v1, v2))
+    np.add.at(sums, mesh.faces[:, 1], _angle(v1, v2, v0))
+    np.add.at(sums, mesh.faces[:, 2], _angle(v2, v0, v1))
+    return sums
+
+
+def vertex_angle_defects(mesh: TriMesh) -> np.ndarray:
+    """Angle defect at each vertex: ``2*pi - (sum of incident face angles)`` (rad).
+
+    The sum of the defects is the discrete Gauss-Bonnet invariant ``2*pi*chi``
+    (see :meth:`TriMesh.gauss_bonnet`).
+    """
+    return 2 * np.pi - _vertex_angle_sums(mesh)
 
 
 def weld(mesh: TriMesh, decimals: int = 12) -> Tuple[TriMesh, int]:
