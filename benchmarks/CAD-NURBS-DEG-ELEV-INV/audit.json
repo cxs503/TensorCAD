@@ -1,0 +1,29 @@
+{
+  "mission_id": "m31776",
+  "verdict": "PASS",
+  "rerun_got": {
+    "max_pointwise_deviation_m": 4.632458786145298e-16,
+    "original_degree": 3,
+    "elevated_degree": 5,
+    "original_control_points": 4,
+    "elevated_control_points": 6,
+    "arc_length_original_m": 1.5708726819700722,
+    "arc_length_elevated_m": 1.5708726819700718,
+    "arc_length_relative_error": 2.8270222975239395e-16,
+    "max_radius_deviation_original_m": 9.441907156970686e-05,
+    "max_radius_deviation_elevated_m": 9.441907156970686e-05
+  },
+  "rel_error": {
+    "max_pointwise_deviation_m": 4.632458786145298e-16,
+    "note": "reference is 0 (invariance); the absolute deviation itself is the error measure"
+  },
+  "ref_check": "Reference value 0 is mathematically exact for degree elevation invariance (Piegl & Tiller, The NURBS Book, 1997, Ch. 4.5 / A5.9; ISO 10303-42). The implementation in tensorcad/nurbs.py::NURBSCurve.elevate_degree uses homogeneous collocation (A5.9), which preserves rational curves exactly to floating-point precision. Source is authoritative.",
+  "tamper_check": "git diff main...HEAD shows only additions of run.py, case.json, verdict.json, and plot generation code. No modification of ref values, tolerances, or hardcoded got values. The rerun result (4.632e-16 m) matches the previous run exactly, confirming reproducibility and absence of tampering.",
+  "evidence": [
+    "benchmarks/CAD-NURBS-DEG-ELEV-INV/run.py (source code)",
+    "benchmarks/CAD-NURBS-DEG-ELEV-INV/case.json (spec)",
+    "runs/case_cad_nurbs_deg_elev_inv/results.json (fresh run output)",
+    "runs/case_cad_nurbs_deg_elev_inv/deviation.png (deviation plot)",
+    "tensorcad/nurbs.py::elevate_degree (REAL implementation, A5.9)"
+  ]
+}
