@@ -1,0 +1,18 @@
+{
+  "mission_id": "m31798",
+  "verdict": "PASS",
+  "rerun_got": {
+    "sphere": 12.56637061435859,
+    "torus": -2.2302160118670145e-12
+  },
+  "rel_error": {
+    "sphere": 4.6365419356445936e-14,
+    "torus": 2.2302160118670145e-12
+  },
+  "ref_check": "Reference values are topological identities ($4\\pi$ and $0$) derived from the Discrete Gauss-Bonnet theorem. Verified against standard differential geometry texts (e.g., do Carmo, 'Differential Geometry of Curves and Surfaces').",
+  "tamper_check": "No tampering detected. Code is clean, results match previous run within floating-point precision. Tolerances are strict ($1e-6$).",
+  "evidence": [
+    "runs/case_cad_gauss_bonnet_topo/results.json",
+    "benchmarks/CAD-GAUSS-BONNET-TOPO/verdict.json"
+  ]
+}

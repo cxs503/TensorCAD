@@ -129,8 +129,8 @@ def main():
     verdict = "PASS" if (sphere_pass and torus_pass) else "FAIL"
 
     verdict_json = {
-        "mission_id": "m31774",
-        "round": 1,
+        "mission_id": "m31790",
+        "round": 2,
         "verdict": verdict,
         "ref": {
             "sphere": 4 * math.pi,
