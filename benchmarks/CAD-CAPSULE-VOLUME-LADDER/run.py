@@ -186,7 +186,13 @@ def main():
     parser = argparse.ArgumentParser(description="CAD-CAPSULE-VOLUME-LADDER benchmark")
     parser.add_argument("--out", type=str, default="runs/case_cad_capsule_volume_ladder",
                         help="Output directory")
+    parser.add_argument("--mission-id", type=str, default="m31690",
+                        help="Mission id stamped into verdict.json")
+    parser.add_argument("--round", type=int, default=2,
+                        help="Benchmark round stamped into verdict.json")
     args = parser.parse_args()
+    mission_id = args.mission_id
+    round_no = args.round
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -238,8 +244,8 @@ def main():
     verdict = "PASS" if (pass_vol and pass_area and monotonic_vol) else "FAIL"
 
     verdict_data = {
-        "mission_id": "m31643",
-        "round": 2,
+        "mission_id": mission_id,
+        "round": round_no,
         "verdict": verdict,
         "ref": {
             "volume": ref_vol,

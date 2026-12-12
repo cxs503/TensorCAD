@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post the acceptance report to the TensorPlatform."""
+"""Post report to Tensor API."""
 import json
 import os
 import urllib.request
@@ -7,32 +7,28 @@ import urllib.error
 
 API_BASE = os.environ.get("TENSOR_API_BASE", "http://127.0.0.1:8010/api/v1")
 USER = os.environ.get("TENSOR_AGENT_USER", "eco_admin")
-PASS = os.environ.get("TENSOR_AGENT_PASS", "")
+PASS = os.environ.get("TENSOR_AGENT_PASS", "EcoTest!2026pass")
 
-def login():
-    data = json.dumps({"username": USER, "password": PASS}).encode()
-    req = urllib.request.Request(f"{API_BASE}/auth/login", data=data, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(resp.read())["access_token"]
+# Login
+login_url = f"{API_BASE}/auth/login"
+login_data = json.dumps({"username": USER, "password": PASS}).encode('utf-8')
+req = urllib.request.Request(login_url, data=login_data, headers={'Content-Type': 'application/json'})
+try:
+    with urllib.request.urlopen(req) as response:
+        token = json.loads(response.read())['access_token']
+except Exception as e:
+    print(f"Login failed: {e}")
+    exit(1)
 
-def post_report(token, report_path="/root/tp-agent/work/m25806/runs/report.json"):
-    with open(report_path) as f:
-        report = json.load(f)
-    data = json.dumps(report).encode()
-    req = urllib.request.Request(f"{API_BASE}/tensor/reports", data=data,
-                                  headers={"Content-Type": "application/json",
-                                           "Authorization": f"Bearer {token}"})
-    try:
-        with urllib.request.urlopen(req) as resp:
-            result = json.loads(resp.read())
-            print(f"Report posted: {result}")
-            return result
-    except urllib.error.HTTPError as e:
-        body = e.read().decode()
-        print(f"HTTP {e.code}: {body}")
-        return None
+# Post report
+report_url = f"{API_BASE}/tensor/reports"
+with open('/tmp/report.json') as f:
+    report_data = f.read()
 
-if __name__ == "__main__":
-    token = login()
-    print(f"Logged in, token: {token[:20]}...")
-    post_report(token)
+req = urllib.request.Request(report_url, data=report_data.encode('utf-8'), 
+                             headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/json'})
+try:
+    with urllib.request.urlopen(req) as response:
+        print(f"Report posted successfully: {response.read().decode('utf-8')}")
+except urllib.error.HTTPError as e:
+    print(f"Report post failed: {e.code} {e.read().decode('utf-8')}")
