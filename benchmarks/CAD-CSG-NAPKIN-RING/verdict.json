@@ -1,0 +1,74 @@
+{
+  "mission_id": "m31751",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "napkin_ring_volume": 2.720699046351326,
+    "ring_height": 1.7320508075688772,
+    "spec_ref_value": 2.7206990463513265,
+    "spec_ref_matches_inrepo": true,
+    "source": "napkin-ring problem (classic): a sphere of radius R with a coaxial cylindrical hole of radius a leaves a ring of full height h=2*sqrt(R^2-a^2) whose volume is V=(pi/6)*h^3, independent of R"
+  },
+  "got": {
+    "napkin_ring_volume": 2.720404440595985,
+    "rung": 192
+  },
+  "rel_error": {
+    "napkin_ring_volume": 0.00010828311045145809
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "napkin_ring_volume"
+  },
+  "gates": {
+    "finest_rung_rel_err_lt_rel_tol": true,
+    "monotonic_decrease": true,
+    "watertight_all_rungs": true
+  },
+  "ladder": [
+    {
+      "rung": 48,
+      "n_vertices": 40320,
+      "n_faces": 80640,
+      "signed_volume_m3": 2.7160479106946895,
+      "volume_m3": 2.7160479106946895,
+      "rel_error": 0.0017095369893535613,
+      "watertight": true,
+      "edge_manifold": true,
+      "euler_characteristic": 0,
+      "seconds": 3.672
+    },
+    {
+      "rung": 96,
+      "n_vertices": 164208,
+      "n_faces": 328416,
+      "signed_volume_m3": 2.719527636710012,
+      "volume_m3": 2.719527636710012,
+      "rel_error": 0.00043055465575472877,
+      "watertight": true,
+      "edge_manifold": true,
+      "euler_characteristic": 0,
+      "seconds": 13.484
+    },
+    {
+      "rung": 192,
+      "n_vertices": 661412,
+      "n_faces": 1322824,
+      "signed_volume_m3": 2.720404440595985,
+      "volume_m3": 2.720404440595985,
+      "rel_error": 0.00010828311045145809,
+      "watertight": true,
+      "edge_manifold": true,
+      "euler_characteristic": 0,
+      "seconds": 48.15
+    }
+  ],
+  "repro_cmd": "python benchmarks/CAD-CSG-NAPKIN-RING/run.py --out runs/case_cad_csg_napkin_ring",
+  "artifacts": [
+    "runs/case_cad_csg_napkin_ring/results.json",
+    "runs/case_cad_csg_napkin_ring/verdict.json",
+    "runs/case_cad_csg_napkin_ring/finest_vertices.npy",
+    "runs/case_cad_csg_napkin_ring/finest_faces.npy"
+  ],
+  "notes": "CSG difference(SphereField(R=1.0), CylinderField(a=0.5, H=4.0)) extracted by marching tetrahedra at rungs [48, 96, 192]; in-repo ref V=(pi/6)h^3, h=2*sqrt(R^2-a^2)=1.732050807568877 (matches spec ref: True); finest rel_err=1.082831e-04 < 0.02; monotonic=YES; watertight=YES; total 66.5 s"
+}
