@@ -1,0 +1,18 @@
+{
+  "mission_id": "m31765",
+  "verdict": "PASS",
+  "rerun_got": {
+    "napkin_ring_volume": 2.720404440595985,
+    "rung": 192
+  },
+  "rel_error": {
+    "napkin_ring_volume": 0.00010828311045145809
+  },
+  "ref_check": "Independent calculation: R=1.0, a=0.5 -> h=2*sqrt(0.75)=1.7320508075688772 -> V=pi/6*h^3=2.720699046351326. Matches in-repo spec ref (2.7206990463513265) within 1e-12. Source: Classic Napkin Ring Problem (Archimedes).",
+  "tamper_check": "git diff main...HEAD shows only additions (new benchmark files). No modifications to case.json or run.py logic that would tamper with results. Tolerance and reference values are consistent with spec.",
+  "evidence": [
+    "benchmarks/CAD-CSG-NAPKIN-RING/verdict.json",
+    "runs/case_cad_csg_napkin_ring/verdict.json",
+    "runs/case_cad_csg_napkin_ring/results.json"
+  ]
+}

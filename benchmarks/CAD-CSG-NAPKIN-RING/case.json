@@ -1,0 +1,32 @@
+{
+ "code": "CAD-CSG-NAPKIN-RING",
+ "title": "CSG boolean difference (sphere minus coaxial cylinder): napkin-ring volume vs the height-only closed form, 3-rung resolution ladder",
+ "physics": "The composed signed-distance field of a sphere with a coaxial cylindrical hole (the napkin ring) must extract to a watertight mesh whose volume converges to the classic height-only closed form, which is independent of the sphere radius.",
+ "params": {
+  "R_m": 1.0,
+  "a_m": 0.5,
+  "gate": "rel_err < rel_tol at the finest rung (192)",
+  "rungs": [
+   48,
+   96,
+   192
+  ],
+  "monotonicity": "abs(rel_err) must decrease rung to rung",
+  "cylinder_height_m": 4.0
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 2.7206990463513265,
+   "source": "napkin-ring problem (classic): a sphere of radius R with a coaxial cylindrical hole of radius a leaves a ring of full height h=2*sqrt(R^2-a^2) whose volume is V=(pi/6)*h^3, independent of R",
+   "locator": "R=1, a=0.5 -> h=sqrt(3) -> V = pi*sqrt(3)/2 = 2.7206990463513265 (computed in-repo, zero hand-copy)",
+   "quantity": "napkin_ring_volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "napkin_ring_volume"
+ },
+ "suggested_command": "python benchmarks/CAD-CSG-NAPKIN-RING/run.py --out runs/case_cad_csg_napkin_ring",
+ "compute_estimate": "~2 min CPU (3 rungs of to_mesh + mesh.volume; finest rung 192^3)"
+}
