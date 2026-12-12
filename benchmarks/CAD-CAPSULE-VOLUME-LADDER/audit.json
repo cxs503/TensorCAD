@@ -1,0 +1,20 @@
+{
+  "mission_id": "m31705",
+  "verdict": "PASS",
+  "rerun_got": {
+    "volume": 10.465248745576636,
+    "surface_area": 25.125172375431095
+  },
+  "rel_error": {
+    "volume": 0.0006423588731327293,
+    "surface_area": 0.00030115510355078535
+  },
+  "ref_check": "Reference values (V=10.471975511965976, A=25.132741228718345) match textbook formulas for capsule (r=1.0, h=2.0): V=pi*r^2*h + 4/3*pi*r^3, A=2*pi*r*h + 4*pi*r^2. Independent calculation confirms.",
+  "tamper_check": "Git diff main...HEAD shows only addition of benchmark script and verdict.json. No modification of reference values, tolerances, or test logic to force PASS. Results are reproducible and match previous run.",
+  "evidence": [
+    "benchmarks/CAD-CAPSULE-VOLUME-LADDER/run.py",
+    "benchmarks/CAD-CAPSULE-VOLUME-LADDER/verdict.json",
+    "runs/case_cad_capsule_volume_ladder/results.json",
+    "runs/case_cad_capsule_volume_ladder/convergence.png"
+  ]
+}
