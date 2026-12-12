@@ -1,0 +1,30 @@
+{
+  "mission_id": "m31774",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "sphere": 12.566370614359172,
+    "torus": 0.0
+  },
+  "got": {
+    "sphere": 12.56637061435859,
+    "torus": -2.2302160118670145e-12
+  },
+  "rel_error": {
+    "sphere": 4.6365419356445936e-14,
+    "torus": 2.2302160118670145e-12
+  },
+  "abs_error": {
+    "sphere": 5.826450433232822e-13,
+    "torus": 2.2302160118670145e-12
+  },
+  "tolerance": {
+    "abs_tol": 1e-06
+  },
+  "repro_cmd": "python benchmarks/CAD-GAUSS-BONNET-TOPO/run.py --out runs/case_cad_gauss_bonnet_topo",
+  "artifacts": [
+    "runs/case_cad_gauss_bonnet_topo/results.json",
+    "benchmarks/CAD-GAUSS-BONNET-TOPO/verdict.json"
+  ],
+  "notes": "Sphere error: 5.83e-13, Torus error: 2.23e-12; discrete Gauss-Bonnet is a topological identity, residual at round-off."
+}

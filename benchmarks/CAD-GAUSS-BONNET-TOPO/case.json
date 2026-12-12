@@ -1,0 +1,42 @@
+{
+  "code": "CAD-GAUSS-BONNET-TOPO",
+  "title": "Discrete Gauss-Bonnet topological invariant: sum of vertex angle defects = 2*pi*chi on a sphere (chi=2) and a torus (chi=0)",
+  "physics": "For any closed triangulated surface the sum of the vertex angle defects (2*pi minus the sum of incident face angles) equals 2*pi times the Euler characteristic; the invariant must hold on a genus-0 sphere and, where the Gaussian curvature changes sign and cancels, on a genus-1 torus.",
+  "params": {
+    "gate": "abs(sum_defect - 2*pi*chi) < abs_tol for both bodies",
+    "torus": {
+      "R_m": 2.0,
+      "chi": 0,
+      "r_m": 1.0,
+      "resolution": 96
+    },
+    "sphere": {
+      "R_m": 1.0,
+      "chi": 2,
+      "resolution": 64
+    }
+  },
+  "ref": [
+    {
+      "unit": "rad (dimensionless integral)",
+      "value": 12.566370614359172,
+      "source": "Gauss-Bonnet theorem, discrete form: sum_v (2*pi - sum of face angles at v) = 2*pi*chi; sphere chi=2 -> 4*pi",
+      "locator": "4*pi = 12.566370614359172 (topological identity, exact to machine precision on a valid triangulation)",
+      "quantity": "gauss_bonnet_sphere"
+    },
+    {
+      "unit": "rad (dimensionless integral)",
+      "value": 0.0,
+      "source": "Gauss-Bonnet theorem, discrete form: torus chi=0 -> 0 (the positive outer-curvature and negative inner-curvature defects cancel exactly)",
+      "locator": "0.0 (topological identity, exact to machine precision on a valid triangulation)",
+      "quantity": "gauss_bonnet_torus"
+    }
+  ],
+  "tolerance": {
+    "note": "absolute gate: abs(sum_defect - 2*pi*chi) < 1e-6 for each body; the discrete Gauss-Bonnet is a topological identity, so the residual is at the round-off level (~1e-11 measured)",
+    "rel_tol": 1e-06,
+    "quantity": "gauss_bonnet_integral"
+  },
+  "suggested_command": "python benchmarks/CAD-GAUSS-BONNET-TOPO/run.py --out runs/case_cad_gauss_bonnet_topo",
+  "compute_estimate": "~1 min CPU (two to_mesh extractions + one O(n_faces) angle-defect pass each)"
+}

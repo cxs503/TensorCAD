@@ -74,6 +74,26 @@ def test_euler_characteristic_distinguishes_genus():
         assert body.boundary_edges() == 0  # closed surfaces only
 
 
+def test_discrete_gauss_bonnet_topological_invariant():
+    """Regression: sum of vertex angle defects = 2*pi*chi (sphere chi=2, torus chi=0).
+
+    The discrete Gauss-Bonnet is a topological identity: on a valid closed
+    triangulation the residual is at the round-off level (~1e-11), far below
+    the 1e-6 benchmark gate.  This pins the library capability
+    (``TriMesh.gauss_bonnet`` / ``vertex_angle_defects``) that the
+    CAD-GAUSS-BONNET-TOPO benchmark consumes.
+    """
+    sphere = mf.icosphere(1.0, 4)          # chi = 2
+    torus = mf.torus(2.0, 1.0, 96, 96)     # chi = 0
+    assert sphere.euler() == 2
+    assert torus.euler() == 0
+    assert sphere.gauss_bonnet() == pytest.approx(4 * math.pi, abs=1e-6)
+    assert torus.gauss_bonnet() == pytest.approx(0.0, abs=1e-6)
+    # per-vertex defects sum to the same invariant
+    assert mf.vertex_angle_defects(sphere).sum() == pytest.approx(4 * math.pi, abs=1e-6)
+    assert mf.vertex_angle_defects(torus).sum() == pytest.approx(0.0, abs=1e-6)
+
+
 # ---------------------------------------------------------------------------
 # CGNS SIDS conformance: the point of the module
 # ---------------------------------------------------------------------------
