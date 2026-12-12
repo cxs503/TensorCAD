@@ -1,0 +1,89 @@
+{
+  "mission_id": "m31753",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "max_pointwise_deviation_m": 0.0,
+    "unit": "m",
+    "source": "Piegl & Tiller, The NURBS Book, 1997, Ch. 4.5 / A5.9 (degree elevation preserves the curve exactly); ISO 10303-42"
+  },
+  "got": {
+    "max_pointwise_deviation_m": 4.632458786145298e-16,
+    "original_degree": 3,
+    "elevated_degree": 5,
+    "original_control_points": 4,
+    "elevated_control_points": 6,
+    "elevated_knots": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "elevated_weights": [
+      1.0,
+      0.8242640687119258,
+      0.7363961030678975,
+      0.736396103067889,
+      0.8242640687119301,
+      1.0
+    ],
+    "arc_length_original_m": 1.5708726819700722,
+    "arc_length_elevated_m": 1.5708726819700718,
+    "arc_length_relative_error": 2.8270222975239395e-16,
+    "max_radius_deviation_original_m": 9.441907156970686e-05,
+    "max_radius_deviation_elevated_m": 9.441907156970686e-05
+  },
+  "rel_error": {
+    "max_pointwise_deviation_m": 4.632458786145298e-16,
+    "note": "reference is 0 (invariance); the absolute deviation itself is the error measure"
+  },
+  "tolerance": {
+    "abs_tol_m": 1e-09,
+    "rel_tol": 1e-09,
+    "quantity": "max_pointwise_deviation",
+    "note": "absolute gate: max |C(u) - C_elev(u)| < 1e-9 m; reference is 0"
+  },
+  "cross_checks": {
+    "endpoint_error_m": 0.0,
+    "midpoint_45deg_error_m": 0.0,
+    "evaluation_density": [
+      {
+        "n_eval": 51,
+        "max_pointwise_deviation_m": 4.632458786145298e-16
+      },
+      {
+        "n_eval": 101,
+        "max_pointwise_deviation_m": 5.79553433516819e-16
+      },
+      {
+        "n_eval": 1001,
+        "max_pointwise_deviation_m": 5.79553433516819e-16
+      },
+      {
+        "n_eval": 10001,
+        "max_pointwise_deviation_m": 7.108895957933346e-16
+      }
+    ],
+    "density_stable": true,
+    "elevation_count": {
+      "one_elevation_max_dev_m": 4.518280359883027e-16,
+      "two_sequential_max_dev_m": 5.578801654593729e-16,
+      "sequential_vs_direct_max_dev_m": 6.684427777288335e-16
+    }
+  },
+  "repro_cmd": "python benchmarks/CAD-NURBS-DEG-ELEV-INV/run.py --out runs/case_cad_nurbs_deg_elev_inv",
+  "artifacts": [
+    "runs/case_cad_nurbs_deg_elev_inv/results.json",
+    "/root/tp-agent/work/m31776/benchmarks/CAD-NURBS-DEG-ELEV-INV/verdict.json",
+    "runs/case_cad_nurbs_deg_elev_inv/deviation.png"
+  ],
+  "notes": "Verdict: PASS. Rational cubic quarter-circle arc (radius 1 m, 4 control points, weights [1, sqrt(2)/2, sqrt(2)/2, 1], clamped [0,0,0,0,1,1,1,1]) elevated twice to degree 5. max |C(u)-C_elev(u)| = 4.632e-16 m at n_eval=51 vs abs_tol 1e-09 m (reference 0 = invariance). Independent cross-checks: the curve passes through the exact 45-deg point (midpoint error 0.0e+00 m) and stays within 9.4e-05 m of the unit circle (0.0094 %); arc length preserved to 2.8e-16 relative; the elevated curve stays on the same circle (9.4e-05 m). Evaluation-density and elevation-count sensitivities both stay below the gate."
+}

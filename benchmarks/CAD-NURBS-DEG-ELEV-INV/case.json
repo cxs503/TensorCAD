@@ -1,0 +1,37 @@
+{
+  "code": "CAD-NURBS-DEG-ELEV-INV",
+  "title": "NURBS degree-elevation invariance: a rational cubic arc re-evaluated after two degree elevations must coincide with the original to machine precision",
+  "physics": "Degree elevation is a geometry-preserving NURBS operation; the elevated curve must reproduce the original curve point-for-point, so the maximum pointwise deviation over the domain is the correctness measure of the elevation algebra.",
+  "params": {
+    "gate": "max |C(u) - C_elev(u)| < abs_tol over u in [0,1]",
+    "curve": "rational cubic quarter-circle arc, 4 control points, weights [1, sqrt(2)/2, sqrt(2)/2, 1], clamped knot vector",
+    "radius_m": 1.0,
+    "control_points": [
+      [1.0, 0.0, 0.0],
+      [1.0, 0.6094757082487301, 0.0],
+      [0.6094757082487301, 1.0, 0.0],
+      [0.0, 1.0, 0.0]
+    ],
+    "control_point_derivation": "P1=(1,a), P2=(a,1) with a=(2*sqrt(2)-1)/3 chosen so the rational cubic passes through the exact 45-degree point (sqrt(2)/2, sqrt(2)/2) at u=1/2; endpoints (1,0) and (0,1) with the correct circle tangents (vertical at start, horizontal at end)",
+    "weights": [1.0, 0.7071067811865476, 0.7071067811865476, 1.0],
+    "knots": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0],
+    "n_eval": 51,
+    "elevations": 2
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 0.0,
+      "source": "NURBS degree elevation preserves the curve exactly (Piegl & Tiller, The NURBS Book, 1997, Ch. 4.5 / algorithm A5.9; ISO 10303-42): the elevated control net represents the same geometry",
+      "locator": "max |C(u) - C_elev(u)| = 0 to machine precision (measured 4.6e-16 m in-repo on this case; the existing tensorcad/nurbs.py::NURBSCurve.elevate_degree is pinned by tests/test_nurbs_degree_elevation.py to <1e-12 on the exact rational circle)",
+      "quantity": "max_pointwise_deviation"
+    }
+  ],
+  "tolerance": {
+    "note": "absolute gate: max |C(u) - C_elev(u)| < 1e-9 m; the reference is 0 (invariance), so the tolerance is applied as an absolute bound",
+    "rel_tol": 1e-09,
+    "quantity": "max_pointwise_deviation"
+  },
+  "suggested_command": "python benchmarks/CAD-NURBS-DEG-ELEV-INV/run.py --out runs/case_cad_nurbs_deg_elev_inv",
+  "compute_estimate": "~seconds (two curve evaluations at 51 parameters)"
+}
