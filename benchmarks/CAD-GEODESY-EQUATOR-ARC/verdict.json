@@ -1,0 +1,31 @@
+{
+  "mission_id": 31755,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "geodesic_distance_1deg": 111319.49079327358,
+    "geodesic_distance_10deg": 1113194.9079327357,
+    "geodesic_distance_90deg": 10018754.17139462
+  },
+  "got": {
+    "geodesic_distance_1deg": 111319.4907932264,
+    "geodesic_distance_10deg": 1113194.907932264,
+    "geodesic_distance_90deg": 10018754.171390377
+  },
+  "rel_error": {
+    "geodesic_distance_1deg": 4.2380097891371235e-13,
+    "geodesic_distance_10deg": 4.2374869008226096e-13,
+    "geodesic_distance_90deg": 4.235162952758103e-13
+  },
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "geodesic_distance (max_abs_rel_err over 3 spans, Vincenty-inverse vs exact equatorial arc)",
+    "all_3_within_bar": true
+  },
+  "repro_cmd": "python benchmarks/CAD-GEODESY-EQUATOR-ARC/run.py --out runs/case_cad_geodesy_equator_arc",
+  "artifacts": [
+    "runs/case_cad_geodesy_equator_arc/results.json",
+    "runs/case_cad_geodesy_equator_arc/figures/geodesy_equator_arc.png"
+  ],
+  "notes": "Reference = exact equatorial arc a*dlat, computed in-repo from tensorcad.geodesy.WGS84_A (a=6378137.0 m, f=1/298.257223563); the spec's printed values 111319.49079327357 / 1113194.9079327357 / 10018754.171394622 m are reproduced by the same arithmetic to floating-point round-off (the 90-deg value differs by 2e-9 m, i.e. 2e-16 relative, in the last printed digit -- a rounding of the reference, not the measurement). Worst Vincenty deviation 4.238e-13 rel at 1 deg -- floating-point round-off of the series, inside the predeclared 1e-9 bar. Cross-checks (independent routes, not part of the bar): Clairaut quadrature returns a*|dlat| exactly on the equator and agrees with Vincenty to <1e-12 rel; the inverse->direct round trip lands back on the endpoint to <1e-12 deg in both lat and lon; the 90-deg span is 0.25 * 2*pi*a = 10018754.17139462 m, a quarter of the published WGS84 equatorial circumference 40075016.686 m."
+}

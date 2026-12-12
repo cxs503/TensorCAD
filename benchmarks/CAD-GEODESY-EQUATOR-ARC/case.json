@@ -1,0 +1,44 @@
+{
+  "code": "CAD-GEODESY-EQUATOR-ARC",
+  "title": "WGS84 ellipsoidal geodesic along the equator: Vincenty-inverse distance vs the exact equatorial arc a*dlat for three longitude spans",
+  "physics": "The equator of an oblate spheroid is a geodesic, so the ellipsoidal geodesic distance between two equatorial points equals the exact arc a*(dlat); the Vincenty-inverse implementation must reproduce it across short, medium and quarter-ellipsoid spans.",
+  "params": {
+    "gate": "rel_err < rel_tol for every span",
+    "points": "[(0,0),(0,1),(0,10),(0,90)] degrees (lat,lon)",
+    "ellipsoid": "WGS84 a=6378137.0 m, f=1/298.257223563 (tensorcad.geodesy.WGS84_A / WGS84_F)",
+    "spans_deg": [
+      1.0,
+      10.0,
+      90.0
+    ]
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 111319.49079327357,
+      "source": "equatorial arc of the WGS84 ellipsoid: d = a*dlat with a=6378137.0 m (the equator is a geodesic)",
+      "locator": "a*pi/180 = 111319.49079327357 m (computed in-repo from tensorcad.geodesy.WGS84_A, zero hand-copy)",
+      "quantity": "geodesic_distance_1deg"
+    },
+    {
+      "unit": "m",
+      "value": 1113194.9079327357,
+      "source": "equatorial arc of the WGS84 ellipsoid: d = a*dlat",
+      "locator": "a*10*pi/180 = 1113194.9079327357 m",
+      "quantity": "geodesic_distance_10deg"
+    },
+    {
+      "unit": "m",
+      "value": 10018754.171394622,
+      "source": "equatorial arc of the WGS84 ellipsoid: d = a*dlat (quarter of the equator)",
+      "locator": "a*90*pi/180 = 10018754.171394622 m",
+      "quantity": "geodesic_distance_90deg"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "geodesic_distance"
+  },
+  "suggested_command": "python benchmarks/CAD-GEODESY-EQUATOR-ARC/run.py --out runs/case_cad_geodesy_equator_arc",
+  "compute_estimate": "~seconds (three Vincenty-inverse calls)"
+}
