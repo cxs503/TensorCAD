@@ -1,0 +1,39 @@
+{
+ "code": "CAD-CAPSULE-VOLUME-LADDER",
+ "title": "Capsule (cylinder + 2 tangent hemispheres) mesh volume/area vs closed form: 3-rung resolution ladder",
+ "physics": "Mesh-integrated volume and area of a capsule (composite solid: cylinder capped by two tangent hemispheres) must converge to the closed form, exercising the G1 tangent seam between the cylindrical and spherical patches.",
+ "params": {
+  "h_m": 2.0,
+  "r_m": 1.0,
+  "grids": [
+   [32, 8],
+   [64, 16],
+   [128, 32]
+  ],
+  "tolerance": 0.02,
+  "grid_meaning": "[n_circumferential, n_axial] divisions of the cylindrical band; hemispherical caps use the same circumferential count",
+  "monotonicity": "abs(rel_err) must decrease rung-to-rung for volume"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 10.471975511965976,
+   "source": "pi*r^2*h + (4/3)*pi*r^3 at r=1.0, h=2.0 (cylinder + one full sphere)",
+   "locator": "textbook capsule; cross-check tensorcad.mesh_volume.analytic_cylinder_volume(1.0, 2.0) + analytic_sphere_volume(1.0)",
+   "quantity": "volume"
+  },
+  {
+   "unit": "m^2",
+   "value": 25.132741228718345,
+   "source": "2*pi*r*h + 4*pi*r^2 at r=1.0, h=2.0 (cylinder lateral + one full sphere)",
+   "locator": "textbook capsule; cross-check 2*pi*r*h + tensorcad.mesh_volume.analytic_sphere_area(1.0)",
+   "quantity": "surface_area"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "abs_rel_error_volume_at_finest_rung"
+ },
+ "suggested_command": "python benchmarks/CAD-CAPSULE-VOLUME-LADDER/run.py --out runs/case_cad_capsule_volume_ladder",
+ "compute_estimate": "~1 min CPU"
+}
