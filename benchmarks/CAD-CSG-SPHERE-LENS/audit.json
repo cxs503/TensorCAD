@@ -1,0 +1,30 @@
+{
+  "mission_id": "m31773",
+  "role": "independent_reviewer",
+  "reviewed_mission": "m31750",
+  "verdict": "PASS",
+  "rerun_got": {
+    "lens_volume": 1.308900636050475,
+    "resolution": 192
+  },
+  "rel_error": {
+    "lens_volume": 7.357003091709316e-05
+  },
+  "ref_check": "Reference V=5*pi/12=1.3089969389957472 confirmed by three independent routes: (1) closed-form spherical-cap formula V=2*pi*h^2*(R-h/3) with h=R-d/2=0.5; (2) closed-form lens formula V=pi*(4R+d)*(2R-d)^2/12; both agree to 1 ULP. (3) independent in-repo source tests/test_csg.py::sphere_lens_volume(1.0,1.0) returns 1.3089969389957472 (predates this benchmark). (4) independent numerical quadrature of the cross-section disk radius r(x) over x in [0,1] gives 1.308996938996082, abs diff 3.3e-13 vs 5*pi/12. Source matches.",
+  "tamper_check": "git show dea991e8 --name-status: the m31750 commit ONLY adds 6 new files (benchmarks/CAD-CSG-SPHERE-LENS/{case.json,run.py,verdict.json,make_plot.py,convergence_plot.png} + report_m31750.json); no modification to any pre-existing file (tensorcad/csg.py, tensorcad/geometry_field.py, tests/test_csg.py, tolerance, or reference values all untouched). run.py computes the reference from the closed-form formula (not hardcoded) and computes 'got' from the live mesh extraction (not hardcoded); verdict.json is written by run.py itself. Rerun reproduces the committed verdict.json bit-for-bit, so the committed numbers are genuine run outputs, not hand-edited. No tolerance loosening, no test modification, no got hardcoding found.",
+  "evidence": [
+    "rerun: python benchmarks/CAD-CSG-SPHERE-LENS/run.py -> 48:1.3074360077513614(rel 1.192464e-03), 96:1.3086103363150003(rel 2.953427e-04), 192:1.308900636050475(rel 7.357003e-05), PASS, 24.8s803",
+    "committed verdict.json rungs match rerun bit-for-bit",
+    "monotonicity: rel_err strictly decreases 1.19e-03 > 2.95e-04 > 7.36e-05",
+    "finest rung rel_err 7.357003e-05 < rel_tol 0.02 (margin ~272x)",
+    "independent ref: tests/test_csg.py::sphere_lens_volume(1.0,1.0)=1.3089969389957472; pytest tests/test_csg.py -k lens -> 1 passed",
+    "independent quadrature: 1.308996938996082 vs 5*pi/12, abs diff 3.3e-13",
+    "implementation REAL: SphereField exact SDF |x-c|-r; csg.intersection=max(a,b); to_mesh=marching tetrahedra (Kuhn/Freudenthal) with irrational grid offset; mesh_volume=divergence theorem V=1/6*sum(a.(b x c))"
+  ],
+  "checks_not_run": [
+    "no independent third-party literature fetch (formula is standard elementary solid geometry; in-repo test + numerical quadrature + two closed forms suffice)",
+    "no cross-platform (non-TensorCAD) mesh extraction comparison"
+  ],
+  "disposition": "APPROVE",
+  "notes": "m31750 PASS claim is fully supported by independent rerun. The benchmark is a genuine numerical convergence study (3-rung resolution ladder) of a REAL CSG/marching-tetrahedra/divergence-theorem pipeline against an exact closed form; no MOCK/STUB/hardcoding/tampering detected."
+}

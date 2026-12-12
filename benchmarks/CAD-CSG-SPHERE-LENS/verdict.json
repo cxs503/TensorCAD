@@ -1,0 +1,51 @@
+{
+  "mission_id": "m31750",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "lens_volume": 1.3089969389957472,
+    "source": "closed form: V = 2*pi*h^2*(R-h/3), h=R-d/2"
+  },
+  "got": {
+    "lens_volume": 1.308900636050475,
+    "resolution": 192
+  },
+  "rel_error": {
+    "lens_volume": 7.357003091709316e-05
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "lens_volume"
+  },
+  "monotonicity": true,
+  "rungs": [
+    {
+      "resolution": 48,
+      "volume": 1.3074360077513614,
+      "rel_error": 0.001192463632178825,
+      "faces": 47576,
+      "vertices": 23790
+    },
+    {
+      "resolution": 96,
+      "volume": 1.3086103363150003,
+      "rel_error": 0.00029534269273651635,
+      "faces": 191736,
+      "vertices": 95870
+    },
+    {
+      "resolution": 192,
+      "volume": 1.308900636050475,
+      "rel_error": 7.357003091709316e-05,
+      "faces": 771104,
+      "vertices": 385554
+    }
+  ],
+  "repro_cmd": "python benchmarks/CAD-CSG-SPHERE-LENS/run.py",
+  "artifacts": [
+    "benchmarks/CAD-CSG-SPHERE-LENS/case.json",
+    "benchmarks/CAD-CSG-SPHERE-LENS/run.py",
+    "benchmarks/CAD-CSG-SPHERE-LENS/verdict.json"
+  ],
+  "notes": "Finest rung 192^3 rel_err=7.357003e-05 <= 0.02 PASS"
+}

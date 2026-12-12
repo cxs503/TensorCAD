@@ -1,0 +1,31 @@
+{
+ "code": "CAD-CSG-SPHERE-LENS",
+ "title": "CSG boolean intersection of two equal spheres: spherical-lens volume vs closed form, 3-rung resolution ladder",
+ "physics": "The composed signed-distance field of two overlapping equal spheres (radius R, centre distance d) must extract to a watertight mesh whose divergence-theorem volume converges to the analytic spherical-lens volume as the sampling grid is refined.",
+ "params": {
+  "R_m": 1.0,
+  "d_m": 1.0,
+  "gate": "rel_err < rel_tol at the finest rung (192)",
+  "rungs": [
+   48,
+   96,
+   192
+  ],
+  "monotonicity": "abs(rel_err) must decrease rung to rung"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 1.3089969389957472,
+   "source": "closed form for the volume of intersection of two equal spheres (spherical lens): V = pi*(4R+d)*(2R-d)^2/12, i.e. two spherical caps of height h=R-d/2 with V=2*pi*h^2*(R-h/3)",
+   "locator": "R=1, d=1 -> h=0.5 -> V = 5*pi/12 = 1.3089969389957472 (computed in-repo, zero hand-copy)",
+   "quantity": "lens_volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "lens_volume"
+ },
+ "suggested_command": "python benchmarks/CAD-CSG-SPHERE-LENS/run.py --out runs/case_cad_csg_sphere_lens",
+ "compute_estimate": "~2 min CPU (3 rungs of to_mesh + mesh.volume; finest rung 192^3)"
+}
