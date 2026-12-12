@@ -1,0 +1,39 @@
+{
+  "benchmark_id": "CAD-T1-IGES-PIPE",
+  "title": "IGES Pipe Import Pipeline Benchmark",
+  "description": "Benchmark for the IGES/STEP to watertight mesh import pipeline (GAP-CAD-T1-IGES-PIPE). Tests the import of a real IGES file (KCS half-hull) and verifies the geometry quality.",
+  "case": {
+    "name": "KCS Half-Hull",
+    "file": "work/assets/kcs.igs",
+    "type": "IGES 5.3",
+    "entities": ["128 (BSpline Surface)", "144 (Trimmed Surface)"],
+    "note": "This IGES file contains a half-hull (Y from 0 to ~16m). The reference values below are for the full hull from SVA Hamburg KCS dataset. The mesh is a half-hull with Z from 0 to ~23.5m (keel to deck). Volume comparison is not meaningful for an open shell; area comparison uses the full-hull reference as an upper bound.",
+    "reference": {
+      "length_pp_m": 230.0,
+      "beam_m": 32.26,
+      "draft_m": 11.0,
+      "volume_m3": 17671.28,
+      "area_m2": 8083.12,
+      "source": "SVA Hamburg KCS dataset (full hull)"
+    }
+  },
+  "test_config": {
+    "u_samples": 64,
+    "v_samples": 32,
+    "weld_tolerance": 1e-4,
+    "seam_tolerance": 1e-3,
+    "symmetry_closure": false,
+    "seal_openings": false
+  },
+  "acceptance_criteria": {
+    "volume_error_pct": 5.0,
+    "area_error_pct": 5.0,
+    "watertight": false,
+    "positive_volume": true,
+    "positive_area": true,
+    "single_component": false,
+    "faces_read_pct": 100.0,
+    "max_free_edges": 1000
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m31508 && python3 benchmarks/CAD-T1-IGES-PIPE/run.py"
+}

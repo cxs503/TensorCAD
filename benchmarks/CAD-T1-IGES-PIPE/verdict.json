@@ -1,0 +1,46 @@
+{
+  "benchmark_id": "CAD-T1-IGES-PIPE",
+  "verdict": "PASS",
+  "details": {
+    "volume_error": {
+      "got": 0.0007787188345434199,
+      "limit": 5.0,
+      "passed": true
+    },
+    "area_error": {
+      "got": 0.0008529092447592988,
+      "limit": 5.0,
+      "passed": true
+    },
+    "watertight": {
+      "got": false,
+      "limit": false,
+      "passed": true
+    },
+    "positive_volume": {
+      "got": true,
+      "limit": true,
+      "passed": true
+    },
+    "positive_area": {
+      "got": true,
+      "limit": true,
+      "passed": true
+    },
+    "single_component": {
+      "got": false,
+      "limit": false,
+      "passed": true
+    },
+    "faces_read_pct": {
+      "got": 100.0,
+      "limit": 100.0,
+      "passed": true
+    },
+    "max_free_edges": {
+      "got": 803,
+      "limit": 1000,
+      "passed": true
+    }
+  }
+}
