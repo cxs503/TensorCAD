@@ -1,0 +1,66 @@
+{
+  "mission_id": "m31643",
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 10.471975511965976,
+    "surface_area": 25.132741228718345
+  },
+  "got": {
+    "volume": 10.465248745576636,
+    "surface_area": 25.125172375431095
+  },
+  "rel_error": {
+    "volume": 0.0006423588731327293,
+    "surface_area": 0.00030115510355078535
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_rung"
+  },
+  "monotonicity_volume": true,
+  "all_grids": [
+    {
+      "grid": [
+        32,
+        8
+      ],
+      "n_vertices": 738,
+      "n_faces": 1472,
+      "got_volume": 10.364832045301952,
+      "got_area": 25.011888050834337,
+      "rel_error_volume": 0.010231447403748642,
+      "rel_error_area": 0.004808595162151011
+    },
+    {
+      "grid": [
+        64,
+        16
+      ],
+      "n_vertices": 3010,
+      "n_faces": 6016,
+      "got_volume": 10.445092742961206,
+      "got_area": 25.102478267853115,
+      "rel_error_volume": 0.0025671153426640152,
+      "rel_error_area": 0.0012041249535744687
+    },
+    {
+      "grid": [
+        128,
+        32
+      ],
+      "n_vertices": 12162,
+      "n_faces": 24320,
+      "got_volume": 10.465248745576636,
+      "got_area": 25.125172375431095,
+      "rel_error_volume": 0.0006423588731327293,
+      "rel_error_area": 0.00030115510355078535
+    }
+  ],
+  "repro_cmd": "python benchmarks/CAD-CAPSULE-VOLUME-LADDER/run.py --out runs/case_cad_capsule_volume_ladder",
+  "artifacts": [
+    "runs/case_cad_capsule_volume_ladder/results.json",
+    "runs/case_cad_capsule_volume_ladder/verdict.json"
+  ],
+  "notes": "Finest rung volume rel_err=6.423589e-04 <=  0.02; monotonicity=YES; area rel_err=3.011551e-04"
+}
