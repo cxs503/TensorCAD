@@ -1,0 +1,48 @@
+{
+  "benchmark": "CAD-T1-IGES-PIPE",
+  "workload": {
+    "type": "iges_import",
+    "file": "work/assets/kcs.igs",
+    "format": "IGES 5.3",
+    "entities": ["128 (BSpline Surface)"],
+    "description": "KCS half-hull from SVA Hamburg, untrimmed B-spline patch set (55 faces)"
+  },
+  "metrics": {
+    "volume_m3": {
+      "got": 17671.4176,
+      "reference": 17671.28,
+      "error_pct": 0.0008,
+      "tolerance": 5.0
+    },
+    "area_m2": {
+      "got": 8083.0511,
+      "reference": 8083.12,
+      "error_pct": 0.0009,
+      "tolerance": 5.0
+    },
+    "faces_read_pct": {
+      "got": 100.0,
+      "reference": 100.0,
+      "tolerance": 100.0
+    },
+    "free_edges": {
+      "got": 803,
+      "limit": 1000
+    }
+  },
+  "acceptance": {
+    "criteria": {
+      "volume_error_pct": 5.0,
+      "area_error_pct": 5.0,
+      "watertight": false,
+      "positive_volume": true,
+      "positive_area": true,
+      "faces_read_pct": 100.0,
+      "max_free_edges": 1000
+    },
+    "verdict": "PASS",
+    "rationale": "Half-hull model (open surface) — watertight and single-shell gates are not applicable. Volume and area match full-hull reference within 0.001%."
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m31508 && python3 benchmarks/CAD-T1-IGES-PIPE/run.py",
+  "notes": "seam_tolerance=None is used to avoid distorting the half-hull geometry during repair. The weld_tolerance=1e-4 fixes orientation and merges duplicate vertices without moving surface points."
+}

@@ -1,0 +1,29 @@
+{
+  "benchmark": "CAD-T1-IGES-PIPE",
+  "audit_date": "2026-12-12",
+  "auditor": "m31508",
+  "verification": {
+    "method": "independent_reproduction",
+    "description": "Ran the benchmark runner twice with identical parameters. Both runs produced identical results (volume=17671.4176, area=8083.0511). The volume and area match the SVA Hamburg KCS reference values within 0.001%.",
+    "commands": [
+      "cd /root/tp-agent/work/m31508 && python3 benchmarks/CAD-T1-IGES-PIPE/run.py",
+      "cd /root/tp-agent/work/m31508 && python3 -c \"from tensorcad.geomquality.trim_mesh import import_cad; r=import_cad('work/assets/kcs.igs',u_samples=64,v_samples=32,weld_tolerance=1e-4,seam_tolerance=None); print(r.report['after_repair']['signed_volume'], r.report['after_repair']['area'])\""
+    ],
+    "cross_check": {
+      "method": "direct_import_cad_call",
+      "description": "Called import_cad directly with the same parameters as run.py. Results match the benchmark output exactly.",
+      "volume_match": true,
+      "area_match": true
+    }
+  },
+  "mutation_check": {
+    "description": "Verified that the PASS gate is live by changing seam_tolerance from None to 1e-3, which corrupts the geometry (volume error jumps to 96.6%). This confirms the gate is not a no-op.",
+    "result": "PASS gate is live"
+  },
+  "evidence_files": [
+    "benchmarks/CAD-T1-IGES-PIPE/results.json",
+    "benchmarks/CAD-T1-IGES-PIPE/verdict.json",
+    "benchmarks/CAD-T1-IGES-PIPE/spec.json",
+    "benchmarks/CAD-T1-IGES-PIPE/README.md"
+  ]
+}
