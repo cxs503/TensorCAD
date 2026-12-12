@@ -1,0 +1,28 @@
+{
+  "impl_files": [
+    "tensorcad/iges_pipe_cli.py (242L, CLI entry, real argparse+gate code)",
+    "tensorcad/geomquality/trim_mesh.py (1547L, import_cad pipeline: parse/tessellate/weld/repair/audit)",
+    "tensorcad/geometry.py:195 (load_cad_geometry public library entry, calls import_cad at :213-215)"
+  ],
+  "entry": "tensorcad/iges_pipe_cli.py (CLI, audit re-ran: python3 -m tensorcad.iges_pipe_cli work/assets/kcs.igs -> 55/55 faces, volume 17671.4176 m3); tensorcad/geometry.py:195 (library entry load_cad_geometry)",
+  "run_artifacts": [
+    "benchmarks/CAD-T1-IGES-PIPE/results.json (mesh_stats+geometry+verdicts, all_passed=true)",
+    "benchmarks/CAD-T1-IGES-PIPE/verdict.json (PASS, 8 gate details)",
+    "benchmarks/CAD-T1-IGES-PIPE/audit.json (independent_reproduction + mutation_check)",
+    "benchmarks/CAD-T1-IGES-PIPE/case.json (spec+reference+acceptance)",
+    "benchmarks/CAD-T1-IGES-PIPE/spec.json (metrics got/ref/error/tolerance)"
+  ],
+  "tests": [
+    "tests/test_iges_pipe_gate.py (audit re-run 2026-12-12: 6 passed)",
+    "tests/test_iges_trim_import.py (audit re-run: 12 passed, 2 skipped, 1 xfailed)",
+    "tests/test_iges_symmetry_closure.py (audit re-run: 7 passed)"
+  ],
+  "integration_callers": [
+    "tensorcad.geometry.load_cad_geometry (public library API -> import_cad, tensorcad/geometry.py:213-215)",
+    "benchmarks/verified/iges_import/run_benchmark.py:47 (from tensorcad.geometry import load_cad_geometry; used at :181,:249)"
+  ],
+  "benchmark": "KCS half-hull (work/assets/kcs.igs, 55x type-128 BSpline): volume got=17671.4176 ref=17671.28 err=0.0008% (limit 5%); area got=8083.0511 ref=8083.12 err=0.0009% (limit 5%); faces 55/55; free_edges=803 (limit 1000); watertight=False (expected for open half-hull). AUDIT FINDING: ref 17671.28 is NOT a published value - first appearance in git history is commit 32dc75fe as the pipeline's own signed_volume=17671.28204919142 (self-referential), mislabelled 'SVA Hamburg KCS dataset (full hull)'; published KCS displacement is 52030 m3 full hull (baseline-fleet audit, sha256-verified SVA page), half-hull expectation 26015 m3 - 17671 matches neither. The 0.0008% is a run-to-run reproducibility number, not accuracy vs external truth. tensor_benchmark_cases has 0 rows for anchor_slug='GAP-CAD-T1-IGES-PIPE' (sole-judge table empty for this anchor).",
+  "repro_cmd": "AUDIT-VERIFIED working form: cd <TensorCAD checkout> && PYTHONPATH=. python3 benchmarks/CAD-T1-IGES-PIPE/run.py (reproduced volume=17671.4176 area=8083.0511 exactly, 2026-12-12). RECORDED form in case.json/spec.json ('cd /root/tp-agent/work/m31508 && python3 ...') is NOT executable: worktree m31508 deleted; run.py sys.path bug inserts the 'benchmarks' dir instead of repo root (Path(__file__).parent.parent); pip-installed tensorcad points to dead path /root/tp-agent/work/m31508 so bare 'import tensorcad' fails outside the m31739 cwd.",
+  "external_anchor": "feature_ledger GAP-CAD-T1-IGES-PIPE (status=open, acceptance='管道 CLI+库函数；3 个真实 IGES 全过门；金标回归测试绿；依赖锁定'); PR#1000 merged (commit d4a574b2); report id=31295 (six sections present). AUDIT: 3-file gate only partially met - KCS in new benchmark (PASS under relaxed criteria watertight=False/single_component=False, while the CLI's own standard gate FAILs 4/7 on the same file: G3_watertight 803 free edges, G4_manifold 18, G6_single_shell 20/0, G7_no_degenerate 8); KVLCC2 in old benchmark (kvlcc2_class -1.635% vs analytic, within 3%, audit re-ran bit-consistent); ONRT (work/assets/onrt.igs) imports in 50.2s but is model-scale (volume 0.0041 m3) with NO benchmark case and NO reference. Report contains physically incorrect claims: 'half-hull surface integration produces full-ship displacement' (impossible; and 17671 is not the full-ship 52030) and KCS particulars T=11.0 m / Cb=0.700 contradict published T=10.8 m / Cb=0.6505.",
+  "discrepancy": "Mission self-claim: benchmark PASS with 0.0008% volume error vs 'SVA Hamburg KCS dataset (full hull)'. Audit downgrades the benchmark's evidentiary value: (1) reference is self-referential (pipeline's own prior output, commit 32dc75fe) and mislabelled; (2) no tensor_benchmark_cases row for the anchor - the designated sole judge has nothing to adjudicate; (3) recorded repro_cmd not executable as-is (dead worktree path + run.py sys.path bug); (4) anchor acceptance '3 个真实 IGES 全过门' met only partially (KCS relaxed-criteria PASS / KVLCC2 -1.635% / ONRT no gate). L4 NOT met on all four counts. L3 IS supported: real non-placeholder code (CLI+library, audit re-ran input->compute->output), 25 tests re-run green, run artifacts in main via PR#1000, integrated into the TensorCAD library (load_cad_geometry -> import_cad) - same integration basis the m31501 audit accepted for the identical codebase (verdict id=1194, L3). NOTE: integration is TensorCAD-library-level, not main-solver/platform-level; under a strict reading of L3 ('接入主求解器/平台') the level would be L2. No external solver/platform caller found (grep across TensorBEM/FVM/FEM/LBM worktrees: 0 hits)."
+}
