@@ -1,0 +1,33 @@
+{
+  "mission_id": "m31988",
+  "audited_mission": "m31963",
+  "round": 1,
+  "verdict": "PASS",
+  "rerun_got": {
+    "81x21": 6.154030614554048,
+    "161x41": 6.22830766810921,
+    "321x81": 6.264737420412892
+  },
+  "rel_error": {
+    "81x21": 0.023169743721579622,
+    "161x41": 0.011379735220760325,
+    "321x81": 0.005597234855096436
+  },
+  "ref_check": "Reference 6.3 m^3 = L*B*T*Cb = 10*1.5*0.6*0.7 verified from four independent sources: (1) tensorcad/series60.py::analytic_series60_hydrostatics computes displacement_volume = L*B*T*law.cb with law.cb = p.cb = 0.7 (the transom branch re-solves the single exponent to hold Cb = Cm*Cwp, so the transom changes the shape but not the volume); (2) independent closed-form recomputation V = L*B*T*n*m/((n+1)(m+1)) with n=2.50877, m=46.6667 (Series 60 parent Cp=0.715 at Cb=0.70) gives exactly 6.3; (3) docs/series60_bulb_transom.md line 108 states 'a transom redistributes sections at constant Cb, Cwp and LCB'; (4) sibling benchmark CAD-S60-MESH-CLOSEDFORM-LADDER (no-transom, same grids/ref/tol, m28967 PASS) converges to the same 6.3 (finest-grid 6.264725 vs 6.264737 here, delta 1.9e-6).",
+  "tamper_check": "git diff HEAD~1..HEAD (m31963 commit vs origin/main) adds exactly 3 files: benchmarks/CAD-S60-TRANSOM-VOLUME/{case.json,run.py,verdict.json}. No change to tensorcad/ library, no change to ref value (6.3 in case.json matches spec), no loosening of rel_tol (0.02), no test-fudging. verdict.json 'got' values are genuine run.py outputs: independent rerun with unchanged config reproduces them bit-for-bit (6.154030614554048 / 6.22830766810921 / 6.264737420412892). run.py computes volume from the mesh via compute_hydrostatics (divergence-theorem tetrahedral integration), not hardcoded; independent section-trapezoid integration at 321 stations gives 6.29994, confirming the mesh under-integrates the curved hull by 0.56% at the finest rung (a real discretization effect, not a planted number).",
+  "evidence": [
+    "rerun: python benchmarks/CAD-S60-TRANSOM-VOLUME/run.py --out runs/case_cad_s60_transom_volume_r1 (3.55s, config unchanged) -> runs/case_cad_s60_transom_volume_r1/results.json",
+    "independent closed form: V = L*B*T*n*m/((n+1)(m+1)) = 6.3 with n=2.508771929824561, m=46.66666666666662 (Cp=0.715, Cm=0.979020979020979, Cb=0.7)",
+    "independent mesh cross-check: section-trapezoid integration at 321 stations = 6.299940418179378 vs divergence-theorem mesh 6.264737420412892 (ratio 0.99440)",
+    "test suite: python -m pytest tests/test_series60_bulb_transom.py -q -> 36 passed (incl. test_legacy_single_exponent_holds_cb_with_a_transom, test_mesh_displacement_matches_the_closed_form)",
+    "sibling benchmark: benchmarks/CAD-S60-MESH-CLOSEDFORM-LADDER/verdict.json (m28967 PASS, same ref 6.3, same grids, no-transom) finest-grid 6.264725112797855",
+    "docs: docs/series60_bulb_transom.md (transom redistributes sections at constant Cb; mesh Cb err -0.94% at 161x41)"
+  ],
+  "monotonicity": true,
+  "finest_rung_rel_error": 0.005597234855096436,
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "displacement_volume"
+  },
+  "notes": "Independent review R1: rerun reproduces m31963 verdict bit-for-bit; reference 6.3 verified from 4 independent sources; no tampering found (only 3 benchmark files added, no library/ref/tol changes); mesh volume is a genuine divergence-theorem integration converging monotonically to the analytic closed form (0.56% at 321x81, within 2% tolerance)."
+}
