@@ -1,6 +1,32 @@
 
 ## Unreleased
 
+- **Discrete Gauss-Bonnet beyond genus 1: the Klein bottle, and a multi-topology verification**
+  (`tensorcad/mesh_formats.py`, `tests/test_mesh_formats.py`,
+  `benchmarks/cad-gauss-bonnet/{case.json,run_multi_topology.py,make_figure.py,gen_report.py,
+  multi_topology_validation.json,verdict.json}`, `docs/m31854/{report.md,
+  gauss_bonnet_multi_topology.png}`).  The discrete Gauss-Bonnet capability
+  (`TriMesh.gauss_bonnet`) had only ever been exercised on genus 0 and 1, so the
+  orientability-free part of the theorem was untested -- and a torus and a Klein bottle
+  share chi = 0, so the angle-defect sum alone cannot tell the two apart.  Added
+  `mesh_formats.klein_bottle()` (classical figure-8 immersion, u-direction half-twist
+  seam, v-direction translation seam) and `mesh_formats.orientability_report()` (global
+  orientation propagation over the face-adjacency graph).  Measured on the committed
+  benchmark: sphere sum_defect = 12.56637061435859 (abs err 5.83e-13), torus -2.23e-12
+  (2.23e-12), Klein bottle -9.33e-13 (9.33e-13) -- all < 1e-6; V - E + F = 2/0/0 from an
+  independent connectivity census; the Klein bottle is non-orientable by both the
+  propagation test and an independent orientable-double-cover test (union-find on the
+  2-fold cover), which is what separates it from the torus; the reference 2*pi*chi is
+  recomputed by four independent pi routes (CPython, NumPy, mpmath at 60 dps, and the
+  Machin series computed from scratch in 60-digit Decimal) agreeing to 0.276 ulp, and the
+  prior W81 window numbers (platform report id 31465) are reproduced bit-for-bit.
+  Residuals are resolution-independent (worst 4.0e-12 over four resolutions per body).
+  Caveat: the Klein bottle is a self-intersecting immersion (no embedding in R^3), so its
+  signed volume is meaningless and is not reported as an oracle -- the angle-defect sum is
+  a combinatorial invariant of the closed triangulation and is unaffected by the
+  self-intersection.
+
+
 - **Spatial index: `nearest_surface` cost bounded on thin/plate geometry, and the automatic
   resolution stops outgrowing the triangle set** (`tensorcad/spatial_index.py`,
   `tests/test_spatial_index.py`, `scripts/probe_nearest_surface_cost.py`,

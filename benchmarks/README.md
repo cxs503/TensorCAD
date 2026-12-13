@@ -26,6 +26,8 @@ read from the case's own `verdict.json` (zero hand-transcription).
 | CAD-SUBOFF-VOXEL-VOLUME | SUBOFF bare-hull SDF voxel-grid volume (cell-centred signed-distance integration, `VoxelGrid.volume()` partial-fill) vs published DARPA SUBOFF displacement 0.699211 m^3 (Groves, Huang & Chang 1989, DTRC/SHD-1298-01) on a 3-rung grid ladder (109,13,13)/(218,26,26)/(436,52,52) | published displacement, `docs/suboff.md` offset-table row + `docs/voxel_export.md`; independently re-derived by offset-table quadrature `suboff_reference_geometry()` (0.699210785 m^3, 3.07e-7) | rel_tol 0.02 (max abs rel err over 3 rungs) + monotone | PASS (m30938) |
 | CAD-SUBOFF-WETTED | SUBOFF bare-hull mesh-integrated wetted surface area vs published experimental 5.998 m^2 (Groves, Huang & Chang 1989, DTRC/SHD-1298-01) on the examples/suboff default-resolution ladder (coarse (109,13,13), fine (218,26,26)) | published experimental wetted area, `docs/suboff.md`; analytic offset-table cross-check `suboff_reference_geometry()` (5.988264 m^2, -0.162 %); independently re-derived by surface-of-revolution quadrature (m30661) | rel_tol 0.02 (wetted_surface_area @ fine default rung) | PASS (m30661) |
 
+| CAD-GAUSS-BONNET-MULTI-TOPO | discrete (polyhedral) Gauss-Bonnet: sum of vertex angle defects vs 2*pi*chi on sphere (chi=2), torus (chi=0) and Klein bottle (chi=0, non-orientable) | Borovik & Bolsinov (2013) polyhedral Gauss-Bonnet (orientability-free); van Oosterom & Strackee (1983) signed-solid-angle 4*pi anchor; chi from the classification of closed surfaces; pi recomputed by four independent routes | abs_tol 1e-6 (max abs err 2.2e-12; worst over a 4-rung resolution sweep 4.0e-12) | PASS (m31854) |
+
 ## How to run a case
 
 ```bash

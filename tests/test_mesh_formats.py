@@ -95,6 +95,55 @@ def test_discrete_gauss_bonnet_topological_invariant():
 
 
 # ---------------------------------------------------------------------------
+# multi-topology discrete Gauss-Bonnet (sphere / torus / Klein bottle)
+# ---------------------------------------------------------------------------
+def test_klein_bottle_is_a_closed_non_orientable_chi_zero_surface():
+    """The Klein bottle (non-orientable genus 2): chi = 0, closed, non-orientable.
+
+    The figure-8 immersion is self-intersecting -- no embedding of the Klein
+    bottle in R^3 exists -- so only the *combinatorial* statements are exact:
+    the mesh is closed (every edge shared by two faces), chi = V - E + F = 0,
+    and no global face orientation exists (hence no global normal and no
+    meaningful signed volume).
+    """
+    kb = mf.klein_bottle(major=3.0, nu=32, nv=32)
+    assert kb.boundary_edges() == 0                      # closed
+    assert kb.euler() == 0                              # chi = V - E + F = 0
+    report = mf.orientability_report(kb)
+    assert report["orientable"] is False, report
+    assert "non-orientable" in report["reason"]
+    # the torus shares chi = 0 but IS orientable -- that is what separates them
+    assert mf.orientability_report(mf.torus(2.0, 1.0, 32, 32))["orientable"] is True
+    assert mf.orientability_report(mf.icosphere(1.0, 2))["orientable"] is True
+
+
+def test_multi_topology_gauss_bonnet_holds_on_sphere_torus_and_klein_bottle():
+    """sum of vertex angle defects = 2*pi*chi on three different topologies.
+
+    The polyhedral Gauss-Bonnet theorem is orientability-free, so the
+    non-orientable Klein bottle (chi = 0) must satisfy it exactly like the
+    torus.  Residual is round-off only (~1e-12), far below the 1e-6 gate.
+    """
+    sphere = mf.icosphere(1.0, 4)                # chi = 2
+    torus = mf.torus(2.0, 1.0, 64, 64)           # chi = 0
+    klein = mf.klein_bottle(major=3.0, nu=48, nv=48)  # chi = 0, non-orientable
+    for body, chi in ((sphere, 2), (torus, 0), (klein, 0)):
+        assert body.euler() == chi
+        assert body.gauss_bonnet() == pytest.approx(2 * math.pi * chi, abs=1e-6)
+        assert mf.vertex_angle_defects(body).sum() == pytest.approx(2 * math.pi * chi, abs=1e-6)
+
+
+def test_klein_bottle_triangles_are_not_degenerate():
+    kb = mf.klein_bottle(major=3.0, nu=32, nv=32)
+    tri = kb.points[kb.faces]
+    areas = 0.5 * np.linalg.norm(
+        np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1
+    )
+    assert areas.min() > 1e-6, areas.min()
+    assert (areas > 0).all()
+
+
+# ---------------------------------------------------------------------------
 # CGNS SIDS conformance: the point of the module
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("body", BODIES)
