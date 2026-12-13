@@ -1,0 +1,25 @@
+{
+  "code": "CAD-S60-TRANSOM-VOLUME",
+  "title": "Series 60 with transom stern: mesh volume vs closed form with transom blending",
+  "physics": "Mesh-integrated displacement volume of the Cb=0.70 Series 60 parent with transom stern ratio 0.15 must converge to the analytic closed form that accounts for the transom-blended waterplane taper.",
+  "params": {
+    "cb": 0.7,
+    "B_m": 1.5,
+    "L_m": 10.0,
+    "T_m": 0.6,
+    "transom_ratio": 0.15,
+    "grids": [
+      [81, 21],
+      [161, 41],
+      [321, 81]
+    ]
+  },
+  "ref": {
+    "displacement_volume": 6.3
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "displacement_volume"
+  },
+  "monotonicity": true
+}

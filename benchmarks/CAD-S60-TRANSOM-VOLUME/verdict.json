@@ -1,0 +1,28 @@
+{
+  "mission_id": "m31963",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "displacement_volume": 6.3
+  },
+  "got": {
+    "81x21": 6.154030614554048,
+    "161x41": 6.22830766810921,
+    "321x81": 6.264737420412892
+  },
+  "rel_error": {
+    "81x21": 0.023169743721579622,
+    "161x41": 0.011379735220760325,
+    "321x81": 0.005597234855096436
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "displacement_volume"
+  },
+  "monotonicity": true,
+  "repro_cmd": "python /root/tp-agent/work/m31988/benchmarks/CAD-S60-TRANSOM-VOLUME/run.py --out runs/case_cad_s60_transom_volume_r1",
+  "artifacts": [
+    "runs/case_cad_s60_transom_volume_r1/results.json"
+  ],
+  "notes": "Monotonicity: True. Finest grid error: 0.005597 vs tol 0.02."
+}
