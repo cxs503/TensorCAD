@@ -51,6 +51,8 @@ __all__ = [
     "cube",
     "icosphere",
     "torus",
+    "klein_bottle",
+    "orientability_report",
     "write",
     "read",
     "sids_violations",
@@ -195,6 +197,84 @@ def vertex_angle_defects(mesh: TriMesh) -> np.ndarray:
     return 2 * np.pi - _vertex_angle_sums(mesh)
 
 
+def orientability_report(mesh: TriMesh) -> Dict[str, object]:
+    """Can a globally consistent face orientation be propagated? (closed meshes)
+
+    A closed triangulated manifold is *orientable* iff one can choose, for every
+    face, a cyclic orientation such that the two faces sharing an edge traverse
+    that edge in opposite directions.  The test propagates that choice from one
+    face over the face-adjacency graph; a contradiction proves the surface is
+    non-orientable (Klein bottle), and therefore has no global outward normal
+    -- which is exactly why its *signed* volume carries no meaning.
+
+    Returns a dict with keys ``orientable`` (bool), ``reason`` (str),
+    ``faces`` (int) and ``faces_oriented`` (int).  A mesh that is not closed
+    (some edge shared by != 2 faces) is reported as non-orientable with the
+    offending edge count in ``reason``.
+    """
+    edge_faces: Dict[Tuple[int, int], List[int]] = {}
+    faces = mesh.faces.tolist()
+    for k, tri in enumerate(faces):
+        for i in range(3):
+            u, v = tri[i], tri[(i + 1) % 3]
+            edge_faces.setdefault((u, v) if u < v else (v, u), []).append(k)
+
+    def _cyclic_eq(a: Tuple[int, ...], b: Tuple[int, ...]) -> bool:
+        return len(a) == len(b) and tuple(a) in (
+            tuple(b), tuple(b[1:]) + tuple(b[:1]), tuple(b[2:]) + tuple(b[:2])
+        )
+
+    def _reverse(w: Tuple[int, ...]) -> Tuple[int, ...]:
+        return (w[0], w[2], w[1])
+
+    def _traverses(w: Tuple[int, ...], p: int, q: int) -> bool:
+        return any(w[i] == p and w[(i + 1) % 3] == q for i in range(3))
+
+    oriented: Dict[int, Tuple[int, ...]] = {0: tuple(faces[0])} if faces else {}
+    queue = [0] if faces else []
+    while queue:
+        k = queue.pop(0)
+        o = oriented[k]
+        for i in range(3):
+            p, r = o[i], o[(i + 1) % 3]
+            key = (p, r) if p < r else (r, p)
+            shared = edge_faces.get(key, [])
+            if len(shared) != 2:
+                return {
+                    "orientable": False,
+                    "reason": f"edge {key} is shared by {len(shared)} faces (not a closed manifold)",
+                    "faces": len(faces),
+                    "faces_oriented": len(oriented),
+                }
+            g = shared[0] if shared[1] == k else shared[1]
+            w = tuple(faces[g])
+            forced = w if _traverses(w, r, p) else _reverse(w)
+            if g in oriented:
+                if not _cyclic_eq(oriented[g], forced):
+                    return {
+                        "orientable": False,
+                        "reason": f"orientation conflict at face {g} (surface is non-orientable)",
+                        "faces": len(faces),
+                        "faces_oriented": len(oriented),
+                    }
+            else:
+                oriented[g] = forced
+                queue.append(g)
+    if len(oriented) != len(faces):
+        return {
+            "orientable": False,
+            "reason": f"only {len(oriented)}/{len(faces)} faces reachable by edge adjacency",
+            "faces": len(faces),
+            "faces_oriented": len(oriented),
+        }
+    return {
+        "orientable": True,
+        "reason": "consistent global face orientation exists",
+        "faces": len(faces),
+        "faces_oriented": len(oriented),
+    }
+
+
 def weld(mesh: TriMesh, decimals: int = 12) -> Tuple[TriMesh, int]:
     """Recover connectivity from a corner soup by rounding-invariant welding."""
     key = np.round(mesh.points, decimals)
@@ -205,7 +285,9 @@ def weld(mesh: TriMesh, decimals: int = 12) -> Tuple[TriMesh, int]:
 
 
 # ---------------------------------------------------------------------------
-# analytic bodies (closed; genus 0 and genus 1) with exact volumes
+# analytic bodies (closed; genus 0 and genus 1) with exact volumes, plus the
+# non-orientable genus-2 body (Klein bottle) that only carries combinatorial
+# meaning -- see the individual docstrings
 # ---------------------------------------------------------------------------
 def cube(edge: float = 2.0) -> TriMesh:
     """Axis-aligned cube; volume is exactly ``edge**3`` (analytic oracle)."""
@@ -291,6 +373,64 @@ def torus(major: float = 1.0, minor: float = 0.3, nu: int = 64, nv: int = 32) ->
             c, d = idx[(i + 1) % nu, (j + 1) % nv], idx[i, (j + 1) % nv]
             faces += [(a, b, c), (a, c, d)]
     return TriMesh(pts, np.array(faces, dtype=np.int64), f"torus{nu}x{nv}")
+
+
+def klein_bottle(major: float = 3.0, nu: int = 64, nv: int = 32) -> TriMesh:
+    """Klein bottle (non-orientable, chi = 0) as the classical figure-8 immersion.
+
+    The figure-8 immersion is *self-intersecting* -- no embedding of the Klein
+    bottle in R^3 exists -- so the signed volume carries no meaning here and
+    :meth:`TriMesh.volume` must not be used as an oracle for this body (its
+    absolute value is not a solid volume either: the immersion is not a
+    boundary).  What is exact is the combinatorial structure: a closed
+    triangulation of the non-orientable genus-2 surface, hence
+
+    * ``chi = V - E + F = 0`` and the discrete Gauss-Bonnet sum of vertex angle
+      defects equals ``2*pi*chi = 0``;
+    * the surface is **non-orientable**, so no global normal exists (this is
+      the property that separates it from the torus, which shares chi = 0).
+
+    The u-direction closes with a half twist: the column ``u = 2*pi`` is the
+    column ``u = 0`` read with the v index reflected.  That reflection is what
+    makes the surface non-orientable; the v-direction closes with a pure
+    translation.
+
+    Parameters
+    ----------
+    major : float
+        Tube radius of the immersion (the classical figure-8 uses 2; values
+        above ~1.5 keep the immersion regular and the triangles non-degenerate).
+    nu, nv : int
+        Grid resolution in the u (twisted) and v directions.
+    """
+    u = np.linspace(0.0, 2 * np.pi, nu, endpoint=False)
+    v = np.linspace(0.0, 2 * np.pi, nv, endpoint=False)
+    uu, vv = np.meshgrid(u, v, indexing="ij")
+    half = 0.5 * uu
+    radial = major + np.cos(half) * np.sin(vv) - np.sin(half) * np.sin(2 * vv)
+    pts = np.stack(
+        [
+            radial * np.cos(uu),
+            radial * np.sin(uu),
+            np.sin(half) * np.sin(vv) + np.cos(half) * np.sin(2 * vv),
+        ],
+        axis=-1,
+    ).reshape(-1, 3)
+    idx = np.arange(nu * nv).reshape(nu, nv)
+    faces = []
+    for i in range(nu - 1):
+        for j in range(nv):
+            a, b = idx[i, j], idx[i + 1, j]
+            c, d = idx[i + 1, (j + 1) % nv], idx[i, (j + 1) % nv]
+            faces += [(a, b, c), (a, c, d)]
+    # seam strip: column nu is column 0 read with the v index reflected (half twist)
+    for j in range(nv):
+        a = idx[nu - 1, j]
+        b = idx[0, (-j) % nv]
+        c = idx[0, (-j - 1) % nv]
+        d = idx[nu - 1, (j + 1) % nv]
+        faces += [(a, b, c), (a, c, d)]
+    return TriMesh(pts, np.array(faces, dtype=np.int64), f"kleinbottle{nu}x{nv}")
 
 # ---------------------------------------------------------------------------
 # writers

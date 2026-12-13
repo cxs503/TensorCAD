@@ -1,0 +1,84 @@
+{
+  "code": "CAD-GAUSS-BONNET-MULTI-TOPO",
+  "title": "Multi-topology discrete Gauss-Bonnet: vertex angle-defect sum vs 2*pi*chi on sphere (chi=2), torus (chi=0) and Klein bottle (chi=0)",
+  "physics": "Polyhedral (discrete) Gauss-Bonnet theorem: for any closed triangulated surface, orientable or not, the sum over vertices of the angle defect (2*pi minus the sum of the incident face angles) equals 2*pi times the Euler characteristic chi = V - E + F. The invariant is topological, so it must hold to round-off at every mesh resolution and on every genus: sphere (genus 0, chi = 2, all defects positive), torus (genus 1, chi = 0, outer positive defects cancel the inner negative ones) and Klein bottle (non-orientable genus 2, chi = 0).",
+  "params": {
+    "sphere": {
+      "generator": "icosphere",
+      "radius_m": 1.0,
+      "subdivisions": 4,
+      "chi": 2,
+      "orientable": true,
+      "topology_source": "genus-0 orientable closed surface: chi = 2 - 2g = 2",
+      "solid_angle_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "torus": {
+      "generator": "torus",
+      "major_m": 2.0,
+      "minor_m": 1.0,
+      "nu": 96,
+      "nv": 96,
+      "chi": 0,
+      "orientable": true,
+      "topology_source": "genus-1 orientable closed surface: chi = 2 - 2g = 0",
+      "solid_angle_origin_m": [
+        2.0,
+        0.0,
+        0.0
+      ]
+    },
+    "klein_bottle": {
+      "generator": "klein_bottle",
+      "major_m": 3.0,
+      "nu": 64,
+      "nv": 64,
+      "chi": 0,
+      "orientable": false,
+      "topology_source": "non-orientable genus-2 closed surface (Klein bottle): chi = 2 - k = 0",
+      "solid_angle_origin_m": null,
+      "solid_angle_origin_note": "non-orientable body: no observation point makes the signed solid-angle sum an invariant, so the van Oosterom-Strackee 4*pi anchor is not applicable (expected, not a failure)"
+    }
+  },
+  "ref": [
+    {
+      "quantity": "gauss_bonnet_sphere",
+      "unit": "rad (dimensionless integral)",
+      "value": 12.566370614359172,
+      "source": "Borovik & Bolsinov, 'A Euclidean, combinatorial, and polyhedral Gauss-Bonnet theorem', Selecta Math. (N.S.) 19 (2013) 31-73 (polyhedral Gauss-Bonnet: sum_v (2*pi - sum of incident face angles) = 2*pi*chi for any closed polyhedral surface)",
+      "locator": "4*pi = 12.566370614359172 (topological identity; sphere chi = 2)",
+      "external_anchor": "exact to machine precision on a valid closed triangulation"
+    },
+    {
+      "quantity": "gauss_bonnet_torus",
+      "unit": "rad (dimensionless integral)",
+      "value": 0.0,
+      "source": "Borovik & Bolsinov (2013), polyhedral Gauss-Bonnet (as above); closed orientable genus-1 surface: chi = 0",
+      "locator": "0.0 (topological identity; positive outer-curvature defects cancel the negative inner-curvature defects)",
+      "external_anchor": "exact to machine precision on a valid closed triangulation"
+    },
+    {
+      "quantity": "gauss_bonnet_klein_bottle",
+      "unit": "rad (dimensionless integral)",
+      "value": 0.0,
+      "source": "Borovik & Bolsinov (2013), polyhedral Gauss-Bonnet (the theorem is orientability-free, so it covers the non-orientable Klein bottle); closed non-orientable genus-2 surface: chi = 2 - k = 0",
+      "locator": "0.0 (topological identity; the figure-8 immersion is self-intersecting, but the angle-defect sum is a combinatorial invariant of the closed triangulation)",
+      "external_anchor": "exact to machine precision on a valid closed triangulation"
+    }
+  ],
+  "tolerance": {
+    "abs_tol": 1e-06,
+    "quantity": "gauss_bonnet_integral",
+    "note": "absolute gate |sum_defect - 2*pi*chi| < 1e-6 per body; the discrete Gauss-Bonnet identity is topological, so the residual is expected at the round-off level (~1e-13 measured). For chi = 0 bodies the reference is exactly 0, so the relative error is undefined and the absolute error is the gate."
+  },
+  "criteria": {
+    "c1_machine_precision_all_topologies": "|sum_defect - 2*pi*chi| < 1e-6 for every topology (sphere, torus, Klein bottle)",
+    "c2_euler_cross_validation": "V - E + F computed independently from mesh connectivity equals the topological chi of every body",
+    "c3_four_way_reference_recompute": "the reference constant 2*pi*chi is recomputed by four independent routes (CPython math.pi, NumPy np.pi, mpmath at 60 dps, Machin arctan series computed from scratch in Decimal) and agrees to <= 1 ulp; the chi factor is cross-validated by two independent combinatorial routes (V-E+F and the orientability classification)"
+  },
+  "suggested_command": "python benchmarks/cad-gauss-bonnet/run_multi_topology.py",
+  "compute_estimate": "~40 s CPU (three mesh extractions + four resolution sweeps)"
+}

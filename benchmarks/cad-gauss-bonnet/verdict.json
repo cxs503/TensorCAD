@@ -1,0 +1,39 @@
+{
+  "mission_id": 31854,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "sphere": 12.566370614359172,
+    "torus": 0.0,
+    "klein_bottle": 0.0
+  },
+  "got": {
+    "sphere": 12.56637061435859,
+    "torus": -2.2302160118670145e-12,
+    "klein_bottle": -9.334755191048316e-13
+  },
+  "abs_error": {
+    "sphere": 5.826450433232822e-13,
+    "torus": 2.2302160118670145e-12,
+    "klein_bottle": 9.334755191048316e-13
+  },
+  "rel_error": {
+    "sphere": 4.6365419356445936e-14,
+    "torus": null,
+    "klein_bottle": null
+  },
+  "tolerance": {
+    "abs_tol": 1e-06
+  },
+  "criteria_results": {
+    "c1_machine_precision_all_topologies": "PASS",
+    "c2_euler_cross_validation": "PASS",
+    "c3_four_way_reference_recompute": "PASS"
+  },
+  "repro_cmd": "python benchmarks/cad-gauss-bonnet/run_multi_topology.py",
+  "artifacts": [
+    "benchmarks/cad-gauss-bonnet/multi_topology_validation.json",
+    "benchmarks/cad-gauss-bonnet/verdict.json"
+  ],
+  "notes": "Multi-topology discrete Gauss-Bonnet: sphere (chi=2), torus (chi=0), Klein bottle (chi=0, non-orientable). All residuals at round-off level; V-E+F cross-validation and four-way pi recomputation pass."
+}
