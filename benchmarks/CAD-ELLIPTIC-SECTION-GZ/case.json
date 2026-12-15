@@ -1,0 +1,52 @@
+{
+  "code": "CAD-ELLIPTIC-SECTION-GZ",
+  "title": "Elliptic-section prism righting arm vs the exact closed form: ring-count convergence",
+  "mission_id": 32309,
+  "round": 1,
+  "physics": "A prism of elliptic cross-section (semi-axes a transverse, b vertical) floating at half immersion has an exact closed-form righting arm GZ(phi) = KN - KG sin(phi) with the coupled (a^2 - b^2) curvature term; the mesh-integrated righting arm must converge to it as the ring discretisation of the ellipse is refined.",
+  "params": {
+    "a_m": 1.0,
+    "b_m": 0.5,
+    "kg_m": 0.4,
+    "length_m": 4.0,
+    "rings": [48, 96, 192],
+    "heels_deg": [20.0, 40.0],
+    "gm0_fd_half_step_deg": 0.5,
+    "note": "The immersed section at every heel is an exact half-ellipse; KN(phi) = b sin(phi) + (4/(3 pi)) (a^2 - b^2) sin(phi) cos(phi) / sqrt(a^2 sin^2 + b^2 cos^2). At a=b=R this collapses to the circular-caisson exact answer GZ = (R - KG) sin(phi)."
+  },
+  "ref": [
+    {
+      "quantity": "righting_arm_at_20_deg",
+      "value": 0.210237679193,
+      "unit": "m",
+      "source": "tensorcad.elliptic_section::elliptic_righting_arm(a=1.0, b=0.5, heel=20, kg=0.4) closed form",
+      "locator": "tensorcad/elliptic_section.py::elliptic_righting_arm()"
+    },
+    {
+      "quantity": "righting_arm_at_40_deg",
+      "value": 0.273749499448,
+      "unit": "m",
+      "source": "tensorcad.elliptic_section::elliptic_righting_arm(a=1.0, b=0.5, heel=40, kg=0.4) closed form",
+      "locator": "tensorcad/elliptic_section.py::elliptic_righting_arm()"
+    },
+    {
+      "quantity": "gm0",
+      "value": 0.736619772368,
+      "unit": "m",
+      "source": "tensorcad.elliptic_section::elliptic_gm0(a=1.0, b=0.5, kg=0.4) = dGZ/dphi at upright (coupled-term derivative)",
+      "locator": "tensorcad/elliptic_section.py::elliptic_gm0()"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_error_GZ_over_2_heels_at_ring_192"
+  },
+  "predeclared_pass_criteria": {
+    "gz_at_ring_192": "max(|rel_err GZ(20deg)|, |rel_err GZ(40deg)|) at ring 192 <= 0.02",
+    "gm0_at_ring_192": "|rel_err GM0| at ring 192 <= 0.02 (task rule: every quantity vs ref must be within rel_tol)",
+    "monotonicity": "abs(rel_err) strictly decreases rung to rung (48 -> 96 -> 192) for GZ at both heels",
+    "ref_check": "independent numerical reference (direct quadrature of the immersed half-ellipse, no closed-form factor) agrees with each case ref to <= 1e-4 relative; if it disagrees, the verified value supersedes and is recorded in verdict.notes"
+  },
+  "suggested_command": "python benchmarks/CAD-ELLIPTIC-SECTION-GZ/run.py --out runs/case_cad_elliptic_section_gz",
+  "compute_estimate": "~2 min CPU"
+}
