@@ -1,0 +1,60 @@
+{
+  "mission_id": "m32320",
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "second_moment_horizontal": 12.566370614359172,
+    "convergence_coefficient": 13.159472534785811
+  },
+  "got": {
+    "second_moment_horizontal_1024": 12.566212909171318,
+    "convergence_coefficient_1024": 13.159398217237099
+  },
+  "rel_error": {
+    "second_moment_horizontal_1024": 1.2549780099141215e-05,
+    "convergence_coefficient": 5.647456500698823e-06
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_error_second_moment_at_1024_sides"
+  },
+  "details": [
+    {
+      "sides": 16,
+      "second_moment_horizontal": 11.935149390116834,
+      "rel_error": 0.050230989011342944,
+      "convergence_coefficient": 12.859133186903794
+    },
+    {
+      "sides": 64,
+      "second_moment_horizontal": 12.526056177799909,
+      "rel_error": 0.0032081209281857284,
+      "convergence_coefficient": 13.140463321848744
+    },
+    {
+      "sides": 256,
+      "second_moment_horizontal": 12.563847545093742,
+      "rel_error": 0.00020077947267827277,
+      "convergence_coefficient": 13.158283521443284
+    },
+    {
+      "sides": 1024,
+      "second_moment_horizontal": 12.566212909171318,
+      "rel_error": 1.2549780099141215e-05,
+      "convergence_coefficient": 13.159398217237099
+    }
+  ],
+  "checks": {
+    "monotonic_decrease": true,
+    "error_ratio_64_1024": 255.63164476525458,
+    "ratio_ok": true,
+    "analytic_formula_cross_check_max_rel": 9.897046132701204e-16
+  },
+  "repro_cmd": "python benchmarks/CAD-GIRDER-CIRCLE-CONVERGENCE/run.py --out runs/case_cad_girder_circle_convergence_r2",
+  "artifacts": [
+    "runs/case_cad_girder_circle_convergence_r2/results.json",
+    "runs/case_cad_girder_circle_convergence_r2/verdict.json",
+    "benchmarks/CAD-GIRDER-CIRCLE-CONVERGENCE/verdict.json"
+  ],
+  "notes": "R2 re-run (m32320): PASS. Max rel error at 1024 sides = 1.255e-05 (tol 0.02). Convergence coeff 13.159398 vs analytic 4*pi^2/3 = 13.159473 (rel 5.6e-06). Reference values re-verified: I=pi*r^4/4=4*pi=12.566370614359172, C=4*pi^2/3=13.159472534785811; independent analytic n-gon formula (n/24)r^4 sin(2pi/n)(2+cos(2pi/n)) matches solver to <1e-15."
+}
