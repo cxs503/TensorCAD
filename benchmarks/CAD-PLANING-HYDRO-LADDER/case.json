@@ -1,0 +1,63 @@
+{
+  "code": "CAD-PLANING-HYDRO-LADDER",
+  "title": "Planing hull mesh-integrated hydrostatics vs analytic closed forms: 3-rung resolution ladder",
+  "physics": "The prismatic planing hull (constant deadrise, chine planform power law) has closed-form hydrostatics in two regimes (chine-immersed and chine-dry); the mesh-integrated displacement volume, waterplane area and centres of buoyancy must converge monotonically to those closed forms as the station/waterline grid is refined.",
+  "params": {
+    "note": "q=1.0 is a straight chine (true prism with constant deadrise); the chine sits below the waterline at the transom (chine_immersed_at_transom=1.0) so the topside strip is wetted. Reference from tensorcad/planing.py::analytic_planing_hydrostatics().",
+    "grids": [
+      [41, 9],
+      [81, 17],
+      [161, 33]
+    ],
+    "beam_m": 0.6,
+    "draft_m": 0.15,
+    "length_m": 3.0,
+    "deadrise_deg": 15.0,
+    "monotonicity": "abs(rel_err) must decrease from rung to rung for displacement_volume, waterplane_area, wetted_surface_area, LCB and VCB",
+    "planform_exponent": 1.0
+  },
+  "ref": {
+    "displacement_volume": {
+      "unit": "m^3",
+      "value": 0.11088457268119895,
+      "source": "tensorcad.planing::analytic_volume() closed form (both regimes integrated in closed form)",
+      "locator": "tensorcad/planing.py::analytic_volume()"
+    },
+    "waterplane_area": {
+      "unit": "m^2",
+      "value": 0.9,
+      "source": "tensorcad.planing::analytic_waterplane_area() closed form",
+      "locator": "tensorcad/planing.py::analytic_waterplane_area()"
+    },
+    "wetted_surface_area": {
+      "unit": "m^2",
+      "value": 1.6597648958470224,
+      "source": "tensorcad.planing::analytic_wetted_area() closed form (V-bottom + wetted topside strip + transom)",
+      "locator": "tensorcad/planing.py::analytic_wetted_area()"
+    },
+    "longitudinal_centre_buoyancy": {
+      "unit": "m",
+      "value": 1.9456294353315167,
+      "source": "tensorcad.planing::analytic_longitudinal_centre_buoyancy() = moment_x / volume",
+      "locator": "tensorcad/planing.py::analytic_longitudinal_centre_buoyancy()"
+    },
+    "vertical_centre_buoyancy_above_keel": {
+      "unit": "m",
+      "value": 0.0869406047320617,
+      "source": "tensorcad.planing::analytic_vertical_centre_buoyancy() (above keel, T=0.15)",
+      "locator": "tensorcad/planing.py::analytic_vertical_centre_buoyancy()"
+    },
+    "longitudinal_centre_flotation": {
+      "unit": "m",
+      "value": 2.0,
+      "source": "tensorcad.planing::analytic_longitudinal_centre_flotation() = moment_x / (Awp/2)",
+      "locator": "tensorcad/planing.py::analytic_longitudinal_centre_flotation()"
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_error_over_6_hydrostatics_at_161x33"
+  },
+  "suggested_command": "python benchmarks/CAD-PLANING-HYDRO-LADDER/run.py --out runs/case_cad_planing_hydro_ladder",
+  "compute_estimate": "~2 min CPU"
+}

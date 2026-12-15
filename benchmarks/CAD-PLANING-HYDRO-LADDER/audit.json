@@ -1,0 +1,78 @@
+{
+  "mission_id": "m32362",
+  "role": "independent_reviewer_R1",
+  "benchmark": "CAD-PLANING-HYDRO-LADDER",
+  "reviewed_mission": "m32308",
+  "verdict": "PASS",
+  "rerun_got": {
+    "1": {
+      "displacement_volume": 0.11086779288811925,
+      "waterplane_area": 0.9,
+      "wetted_surface_area": 1.6598976843353028,
+      "longitudinal_centre_buoyancy": 1.945687617119586,
+      "vertical_centre_buoyancy_above_keel": 0.08694734399583379,
+      "longitudinal_centre_flotation": 2.0
+    },
+    "2": {
+      "displacement_volume": 0.11087934693081447,
+      "waterplane_area": 0.8999999999999999,
+      "wetted_surface_area": 1.6598514745433683,
+      "longitudinal_centre_buoyancy": 1.9456423412875832,
+      "vertical_centre_buoyancy_above_keel": 0.08694258348950708,
+      "longitudinal_centre_flotation": 2.0
+    },
+    "3": {
+      "displacement_volume": 0.11088329343280998,
+      "waterplane_area": 0.9,
+      "wetted_surface_area": 1.6598078393209266,
+      "longitudinal_centre_buoyancy": 1.9456341362864367,
+      "vertical_centre_buoyancy_above_keel": 0.08694113155875101,
+      "longitudinal_centre_flotation": 1.9999999999999998
+    }
+  },
+  "rel_error": {
+    "1": {
+      "displacement_volume": 0.00015132666947219778,
+      "waterplane_area": 1.2335811384723962e-16,
+      "wetted_surface_area": 8.00043961724476e-05,
+      "longitudinal_centre_buoyancy": 2.9903838322359876e-05,
+      "vertical_centre_buoyancy_above_keel": 7.751572228951637e-05,
+      "longitudinal_centre_flotation": 0.0
+    },
+    "2": {
+      "displacement_volume": 4.7127839861896525e-05,
+      "waterplane_area": 0.0,
+      "wetted_surface_area": 5.216322899864759e-05,
+      "longitudinal_centre_buoyancy": 6.6333063388877985e-06,
+      "vertical_centre_buoyancy_above_keel": 2.2759876716778504e-05,
+      "longitudinal_centre_flotation": 0.0
+    },
+    "3": {
+      "displacement_volume": 1.1536757170421796e-05,
+      "waterplane_area": 1.2335811384723962e-16,
+      "wetted_surface_area": 2.5873226992366263e-05,
+      "longitudinal_centre_buoyancy": 2.416161492334514e-06,
+      "vertical_centre_buoyancy_above_keel": 6.059616113075381e-06,
+      "longitudinal_centre_flotation": 1.1102230246251565e-16
+    }
+  },
+  "max_rel_error_at_161x33": 2.5873226992366263e-05,
+  "tolerance": {"rel_tol": 0.02, "quantity": "max_abs_rel_error_over_6_hydrostatics_at_161x33"},
+  "ref_check": "All 6 reference values independently re-derived from the analytic geometry (power-law chine b(x)=(B/2)(x/L)^q with q=1, constant-deadrise V-section, T=0.15>chine_height_transom=0.08038 so the whole hull is in the chine-immersed regime, x0=L): (1) volume = 2*T*int(c x)dx - tau*int(c x)^2 dx = 0.11088457268119895; (2) waterplane = 2*int(c x)dx = 0.9; (3) LCB = (2*T*int x(c x)dx - tau*int x(c x)^2 dx)/V = 1.9456294353315167; (4) VCB above keel = T + (-T^2*int(c x) + T*tau*int(c x)^2 - (1/3)tau^2*int(c x)^3)/V = 0.0869406047320617; (5) LCF = int x(c x)dx/(Awp/2) = 2.0 (triangle waterplane centroid at 2/3*L); (6) wetted = Awp*sec(beta) + 2*sqrt(1+b'^2)*int(T-b*tau)dx + transom = 1.6597648958470224. Independent routes: mpmath 40-digit quadrature matches to 1.6e-17 (volume) and 4.5e-17 (wetted); tensorcad.simpson_section_integrals (4096-interval composite Simpson on section_area) matches to 1e-16. Docs/planing_hull.md documents the same closed-form methodology (mesh vs closed form vs Simpson quadrature agreement to 1e-5).",
+  "tamper_check": "git show --stat agent/m32308 (commit 5ea72f14) adds only 4 files: benchmarks/CAD-PLANING-HYDRO-LADDER/case.json, run.py, gen_report_m32308.py, post_report_m32308.py. No modification to tensorcad/planing.py, tensorcad/hydrostatics.py, tensorcad/geometry.py, or any test/ref file. The reference values in case.json are the literal outputs of tensorcad.planing::analytic_planing_hydrostatics() (verified by direct import), not hardcoded. run.py computes got values by calling generate_planing_hull() -> compute_hydrostatics() (divergence-theorem integrals over the actual triangulated mesh, 20864 triangles at 161x33, watertight=True); no got value is hardcoded. Rerun reproduced the previous agent's runs/case_cad_planing_hydro_ladder/verdict.json bit-for-bit.",
+  "evidence": [
+    "runs/case_cad_planing_hydro_ladder/verdict.json (rerun, PASS, max_rel_error=1.513e-4 < 0.02)",
+    "runs/case_cad_planing_hydro_ladder/results.json (3-rung ladder, monotonic convergence)",
+    "runs/case_cad_planing_hydro_ladder/convergence_r1.png (independent convergence figure)",
+    "independent closed-form derivation (volume/waterplane/LCB/VCB/LCF/wetted all match case.json refs)",
+    "mpmath 40-digit quadrature: volume rel diff 1.6e-17, wetted rel diff 4.5e-17",
+    "simpson_section_integrals(4096): volume 0.1108845726811989 vs closed 0.11088457268119895",
+    "mesh watertight=True, 20864 triangles at 161x33",
+    "git show --stat agent/m32308: only benchmark + report scripts added, no core/tests/refs touched"
+  ],
+  "checks_not_run": [
+    "No independent third-party literature value for this synthetic planing hull (it is a closed-form geometry benchmark, not an experimental hull); reference provenance is the analytic derivation itself, cross-checked by two independent numerical routes."
+  ],
+  "disposition": "approve",
+  "notes": "Independent review confirms m32308's PASS. All 6 hydrostatics converge monotonically across the 3-rung ladder (41x9 -> 81x17 -> 161x33); worst-case error at the finest rung is 2.59e-5 (0.0026%) for wetted_surface_area, far below the 2% tolerance. Waterplane area (0.9) and LCF (2.0) are exact at every rung because the waterline cap is planar and the q=1 waterplane is a triangle whose centroid is 2/3*L."
+}
