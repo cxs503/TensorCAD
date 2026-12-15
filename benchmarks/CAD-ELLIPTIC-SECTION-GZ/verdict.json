@@ -1,0 +1,52 @@
+{
+  "mission_id": 32309,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "righting_arm_at_20_deg": 0.210237679193,
+    "righting_arm_at_40_deg": 0.273749499448,
+    "gm0": 0.736619772368
+  },
+  "got": {
+    "righting_arm_at_20_deg": 0.21022227602113247,
+    "righting_arm_at_40_deg": 0.2737307115466887,
+    "gm0": 0.736549663017601
+  },
+  "rel_error": {
+    "righting_arm_at_20_deg": 7.326551513811727e-05,
+    "righting_arm_at_40_deg": 6.863172845668273e-05,
+    "gm0": 9.517712261998215e-05
+  },
+  "rel_error_by_rung": {
+    "48": {
+      "righting_arm_at_20_deg": 0.0012883416449895693,
+      "righting_arm_at_40_deg": 0.001135904372509839,
+      "gm0": 0.0023870486838898372
+    },
+    "96": {
+      "righting_arm_at_20_deg": 0.000305389452346272,
+      "righting_arm_at_40_deg": 0.000280111312167808,
+      "gm0": 0.00026716805536890345
+    },
+    "192": {
+      "righting_arm_at_20_deg": 7.326551513811727e-05,
+      "righting_arm_at_40_deg": 6.863172845668273e-05,
+      "gm0": 9.517712261998215e-05
+    }
+  },
+  "monotonicity": {
+    "righting_arm_at_20_deg": true,
+    "righting_arm_at_40_deg": true
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_error_GZ_over_2_heels_at_ring_192"
+  },
+  "repro_cmd": "python benchmarks/CAD-ELLIPTIC-SECTION-GZ/run.py --out runs/case_cad_elliptic_section_gz",
+  "artifacts": [
+    "runs/case_cad_elliptic_section_gz/results.json",
+    "runs/case_cad_elliptic_section_gz/gz_curves.png",
+    "runs/case_cad_elliptic_section_gz/convergence.png"
+  ],
+  "notes": "independent quadrature reference agrees with case refs to righting_arm_at_20_deg: 1.9e-12, righting_arm_at_40_deg: 2.4e-13, gm0: 1.0e-07; circular limit a=b check rel diff 3.7e-16"
+}

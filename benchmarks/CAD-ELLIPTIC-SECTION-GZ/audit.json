@@ -1,0 +1,54 @@
+{
+  "mission_id": 32313,
+  "verdict": "PASS",
+  "benchmark_code": "CAD-ELLIPTIC-SECTION-GZ",
+  "reviewed_mission": 32309,
+  "reviewed_round": 1,
+  "reviewed_verdict": "PASS",
+  "rerun_got": {
+    "righting_arm_at_20_deg": 0.21022227602113247,
+    "righting_arm_at_40_deg": 0.2737307115466887,
+    "gm0": 0.736549663017601
+  },
+  "rel_error": {
+    "righting_arm_at_20_deg": 7.326551513811727e-05,
+    "righting_arm_at_40_deg": 6.863172845668273e-05,
+    "gm0": 9.517712261998215e-05
+  },
+  "rel_error_by_rung": {
+    "48": {
+      "righting_arm_at_20_deg": 0.0012883416449895693,
+      "righting_arm_at_40_deg": 0.001135904372509839,
+      "gm0": 0.0023870486838898372
+    },
+    "96": {
+      "righting_arm_at_20_deg": 0.000305389452346272,
+      "righting_arm_at_40_deg": 0.000280111312167808,
+      "gm0": 0.00026716805536890345
+    },
+    "192": {
+      "righting_arm_at_20_deg": 7.326551513811727e-05,
+      "righting_arm_at_40_deg": 6.863172845668273e-05,
+      "gm0": 9.517712261998215e-05
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_error_GZ_over_2_heels_at_ring_192",
+    "max_gz_rel_err_at_192": 7.326551513811727e-05,
+    "gm0_rel_err_at_192": 9.517712261998215e-05,
+    "within_tol": true
+  },
+  "ref_check": "PASS: all three case refs (GZ@20=0.210237679193, GZ@40=0.273749499448, GM0=0.736619772368) verified by three independent routes: (1) independent re-derivation of the closed form from the half-ellipse centroid (y_B=4a^2/(3pi) sin/D, z_B=-4b^2/(3pi) cos/D, D=sqrt(a^2 sin^2+b^2 cos^2)) matches to 1.9e-12/2.5e-13/5.7e-13 rel; (2) direct 2-D Cartesian grid integration of the immersed half-ellipse (z_w<0) converges monotonically to the refs, rel err 2.6e-4/1.7e-4/4.9e-4 at n=8000; (3) benchmark's own Gauss-Legendre arc quadrature (no 4/(3pi) factor) matches to 1.9e-12/2.4e-13/1.0e-7. In-repo doc docs/elliptic_section.md documents the same closed form KN(phi)=b sin(phi)+(4/(3pi))(a^2-b^2) sin cos / sqrt(a^2 sin^2+b^2 cos^2).",
+  "tamper_check": "PASS: git diff 7f9f0deb..9d99b217 (the m32309 branch) adds exactly 4 files (benchmarks/CAD-ELLIPTIC-SECTION-GZ/{case.json,run.py,verdict.json}, gen_report_m32309.py) and touches NO core code (tensorcad/elliptic_section.py, tensorcad/righting_arm.py unchanged from main). case.json refs match the task spec verbatim; rel_tol=0.02 unchanged; run.py reads refs from case.json (no hardcoded got), computes got via the divergence-theorem mesh integrator tensorcad.righting_arm (independent of the closed form), and requires ref_ok AND gz<=0.02 AND gm0<=0.02 AND rung-to-rung monotone |err| for PASS (strict, not relaxed). verdict.json is machine-written by run.py, not hand-edited. Rerun is bit-identical to the previous worktree (only wall_time_s differs).",
+  "evidence": [
+    "runs/case_cad_elliptic_section_gz/results.json (rerun, bit-identical to m32309 worktree)",
+    "runs/case_cad_elliptic_section_gz/verdict.json (rerun)",
+    "benchmarks/CAD-ELLIPTIC-SECTION-GZ/independent_review.py (independent re-derivation + direct 2-D grid integration)",
+    "docs/elliptic_section.md (in-repo doc of the same closed form)",
+    "git diff 7f9f0deb..9d99b217 (branch delta: 4 files, no core-code change)",
+    "tensorcad/elliptic_section.py::elliptic_righting_arm/elliptic_gm0 (pre-existing closed form, unchanged from main)",
+    "tensorcad/righting_arm.py::righting_arm (divergence-theorem mesh integrator, unchanged from main)"
+  ],
+  "notes": "Independent review officer m32313 confirms the m32309 PASS verdict. Convergence: GZ rel err drops ~4.2x per ring doubling (48->96->192), consistent with O(h^2) polygon-chord convergence; GM0 (central-difference derivative) also monotone. Volume residuals ~1e-12 confirm the waterline bisect solve. All three quantities at ring 192 are 2-3 orders of magnitude inside the 2% tolerance."
+}
