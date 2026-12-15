@@ -1,0 +1,21 @@
+{
+  "mission_id": "m32322",
+  "verdict": "PASS",
+  "rerun_got": {
+    "second_moment_horizontal_1024": 12.566212909171318,
+    "convergence_coefficient_1024": 13.159398217237099
+  },
+  "rel_error": {
+    "second_moment_horizontal_1024": 1.2549780099141215e-05,
+    "convergence_coefficient": 5.647456500698823e-06
+  },
+  "ref_check": "Analytic I = pi*r^4/4 = 4*pi = 12.566370614359172. Convergence coeff C = 4*pi^2/3 = 13.159472534785811. Independent derivation: I_n = (n/24)r^4 sin(2pi/n)(2+cos(2pi/n)); for large n, I_n approx I - (pi^3 r^4)/(3n^2); rel_err approx (4pi^2)/(3n^2). Matches code.",
+  "tamper_check": "git diff main...HEAD shows no changes to run.py logic or test_girder.py circle test. Only new robustness tests added. Tolerances and ref values are computed from formulas, not hardcoded.",
+  "evidence": [
+    "Rerun verdict: PASS",
+    "Max rel error at 1024: 1.255e-05 < 0.02",
+    "Convergence coeff: 13.159398 vs 13.159473 (rel 5.6e-06)",
+    "Monotonic decrease: True",
+    "Error ratio 64/1024: 255.63 (expected 256)"
+  ]
+}
