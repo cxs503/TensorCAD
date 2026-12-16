@@ -554,3 +554,52 @@ def normalise_direction(direction: Sequence[float]) -> tuple[float, float, float
         raise ValueError("edit direction must be a finite non-zero vector")
     unit = vector / norm
     return (float(unit[0]), float(unit[1]), float(unit[2]))
+
+
+def even_extension(
+    field: Callable[[Tensor, Tensor], Tensor],
+    points: Tensor,
+    state: Tensor,
+    *,
+    axes: tuple[int, ...],
+    width: float,
+) -> Tensor:
+    """Reflect a scalar field with a C1 join on specified coordinate planes.
+
+    Each selected coordinate r is folded to |r|. Within a positive half-width
+    measured in the input units, also query -|r|, with a cubic weight decreasing
+    from 1/2 to zero. Outside the band the result equals the hard fold.
+    Requires a finite, pointwise C1 field defined on both sides of each band,
+    including intersections. Up to 2**len(axes) evaluations are made. State and
+    network weights are shared and remain differentiable. Verify the zero-set
+    displacement for the application. The result need not be a distance field.
+    """
+    if points.ndim != 2 or not points.is_floating_point() or not torch.isfinite(points).all():
+        raise ValueError("expected finite floating-point coordinates of shape (N, D)")
+    if not math.isfinite(width) or width <= 0:
+        raise ValueError("width must be finite and positive")
+    if not 1 <= len(axes) <= 3 or any(type(k) is not int or k < 0 or k >= points.shape[1] for k in axes):
+        raise ValueError("select one to three coordinate axes")
+    if len(set(axes)) != len(axes):
+        raise ValueError("repeated reflection axis")
+    cols = list(points.unbind(dim=1))
+
+    def evaluate(i: int) -> Tensor:
+        if i == len(axes):
+            values = field(torch.stack(cols, dim=1), state)
+            if values.shape != (len(points),) or not torch.isfinite(values).all():
+                raise ValueError("expected one finite value per reflected query")
+            return values
+        axis = axes[i]
+        original = cols[axis]
+        r = original.abs()
+        cols[axis] = r
+        positive = evaluate(i + 1)
+        cols[axis] = torch.where(r < width, -r, r)
+        negative = evaluate(i + 1)
+        cols[axis] = original
+        u = (r / width).clamp(max=1)
+        weight = 0.5 * (1 - u).square() * (1 + 2 * u)
+        return cast(Tensor, positive + weight * (negative - positive))
+
+    return evaluate(0)
