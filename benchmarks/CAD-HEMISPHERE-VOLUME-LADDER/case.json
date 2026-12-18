@@ -1,0 +1,39 @@
+{
+ "code": "CAD-HEMISPHERE-VOLUME-LADDER",
+ "title": "Hemisphere mesh volume vs analytic (2/3)*pi*r^3: 3-rung resolution ladder",
+ "physics": "Mesh-integrated volume of a hemisphere (r=1.0 m) with a flat base must converge to the analytic closed form (2/3)*pi*r^3 as the spherical cap grid is refined.",
+ "params": {
+  "r_m": 1.0,
+  "grids": [
+   [
+    33,
+    17
+   ],
+   [
+    65,
+    33
+   ],
+   [
+    129,
+    65
+   ]
+  ],
+  "base_cap": "planar_disk",
+  "closed_surface": true
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 2.0943951023931953,
+   "source": "Analytic closed form for hemisphere volume: V = (2/3)*pi*r^3",
+   "locator": "MathWorld, 'Hemisphere Volume'",
+   "quantity": "volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "volume"
+ },
+ "suggested_command": "python benchmarks/CAD-HEMISPHERE-VOLUME-LADDER/run.py --out runs/case_cad_hemisphere_volume_ladder",
+ "compute_estimate": "~1 min CPU"
+}

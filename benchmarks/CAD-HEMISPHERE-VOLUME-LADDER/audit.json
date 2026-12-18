@@ -1,0 +1,55 @@
+{
+  "mission_id": "m33243",
+  "verdict": "PASS",
+  "rerun_got": {
+    "unit": "m^3",
+    "values": [
+      2.077323469520384,
+      2.089950679835591,
+      2.093261445226663
+    ],
+    "repro_cmd_used": "python benchmarks/CAD-HEMISPHERE-VOLUME-LADDER/run.py --out runs/case_cad_hemisphere_volume_ladder",
+    "note": "verdict.json repro_cmd of m33227 points at case.json (not executable); spec suggested_command (run.py) used instead. Rerun values bit-identical to committed verdict.json got values (3/3 grids, diff 0.0).",
+    "rerun_vs_committed_verdict": "bit-identical: 3/3 got values and 3/3 rel_error values equal, 0 diffs"
+  },
+  "rel_error": {
+    "unit": "ratio",
+    "values": [
+      0.008151104275073944,
+      0.0021220554576955714,
+      0.0005412814254754222
+    ],
+    "tolerance": 0.02,
+    "all_within_tolerance": true,
+    "convergence_ratio": [
+      3.841136312208149,
+      3.9204291110335303
+    ],
+    "note": "error ratio ~3.8-3.9 per 2x refinement, consistent with O(h^2) for flat-triangle volume of a curved surface"
+  },
+  "ref_check": "PASS. Three independent routes agree: (a) closed form (2/3)*pi*r^3 = 2.0943951023931953 (float64); (b) auditor's own composite Simpson of cross-section area pi*(r^2-z^2) dz on 200001 nodes (integrand quadratic in z, exact to roundoff) = 2.0943951023931957, rel 2.1e-16; (c) auditor's own Monte Carlo in bounding box, 4M samples seed 20261218 = 2.095832, rel +6.9e-4 (within ~3 SE). case.json committed ref equals the closed form exactly (rel 0.0). Literature anchor: hemisphere volume V=(2/3)pi*r^3, standard solid geometry (MathWorld 'Hemisphere Volume'; also Archimedes: hemisphere = 2/3 of circumscribed cylinder).",
+  "tamper_check": "PASS. m33227 commits (5531c49e, ae841c7a) touch exactly 5 files, all additions: benchmarks/CAD-HEMISPHERE-VOLUME-LADDER/{case.json,run.py,verdict.json} + gen_report_m33227.py + submit_report.py. No tensorcad library modification (TriMesh.volume() divergence-theorem integrator predates m33227), no ref change, no tolerance relaxation (0.02 declared in case.json, read from there by run.py), no test edits, no hardcoded got (run.py computes the mesh volume via tensorcad at runtime; auditor's zero-tensorcad recompute reproduces all 3 got values to 0.0 absolute difference).",
+  "independent_recompute": {
+    "script": "benchmarks/CAD-HEMISPHERE-VOLUME-LADDER/audit_recompute_m33243.py",
+    "independence": "zero tensorcad imports; own mesh builder from spec (uniform theta/phi cap grid + center-fan planar base), own divergence-theorem sum (1/6)sum a.(b x c), own Simpson and Monte Carlo reference routes",
+    "topology_fingerprint": "vertices 595/2211/8515, triangles 1155/4355/16899 (formula (n_lat+1)*n_lon+1 vertices, 2*n_lat*n_lon+n_lon triangles)",
+    "agreement_with_reported_got": {
+      "33x17": 0.0,
+      "65x33": 0.0,
+      "129x65": 0.0
+    },
+    "note": "absolute differences all 0.0 (float64 identical): reported got values are genuine mesh volumes, not hardcoded"
+  },
+  "evidence": [
+    "runs/case_cad_hemisphere_volume_ladder/results.json (fresh re-run, m33243)",
+    "runs/case_cad_hemisphere_volume_ladder/convergence.png (fresh re-run figure)",
+    "benchmarks/CAD-HEMISPHERE-VOLUME-LADDER/audit_recompute_m33243.py (independent recompute, zero tensorcad imports)",
+    "/tmp/m33243_independent_recompute.json (independent recompute output)",
+    "git show --stat 5531c49e / ae841c7a (tamper check: 5 added files only)",
+    "3/3 got values bit-identical between fresh rerun and committed verdict.json"
+  ],
+  "limitations": [
+    "knowledge_base / negative_knowledge_ledger / oss_solutions pre-flight queries could not be executed: psql role 'tensor' does not exist on this host (same friction recorded by m33009); does not affect the numeric audit",
+    "verdict.json repro_cmd of m33227 is defective (points at case.json instead of run.py); spec suggested_command used; config itself (case.json) matches the task spec exactly, no config change made"
+  ]
+}
