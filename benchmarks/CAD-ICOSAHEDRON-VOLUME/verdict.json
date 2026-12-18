@@ -1,0 +1,43 @@
+{
+  "mission_id": "m32991",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 2.5361507101204097,
+    "edge_m": 1.0514622242382672,
+    "source": "exact closed form V=(5/12)(3+sqrt(5))a^3 with a=4R/sqrt(10+2*sqrt(5)) at R=1.0, evaluated in code (analytic_icosahedron_volume); independent closed-form derivation agrees to 1e-15"
+  },
+  "got": {
+    "volume": 2.53615071012041,
+    "tet_volume": 2.53615071012041,
+    "vertices": 12,
+    "faces": 20,
+    "edge_m": 1.0514622242382674,
+    "area": 9.574541383273937,
+    "topology": {
+      "open_edges": 0,
+      "euler": 2,
+      "watertight": true,
+      "topologically_closed": true,
+      "defects": []
+    }
+  },
+  "rel_error": {
+    "volume": 1.7510363563093552e-16,
+    "edge": 2.11176968422134e-16
+  },
+  "abs_rel_error": {
+    "volume": 1.7510363563093552e-16
+  },
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "abs_rel_error_volume"
+  },
+  "route_difference": 0.0,
+  "repro_cmd": "python benchmarks/CAD-ICOSAHEDRON-VOLUME/run.py --out runs/case_cad_icosahedron_volume",
+  "artifacts": [
+    "/root/tp-agent/work/m32991/runs/case_cad_icosahedron_volume/results.json",
+    "/root/tp-agent/work/m32991/benchmarks/CAD-ICOSAHEDRON-VOLUME/verdict.json"
+  ],
+  "notes": "Verdict: PASS. Regular icosahedron (subdivisions=0 icosphere): 12 vertices, 20 faces, all edges equal to the closed-form edge a=1.0514622242382672 (mesh edge 1.0514622242382674, rel 2.11e-16). Divergence-theorem volume 2.5361507101204102 vs closed form 2.5361507101204097: abs rel error 1.75e-16 (tolerance 1e-09). Centroid-tet route agrees to 0.00e+00. No face is axis-aligned, so this exercises the general non-rectangular triangle-volume regime a box cannot reach."
+}

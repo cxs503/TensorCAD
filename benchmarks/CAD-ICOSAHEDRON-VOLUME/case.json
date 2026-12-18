@@ -1,0 +1,26 @@
+{
+ "code": "CAD-ICOSAHEDRON-VOLUME",
+ "title": "Regular icosahedron (icosphere at subdivisions=0) mesh volume vs the closed form (5/12)(3+sqrt(5))a^3",
+ "physics": "The divergence-theorem volume sum over the 20 triangular faces of a regular icosahedron must equal the exact closed form; no face is axis-aligned, so this isolates the general (non-rectangular, non-symmetric) triangle-volume regime that a rectangular box cannot reach.",
+ "params": {
+  "note": "tensorcad.mesh_formats.icosphere(radius=1.0, subdivisions=0) is the regular icosahedron (12 vertices, 20 faces); edge a = 4R/sqrt(10+2*sqrt(5))",
+  "edge_m": 1.0514622242382672,
+  "subdivisions": 0,
+  "circumradius_m": 1.0
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 2.5361507101204097,
+   "source": "exact closed form V=(5/12)(3+sqrt(5))a^3 with a=4R/sqrt(10+2*sqrt(5)) at R=1.0 (computed, not transcribed)",
+   "locator": "tensorcad/mesh_volume.py::analytic_icosahedron_volume(1.0); edge a=4/sqrt(10+2*sqrt(5))=1.0514622242382672",
+   "quantity": "volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 1e-09,
+  "quantity": "abs_rel_error_volume"
+ },
+ "suggested_command": "python benchmarks/CAD-ICOSAHEDRON-VOLUME/run.py --out runs/case_cad_icosahedron_volume",
+ "compute_estimate": "~1 min CPU"
+}
