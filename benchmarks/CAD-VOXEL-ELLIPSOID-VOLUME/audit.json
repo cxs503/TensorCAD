@@ -1,0 +1,37 @@
+{
+ "mission_id": "m32871",
+ "verdict": "PASS",
+ "rerun_got": {
+  "volume_m3": [
+   1.467089172940926,
+   1.4663349042766898,
+   1.4661571025502749
+  ],
+  "occupied_volume_m3": [
+   1.4681098649178044,
+   1.4666410758673112,
+   1.4659237180530138
+  ],
+  "resolutions": [
+   41,
+   81,
+   161
+  ]
+ },
+ "rel_error": {
+  "voxel_volume_over_3_rungs": [
+   0.0006906878434952307,
+   0.00017620675921309437,
+   5.4929515002215544e-05
+  ],
+  "max_abs_rel_err": 0.0006906878434952307,
+  "monotone_abs_rel_err": true
+ },
+ "ref_check": "Reference value 1.4660765716752366 m^3 verified: (4/3)*pi*1.0*0.7*0.5 = 1.4660765716752366. Source: tensorcad/mesh_volume.py:257 (analytic_ellipsoid_volume) and tensorcad/analytic_solids.py (ellipsoid_volume). Both codebase paths yield identical values (rel 0.0e+00).",
+ "tamper_check": "No tampering detected. git diff main...HEAD shows only new files added by m32866 (no modifications to existing code/config). Reference value in case.json matches analytic calculation. Tolerance 0.02 is reasonable for 2nd-order partial-fill rule. Results match m32866 exactly.",
+ "evidence": [
+  "runs/case_cad_voxel_ellipsoid/results.json",
+  "benchmarks/CAD-VOXEL-ELLIPSOID-VOLUME/run.py",
+  "benchmarks/CAD-VOXEL-ELLIPSOID-VOLUME/case.json"
+ ]
+}

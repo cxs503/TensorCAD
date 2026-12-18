@@ -1,0 +1,44 @@
+{
+ "mission_id": "m32866",
+ "round": 1,
+ "verdict": "PASS",
+ "ref": {
+  "volume_m3": 1.4660765716752366,
+  "source": "analytic ellipsoid volume (4/3)pi*a*b*c at a=1.0, b=0.7, c=0.5; tensorcad.mesh_volume.analytic_ellipsoid_volume (tensorcad/mesh_volume.py:257), cross-checked against tensorcad.analytic_solids.ellipsoid_volume (rel 0.0e+00)"
+ },
+ "got": {
+  "volume_m3": [
+   1.467089172940926,
+   1.4663349042766898,
+   1.4661571025502749
+  ],
+  "occupied_volume_m3": [
+   1.4681098649178044,
+   1.4666410758673112,
+   1.4659237180530138
+  ],
+  "resolutions": [
+   41,
+   81,
+   161
+  ]
+ },
+ "rel_error": {
+  "voxel_volume_over_3_rungs": [
+   0.0006906878434952307,
+   0.00017620675921309437,
+   5.4929515002215544e-05
+  ],
+  "max_abs_rel_err": 0.0006906878434952307,
+  "monotone_abs_rel_err": true
+ },
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "volume"
+ },
+ "repro_cmd": "python benchmarks/CAD-VOXEL-ELLIPSOID-VOLUME/run.py --out runs/case_cad_voxel_ellipsoid",
+ "artifacts": [
+  "runs/case_cad_voxel_ellipsoid/results.json"
+ ],
+ "notes": "all 3 rungs within 2.00% (max 6.907e-04); abs(rel_err) monotone 6.91e-04 -> 1.76e-04 -> 5.49e-05, ratio 3.92/3.21 per 2x refinement (second-order partial-fill rule, anisotropic cells on the 2.0x1.4x1.0 bounds box); reference cross-check rel 0.0e+00 between the two codebase analytic paths"
+}

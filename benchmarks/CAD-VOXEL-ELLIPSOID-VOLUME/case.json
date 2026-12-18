@@ -1,0 +1,33 @@
+{
+ "code": "CAD-VOXEL-ELLIPSOID-VOLUME",
+ "title": "Triaxial ellipsoid SDF voxel-grid partial-fill volume vs the analytic (4/3)pi*a*b*c: 3-rung resolution ladder",
+ "physics": "The cell-centred signed-distance partial-fill volume (VoxelGrid.volume(), second-order in cell size) of a triaxial ellipsoid must converge to the analytic (4/3)pi*a*b*c as the voxel grid is refined; the ellipsoid is a new smooth-quadric geometry for the voxel/SDF method, whose only prior case is the SUBOFF hull.",
+ "params": {
+  "grids": [
+   41,
+   81,
+   161
+  ],
+  "method": "EllipsoidField -> to_voxel_grid -> VoxelGrid.volume() (partial-fill)",
+  "semi_axes_m": [
+   1.0,
+   0.7,
+   0.5
+  ]
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 1.4660765716752366,
+   "source": "analytic ellipsoid volume (4/3)pi*a*b*c; tensorcad.mesh_volume.analytic_ellipsoid_volume",
+   "locator": "tensorcad/mesh_volume.py:257",
+   "quantity": "volume"
+  }
+ ],
+ "tolerance": {
+ "rel_tol": 0.02,
+ "quantity": "volume"
+ },
+ "suggested_command": "python benchmarks/CAD-VOXEL-ELLIPSOID-VOLUME/run.py --out runs/case_cad_voxel_ellipsoid",
+ "compute_estimate": "~1 min CPU"
+}
