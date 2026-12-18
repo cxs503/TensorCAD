@@ -1,0 +1,41 @@
+{
+ "code": "CAD-SINE-SPINDLE-VOLUME-LADDER",
+ "title": "Sine-spindle body of revolution (r=R*sin(pi*x/L)) mesh volume vs pi*R^2*L/2: 3-rung resolution ladder",
+ "physics": "The mesh-integrated volume of a body of revolution whose radius profile is the transcendental r(x)=R*sin(pi*x/L) must converge monotonically to the exact closed form as the station/segment grid is refined; the sine profile is non-algebraic, so the azimuthal inscribed-polygon deficit is measured on a surface no polynomial-radius case covers.",
+ "params": {
+  "L_m": 2.0,
+  "R_m": 1.0,
+  "ladder": [
+   [
+    16,
+    32
+   ],
+   [
+    32,
+    64
+   ],
+   [
+    64,
+    128
+   ]
+  ],
+  "tolerance": 0.02,
+  "monotonicity": "abs(rel_err) must decrease rung-to-rung (inscribed revolution, all errors negative)",
+  "ladder_meaning": "[stations, segments] for tensorcad.volume_xval.solid_of_revolution"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 3.141592653589793,
+   "source": "exact closed form V=pi*int_0^L R^2 sin^2(pi x/L) dx = pi*R^2*L/2 at R=1.0, L=2.0 (= pi) (computed, not transcribed)",
+   "locator": "derived in run.py; int_0^L sin^2(pi x/L) dx = L/2, so V = pi*R^2*(L/2)",
+   "quantity": "volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "abs_rel_error_volume_at_finest_rung"
+ },
+ "suggested_command": "python benchmarks/CAD-SINE-SPINDLE-VOLUME-LADDER/run.py --out runs/case_cad_sine_spindle_volume_ladder",
+ "compute_estimate": "~2 min CPU"
+}
