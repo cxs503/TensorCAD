@@ -1,0 +1,35 @@
+{
+  "code": "CAD-PRISM-VOLUME-CONSERVATION",
+  "title": "Triangular prism volume conservation across triangulation schemes",
+  "mission_id": 33229,
+  "round": 1,
+  "physics": "Mesh-integrated volume of a triangular prism must remain invariant under different triangulation strategies (fan vs strip) for the same base geometry. The divergence-theorem volume is a topological invariant: any triangulation of the same closed surface yields the same signed volume sum.",
+  "params": {
+    "note": "Equilateral-triangle base (side=1.0) extruded along +x by height=2.0; two cap triangulations: fan from vertex 0, and strip (v0,v1,v2) + (v0,v2,v1) for each cap",
+    "grid": [33, 17],
+    "height_m": 2.0,
+    "base_side_m": 1.0,
+    "triangulation_schemes": ["fan", "strip"]
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 0.8660254037844386,
+      "source": "Analytic closed form for triangular prism volume: V = (sqrt(3)/4)*a^2*h",
+      "locator": "MathWorld, 'Triangular Prism'",
+      "quantity": "volume"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "volume"
+  },
+  "predeclared_pass_criteria": {
+    "volume_fan": "|V_fan - V_ref| / V_ref <= 0.02",
+    "volume_strip": "|V_strip - V_ref| / V_ref <= 0.02",
+    "invariance": "|V_fan - V_strip| / V_ref <= 1e-10 (exact topological invariance)",
+    "watertight": "Both meshes pass audit_watertightness: 0 open edges, 0 non-manifold edges"
+  },
+  "suggested_command": "python benchmarks/CAD-PRISM-VOLUME-CONSERVATION/run.py --out runs/case_cad_prism_volume_conservation",
+  "compute_estimate": "~1 min CPU"
+}
