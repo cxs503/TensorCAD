@@ -1,0 +1,121 @@
+{
+  "case": "CAD-TRIM-EQUILIBRIUM-BOX",
+  "params": {
+    "B_m": 6.0,
+    "L_m": 20.0,
+    "T_m": 4.0,
+    "draft_m": 2.0,
+    "shift_m": 5.0,
+    "weight_kg": 100000.0,
+    "freeboard_m": 2.0,
+    "waterline_z": 0.0,
+    "water_density_kg_m3": 1025.0
+  },
+  "reference": {
+    "trim_angle_rad": 0.12135200057076367,
+    "tan_trim": 0.12195121951219512,
+    "i_l_m4": 4000.0,
+    "basis": "first-principles wallsided closed form tan(theta)=w*d/(rho*I_L), I_L=B*L^3/12",
+    "cross_check_vs_box_trim_tangent_rel": 0.0
+  },
+  "got": {
+    "trim_angle_rad": 0.12135200057076359,
+    "tan_trim": 0.12195121951219504,
+    "lcb_m": 12.032520325203254,
+    "lcb_target_m": 12.03252032520325,
+    "residual_m": 3.552713678800501e-15,
+    "iterations": 3,
+    "waterline_at_reference_m": -2.8144378975338954e-15,
+    "displaced_volume_m3": 240.0
+  },
+  "rel_error": {
+    "trim_angle": 6.861586661550885e-16,
+    "tan_trim": 6.827871601444713e-16
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "trim_angle"
+  },
+  "verdict": "PASS",
+  "wall_time_s": 0.09888532944023609,
+  "convergence_station_count": [
+    {
+      "station_count": 21,
+      "trim_angle_rad": 0.1213520005707637,
+      "rel_error_vs_ref": 2.287195553850295e-16,
+      "iterations": 3,
+      "residual_m": 3.1199931527226e-11
+    },
+    {
+      "station_count": 41,
+      "trim_angle_rad": 0.12135200057076359,
+      "rel_error_vs_ref": 6.861586661550885e-16,
+      "iterations": 3,
+      "residual_m": 3.552713678800501e-15
+    },
+    {
+      "station_count": 81,
+      "trim_angle_rad": 0.12135200057076415,
+      "rel_error_vs_ref": 3.8882324415455016e-15,
+      "iterations": 3,
+      "residual_m": 1.9539925233402755e-14
+    },
+    {
+      "station_count": 161,
+      "trim_angle_rad": 0.12135200057076413,
+      "rel_error_vs_ref": 3.773872663852987e-15,
+      "iterations": 3,
+      "residual_m": 2.1316282072803006e-14
+    }
+  ],
+  "sensitivity_shift_ladder": [
+    {
+      "shift_m": 1.0,
+      "mesh_trim_rad": 0.024385409172718815,
+      "closed_form_trim_rad": 0.024385409172718538,
+      "rel_error": 1.1382042195412816e-14
+    },
+    {
+      "shift_m": 2.0,
+      "mesh_trim_rad": 0.04874185130993158,
+      "closed_form_trim_rad": 0.04874185130993159,
+      "rel_error": 1.4236008106843012e-16
+    },
+    {
+      "shift_m": 3.0,
+      "mesh_trim_rad": 0.07304056530311911,
+      "closed_form_trim_rad": 0.07304056530311932,
+      "rel_error": 2.8500165114183024e-15
+    },
+    {
+      "shift_m": 4.0,
+      "mesh_trim_rad": 0.09725319825156586,
+      "closed_form_trim_rad": 0.09725319825156578,
+      "rel_error": 8.561849722566439e-16
+    },
+    {
+      "shift_m": 5.0,
+      "mesh_trim_rad": 0.12135200057076359,
+      "closed_form_trim_rad": 0.12135200057076367,
+      "rel_error": 6.861586661550885e-16
+    },
+    {
+      "shift_m": 6.0,
+      "mesh_trim_rad": 0.14531001063570195,
+      "closed_form_trim_rad": 0.14531001063570212,
+      "rel_error": 1.1460563037964353e-15
+    },
+    {
+      "shift_m": 7.0,
+      "mesh_trim_rad": 0.16910122600137698,
+      "closed_form_trim_rad": 0.16910122600137706,
+      "rel_error": 4.924075881401869e-16
+    },
+    {
+      "shift_m": 8.0,
+      "mesh_trim_rad": 0.19270075866238534,
+      "closed_form_trim_rad": 0.1927007586623856,
+      "rel_error": 1.2963113496523053e-15
+    }
+  ]
+}

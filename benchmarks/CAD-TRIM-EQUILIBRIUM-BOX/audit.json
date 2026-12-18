@@ -1,0 +1,67 @@
+{
+  "mission_id": 32874,
+  "round": 1,
+  "role": "independent reviewer R1 (does not trust m32868 report)",
+  "verdict": "PASS",
+  "relayed": {
+    "branch": "agent/m32868",
+    "merge": "git merge --no-edit agent/m32868 -> fast-forward to 36f7be7b, no conflicts",
+    "commit_under_review": "36f7be7b4115573b0576a51bbae2b01095ee925e"
+  },
+  "rerun_got": {
+    "trim_angle_rad": 0.12135200057076359,
+    "tan_trim": 0.12195121951219504,
+    "route": "tensorcad.trim.equilibrium_trim (mesh station-cut + safeguarded-secant root-find on LCB residual)",
+    "iterations": 3,
+    "residual_m": 3.552713678800501e-15,
+    "displaced_volume_m3": 240.0,
+    "repro_cmd": "python benchmarks/CAD-TRIM-EQUILIBRIUM-BOX/run.py --out runs/case_cad_trim_equilibrium_box",
+    "config_changed": false
+  },
+  "rel_error": {
+    "trim_angle": 6.861586661550885e-16,
+    "tan_trim": 6.827871601444713e-16,
+    "tolerance_rel_tol": 0.02,
+    "note": "machine-epsilon level; identical to m32868 verdict bit-for-bit"
+  },
+  "independent_recompute": {
+    "reference_first_principles": {
+      "I_L_m4": 4000.0,
+      "tan_trim": 0.12195121951219512,
+      "tan_trim_exact_fraction": "5/41",
+      "trim_angle_rad": 0.12135200057076367,
+      "derivation": "box waterplane invariant under trim -> wallsided relation exact: tan(theta)=w*d/(rho*I_L), I_L=B*L^3/12; equilibrium LCB shift = tan(theta)*L^2/(12*draft)*draft... verified numerically: LCB shift 2.032520325203252 m == CG shift w*d/(rho*V) 2.032520325203252 m",
+      "matches_spec_ref": true
+    },
+    "got_independent": {
+      "method": "reviewer rebuilt the box Mesh from scratch (no run.py code reused) and called tensorcad.trim.equilibrium_trim directly with case.json params",
+      "trim_angle_rad": 0.12135200057076359,
+      "rel_error": 6.861586661550885e-16,
+      "matches_rerun": true
+    }
+  },
+  "ref_check": "PASS. Three independent sources agree: (1) reviewer's own first-principles derivation (wallsided closed form, exact for a box because the waterplane does not change shape under trim; tan=5/41, theta=atan(5/41)=0.12135200057076367 rad, bit-exact vs spec); (2) in-repo documentation docs/trim.md documents the same wallsided closed form and the box-as-sharp-test rationale (lines 41, 123, 139); (3) standard naval-architecture change-of-trim formula MCT_per_cm=rho_t*I_L/(100*L) with change_of_trim=w*d/MCT gives L*tan(theta)=w*d*L/(rho*I_L), i.e. the same closed form. run.py's first-principles closed_form() cross-checks tensorcad.trim.box_trim_tangent with rel diff 0.0. Spec ref values confirmed correct; no source mismatch.",
+  "tamper_check": "PASS. (1) git show 36f7be7b --stat: the m32868 commit adds ONLY files under benchmarks/CAD-TRIM-EQUILIBRIUM-BOX/ (case.json, run.py, post_report.py, verdict.json, runs/ artifacts) - zero changes to tensorcad/, tests/, or any spec file. (2) case.json ref values and tolerance (rel_tol=0.02 on trim_angle) are bit-identical to the task spec. (3) run.py computes 'got' via equilibrium_trim (no hardcoding); reference computed from first principles inside run.py, not copied from the library. (4) No tolerance relaxation, no test edits, no ref edits anywhere in the diff.",
+  "convergence_sensitivity": {
+    "station_count_ladder": "n=21/41/81/161 -> rel_error 2.3e-16 / 6.9e-16 / 3.9e-15 / 3.8e-15 (box waterplane exactly representable, so no discretisation error; all at round-off level)",
+    "shift_ladder": "d=1..8 m -> rel_error <= 1.1e-14 at every point; mesh route tracks the exact closed form across the whole range"
+  },
+  "startup_checks": {
+    "knowledge_base": "run (q=TensorCAD, q=trim) -> 0 entries; no same-domain capability entry exists yet",
+    "negative_knowledge_ledger": "run (q=TensorCAD) -> 0 hits; no known negative entry for this case",
+    "oss_solutions": "run (q=TensorCAD via knowledge search) -> 0 entries",
+    "note": "all three startup checks executed and empty; no prior knowledge or negative entries to reconcile against"
+  },
+  "evidence": [
+    "benchmarks/CAD-TRIM-EQUILIBRIUM-BOX/case.json (spec, ref values bit-identical to task spec)",
+    "benchmarks/CAD-TRIM-EQUILIBRIUM-BOX/run.py (one-click repro; first-principles ref + mesh route)",
+    "runs/case_cad_trim_equilibrium_box/results.json (rerun output, zero hand-copy)",
+    "runs/case_cad_trim_equilibrium_box/verdict.json (rerun verdict, identical to m32868)",
+    "runs/case_cad_trim_equilibrium_box/trim_comparison.png (shift ladder + station convergence figure)",
+    "tensorcad/trim.py:751 equilibrium_trim (genuine safeguarded-secant root-find, no hardcoding)",
+    "tensorcad/trim.py:990 box_trim_tangent (closed-form helper, cross-checked rel diff 0.0)",
+    "docs/trim.md (in-repo documentation of the wallsided closed form)",
+    "git show 36f7be7b --stat (tamper check: benchmark files only)"
+  ],
+  "headline": "PASS - independent R1 re-verification of CAD-TRIM-EQUILIBRIUM-BOX: rerun and two independent recomputes (first-principles ref, from-scratch mesh route) all agree at machine epsilon (rel_error 6.9e-16 vs tol 0.02); ref sources verified (first principles + docs/trim.md + standard change-of-trim formula); no tampering found in the m32868 commit."
+}
