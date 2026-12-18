@@ -1,0 +1,47 @@
+{
+  "mission_id": "m32856",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume_m3": 2.5361507101204097
+  },
+  "got": {
+    "volume_divergence_m3": 2.53615071012041,
+    "volume_tet_centroid_m3": 2.53615071012041,
+    "area_m2": 9.574541383273937,
+    "volume_R2_m3": 20.28920568096328,
+    "volume_rotated_m3": 2.53615071012041
+  },
+  "rel_error": {
+    "volume_divergence": 1.7510363563093552e-16,
+    "route_div_vs_tet": 0.0,
+    "radius_scaling_R2": 0.0,
+    "rotation_invariance": 0.0
+  },
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "volume"
+  },
+  "topology": {
+    "n_vertices": 12,
+    "n_faces": 20,
+    "boundary_edges": 0,
+    "euler_characteristic": 2
+  },
+  "gates": {
+    "main_volume_rel_tol": 1e-09,
+    "main_pass": true,
+    "route_tol": 1e-10,
+    "route_pass": true,
+    "scale_pass": true,
+    "rot_pass": true,
+    "topo_pass": true
+  },
+  "repro_cmd": "python benchmarks/CAD-ICOSA-VOLUME-EXACT/run.py --out runs/case_cad_icosa_volume_exact",
+  "artifacts": [
+    "runs/case_cad_icosa_volume_exact/results.json",
+    "runs/case_cad_icosa_volume_exact/icosa_volume.png",
+    "benchmarks/CAD-ICOSA-VOLUME-EXACT/verdict.json"
+  ],
+  "notes": "Verdict: PASS. Divergence-theorem volume of the raw regular icosahedron (subdivisions=0 icosphere, 20 flat faces) vs the Platonic-solid closed form (5/12)(3+sqrt(5))a^3 with a=4R/sqrt(10+2*sqrt(5)), R=1: abs rel err 1.751e-16 (tol 1e-09). Route agreement (div vs tet-centroid) 0.000e+00 (tol 1e-10); R=2 cubic scaling 0.000e+00; 0.7-rad rotation invariance 0.000e+00. Topology: 12 vertices / 20 faces / 0 boundary edges / Euler 2. Reference evaluated in code (analytic_icosahedron_volume), never transcribed; design ref 2.5361507101204097 reproduced exactly (diff 0.0). Figure generated: True."
+}
