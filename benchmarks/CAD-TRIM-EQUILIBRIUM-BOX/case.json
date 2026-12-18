@@ -1,0 +1,38 @@
+{
+  "code": "CAD-TRIM-EQUILIBRIUM-BOX",
+  "title": "Box barge equilibrium trim under a longitudinal weight shift vs the exact wallsided closed form",
+  "physics": "A box barge (L x B x T) floating at a draft with freeboard, after a weight shifted longitudinally, must find the equilibrium trim angle where the LCB sits under the shifted CG; the box waterplane does not change shape with trim, so the wallsided relation tan(theta)=w*d/(rho*I_L) is exact at any angle and the mesh root-find must reproduce it.",
+  "params": {
+    "B_m": 6.0,
+    "L_m": 20.0,
+    "T_m": 4.0,
+    "draft_m": 2.0,
+    "shift_m": 5.0,
+    "weight_kg": 100000.0,
+    "freeboard_m": 2.0,
+    "waterline_z": 0.0,
+    "water_density_kg_m3": 1025.0
+  },
+  "ref": [
+    {
+      "unit": "rad",
+      "value": 0.12135200057076367,
+      "source": "exact wallsided closed form tan(theta)=w*d/(rho*I_L), I_L=B*L^3/12; tensorcad.trim.box_trim_tangent",
+      "locator": "tensorcad/trim.py:990",
+      "quantity": "trim_angle"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.12195121951219512,
+      "source": "tensorcad.trim.box_trim_tangent(20,6,100000,5.0)",
+      "locator": "tensorcad/trim.py:990",
+      "quantity": "tan_trim"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "trim_angle"
+  },
+  "suggested_command": "python benchmarks/CAD-TRIM-EQUILIBRIUM-BOX/run.py --out runs/case_cad_trim_equilibrium_box",
+  "compute_estimate": "~1 min CPU"
+}
