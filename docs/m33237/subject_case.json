@@ -1,0 +1,30 @@
+{
+  "code": "CAD-CONICAL-SHELL-AREA",
+  "title": "Conical frustum surface area vs analytic pi*(R+r)*s: mesh integration validation",
+  "physics": "Mesh-integrated lateral surface area of a conical frustum must match the exact formula pi*(R+r)*s, where s is the slant height.",
+  "params": {
+    "R_m": 1.0,
+    "h_m": 1.0,
+    "r_m": 0.5,
+    "grid": [65, 33],
+    "grid_meaning": "grid[0]=n_radial (circumferential divisions), grid[1]=n_axial (axial divisions); order follows tensorcad.mesh_xval.cylinder(radius, height, n_radial, n_axial)",
+    "slant_height_m": 1.118033988749895,
+    "convergence_ladder": [[33, 17], [65, 33], [129, 65]]
+  },
+  "ref": [
+    {
+      "unit": "m^2",
+      "value": 5.268611048280545,
+      "source": "Analytic closed form for conical frustum lateral area: A = pi*(R+r)*s, s = sqrt(h^2+(R-r)^2); re-derived in run.py by 3 independent routes (closed form / surface integral / big-cone-minus-small-cone), all agreeing to <1e-15",
+      "locator": "MathWorld, 'Circular Conical Frustum'",
+      "quantity": "lateral_surface_area",
+      "note": "Spec design value 5.263789084341391 is in error by 0.0915 % (slant height in the spec is correct); verified value used as gate reference per task rule 0"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "lateral_surface_area"
+  },
+  "suggested_command": "python benchmarks/CAD-CONICAL-SHELL-AREA/run.py --out runs/case_cad_conical_shell_area",
+  "compute_estimate": "~1 min CPU"
+}
