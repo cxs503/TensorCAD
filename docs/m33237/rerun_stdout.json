@@ -1,0 +1,67 @@
+{
+  "mission_id": "m33228",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "lateral_surface_area": 5.268611048280545,
+    "lateral_surface_area_via_integral": 5.268611048280545,
+    "lateral_surface_area_via_cone_difference": 5.268611048280545,
+    "slant_height": 1.118033988749895,
+    "volume": 1.832595714594046,
+    "spec_design_value": 5.263789084341391,
+    "spec_design_value_rel_error": 0.0009152248846928462
+  },
+  "got": {
+    "lateral_surface_area": 5.265330586228788,
+    "total_surface_area": 9.186208623380967,
+    "volume": 1.829743084004349,
+    "triangles": 4420,
+    "side_triangles": 4290,
+    "wall_time_s": 0.005343437194824219
+  },
+  "rel_error": {
+    "lateral_surface_area": -0.0006226426702778967,
+    "volume": -0.0015566066028528782
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "lateral_surface_area"
+  },
+  "convergence_ladder": [
+    {
+      "n_radial": 33,
+      "n_axial": 17,
+      "triangles": 1188,
+      "lateral_area": 5.255900923724372,
+      "rel_error": -0.0024124241550001614,
+      "abs_rel_error": 0.0024124241550001614
+    },
+    {
+      "n_radial": 65,
+      "n_axial": 33,
+      "triangles": 4420,
+      "lateral_area": 5.265330586228788,
+      "rel_error": -0.0006226426702778967,
+      "abs_rel_error": 0.0006226426702778967
+    },
+    {
+      "n_radial": 129,
+      "n_axial": 65,
+      "triangles": 17028,
+      "lateral_area": 5.267777878170274,
+      "rel_error": -0.00015813847380947855,
+      "abs_rel_error": 0.00015813847380947855
+    }
+  ],
+  "observed_order_vs_2x_refinement": [
+    1.9540072311950205,
+    1.9772160430045924
+  ],
+  "repro_cmd": "python benchmarks/CAD-CONICAL-SHELL-AREA/run.py --out runs/case_cad_conical_shell_area",
+  "artifacts": [
+    "runs/case_cad_conical_shell_area/results.json",
+    "/root/tp-agent/work/m33237/benchmarks/CAD-CONICAL-SHELL-AREA/verdict.json",
+    "runs/case_cad_conical_shell_area/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Frustum R=1, r=0.5, h=1, s=sqrt(h^2+(R-r)^2)=1.11803398874989; main grid n_radial=65, n_axial=33 (4420 triangles, 4290 lateral). Mesh-integrated lateral area 5.26533058622879 vs verified analytic 5.26861104828054: rel error -6.226427e-04 (tolerance 0.02). REF CORRECTION: spec design value 5.263789084341391 is in error by 0.0915%; verified value 5.26861104828054 used (closed form pi*(R+r)*s, confirmed by surface integral and big-cone-minus-small-cone to <1e-12; MathWorld 'Circular Conical Frustum'). Volume cross-check: 1.82974308400435 vs 1.83259571459405 (-1.557e-03). Lateral faces identified geometrically (cap faces planar in z). Mesh is an inscribed polyhedron of a convex body, so the area deficit is negative and converges at O(h^2); observed orders on the [(33, 17), (65, 33), (129, 65)] ladder: ['1.95', '1.98']."
+}

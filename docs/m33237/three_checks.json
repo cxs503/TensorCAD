@@ -1,0 +1,144 @@
+{
+  "checked_at": "2026-12-18T17:16:09.087586+00:00",
+  "knowledge_base": {
+    "query": "ktype=capability AND domain=TensorCAD",
+    "count": 18,
+    "relevant": [
+      {
+        "id": 3778,
+        "kb_key": "cap:TensorCAD:m29686_GAP-CAD-B2-MESH-FORMAT-MATRIX",
+        "title": "[L4] m29686 GAP-CAD-B2-MESH-FORMAT-MATRIX"
+      },
+      {
+        "id": 3765,
+        "kb_key": "cap:TensorCAD:m29494_GAP-CAD-D1-MESH-QUALITY-LIB",
+        "title": "[L4] m29494 GAP-CAD-D1-MESH-QUALITY-LIB"
+      },
+      {
+        "id": 386,
+        "kb_key": "cap:TensorCAD:m17833_GAP-CAD-D2-GOLDEN-REGRESSION",
+        "title": "[L4] m17833 GAP-CAD-D2-GOLDEN-REGRESSION 几何金标回归套件（入口化+基准+钩子/CI）"
+      }
+    ]
+  },
+  "negative_knowledge_ledger": {
+    "query": "keywords contains TensorCAD",
+    "count": 1361,
+    "relevant": [
+      {
+        "id": 4802,
+        "entry_id": "negk:loop:32803",
+        "mission_id": 32803,
+        "title": "m32803 failed｜【W89 科研任务·论文生产线 (paper-exp)】课题 tensorcad-surface-ladder 的 re…",
+        "failure_kind": "failed"
+      },
+      {
+        "id": 4335,
+        "entry_id": "negk:loop:30530",
+        "mission_id": 30530,
+        "title": "m30530 failed｜【W69 科研任务·论文生产线 (paper-exp)】课题 tensorcad-surface-ladder 的 re…",
+        "failure_kind": "failed"
+      },
+      {
+        "id": 4303,
+        "entry_id": "negk:loop:30468",
+        "mission_id": 30468,
+        "title": "m30468 failed｜【W68 科研任务·论文生产线 (paper-exp)】课题 tensorcad-surface-ladder 的 re…",
+        "failure_kind": "failed"
+      },
+      {
+        "id": 4297,
+        "entry_id": "negk:loop:30436",
+        "mission_id": 30436,
+        "title": "m30436 failed｜【benchmark专项·独立复核 R2】【锚点=BENCH-CAD-TORUS-SURFACE-LADDER】owne…",
+        "failure_kind": "failed"
+      },
+      {
+        "id": 4018,
+        "entry_id": "e4562e03-90db-4e12-86ed-64a8f37ae0d6",
+        "mission_id": 29688,
+        "title": "TensorCAD hull family: analytic hydrostatics crash and transverse waterplane inertia 8x too small (regression since m25776 / PR #876)",
+        "failure_kind": "regression"
+      },
+      {
+        "id": 4001,
+        "entry_id": "negk:loop:29665",
+        "mission_id": 29665,
+        "title": "m29665 failed｜【benchmark专项·独立复核 R1】【锚点=BENCH-CAD-TORUS-VOLUME-LADDER】owner…",
+        "failure_kind": "failed"
+      },
+      {
+        "id": 2637,
+        "entry_id": "negk:loop:25117",
+        "mission_id": 25117,
+        "title": "m25117 failed｜【锚点=XVAL-SPH-FSI2-BENCHMARK-AND-FORCE-FROM-FLUID】【自找活·tp-ds3…",
+        "failure_kind": "failed"
+      },
+      {
+        "id": 2559,
+        "entry_id": "negk:loop:25085",
+        "mission_id": 25085,
+        "title": "m25085 failed｜【锚点=XVAL-SPH-FSI2-BENCHMARK-AND-FORCE-FROM-FLUID】【自找活·tp-ds3…",
+        "failure_kind": "failed"
+      },
+      {
+        "id": 2509,
+        "entry_id": "negk:loop:24996",
+        "mission_id": 24996,
+        "title": "m24996 failed｜【锚点=XVAL-LBM-BENCHMARK-METHOD-SELECTION】【自找活·tp-ds31a-905（wo…",
+        "failure_kind": "failed"
+      },
+      {
+        "id": 2479,
+        "entry_id": "negk:loop:24968",
+        "mission_id": 24968,
+        "title": "m24968 failed｜【锚点=XVAL-DG-ROUND2-CERTIFIED-REFERENCE】【自找活·tp-glma-906（work…",
+        "failure_kind": "failed"
+      },
+      {
+        "id": 2447,
+        "entry_id": "negk:loop:24801",
+        "mission_id": 24801,
+        "title": "m24801 failed｜【锚点=XVAL-DG-ROUND2-CERTIFIED-REFERENCE】【自找活·tp-glma-906（work…",
+        "failure_kind": "failed"
+      },
+      {
+        "id": 2411,
+        "entry_id": "negk:loop:24803",
+        "mission_id": 24803,
+        "title": "m24803 failed｜【锚点=XVAL-LBM-FREE-ENERGY-LBM-ANALYTIC-YOUNG-LAPLACE-D】【自找活·t…",
+        "failure_kind": "failed"
+      }
+    ]
+  },
+  "oss_solutions": {
+    "query": "repo=TensorCAD",
+    "count": 4,
+    "rows": [
+      {
+        "id": 425,
+        "repo": "TensorCAD",
+        "feature_slug": "GAP-CAD-D1-MESH-QUALITY-LIB",
+        "tag": "m17404-canonical-quality-lib"
+      },
+      {
+        "id": 426,
+        "repo": "TensorCAD",
+        "feature_slug": "GAP-CAD-B2-MESH-FORMAT-MATRIX",
+        "tag": "m17483-native-six-format-matrix"
+      },
+      {
+        "id": 458,
+        "repo": "TensorCAD",
+        "feature_slug": "XVAL-GEOM-VOLCROSS",
+        "tag": "m20382-cross-tool-volume"
+      },
+      {
+        "id": 794,
+        "repo": "TensorCAD",
+        "feature_slug": "KBM-TKC-INDEX-API",
+        "tag": "m29452-tkc-facet-index"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "url": "https://mathworld.wolfram.com/ConicalFrustum.html",
+  "http_status": 200,
+  "title": "Conical Frustum -- from Wolfram MathWorld",
+  "accessed_utc": "2026-12-18T17:13:44.822592+00:00",
+  "html_sha256": "5bf4b17f138b9d91456ec30b869799242160eded657347d26b4ced77461b35b1",
+  "html_bytes": 73334,
+  "quote": "A conical frustum is a frustum created by slicing the top off a cone (with the cut made parallel to the base). For a right circular cone, let s be the slant height and R_1 and R_2 the base and top radii. Then s=sqrt((R_1-R_2)^2+h^2). (1) The surface area, not including the top and bottom circles, is A = pi(R_1+R_2)s (2) = pi(R_1+R_2)sqrt((R_1-R_2)^2+h^2). (3) When R_1&gt;R_2&gt;0, cutting the lateral surface along a slant edge and unrolling it gives a sector of an annulus...",
+  "equations": [
+    "s = sqrt((R_1-R_2)^2+h^2)",
+    "A = pi(R_1+R_2)s",
+    "A = pi(R_1+R_2)sqrt((R_1-R_2)^2+h^2)"
+  ],
+  "locator_note": "MathWorld page title is 'Conical Frustum'; the ticket/case locator says 'Circular Conical Frustum', which is not the exact page title. Equation content matches."
+}

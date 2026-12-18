@@ -1,0 +1,150 @@
+{
+  "mission_id": "m33237",
+  "subject_mission_id": "m33228",
+  "verdict": "PASS",
+  "independence": "No import of tensorcad or benchmarks/CAD-CONICAL-SHELL-AREA/run.py; scalar mesh reconstruction and scalar vector area sum.",
+  "config_check": {
+    "expected": {
+      "R_m": 1.0,
+      "h_m": 1.0,
+      "r_m": 0.5,
+      "grid": [
+        65,
+        33
+      ],
+      "convergence_ladder": [
+        [
+          33,
+          17
+        ],
+        [
+          65,
+          33
+        ],
+        [
+          129,
+          65
+        ]
+      ]
+    },
+    "case_params": {
+      "R_m": 1.0,
+      "h_m": 1.0,
+      "r_m": 0.5,
+      "grid": [
+        65,
+        33
+      ],
+      "grid_meaning": "grid[0]=n_radial (circumferential divisions), grid[1]=n_axial (axial divisions); order follows tensorcad.mesh_xval.cylinder(radius, height, n_radial, n_axial)",
+      "slant_height_m": 1.118033988749895,
+      "convergence_ladder": [
+        [
+          33,
+          17
+        ],
+        [
+          65,
+          33
+        ],
+        [
+          129,
+          65
+        ]
+      ]
+    },
+    "matches_ticket": true,
+    "tolerance": 0.02,
+    "tolerance_matches_ticket": true
+  },
+  "ref_check": {
+    "formula": "A = pi*(R+r)*sqrt(h^2+(R-r)^2)",
+    "value": 5.268611048280545,
+    "slant_height": 1.118033988749895,
+    "source": {
+      "url": "https://mathworld.wolfram.com/ConicalFrustum.html",
+      "http_status": 200,
+      "title": "Conical Frustum -- from Wolfram MathWorld",
+      "accessed_utc": "2026-12-18T17:13:44.822592+00:00",
+      "html_sha256": "5bf4b17f138b9d91456ec30b869799242160eded657347d26b4ced77461b35b1",
+      "html_bytes": 73334,
+      "quote": "A conical frustum is a frustum created by slicing the top off a cone (with the cut made parallel to the base). For a right circular cone, let s be the slant height and R_1 and R_2 the base and top radii. Then s=sqrt((R_1-R_2)^2+h^2). (1) The surface area, not including the top and bottom circles, is A = pi(R_1+R_2)s (2) = pi(R_1+R_2)sqrt((R_1-R_2)^2+h^2). (3) When R_1&gt;R_2&gt;0, cutting the lateral surface along a slant edge and unrolling it gives a sector of an annulus...",
+      "equations": [
+        "s = sqrt((R_1-R_2)^2+h^2)",
+        "A = pi(R_1+R_2)s",
+        "A = pi(R_1+R_2)sqrt((R_1-R_2)^2+h^2)"
+      ],
+      "locator_note": "MathWorld page title is 'Conical Frustum'; the ticket/case locator says 'Circular Conical Frustum', which is not the exact page title. Equation content matches."
+    },
+    "source_matches_formula": true,
+    "ticket_design_value": 5.263789084341391,
+    "ticket_design_value_rel_error": -0.0009152248846928462,
+    "ticket_design_value_consistent_with_its_slant_height": false
+  },
+  "rerun_got": {
+    "lateral_surface_area": 5.265330586228788,
+    "total_surface_area": 9.186208623380965,
+    "volume": 1.8297430840043492,
+    "triangles": 4420,
+    "side_triangles": 4290
+  },
+  "rel_error": {
+    "lateral_surface_area": -0.0006226426702778967,
+    "volume": -0.001556606602852757
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "lateral_surface_area"
+  },
+  "gate": {
+    "abs_rel_error": 0.0006226426702778967,
+    "pass": true
+  },
+  "subject_rerun_comparison": {
+    "subject_got": 5.265330586228788,
+    "subject_rel_error": -0.0006226426702778967,
+    "subject_ref": 5.268611048280545,
+    "deltas": {
+      "got_minus_subject": 0.0,
+      "rel_minus_subject": 0.0,
+      "ref_minus_subject": 0.0
+    },
+    "match_within_1e_12": true
+  },
+  "convergence_ladder": [
+    {
+      "n_radial": 33,
+      "n_axial": 17,
+      "triangles": 1188,
+      "side_triangles": 1122,
+      "lateral_area": 5.255900923724372,
+      "rel_error": -0.0024124241550001614,
+      "abs_rel_error": 0.0024124241550001614
+    },
+    {
+      "n_radial": 65,
+      "n_axial": 33,
+      "triangles": 4420,
+      "side_triangles": 4290,
+      "lateral_area": 5.265330586228788,
+      "rel_error": -0.0006226426702778967,
+      "abs_rel_error": 0.0006226426702778967
+    },
+    {
+      "n_radial": 129,
+      "n_axial": 65,
+      "triangles": 17028,
+      "side_triangles": 16770,
+      "lateral_area": 5.267777878170274,
+      "rel_error": -0.00015813847380947855,
+      "abs_rel_error": 0.00015813847380947855
+    }
+  ],
+  "observed_order_vs_2x_refinement": [
+    1.9540072311950205,
+    1.9772160430045924
+  ],
+  "checks_not_run": [
+    "No second geometry kernel (OpenCASCADE/Gmsh) mesh was generated; the audit independently rebuilds the specified triangle topology but does not validate a B-rep route.",
+    "No invalid-input fuzzing of the subject runner was performed because this review is scoped to the fixed benchmark contract."
+  ]
+}

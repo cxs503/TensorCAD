@@ -1,0 +1,62 @@
+{
+  "reviewed_subject_commit": "b215756cae15a7407bf8b586b62c6af301a2cca7",
+  "audit_merge_head": "603ae2c0d1054f05d208d569affa33c69f9fd0e8",
+  "main_commit": "9f12643dbc8cd13cfb971ad961780046ab1b6ac5",
+  "focused_diff_main_to_head": {
+    "name_status": [
+      "A\tbenchmarks/CAD-CONICAL-SHELL-AREA/case.json",
+      "A\tbenchmarks/CAD-CONICAL-SHELL-AREA/run.py",
+      "A\tbenchmarks/CAD-CONICAL-SHELL-AREA/verdict.json"
+    ],
+    "numstat": [
+      "30\t0\tbenchmarks/CAD-CONICAL-SHELL-AREA/case.json",
+      "311\t0\tbenchmarks/CAD-CONICAL-SHELL-AREA/run.py",
+      "67\t0\tbenchmarks/CAD-CONICAL-SHELL-AREA/verdict.json"
+    ]
+  },
+  "history_after_initial_benchmark_commit": {
+    "range": "8010f408..b215756c",
+    "stat": "benchmarks/CAD-CONICAL-SHELL-AREA/run.py       | 8 +++++---\n benchmarks/CAD-CONICAL-SHELL-AREA/verdict.json | 2 +-\n 2 files changed, 6 insertions(+), 4 deletions(-)",
+    "case_json_changed": false,
+    "run_logic_changes": [
+      "-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))",
+      "+        fig = plt.figure(figsize=(10, 4.5))",
+      "+        ax1 = fig.add_subplot(1, 2, 1, projection=\"3d\")",
+      "+        ax2 = fig.add_subplot(1, 2, 2)",
+      "-        cols = np.where(side[:, None], \"#4878cf\", \"#d95f02\")",
+      "+        cols = np.where(side, \"#4878cf\", \"#d95f02\")",
+      "-        fig.savefig(out_path / \"convergence.png\", dpi=150)",
+      "+        fig.savefig(out_path / \"convergence.png\", dpi=90)"
+    ]
+  },
+  "contract_comparison": {
+    "params_match_ticket": true,
+    "tolerance": {
+      "rel_tol": 0.02,
+      "quantity": "lateral_surface_area"
+    },
+    "tolerance_unchanged_from_ticket": true,
+    "suggested_command": "python benchmarks/CAD-CONICAL-SHELL-AREA/run.py --out runs/case_cad_conical_shell_area",
+    "suggested_command_unchanged_from_ticket": true,
+    "ticket_ref": 5.263789084341391,
+    "case_ref": 5.268611048280545,
+    "ref_changed_from_ticket": true,
+    "ref_change_documented": true,
+    "ref_change_note": "Spec design value 5.263789084341391 is in error by 0.0915 % (slant height in the spec is correct); verified value used as gate reference per task rule 0"
+  },
+  "hardcoding_check": {
+    "got_assignment_lines": [
+      "got_lateral = triangle_area(TriMesh(mesh.points, mesh.faces[side], mesh.name))",
+      "rel_err = (got_lateral - ref) / ref",
+      "pass_gate = abs(rel_err) <= rel_tol"
+    ],
+    "got_is_hardcoded_literal": false,
+    "triangle_area_implementation": "tensorcad/mesh_volume.py:407-410 computes 0.5*sum(norm(cross(b-a,c-a))) from mesh points/faces."
+  },
+  "file_sha256": {
+    "benchmarks/CAD-CONICAL-SHELL-AREA/case.json": "4aa3b325437995ddcb64d40166aec7929e4e77297b8fe7dffc7afe2688d89982",
+    "benchmarks/CAD-CONICAL-SHELL-AREA/run.py": "83f349d6ca64840bd5103e90d53e30fa21b8b8a7b392268d83477e97c1a583f9",
+    "docs/m33237/subject_verdict_m33228.json": "5b0f526117f31b716e2b78a6360bc49a0ea96cc7c0d37d4a5a1618e56e528139"
+  },
+  "disposition": "No tolerance loosening, test edit, or hardcoded got found. The ticket reference was changed, but the change is explicit and independently validated against MathWorld; classify as documented reference correction, not tampering."
+}
