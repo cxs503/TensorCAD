@@ -1,0 +1,120 @@
+{
+  "mission_id": "m32880",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 4.1887902047863905,
+    "volume_via_cylinder": 4.1887902047863905,
+    "area": 12.566370614359172,
+    "icosahedron_closed_form": 2.5361507101204097
+  },
+  "got": {
+    "0": {
+      "volume": 2.53615071012041,
+      "tet_volume": 2.53615071012041,
+      "area": 9.574541383273937
+    },
+    "1": {
+      "volume": 3.6587122085121595,
+      "tet_volume": 3.6587122085121595,
+      "area": 11.665931391718317
+    },
+    "2": {
+      "volume": 4.047044679978849,
+      "tet_volume": 4.047044679978849,
+      "area": 12.329848595234669
+    },
+    "3": {
+      "volume": 4.152740817093058,
+      "tet_volume": 4.152740817093058,
+      "area": 12.506492733969928
+    },
+    "4": {
+      "volume": 4.17973894799464,
+      "tet_volume": 4.17973894799464,
+      "area": 12.551353880096109
+    },
+    "5": {
+      "volume": 4.186524949278792,
+      "tet_volume": 4.186524949278792,
+      "area": 12.56261346805837
+    }
+  },
+  "rel_error": {
+    "0": {
+      "volume": -0.3945386170874742,
+      "area": -0.23808220550701983
+    },
+    "1": {
+      "volume": -0.12654679999693674,
+      "area": -0.07165467661855791
+    },
+    "2": {
+      "volume": -0.0338392514014127,
+      "area": -0.018821824246870282
+    },
+    "3": {
+      "volume": -0.008606157370245074,
+      "area": -0.0047649303229067505
+    },
+    "4": {
+      "volume": -0.0021608283894018676,
+      "area": -0.001194993743532019
+    },
+    "5": {
+      "volume": -0.0005407899171006856,
+      "area": -0.00029898420284609866
+    }
+  },
+  "abs_rel_error": {
+    "0": {
+      "volume": 0.3945386170874742,
+      "area": 0.23808220550701983
+    },
+    "1": {
+      "volume": 0.12654679999693674,
+      "area": 0.07165467661855791
+    },
+    "2": {
+      "volume": 0.0338392514014127,
+      "area": 0.018821824246870282
+    },
+    "3": {
+      "volume": 0.008606157370245074,
+      "area": 0.0047649303229067505
+    },
+    "4": {
+      "volume": 0.0021608283894018676,
+      "area": 0.001194993743532019
+    },
+    "5": {
+      "volume": 0.0005407899171006856,
+      "area": 0.00029898420284609866
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_level"
+  },
+  "order_band": [
+    1.5,
+    2.5
+  ],
+  "observed_order_volume": 1.9852781487976203,
+  "order_in_band": true,
+  "monotonicity": true,
+  "all_errors_negative": true,
+  "icosahedron_cross_check": {
+    "closed_form": 2.5361507101204097,
+    "divergence_route": 2.53615071012041,
+    "rel_diff": 1.7510363563093552e-16,
+    "ok": true
+  },
+  "repro_cmd": "python benchmarks/CAD-SPHERE-ORDER-6RUNG/run.py --out runs/case_cad_sphere_order_6rung",
+  "artifacts": [
+    "runs/case_cad_sphere_order_6rung/results.json",
+    "/root/tp-agent/work/m32888/benchmarks/CAD-SPHERE-ORDER-6RUNG/verdict.json",
+    "runs/case_cad_sphere_order_6rung/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Radius r=1; icosphere subdivision levels 0..5 (faces = 20*4**level). Monotonicity: True; all volume errors negative (inscribed polyhedron): True. Finest level (5, 20480 faces) abs rel errors: Vol=0.000541, Area=0.000299; tolerance 0.02 (applied to the finest/converged level, per the CAD-*-VOLUME-LADDER family pattern; the coarse rungs carry the expected large inscribed-polyhedron deficit). Observed order of volume deficit: 1.985 in band 1.5..2.5: True. Level-0 icosahedron cross-check: divergence route vs closed form agree to 1.75e-16 relative (round-off): True. Reference provenance: 4/3*pi*r^3 vs (2/3)(pi*r^2)(2r) agree to 0.0e+00."
+}
