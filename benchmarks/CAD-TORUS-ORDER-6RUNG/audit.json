@@ -1,0 +1,129 @@
+{
+  "mission_id": 32886,
+  "round": 1,
+  "code": "CAD-TORUS-ORDER-6RUNG",
+  "verdict": "PASS",
+  "rerun_cmd": "python benchmarks/CAD-TORUS-ORDER-6RUNG/run.py --out runs/case_cad_torus_order_6rung",
+  "rerun_got": {
+    "1": {
+      "volume": 1.5586447684210476,
+      "tet_volume": 1.5586447684210476
+    },
+    "2": {
+      "volume": 1.7201164965198938,
+      "tet_volume": 1.7201164965198936
+    },
+    "3": {
+      "volume": 1.7623015345146478,
+      "tet_volume": 1.7623015345146478
+    },
+    "4": {
+      "volume": 1.7729641710289463,
+      "tet_volume": 1.7729641710289463
+    },
+    "5": {
+      "volume": 1.7756371482727247,
+      "tet_volume": 1.7756371482727247
+    },
+    "6": {
+      "volume": 1.7763058506646676,
+      "tet_volume": 1.7763058506646685
+    }
+  },
+  "rel_error": {
+    "1": {
+      "volume": -0.12264592880912219,
+      "tet_volume": -0.12264592880912219
+    },
+    "2": {
+      "volume": -0.03175422538829534,
+      "tet_volume": -0.03175422538829546
+    },
+    "3": {
+      "volume": -0.00800845882370945,
+      "tet_volume": -0.00800845882370945
+    },
+    "4": {
+      "volume": -0.0020065090882831166,
+      "tet_volume": -0.0020065090882831166
+    },
+    "5": {
+      "volume": -0.0005019023205683594,
+      "tet_volume": -0.0005019023205683594
+    },
+    "6": {
+      "volume": -0.00012549277692323988,
+      "tet_volume": -0.00012549277692273993
+    }
+  },
+  "rerun_observed_order": 1.995589468850718,
+  "rerun_monotonicity": true,
+  "rerun_order_in_band": true,
+  "rerun_matches_m32879_verdict": {
+    "max_abs_got_diff": 0.0,
+    "max_abs_rel_error_diff": 0.0,
+    "bit_exact": true
+  },
+  "ref_check": "case ref 1.7765287921960844 m^3 = 2*pi^2*R*r^2 at R=1.0, r=0.3 (=0.18*pi^2). Source locator tensorcad/mesh_volume.py:231 (analytic_torus_volume) confirmed at that exact line. Independent evaluation: (a) 50-digit mpmath 0.18*pi^2 = 1.7765287921960844, diff 2.6e-17; (b) Pappus form (pi*r^2)*(2*pi*R) identical; (c) numeric shell-method double integral int 2*pi*(R+x) dA over tube disc = 1.77652877, rel diff -1.2e-8 (quadrature). Pappus theorem (V = A_circle * 2*pi*R) is a textbook closed form; reference provenance MATCHES the case spec exactly.",
+  "tamper_check": "git diff 6fdd0d64..HEAD (m32879 commit 1df2adf0 vs its parent) adds only 4 new files: benchmarks/CAD-TORUS-ORDER-6RUNG/{case.json,run.py,verdict.json} and gen_report_m32879.py; zero modifications to tensorcad/ source, tests/, case refs or tolerances of other benchmarks. case.json tolerance rel_tol=0.02 and ref value match the mission spec verbatim. run.py computes all numbers at runtime (no hardcoded got/verdict values; only docstring quotes the ref constant). Independent from-scratch torus mesh + own divergence-theorem sum reproduces every rung bit-for-bit (max |diff| = 0.0 vs committed verdict); independent LS slope 1.995589468850718 == reported 1.995589468850718. No sign of test weakening or reference/tolerance tampering. Tolerance-at-finest-rung gate is pre-existing repo ladder convention (identical in CAD-TORUS-VOLUME-LADDER).",
+  "independent_recompute": {
+    "script": "work_m32886/independent_recompute.py",
+    "json": "work_m32886/independent_recompute.json",
+    "max_abs_volume_diff_vs_rerun": 0.0,
+    "ls_order": 1.995589468850718,
+    "monte_carlo": [
+      {
+        "n": 64,
+        "volume": 1.775643792,
+        "se": 0.0014228668848989107,
+        "rel_error": -0.0004981625966164485
+      },
+      {
+        "n": 512,
+        "volume": 1.777241856,
+        "se": 0.0014230081435497258,
+        "rel_error": 0.00040138038125135303
+      }
+    ],
+    "pairwise_error_ratios": [
+      3.8623498860195684,
+      3.965085678443565,
+      3.9912397459220794,
+      3.9978079519754455,
+      3.9994518638738694
+    ],
+    "expected_order2_ratio": 4.0,
+    "finest_abs_rel_error": 0.00012549277692323988,
+    "finest_within_tolerance_0p02": true
+  },
+  "findings": [
+    {
+      "severity": "minor_doc",
+      "scope": "benchmarks/CAD-TORUS-ORDER-6RUNG/case.json params.grid_meaning",
+      "issue": "grid_meaning text says 'nu poloidal (around tube), nv toroidal (around major circle)', but torus_mesh (tensorcad/mesh_xval.py:407) uses u (nu) around the major circle and v (nv) around the tube, i.e. nu toroidal, nv poloidal. Descriptor is swapped; triangle count 2*nu*nv and all numerical results are unaffected.",
+      "blocking": false
+    },
+    {
+      "severity": "note",
+      "scope": "m32879 report claim about tests/test_mesh_volume.py",
+      "issue": "Verified true and pre-existing: tests/test_mesh_volume.py::test_ellipsoid_surface_ladder_verdict_is_independently_verified fails on the parent tree (expects mission_id m30859, committed file carries m30895). Not caused by m32879.",
+      "blocking": false
+    },
+    {
+      "severity": "note",
+      "scope": "ecosystem",
+      "issue": "\u5f00\u5de5\u4e09\u67e5 endpoints /tensor/knowledge_base, /tensor/negative_knowledge_ledger, /tensor/oss_solutions return HTTP 404 (as recorded in m30841 audit); KB check could not be run against the platform API.",
+      "blocking": false
+    }
+  ],
+  "evidence": [
+    "runs/case_cad_torus_order_6rung/results.json (rerun by audit; identical to committed verdict except artifact path)",
+    "runs/case_cad_torus_order_6rung/convergence.png",
+    "work_m32886/independent_recompute.py + .json (from-scratch mesh, own divergence sum, mpmath/quadrature ref, Monte Carlo)",
+    "work_m32886/audit_convergence.png",
+    "work_m32886/rerun_stdout.json",
+    "work_m32886/verdict_m32879_original.json (backup of committed verdict before rerun)",
+    "git show --stat 1df2adf0 (tamper diff: 4 added files only)"
+  ],
+  "disposition": "approve (PASS) \u2014 m32879 verdict independently reproduced; reference and tamper checks clean; only minor documentation wording defect noted."
+}

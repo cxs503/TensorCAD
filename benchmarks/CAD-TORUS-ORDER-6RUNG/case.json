@@ -1,0 +1,38 @@
+{
+  "code": "CAD-TORUS-ORDER-6RUNG",
+  "title": "Torus mesh volume vs Pappus closed form: 6-rung ladder with explicit 2nd-order convergence-order verification",
+  "physics": "The mesh-integrated volume of a genus-1 (non-convex, non-simply-connected) torus must converge to the Pappus closed form 2*pi^2*R*r^2 with a least-squares observed order of 2 (the piecewise-linear approximation order), verified over 6 rungs rather than the 3-rung deficit check of the existing ladder.",
+  "params": {
+    "major_m": 1.0,
+    "minor_m": 0.3,
+    "order_band": [
+      1.5,
+      2.5
+    ],
+    "resolution_levels": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "grid_meaning": "resolution level n -> torus_mesh(nu=n, nv=max(8, n//2)): nu poloidal (around tube), nv toroidal (around major circle); 2*nu*nv triangles per rung",
+    "monotonicity": "abs(rel_err) must decrease rung-to-rung for volume"
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 1.7765287921960844,
+      "source": "Pappus centroid theorem V=2*pi^2*R*r^2 at R=1.0, r=0.3 (=0.18*pi^2); tensorcad.mesh_volume.analytic_torus_volume",
+      "locator": "tensorcad/mesh_volume.py:231",
+      "quantity": "volume"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "volume"
+  },
+  "suggested_command": "python benchmarks/CAD-TORUS-ORDER-6RUNG/run.py --out runs/case_cad_torus_order_6rung",
+  "compute_estimate": "~1 min CPU"
+}
