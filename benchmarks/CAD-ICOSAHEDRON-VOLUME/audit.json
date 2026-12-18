@@ -1,0 +1,45 @@
+{
+  "mission_id": "m33003",
+  "round": "R1-independent-review",
+  "verdict": "PASS",
+  "reviewed_mission": "m32991",
+  "anchor": "BENCH-CAD-ICOSAHEDRON-VOLUME",
+  "rerun_got": {
+    "volume": 2.53615071012041,
+    "tet_volume": 2.53615071012041,
+    "vertices": 12,
+    "faces": 20,
+    "edge_m": 1.0514622242382674,
+    "area": 9.574541383273937,
+    "topology": {
+      "open_edges": 0,
+      "euler": 2,
+      "watertight": true,
+      "topologically_closed": true,
+      "defects": []
+    }
+  },
+  "rel_error": {
+    "volume": 1.7510363563093552e-16,
+    "edge": 2.11176968422134e-16
+  },
+  "abs_rel_error": {
+    "volume": 1.7510363563093552e-16
+  },
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "abs_rel_error_volume"
+  },
+  "ref_check": "PASS: reference 2.5361507101204097 m^3 = float64 rounding of V=(5/12)(3+sqrt(5))a^3 with a=4R/sqrt(10+2*sqrt(5)) at R=1.0. Independent mpmath (50-digit) evaluation gives 2.536150710120409525643838222345019049082 (diff 1.87e-16, pure float64 rounding). Formula documented in pre-existing tensorcad/mesh_volume.py docstring + analytic_icosahedron_volume() + pre-existing test test_icosahedron_closed_form_matches_the_divergence_route; standard Wolfram MathWorld/Wikipedia regular-icosahedron volume formula. Independent scipy ConvexHull volume = 2.5361507101204097 (rel diff 0.0 vs ref). All 12 vertices on unit sphere (circumradius=1.0 exactly); mean edge 1.0514622242382674 vs closed-form 1.0514622242382672 (rel 2.1e-16).",
+  "tamper_check": "PASS: git diff 6fdd0d64..57ae8ae7 (m32991 branch vs its parent) = 5 files added (case.json, run.py, verdict.json, gen_report_m32991.py) + 1 pre-existing file modified (CAD-ELLIPSOID-SURFACE-LADDER/verdict.json, repro_cmd/artifacts path-only change, no value change). No ref-value edits, no tolerance loosening (rel_tol stays 1e-09 as in task spec), no test modifications for the target case. got.volume is NOT hardcoded: run.py computes it from the live mesh (icosphere(1.0,0).volume(), divergence theorem). ref.volume is NOT hardcoded: run.py evaluates analytic_icosahedron_volume(1.0) in code and cross-checks against an independent closed-form derivation (agreement gate 1e-15). case.json matches the task spec verbatim (ref value, tolerance, suggested_command). Rerun output byte-matches the committed verdict.json and the m32991 original runs/case_cad_icosahedron_volume/results.json.",
+  "evidence": [
+    "rerun: python benchmarks/CAD-ICOSAHEDRON-VOLUME/run.py --out runs/case_cad_icosahedron_volume -> PASS, got.volume=2.53615071012041, rel_error=1.7510363563093552e-16 (matches committed verdict.json exactly)",
+    "independent route 1: scipy.spatial.ConvexHull(mesh.points).volume = 2.5361507101204097 (rel diff 0.0 vs analytic ref)",
+    "independent route 2: direct closed form V=(5/12)(3+sqrt(5))*(4/sqrt(10+2*sqrt(5)))^3 = 2.5361507101204097",
+    "independent ref: mpmath 50-digit V = 2.536150710120409525643838222345019049082; case.json ref is its float64 rounding (diff 1.87e-16)",
+    "geometry gate: all 12 icosphere vertices have norm exactly 1.0 (circumradius R=1.0); mean edge 1.0514622242382674 vs closed-form edge 1.0514622242382672 (rel 2.1e-16)",
+    "pre-existing test: tests/test_mesh_volume.py::test_icosahedron_closed_form_matches_the_divergence_route asserts mesh.volume() == analytic_icosahedron_volume(1.0) to rel 1e-12 (28/29 tests pass; 1 unrelated pre-existing ellipsoid-verdict stale-mission_id failure)",
+    "tamper scan: git diff 6fdd0d64..57ae8ae7 --stat = 5 files +369/-4 (all new benchmark files + path-only edit to unrelated ellipsoid verdict.json); no ref/tolerance/test edits for the target case"
+  ],
+  "notes": "Independent review confirms m32991's PASS claim. The regular icosahedron (subdivisions=0 icosphere, 12V/20F) divergence-theorem volume reproduces the exact closed form to machine round-off (abs rel err 1.75e-16 < 1e-09 tolerance). No face is axis-aligned, so the case exercises the general non-rectangular triangle-volume regime. Side observation (non-blocking, unrelated to this case): the m32991 branch rewrote the repro_cmd/artifacts paths of the pre-existing CAD-ELLIPSOID-SURFACE-LADDER/verdict.json to its own worktree (path-only, values unchanged), and the pre-existing test test_ellipsoid_surface_ladder_verdict_is_independently_verified fails on a stale mission_id (committed m30895 vs test-expected m30859) -- both are ellipsoid-benchmark hygiene issues, not icosahedron-volume issues."
+}
