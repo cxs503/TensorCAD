@@ -1,0 +1,54 @@
+{
+  "mission_id": 33233,
+  "case": "CAD-PRISM-VOLUME-CONSERVATION",
+  "audited_mission": 33229,
+  "verdict": "PASS",
+  "rerun_got": {
+    "volume_fan_m3": 0.8660254037844387,
+    "volume_strip_m3": 0.8660254037844387,
+    "invariance_diff_m3": 0.0,
+    "watertight_fan": true,
+    "watertight_strip": true,
+    "source": "re-ran exact repro_cmd: python benchmarks/CAD-PRISM-VOLUME-CONSERVATION/run.py --out runs/case_cad_prism_volume_conservation (config unmodified)"
+  },
+  "rel_error": {
+    "volume_fan_vs_ref": 1.2819751242557095e-16,
+    "volume_strip_vs_ref": 1.2819751242557095e-16,
+    "invariance_fan_vs_strip": 0.0,
+    "tolerance_rel_tol": 0.02,
+    "all_within_tolerance": true
+  },
+  "independent_recomputation": {
+    "method": "standalone script docs/m33233/independent_check.py with NO tensorcad imports: rebuilt both meshes from scratch, divergence-theorem volume via own p.(qx r)/6 implementation, plus an independent grid-integration (midpoint, N=400) cross-check",
+    "got": {
+      "volume_fan_m3": 0.8660254037844386,
+      "volume_strip_m3": 0.8660254037844386,
+      "volume_grid_integration_m3": 0.8660254037844386
+    },
+    "agrees_with_benchmark_got": true,
+    "meshes_genuinely_different": true,
+    "detail": "fan side quads split (a,b,c)+(a,c,d); strip side quads split (a,b,d)+(b,c,d); caps identical. Face sets differ (12 triangles in symmetric difference), so the invariance test is non-trivial."
+  },
+  "ref_check": "PASS. case ref 0.8660254037844386 m^3 == sqrt(3)/2, verified at 50-digit precision (mpmath): 0.86602540378443864676372317075293618347140262690519, rel_diff vs case ref = 0.0. Closed form V=(sqrt(3)/4)*a^2*h with a=1.0,h=2.0. Independent sources: (1) prism volume = base area x height (standard solid geometry; MathWorld 'Triangular Prism' locator is consistent); (2) equilateral-triangle area = (sqrt(3)/4)*a^2; (3) shoelace area of the actual section vertices x h; (4) base*height/2 * h. All four derivations agree to machine precision. Reference value is correct and well-sourced.",
+  "tamper_check": "PASS. git diff origin/main...HEAD touches ONLY two new files (benchmarks/CAD-PRISM-VOLUME-CONSERVATION/case.json and run.py, +535 lines, 0 deletions). No modification of ref value, no relaxation of rel_tol (0.02 unchanged), no test edits, no hardcoded 'got' (run.py computes volume live via tensorcad.mesh.total_signed_volume, a real divergence-theorem implementation). Independent recomputation reproduces the got values without any tensorcad import, ruling out hardcoding.",
+  "evidence": [
+    "runs/case_cad_prism_volume_conservation/results.json (re-run output)",
+    "runs/case_cad_prism_volume_conservation/verdict.json (re-run output)",
+    "runs/case_cad_prism_volume_conservation/geometry.png",
+    "runs/case_cad_prism_volume_conservation/error_comparison.png",
+    "docs/m33233/independent_check.py (standalone re-derivation, no tensorcad)",
+    "docs/m33233/independent_check.json (standalone results)",
+    "git diff origin/main...HEAD --stat (tamper check: 2 new files only)"
+  ],
+  "non_blocking_findings": [
+    "SPEC DEVIATION (documented, non-blocking): case.json params note specifies 'two cap triangulations: fan from vertex 0, and strip (v0,v1,v2)+(v0,v2,v1) for each cap'. For a 3-vertex cap, fan and strip are identical (a single triangle), and the literal 'strip' (two oppositely-wound triangles) is a degenerate zero-area construction. The implementation therefore tests side-quad diagonal triangulation instead (fan: (a,b,c)+(a,c,d) vs strip: (a,b,d)+(b,c,d)), which is a genuine, non-degenerate triangulation difference. The tested property (divergence-theorem volume invariance across triangulations) is still valid and the PASS stands, but the implementation does not match the literal spec text.",
+    "NO-OP CONTROL (non-blocking): the 'reversed winding' additional control is vacuous. tensorcad.section_gz._validate_section normalizes any section to counter-clockwise, so the reversed input is re-normalized back to the original and the control trivially reads 0.0. It does not actually test sign-flip invariance of the signed volume.",
+    "CODE QUALITY (non-blocking): build_strip_mesh contains dead code (a first MeshBuilder is fully populated but never returned) and reuses builder1 vertex indices for builder2 faces; harmless only because MeshBuilder dedups by exact position so the indices coincide. The module docstring and a long 'thinking out loud' comment block still describe the abandoned cap-triangulation approach and are misleading."
+  ],
+  "knowledge_base_checks": {
+    "negative_knowledge_ledger": "queried (tensor/negative-knowledge); no entries relate to CAD-PRISM / m33229 / PRISM-VOLUME",
+    "knowledge_base": "endpoint not present on this API (HTTP 404) - could not query",
+    "oss_solutions": "endpoint not present on this API (HTTP 404) - could not query"
+  },
+  "disposition": "approve - the m33229 PASS is genuine and independently reproduced; no tampering; reference value correct. Non-blocking findings recorded for the benchmark owner."
+}
