@@ -1,0 +1,36 @@
+{
+ "mission_id": "m32862",
+ "round": 1,
+ "case": "CAD-ICOSA-VOLUME-EXACT",
+ "verdict": "PASS",
+ "rerun_got": {
+  "volume_divergence_m3": 2.53615071012041,
+  "volume_tet_centroid_m3": 2.53615071012041,
+  "area_m2": 9.574541383273937,
+  "volume_R2_m3": 20.28920568096328,
+  "volume_rotated_m3": 2.53615071012041,
+  "bit_identical_to_m32856_report": true,
+  "repro_cmd": "python benchmarks/CAD-ICOSA-VOLUME-EXACT/run.py --out runs/case_cad_icosa_volume_exact"
+ },
+ "rel_error": {
+  "volume_divergence": 1.7510363563093552e-16,
+  "route_div_vs_tet": 0.0,
+  "radius_scaling_R2": 0.0,
+  "rotation_invariance": 0.0,
+  "independent_own_divergence_vs_ref": 1.7510363563093552e-16,
+  "independent_own_tet_abs_vs_ref": 1.7510363563093552e-16,
+  "tolerance_rel": 1e-09
+ },
+ "ref_check": "PASS. Closed form V=(5/12)(3+sqrt(5))a^3 with a=4R/sqrt(10+2*sqrt(5)), R=1, re-evaluated independently with mpmath at 50 digits: 2.5361507101204095256438382223450190490818630243353 -> float 2.5361507101204097, abs diff vs case.json ref 2.5361507101204097 = 0.0. Independent source: classical Platonic-solid formulas as tabulated for the icosahedron (Wikipedia 'Icosahedron'): edge-1 volume (5/12)(3+sqrt(5)) = 2.181694990624913 (recomputed 2.1816949906249126, abs diff 4.4e-16) and circumradius R=(a/4)sqrt(10+2*sqrt(5)) = 0.9510565162951535 (abs diff 0.0); cubic scaling consistency ref_edge1/R^3 reproduces the R=1 ref to 4.4e-16. In-repo provenance: tensorcad/mesh_volume.py analytic_icosahedron_volume is a genuine closed-form evaluation (no hardcoded decimal), docstring cites the same formula. Knowledge-base API endpoints returned 404 (recorded as friction); in-repo docs + literature formulas used instead.",
+ "tamper_check": "PASS. Merge range 6fdd0d64..bbf42b29 contains exactly one commit (bbf42b29, m32856). That commit adds only 5 files: benchmarks/CAD-ICOSA-VOLUME-EXACT/{case.json,run.py,verdict.json}, post_report_m32856.py, report_m32856.json (514 insertions, 0 deletions). No modification of tensorcad/ source, tests, ref values, tolerances, or any pre-existing benchmark. run.py reads the ref from analytic_icosahedron_volume (closed form evaluated in code) and the tolerance 1e-9 from the case spec; no hardcoded got, no loosened tolerance, no test edit. Rerun is bit-identical to the m32856 report (rel err 1.7510363563093552e-16; verdict.json regenerated with zero diff).",
+ "independent_volume_audit": "Own code path (docs/m32862/independent_check.py, no tensorcad volume functions): mesh regularity 12 verts / 20 faces / 30 edges, max deviation from unit sphere 0.0, edge-length spread 0.0, all vertex degrees 5 -> genuine regular icosahedron. Own signed divergence-theorem sum and own origin-tetrahedron absolute sum both give 2.53615071012041, rel err 1.7510363563093552e-16 vs the 50-digit ref; face orientation outward (signed sum positive).",
+ "evidence": [
+  "docs/m32862/independent_check.py",
+  "docs/m32862/independent_check.json",
+  "runs/case_cad_icosa_volume_exact/results.json",
+  "runs/case_cad_icosa_volume_exact/icosa_volume.png",
+  "benchmarks/CAD-ICOSA-VOLUME-EXACT/verdict.json",
+  "git show bbf42b29 --stat"
+ ],
+ "notes": "Independent re-verification R1 of m32856 (PASS). All gates green: main volume rel err 1.751e-16 <= 1e-9; route agreement 0.0; R=2 cubic scaling 0.0; 0.7-rad rotation invariance 0.0; topology 12/20/0/Euler 2. Reference independently confirmed against literature closed forms at 50-digit precision; no tampering found; rerun deterministic. Verdict: PASS."
+}

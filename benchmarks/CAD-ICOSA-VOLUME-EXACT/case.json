@@ -1,0 +1,26 @@
+{
+ "code": "CAD-ICOSA-VOLUME-EXACT",
+ "title": "Regular icosahedron mesh volume vs the Platonic-solid closed form (exact oracle)",
+ "physics": "The divergence-theorem volume of the subdivisions=0 icosphere (the raw regular icosahedron, 20 flat triangular faces) must equal the closed form (5/12)(3+sqrt(5))a^3 to machine precision, because flat faces carry no discretisation error -- the only non-quadric, non-hull closed body in the suite.",
+ "params": {
+  "n_faces": 20,
+  "radius_m": 1.0,
+  "subdivisions": 0,
+  "edge_from_circumradius": "a = 4R/sqrt(10+2*sqrt(5))"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 2.5361507101204097,
+   "source": "closed form V=(5/12)(3+sqrt(5))a^3 with a=4R/sqrt(10+2*sqrt(5)); tensorcad.mesh_volume.analytic_icosahedron_volume",
+   "locator": "tensorcad/mesh_volume.py:170",
+   "quantity": "volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 1e-09,
+  "quantity": "volume"
+ },
+ "suggested_command": "python benchmarks/CAD-ICOSA-VOLUME-EXACT/run.py --out runs/case_cad_icosa_volume_exact",
+ "compute_estimate": "~10 s CPU"
+}

@@ -1,0 +1,56 @@
+{
+  "reference": {
+    "closed_form_50d": "2.5361507101204095256438382223450190490818630243353",
+    "closed_form_float": 2.5361507101204097,
+    "case_json_ref": 2.5361507101204097,
+    "ref_vs_case_json_abs_diff": 0.0,
+    "edge1_volume_50d": "2.1816949906249126",
+    "edge1_tabulated_wikipedia": 2.181694990624913,
+    "edge1_abs_diff": 4.440892098500626e-16,
+    "circumradius_of_edge1": 0.9510565162951535,
+    "circumradius_tabulated_wikipedia": 0.9510565162951535,
+    "circumradius_abs_diff": 0.0,
+    "scaling_consistency_ref_edge1_over_R_cubed": 2.53615071012041,
+    "scaling_consistency_abs_diff": 4.440892098500626e-16
+  },
+  "mesh_audit": {
+    "n_vertices": 12,
+    "n_faces": 20,
+    "n_edges": 30,
+    "max_dev_from_unit_sphere": 0.0,
+    "edge_length_spread": 0.0,
+    "face_side_spread": 0.0,
+    "vertex_degrees": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "is_regular_icosahedron": true
+  },
+  "volume": {
+    "own_divergence_signed": 2.53615071012041,
+    "own_tet_abs": 2.53615071012041,
+    "orientation_outward": true,
+    "rel_own_div_vs_ref": 1.7510363563093552e-16,
+    "rel_own_tet_vs_ref": 1.7510363563093552e-16,
+    "rel_own_div_vs_case_ref": 1.7510363563093552e-16
+  },
+  "gates": {
+    "ref_matches_case_json": true,
+    "ref_matches_wikipedia_edge1": true,
+    "ref_matches_wikipedia_circumradius": true,
+    "mesh_is_regular_icosahedron": true,
+    "own_div_within_1e-9_of_ref": true,
+    "own_tet_within_1e-9_of_ref": true
+  },
+  "verdict": "PASS"
+}
