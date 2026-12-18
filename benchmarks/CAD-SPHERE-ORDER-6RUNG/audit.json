@@ -1,0 +1,69 @@
+{
+  "mission_id": "m32888",
+  "verdict": "PASS",
+  "rerun_got": {
+    "0": {
+      "volume": 2.53615071012041,
+      "tet_volume": 2.53615071012041,
+      "area": 9.574541383273937
+    },
+    "1": {
+      "volume": 3.6587122085121595,
+      "tet_volume": 3.6587122085121595,
+      "area": 11.665931391718317
+    },
+    "2": {
+      "volume": 4.047044679978849,
+      "tet_volume": 4.047044679978849,
+      "area": 12.329848595234669
+    },
+    "3": {
+      "volume": 4.152740817093058,
+      "tet_volume": 4.152740817093058,
+      "area": 12.506492733969928
+    },
+    "4": {
+      "volume": 4.17973894799464,
+      "tet_volume": 4.17973894799464,
+      "area": 12.551353880096109
+    },
+    "5": {
+      "volume": 4.186524949278792,
+      "tet_volume": 4.186524949278792,
+      "area": 12.56261346805837
+    }
+  },
+  "rel_error": {
+    "0": {
+      "volume": -0.3945386170874742,
+      "area": -0.23808220550701983
+    },
+    "1": {
+      "volume": -0.12654679999693674,
+      "area": -0.07165467661855791
+    },
+    "2": {
+      "volume": -0.0338392514014127,
+      "area": -0.018821824246870282
+    },
+    "3": {
+      "volume": -0.008606157370245074,
+      "area": -0.0047649303229067505
+    },
+    "4": {
+      "volume": -0.0021608283894018676,
+      "area": -0.001194993743532019
+    },
+    "5": {
+      "volume": -0.0005407899171006856,
+      "area": -0.00029898420284609866
+    }
+  },
+  "ref_check": "Reference value 4.1887902047863905 matches analytic formula 4/3*pi*r^3 evaluated in code (tensorcad/mesh_volume.py:136). Two independent derivations (4/3*pi*r^3 and 2/3*pi*r^2*2r) agree to 0.0e+00 relative.",
+  "tamper_check": "No evidence of tampering. Benchmark files (run.py, case.json, verdict.json) are new additions from m32880. Tolerance (0.02) and reference value were not modified from the spec. Got values are computed dynamically, not hardcoded.",
+  "evidence": [
+    "runs/case_cad_sphere_order_6rung/results.json",
+    "runs/case_cad_sphere_order_6rung/convergence.png",
+    "report.json"
+  ]
+}

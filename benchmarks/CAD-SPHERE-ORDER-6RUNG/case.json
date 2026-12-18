@@ -1,0 +1,35 @@
+{
+ "code": "CAD-SPHERE-ORDER-6RUNG",
+ "title": "Inscribed-icosphere volume vs analytic (4/3)pi*r^3: 6-rung ladder with explicit 2nd-order convergence-order verification",
+ "physics": "The mesh-integrated volume of the inscribed icosphere (genus-0 convex) must converge to the analytic (4/3)pi*r^3 with a least-squares observed order of 2, verified over 6 subdivision levels (0..5) rather than the 3-rung deficit check of the existing ladder; level 0 is the raw icosahedron whose own closed form is cross-checked.",
+ "params": {
+  "levels": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "radius_m": 1.0,
+  "order_band": [
+   1.5,
+   2.5
+  ]
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 4.1887902047863905,
+   "source": "analytic sphere volume (4/3)pi*r^3; tensorcad.mesh_volume.analytic_sphere_volume",
+   "locator": "tensorcad/mesh_volume.py:136",
+   "quantity": "volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "volume"
+ },
+ "suggested_command": "python benchmarks/CAD-SPHERE-ORDER-6RUNG/run.py --out runs/case_cad_sphere_order_6rung",
+ "compute_estimate": "~1 min CPU"
+}
