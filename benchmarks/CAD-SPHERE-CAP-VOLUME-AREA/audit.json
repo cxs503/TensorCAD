@@ -1,0 +1,22 @@
+{
+  "mission_id": "m33018",
+  "verdict": "PASS",
+  "rerun_got": {
+    "64x128": {
+      "volume": 0.6541009606473608,
+      "curved_surface_area": 3.140523135840959
+    }
+  },
+  "rel_error": {
+    "volume": 0.0006073487854261654,
+    "curved_surface_area": 0.0003404380729029699
+  },
+  "ref_check": "Reference values (V=0.654498..., A=3.141592...) derived from closed forms V=pi*h^2*(3R-h)/3 and A=2*pi*R*h at R=1.0, h=0.5. Independent proof via Simpson/Gauss-Legendre quadrature and complementary-cap identity confirms values to ~1e-16.",
+  "tamper_check": "No tampering detected. case.json and verdict.json were added in commit 4b687d0d and not modified. Tolerance 0.02 is consistent with spec. Results are reproducible.",
+  "evidence": [
+    "Re-run results match previous verdict.json exactly.",
+    "Observed convergence order ~1.976 (expected O(h^2) for inscribed polyhedron).",
+    "Monotonicity satisfied for both volume and curved area.",
+    "Watertightness verified for all rungs."
+  ]
+}

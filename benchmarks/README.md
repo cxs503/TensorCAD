@@ -28,6 +28,8 @@ read from the case's own `verdict.json` (zero hand-transcription).
 
 | CAD-GAUSS-BONNET-MULTI-TOPO | discrete (polyhedral) Gauss-Bonnet: sum of vertex angle defects vs 2*pi*chi on sphere (chi=2), torus (chi=0) and Klein bottle (chi=0, non-orientable) | Borovik & Bolsinov (2013) polyhedral Gauss-Bonnet (orientability-free); van Oosterom & Strackee (1983) signed-solid-angle 4*pi anchor; chi from the classification of closed surfaces; pi recomputed by four independent routes | abs_tol 1e-6 (max abs err 2.2e-12; worst over a 4-rung resolution sweep 4.0e-12) | PASS (m31854) |
 
+| CAD-SPHERE-CAP-VOLUME-AREA | spherical cap (R, h) mesh-integrated volume and curved surface area vs closed forms on a 3-rung [stations, segments] ladder (flat/curved base-junction regime) | closed forms `V=pi*h^2*(3R-h)/3` and `A_curved=2*pi*R*h` evaluated in code; independently re-derived by composite-Simpson / Gauss-Legendre quadrature and the complementary-cap identity (max spread 8.5e-16); `tensorcad/mesh_volume.py::analytic_spherical_cap_*` | rel_tol 0.02 (max abs rel err over volume and curved area @ 64×128) | PASS (m33013) |
+
 ## How to run a case
 
 ```bash

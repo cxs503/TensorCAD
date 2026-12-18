@@ -404,6 +404,101 @@ def paraboloid(radius: float = 1.0, height: float = 2.0, n_axial: int = 32, n_ci
 
 
 
+
+def spherical_cap(
+    radius: float = 1.0,
+    cap_height: float = 0.5,
+    n_stations: int = 16,
+    n_segments: int = 32,
+) -> TriMesh:
+    """Closed spherical cap (curved zone + flat base disc) as a triangle mesh.
+
+    The cap is the part of a sphere of radius ``R`` above the plane at distance
+    ``R - h`` from the centre: base plane at ``z = 0`` (base radius
+    ``sqrt(2 R h - h^2)``), apex at ``z = h``.  The generatrix is
+
+        r(s) = sqrt(R^2 - (R - h + s)^2),   s in [0, h],
+
+    with ``r(0) = sqrt(2 R h - h^2)`` and ``r(h) = 0`` (the apex is a single
+    vertex).  The curved side is triangulated on an ``n_stations x n_segments``
+    grid (the last station band is a fan to the apex) and the flat base disc is
+    a fan from a dedicated centre vertex at ``(0, 0, 0)``.
+
+    Every non-base vertex lies exactly on the sphere, so the mesh is an
+    inscribed polyhedron of a convex body: both the volume deficit and the
+    curved-area deficit are negative and converge at ``O(h^2)`` as both the
+    station and segment counts are refined.  Faces are consistently oriented
+    with outward normals (side outward from the sphere centre, base ``-z``).
+
+    Parameters
+    ----------
+    radius : float
+        Sphere radius ``R``.
+    cap_height : float
+        Cap height ``h`` (``0 < h < 2 R``; the flat base needs ``h < 2 R``).
+    n_stations : int
+        Number of axial intervals along the generatrix (``s`` from 0 to h).
+    n_segments : int
+        Number of circumferential divisions.
+    """
+    R = float(radius)
+    h = float(cap_height)
+    ns = int(n_stations)
+    nseg = int(n_segments)
+    if R <= 0.0:
+        raise ValueError(f"radius must be > 0, got {R}")
+    if not (0.0 < h < 2.0 * R):
+        raise ValueError(f"cap_height must lie in (0, 2R), got h={h}, R={R}")
+    if ns < 1:
+        raise ValueError(f"n_stations must be >= 1, got {ns}")
+    if nseg < 3:
+        raise ValueError(f"n_segments must be >= 3, got {nseg}")
+
+    s = np.linspace(0.0, h, ns + 1)
+    centre_z = h - R  # sphere centre lies below the base plane z = 0
+    ring_r = np.sqrt(np.maximum(R * R - (s - centre_z) ** 2, 0.0))
+    ring_r[-1] = 0.0  # apex
+
+    theta = np.linspace(0.0, 2.0 * np.pi, nseg, endpoint=False)
+    cos_t, sin_t = np.cos(theta), np.sin(theta)
+
+    pts: list[tuple[float, float, float]] = []
+    for i in range(ns):
+        for ct, st in zip(cos_t, sin_t):
+            pts.append((float(ring_r[i] * ct), float(ring_r[i] * st), float(s[i])))
+    apex = len(pts)
+    pts.append((0.0, 0.0, h))
+    base_centre = len(pts)
+    pts.append((0.0, 0.0, 0.0))
+
+    faces: list[tuple[int, int, int]] = []
+    # side bands between consecutive rings
+    for i in range(ns - 1):
+        for j in range(nseg):
+            jn = (j + 1) % nseg
+            a = i * nseg + j
+            b = i * nseg + jn
+            c = (i + 1) * nseg + jn
+            d = (i + 1) * nseg + j
+            faces.append((a, b, c))
+            faces.append((a, c, d))
+    # last station band closes on the apex with a triangle fan
+    i = ns - 1
+    for j in range(nseg):
+        jn = (j + 1) % nseg
+        faces.append((i * nseg + j, i * nseg + jn, apex))
+    # base disc at z = 0, outward normal -z
+    for j in range(nseg):
+        jn = (j + 1) % nseg
+        faces.append((base_centre, jn, j))
+
+    points = np.array(pts, dtype=np.float64)
+    face_arr = np.array(faces, dtype=np.int64)
+    mesh = TriMesh(points, face_arr, f"spherical_cap_r{R:g}_h{h:g}_nst{ns}_nseg{nseg}")
+    if mesh.volume() < 0.0:  # defensive: orientation is geometry-derived
+        mesh = TriMesh(points, face_arr[:, ::-1].copy(), mesh.name)
+    return mesh
+
 def torus(major: float = 1.0, minor: float = 0.3, nu: int = 64, nv: int = 32) -> TriMesh:
     u = np.linspace(0, 2 * np.pi, nu, endpoint=False)
     v = np.linspace(0, 2 * np.pi, nv, endpoint=False)
