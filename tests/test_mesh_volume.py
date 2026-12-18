@@ -430,6 +430,125 @@ def test_paraboloid_volume_ladder_verdict_is_independently_verified():
 
 
 # ---------------------------------------------------------------------------
+# spherical cap: bounded portion of a sphere closed by a flat base disc
+# ---------------------------------------------------------------------------
+def test_spherical_cap_reference_matches_closed_form():
+    """Cap volume/area references are the closed forms and close the sphere."""
+    for R, h in ((1.0, 0.5), (2.0, 0.7), (1.5, 2.1)):
+        v = mv.analytic_spherical_cap_volume(R, h)
+        assert v == pytest.approx(math.pi * h * h * (3.0 * R - h) / 3.0, rel=1e-15)
+        # the complementary cap (height 2R - h) closes the full sphere
+        v_comp = mv.analytic_spherical_cap_volume(R, 2.0 * R - h)
+        assert v + v_comp == pytest.approx(mv.analytic_sphere_volume(R), rel=1e-14)
+        # curved zone area == circumscribed-cylinder lateral band (Archimedes)
+        assert mv.analytic_spherical_cap_area(R, h) == pytest.approx(
+            2.0 * math.pi * R * h, rel=1e-15
+        )
+        # base disc: radius sqrt(2Rh - h^2), area pi*(2Rh - h^2)
+        r_b = math.sqrt(2.0 * R * h - h * h)
+        assert mv.analytic_spherical_cap_base_radius(R, h) == pytest.approx(r_b, rel=1e-15)
+        assert mv.analytic_spherical_cap_base_area(R, h) == pytest.approx(
+            math.pi * r_b * r_b, rel=1e-15
+        )
+
+
+def test_spherical_cap_vertices_geometry():
+    """Every non-centre vertex lies on the sphere; the base ring lies on z=0."""
+    R, h = 1.0, 0.5
+    ns, nseg = 8, 16
+    mesh = mv.spherical_cap_mesh(R, h, ns, nseg)
+    pts = mesh.points
+    zc = h - R  # sphere centre is below the base plane
+    dist = np.sqrt(pts[:, 0] ** 2 + pts[:, 1] ** 2 + (pts[:, 2] - zc) ** 2)
+    # the single base-disc centre vertex sits at the origin (distance R-h)
+    centre = int(np.argmin(dist))
+    assert np.allclose(pts[centre], (0.0, 0.0, 0.0), atol=1e-15)
+    others = np.delete(dist, centre)
+    assert np.max(np.abs(others - R)) <= 1e-13
+    # the base ring is the set of non-centre vertices in the plane z = 0
+    ring = pts[np.abs(pts[:, 2]) <= 1e-15]
+    ring = ring[np.linalg.norm(ring, axis=1) > 1e-12]
+    assert len(ring) == nseg
+    assert np.allclose(
+        np.hypot(ring[:, 0], ring[:, 1]),
+        mv.analytic_spherical_cap_base_radius(R, h),
+        atol=1e-13,
+    )
+
+
+def test_spherical_cap_volume_and_curved_area_converge_monotonically():
+    """Inscribed cap mesh: volume and curved area deficits shrink at O(h^2)."""
+    R, h = 1.0, 0.5
+    v_ref = mv.analytic_spherical_cap_volume(R, h)
+    a_ref = mv.analytic_spherical_cap_area(R, h)
+    total_ref = a_ref + mv.analytic_spherical_cap_base_area(R, h)
+    checks = []
+    prev = None
+    for ns, nseg in ((16, 32), (32, 64), (64, 128)):
+        mesh = mv.spherical_cap_mesh(R, h, ns, nseg)
+        chk = mv.check_closed_body(
+            mesh,
+            name=f"cap_{ns}_{nseg}",
+            family="spherical_cap",
+            reference_volume=v_ref,
+            reference_area=total_ref,
+            length=2.0 * R,
+        )
+        curved = mv.spherical_cap_curved_area(mesh)
+        vol_err = chk.volume_error
+        area_err = (curved - a_ref) / a_ref
+        assert vol_err < 0.0, "an inscribed polyhedron is below the cap volume"
+        assert area_err < 0.0, "polyhedral curved area is below the spherical zone"
+        if prev is not None:
+            assert abs(vol_err) < abs(prev[0])
+            assert abs(area_err) < abs(prev[1])
+        prev = (vol_err, area_err)
+        assert chk.watertight and chk.topologically_closed
+        assert chk.euler_characteristic == 2, "a cap is genus 0, chi=2"
+        assert chk.route_difference <= mv.ROUTE_TOLERANCE
+        checks.append(chk)
+    # finest rung inside the 2 % benchmark tolerance for both quantities
+    assert abs(prev[0]) <= 0.02 and abs(prev[1]) <= 0.02
+    assert mv.observed_order(checks) == pytest.approx(2.0, abs=0.15)
+
+
+def test_spherical_cap_benchmark_verdict_is_independently_verified():
+    """Regression guard for CAD-SPHERE-CAP-VOLUME-AREA verdict provenance."""
+    import json
+
+    script = _REPO_ROOT / "benchmarks" / "CAD-SPHERE-CAP-VOLUME-AREA" / "run.py"
+    spec = importlib.util.spec_from_file_location("sphere_cap_benchmark", script)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+
+    out = _REPO_ROOT / "runs" / "test_sphere_cap_benchmark"
+    result = module.run_benchmark(str(out))
+    assert result["verdict"] == "PASS", result["notes"]
+
+    verdict_path = _REPO_ROOT / "benchmarks" / "CAD-SPHERE-CAP-VOLUME-AREA" / "verdict.json"
+    with open(verdict_path) as f:
+        verdict = json.load(f)
+    assert verdict["mission_id"] == "m33013"
+    assert verdict["verdict"] == "PASS"
+    assert verdict["monotonicity"] is True
+    assert verdict["watertight_all_rungs"] is True
+    assert verdict["observed_order_volume"] == pytest.approx(2.0, abs=0.15)
+    assert verdict["max_abs_rel_error_finest_rung"] <= verdict["tolerance"]["rel_tol"]
+    routes = verdict["ref"]["provenance"]
+    assert len(routes["routes_volume"]) >= 3
+    assert len(routes["routes_curved_area"]) >= 2
+    assert routes["max_pairwise_rel_diff"] <= 1e-12
+    with open(_REPO_ROOT / "benchmarks" / "CAD-SPHERE-CAP-VOLUME-AREA" / "case.json") as f:
+        case = json.load(f)
+    refs = {r["quantity"]: r["value"] for r in case["ref"]}
+    assert refs["volume"] == pytest.approx(verdict["ref"]["volume"], rel=1e-15)
+    assert refs["curved_surface_area"] == pytest.approx(
+        verdict["ref"]["curved_surface_area"], rel=1e-15
+    )
+
+
+# ---------------------------------------------------------------------------
 # torus: genus-1 body, Pappus's centroid theorem
 # ---------------------------------------------------------------------------
 def test_torus_volume_converges_at_second_order():

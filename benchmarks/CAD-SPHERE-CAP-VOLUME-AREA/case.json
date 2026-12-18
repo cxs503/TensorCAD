@@ -1,0 +1,49 @@
+{
+ "code": "CAD-SPHERE-CAP-VOLUME-AREA",
+ "title": "Spherical cap (radius R, cap height h) mesh volume and curved area vs pi*h^2*(3R-h)/3 and 2*pi*R*h: 3-rung resolution ladder",
+ "physics": "The mesh-integrated volume and curved-surface area of a spherical cap (a bounded portion of a sphere closed by a flat base disk) must converge monotonically to the exact closed forms as the station/segment grid is refined; the cap is a non-symmetric partial sphere with a flat/curved base junction that the full-sphere cases cannot reach.",
+ "params": {
+  "R_m": 1.0,
+  "h_m": 0.5,
+  "ladder": [
+   [
+    16,
+    32
+   ],
+   [
+    32,
+    64
+   ],
+   [
+    64,
+    128
+   ]
+  ],
+  "tolerance": 0.02,
+  "monotonicity": "abs(rel_err) must decrease rung-to-rung for both volume and curved area",
+  "base_radius_m": 0.8660254037844386,
+  "ladder_meaning": "[stations, segments]; cap = solid_of_revolution of r(s)=sqrt(R^2-(R-h+s)^2) for s in [0,h] plus a flat base-disk fan at s=0 (radius sqrt(2Rh-h^2))"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 0.6544984694978736,
+   "source": "exact closed form V=pi*h^2*(3R-h)/3 for a spherical cap at R=1.0, h=0.5 (computed, not transcribed)",
+   "locator": "derived in run.py; standard spherical-cap volume (any calculus text, 'spherical cap' article); V=pi*0.25*2.5/3",
+   "quantity": "volume"
+  },
+  {
+   "unit": "m^2",
+   "value": 3.141592653589793,
+   "source": "exact closed form A=2*pi*R*h for the curved (spherical) part of the cap at R=1.0, h=0.5 (= pi) (computed, not transcribed)",
+   "locator": "derived in run.py; standard spherical-cap zone area A=2*pi*R*h",
+   "quantity": "curved_surface_area"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "max_abs_rel_error_volume_and_curved_area_at_finest_rung"
+ },
+ "suggested_command": "python benchmarks/CAD-SPHERE-CAP-VOLUME-AREA/run.py --out runs/case_cad_sphere_cap_volume_area",
+ "compute_estimate": "~2 min CPU"
+}

@@ -1,0 +1,103 @@
+{
+  "mission_id": "m33013",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 0.6544984694978736,
+    "curved_surface_area": 3.141592653589793,
+    "base_disk_area": 2.3561944901923444,
+    "base_radius": 0.8660254037844386,
+    "source": "V = pi*h^2*(3R-h)/3 and A_curved = 2*pi*R*h at R=1.0, h=0.5, evaluated in code",
+    "provenance": {
+      "routes_volume": {
+        "composite_simpson_pi_r2_ds": 0.6544984694978735,
+        "closed_form_pi_h2_3R_minus_h_over_3": 0.6544984694978736,
+        "complement_of_cap_2R_minus_h": 0.6544984694978733
+      },
+      "routes_curved_area": {
+        "gauss_legendre_2pi_r_sqrt_1_drds2": 3.1415926535897905,
+        "closed_form_2pi_R_h": 3.141592653589793
+      },
+      "max_pairwise_rel_diff_volume": 5.088887490341627e-16,
+      "max_pairwise_rel_diff_curved_area": 8.481479150569378e-16,
+      "max_pairwise_rel_diff": 8.481479150569378e-16
+    }
+  },
+  "got": {
+    "16x32": {
+      "volume": 0.6485142182835549,
+      "tet_volume": 0.6485142182835549,
+      "curved_surface_area": 3.125035789107028,
+      "base_disk_area": 2.341083864193539,
+      "total_surface_area": 5.466119653300567
+    },
+    "32x64": {
+      "volume": 0.6529539608902785,
+      "tet_volume": 0.6529539608902786,
+      "curved_surface_area": 3.137382194431173,
+      "base_disk_area": 2.352411367909455,
+      "total_surface_area": 5.489793562340628
+    },
+    "64x128": {
+      "volume": 0.6541009606473608,
+      "tet_volume": 0.6541009606473608,
+      "curved_surface_area": 3.140523135840959,
+      "base_disk_area": 2.355248367716065,
+      "total_surface_area": 5.495771503557024
+    }
+  },
+  "rel_error": {
+    "16x32": {
+      "volume": -0.009143262350039937,
+      "curved_surface_area": -0.005270213649069356,
+      "base_disk_area": -0.006413148855794014
+    },
+    "32x64": {
+      "volume": -0.0023598353236487725,
+      "curved_surface_area": -0.0013402307755618508,
+      "base_disk_area": -0.0016056069643812095
+    },
+    "64x128": {
+      "volume": -0.0006073487854261654,
+      "curved_surface_area": -0.0003404380729029699,
+      "base_disk_area": -0.00040154685032049145
+    }
+  },
+  "abs_rel_error": {
+    "16x32": {
+      "volume": 0.009143262350039937,
+      "curved_surface_area": 0.005270213649069356
+    },
+    "32x64": {
+      "volume": 0.0023598353236487725,
+      "curved_surface_area": 0.0013402307755618508
+    },
+    "64x128": {
+      "volume": 0.0006073487854261654,
+      "curved_surface_area": 0.0003404380729029699
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max_abs_rel_error_volume_and_curved_area_at_finest_rung"
+  },
+  "monotonicity": true,
+  "monotonicity_detail": {
+    "volume": true,
+    "curved_surface_area": true
+  },
+  "all_errors_negative": {
+    "volume": true,
+    "curved_surface_area": true
+  },
+  "watertight_all_rungs": true,
+  "observed_order_volume": 1.97566118779754,
+  "max_abs_rel_error_finest_rung": 0.0006073487854261654,
+  "repro_cmd": "python benchmarks/CAD-SPHERE-CAP-VOLUME-AREA/run.py --out runs/case_cad_sphere_cap_volume_area",
+  "artifacts": [
+    "runs/case_cad_sphere_cap_volume_area/results.json",
+    "/root/tp-agent/work/m33018/benchmarks/CAD-SPHERE-CAP-VOLUME-AREA/verdict.json",
+    "runs/case_cad_sphere_cap_volume_area/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Spherical cap R=1.0, h=0.5 (base radius sqrt(2Rh-h^2)=0.866025403784); ladder [stations, segments]=[[16, 32], [32, 64], [64, 128]]. Monotonicity: True (volume True, curved area True); watertight all rungs: True. Finest rung (64x128, 16384 faces) abs rel errors: Vol=0.000607, CurvedArea=0.000340; max=0.000607 vs tolerance 0.02. Observed order of volume deficit: 1.976 (second order expected for a piecewise-linear inscribed polyhedron). Reference provenance: closed forms evaluated in code agree with case/ref to <=1e-15; independent Simpson/Gauss-Legendre quadrature and the complementary-cap identity agree to 8.5e-16."
+}

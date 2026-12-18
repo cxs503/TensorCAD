@@ -228,6 +228,41 @@ def analytic_paraboloid_area(radius: float, height: float) -> float:
 
 
 
+def analytic_spherical_cap_volume(radius: float, cap_height: float) -> float:
+    """``V = pi h^2 (3 R - h) / 3`` -- volume of a spherical cap.
+
+    A cap of height ``h`` cut from a sphere of radius ``R``; derived from
+    ``int_{R-h}^{R} pi (R^2 - z^2) dz``.  The complementary cap of height
+    ``2R - h`` closes the sphere, so ``V(h) + V(2R - h) = 4/3 pi R^3``.
+    """
+    R, h = float(radius), float(cap_height)
+    return math.pi * h * h * (3.0 * R - h) / 3.0
+
+
+def analytic_spherical_cap_area(radius: float, cap_height: float) -> float:
+    """Curved (spherical) surface area of a cap: ``A = 2 pi R h``.
+
+    The spherical zone area equals the lateral area of the circumscribed
+    cylinder of the same height (Archimedes' hat-box theorem), i.e.
+    ``int_0^h 2 pi R ds = 2 pi R h``.  The flat base disc is separate
+    (:func:`analytic_spherical_cap_base_area`).
+    """
+    R, h = float(radius), float(cap_height)
+    return 2.0 * math.pi * R * h
+
+
+def analytic_spherical_cap_base_radius(radius: float, cap_height: float) -> float:
+    """Radius of the flat base disc: ``sqrt(2 R h - h^2)``."""
+    R, h = float(radius), float(cap_height)
+    return math.sqrt(max(2.0 * R * h - h * h, 0.0))
+
+
+def analytic_spherical_cap_base_area(radius: float, cap_height: float) -> float:
+    """Flat base disc area: ``pi (2 R h - h^2)``."""
+    r_b = analytic_spherical_cap_base_radius(radius, cap_height)
+    return math.pi * r_b * r_b
+
+
 def analytic_torus_volume(major: float, minor: float) -> float:
     """Volume of a torus: ``V = 2 pi^2 R r^2`` (Pappus's centroid theorem).
 
@@ -310,6 +345,35 @@ def paraboloid_mesh(radius: float, height: float, n_axial: int = 32, n_circumfer
     from .mesh_xval import paraboloid
     return paraboloid(float(radius), float(height), int(n_axial), int(n_circumferential))
 
+
+
+def spherical_cap_mesh(
+    radius: float,
+    cap_height: float,
+    n_stations: int = 16,
+    n_segments: int = 32,
+) -> TriMesh:
+    """Closed spherical-cap mesh (curved zone + flat base disc).
+
+    Thin wrapper around :func:`tensorcad.mesh_xval.spherical_cap`; vertices on
+    the curved surface lie exactly on the sphere, so the mesh is an inscribed
+    polyhedron of a convex body (negative volume and curved-area deficits).
+    """
+    from .mesh_xval import spherical_cap
+    return spherical_cap(float(radius), float(cap_height), int(n_stations), int(n_segments))
+
+
+def spherical_cap_curved_area(mesh: TriMesh) -> float:
+    """Area of the *curved* (spherical) faces of a spherical-cap mesh.
+
+    The flat base disc lies in the plane ``z = 0`` with all three vertices at
+    ``z = 0``; every curved-side triangle has at least one vertex strictly
+    above the base plane.  Excluding the planar base faces is therefore a
+    geometric test, not an index convention.
+    """
+    z = mesh.points[mesh.faces][:, :, 2]
+    curved = ~np.all(np.abs(z) <= 1.0e-14, axis=1)
+    return triangle_area(TriMesh(mesh.points, mesh.faces[curved], mesh.name))
 
 
 def torus_mesh(major: float = 1.0, minor: float = 0.3, nu: int = 64, nv: int = 32) -> TriMesh:
