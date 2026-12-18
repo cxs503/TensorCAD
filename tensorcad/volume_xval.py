@@ -280,8 +280,12 @@ def solid_of_revolution(
     :meth:`~tensorcad.geometry.MeshBuilder.add_quad`, whose pole handling (the
     ``r -> 0`` bow and stern tips) collapses the quad to a single triangle; the
     apex vertices are deduplicated on exact coordinates, so the tips close onto
-    themselves with no fan and no seam.  The result is checked for watertightness
-    and positive oriented volume, exactly like the half-breadth loft.
+    themselves with no fan and no seam.  A tip whose radius is only *numerically*
+    zero (``sin(pi) = 1.22e-16`` on a transcendental profile) is snapped to a
+    pole first -- see the ``pole_eps`` block below -- so the closure does not
+    depend on the profile hitting exactly ``0.0`` in floating point.  The result
+    is checked for watertightness and positive oriented volume, exactly like the
+    half-breadth loft.
 
     ``segments`` is the *azimuthal* resolution and is not implied by ``stations``:
     the inscribed-polygon deficit of a circle decays as ``O(1/segments**2)``, so a
@@ -303,6 +307,19 @@ def solid_of_revolution(
         if not (math.isfinite(r) and r >= 0.0):
             raise VolumeXvalError(f"radius must be finite and non-negative, got {r!r} at x={x}")
     axis_height = max(radii) if radii else 0.0
+
+    # A tip whose radius is *numerically* zero (a float artifact such as
+    # ``sin(pi) = 1.22e-16`` on a transcendental profile) must still close as a
+    # pole: a ring of ``segments`` vertices at ``r = 1e-16`` is a distinct tiny
+    # ring, not a deduplicated apex, so the loft would leave ``segments``
+    # boundary edges at the tip and the solid would be open.  Snap radii below a
+    # scale-relative pole tolerance to exactly ``0`` -- the same "a station is a
+    # point" rule :func:`_breadth_tolerance` applies to the half-breadth loft.
+    # The volume change is ``O(eps**2)`` (a disc of radius ``eps`` has area
+    # ``pi*eps**2``), far below any gate, so the snap is a topology repair, not a
+    # geometry edit.
+    pole_eps = 1e-12 * max(axis_height, 1.0)
+    radii = [0.0 if r < pole_eps else r for r in radii]
 
     thetas = [2.0 * math.pi * j / segments for j in range(segments)]
     builder = MeshBuilder(units="m", coordinate_frame="x aft->fore, y starboard, z up from keel")

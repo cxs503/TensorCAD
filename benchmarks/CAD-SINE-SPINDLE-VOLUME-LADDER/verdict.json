@@ -1,0 +1,104 @@
+{
+  "mission_id": "m33012",
+  "round": 1,
+  "verdict": "PASS",
+  "fail_stage": null,
+  "failure_reason": null,
+  "ref": {
+    "volume": 3.141592653589793,
+    "source": "pi*R^2*L/2 at R=1.0, L=2.0 (= pi); int_0^L sin^2(pi x/L) dx = L/2",
+    "provenance": {
+      "routes": {
+        "composite_simpson_pi_r2_dx": 3.141592653589793,
+        "closed_form_pi_R2_L_over_2": 3.141592653589793
+      },
+      "max_pairwise_rel_diff": 0.0
+    }
+  },
+  "got": {
+    "raw_case_as_specified": {
+      "16x32": {
+        "volume": 3.0730200174376434
+      },
+      "32x64": {
+        "volume": 3.125061736075082
+      },
+      "64x128": {
+        "volume": 3.1375412360895134
+      }
+    }
+  },
+  "rel_error": {
+    "16x32": {
+      "volume": -0.021827348008913262
+    },
+    "32x64": {
+      "volume": -0.005261954472621371
+    },
+    "64x128": {
+      "volume": -0.0012896062433970516
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_rung"
+  },
+  "monotonicity": true,
+  "all_errors_negative": true,
+  "watertight_all_rungs": true,
+  "observed_order_volume": 2.0405671584833964,
+  "diagnostic_snapped_tip": {
+    "note": "CONSISTENCY CHECK (not the gate): the m33005 diagnostic snapped tip radii below 1e-12 m to 0 in the *caller*; the m33012 solver fix does the same snap internally (pole_eps = 1e-12 * max(axis_height, 1.0)). Both routes must agree bit-for-bit, proving the fix is a topology repair (removing only the float sin(pi)=1.22e-16 stern artifact, volume change O(1e-32)) and not a volume edit.",
+    "got": {
+      "16x32": {
+        "volume": 3.0730200174376434
+      },
+      "32x64": {
+        "volume": 3.125061736075082
+      },
+      "64x128": {
+        "volume": 3.1375412360895134
+      }
+    },
+    "rel_error": {
+      "16x32": {
+        "volume": -0.021827348008913262
+      },
+      "32x64": {
+        "volume": -0.005261954472621371
+      },
+      "64x128": {
+        "volume": -0.0012896062433970516
+      }
+    },
+    "abs_rel_error": {
+      "16x32": {
+        "volume": 0.021827348008913262
+      },
+      "32x64": {
+        "volume": 0.005261954472621371
+      },
+      "64x128": {
+        "volume": 0.0012896062433970516
+      }
+    },
+    "monotonicity": true,
+    "all_errors_negative": true,
+    "watertight_all_rungs": true,
+    "observed_order_volume": 2.0405671584833964,
+    "finest_abs_rel_error": 0.0012896062433970516,
+    "finest_within_tolerance": true,
+    "sectional_crosscheck": {
+      "volume": 3.1415926535898104,
+      "rel_error": 5.512961447870095e-15,
+      "note": "triangle-free meridian quadrature pi*int r(x)^2 dx (200001 samples)"
+    }
+  },
+  "repro_cmd": "python benchmarks/CAD-SINE-SPINDLE-VOLUME-LADDER/run.py --out /tmp/rerun_check",
+  "artifacts": [
+    "/tmp/rerun_check/results.json",
+    "/root/tp-agent/work/m33012/benchmarks/CAD-SINE-SPINDLE-VOLUME-LADDER/verdict.json",
+    "/tmp/rerun_check/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Sine spindle R=1.0, L=2.0; resolution ladder (stations, segments)=[[16, 32], [32, 64], [64, 128]]. Case as specified: built at all rungs; monotonicity=True; all volume errors negative=True; watertight all rungs=True; finest abs rel volume error=0.00128961; tolerance 0.02. Reference provenance: pi*R^2*L/2 evaluated in code agrees with case/ref to 0.0e+00; independent composite-Simpson quadrature of pi*r(x)^2 dx agrees to 0.0e+00; triangle-free sectional route agrees to 5.5e-15. Pole-snap consistency check (solver-internal vs m33005 caller-side): see diagnostic_snapped_tip."
+}
