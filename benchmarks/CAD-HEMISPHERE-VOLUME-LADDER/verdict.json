@@ -1,0 +1,36 @@
+{
+  "mission_id": "m33227",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "unit": "m^3",
+    "value": 2.0943951023931953,
+    "source": "Analytic closed form for hemisphere volume: V = (2/3)*pi*r^3",
+    "locator": "MathWorld, 'Hemisphere Volume'"
+  },
+  "got": {
+    "unit": "m^3",
+    "values": [
+      2.077323469520384,
+      2.089950679835591,
+      2.093261445226663
+    ]
+  },
+  "rel_error": {
+    "unit": "ratio",
+    "values": [
+      0.008151104275073944,
+      0.0021220554576955714,
+      0.0005412814254754222
+    ]
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "volume"
+  },
+  "repro_cmd": "python /root/tp-agent/work/m33227/benchmarks/CAD-HEMISPHERE-VOLUME-LADDER/case.json --out runs/case_cad_hemisphere_volume_ladder",
+  "artifacts": [
+    "runs/case_cad_hemisphere_volume_ladder/results.json"
+  ],
+  "notes": "All grids passed: True. Errors: ['0.008151', '0.002122', '0.000541']"
+}
