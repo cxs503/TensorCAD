@@ -1,0 +1,104 @@
+{
+  "mission_id": "m32879",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 1.7765287921960844
+  },
+  "got": {
+    "1": {
+      "volume": 1.5586447684210476,
+      "tet_volume": 1.5586447684210476
+    },
+    "2": {
+      "volume": 1.7201164965198938,
+      "tet_volume": 1.7201164965198936
+    },
+    "3": {
+      "volume": 1.7623015345146478,
+      "tet_volume": 1.7623015345146478
+    },
+    "4": {
+      "volume": 1.7729641710289463,
+      "tet_volume": 1.7729641710289463
+    },
+    "5": {
+      "volume": 1.7756371482727247,
+      "tet_volume": 1.7756371482727247
+    },
+    "6": {
+      "volume": 1.7763058506646676,
+      "tet_volume": 1.7763058506646685
+    }
+  },
+  "rel_error": {
+    "1": {
+      "volume": -0.12264592880912219,
+      "tet_volume": -0.12264592880912219
+    },
+    "2": {
+      "volume": -0.03175422538829534,
+      "tet_volume": -0.03175422538829546
+    },
+    "3": {
+      "volume": -0.00800845882370945,
+      "tet_volume": -0.00800845882370945
+    },
+    "4": {
+      "volume": -0.0020065090882831166,
+      "tet_volume": -0.0020065090882831166
+    },
+    "5": {
+      "volume": -0.0005019023205683594,
+      "tet_volume": -0.0005019023205683594
+    },
+    "6": {
+      "volume": -0.00012549277692323988,
+      "tet_volume": -0.00012549277692273993
+    }
+  },
+  "abs_rel_error": {
+    "1": {
+      "volume": 0.12264592880912219,
+      "tet_volume": 0.12264592880912219
+    },
+    "2": {
+      "volume": 0.03175422538829534,
+      "tet_volume": 0.03175422538829546
+    },
+    "3": {
+      "volume": 0.00800845882370945,
+      "tet_volume": 0.00800845882370945
+    },
+    "4": {
+      "volume": 0.0020065090882831166,
+      "tet_volume": 0.0020065090882831166
+    },
+    "5": {
+      "volume": 0.0005019023205683594,
+      "tet_volume": 0.0005019023205683594
+    },
+    "6": {
+      "volume": 0.00012549277692323988,
+      "tet_volume": 0.00012549277692273993
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "volume"
+  },
+  "order_band": {
+    "lo": 1.5,
+    "hi": 2.5
+  },
+  "monotonicity": true,
+  "observed_order": 1.995589468850718,
+  "order_in_band": true,
+  "repro_cmd": "python benchmarks/CAD-TORUS-ORDER-6RUNG/run.py --out runs/case_cad_torus_order_6rung",
+  "artifacts": [
+    "runs/case_cad_torus_order_6rung/results.json",
+    "/root/tp-agent/work/m32879/benchmarks/CAD-TORUS-ORDER-6RUNG/verdict.json",
+    "runs/case_cad_torus_order_6rung/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Monotonicity: True. Finest rung (n=512, 512x256) abs rel volume error = 0.000125 (< 0.02 tolerance). Observed convergence order = 1.9956 (in declared band [1.5, 2.5]: True). 6-rung ladder (n=16..512) spans h 32x and |err| ~1000x, so the order is a least-squares fit over 6 points, not a 3-point slope. Cross-check: in-repo analytic_torus_volume(1.0, 0.3) = 1.776528792196 matches case ref exactly (two independent derivations of 2*pi^2*R*r^2 agree to 1e-15). Both summation routes agree to round-off on every rung (route_difference <= 1e-15). Tolerance gates the converged finest-rung volume per repo ladder convention; coarse rungs n=16/32 carry 12.3%/3.2% deficit by design and are the dynamic range of the order fit."
+}
