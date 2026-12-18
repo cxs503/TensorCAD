@@ -1,0 +1,57 @@
+{
+  "mission_id": 32992,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 5.196152422706632
+  },
+  "got": {
+    "volume": 5.196152422706635
+  },
+  "rel_error": {
+    "volume": 5.127900497022837e-16
+  },
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "abs_rel_error_volume"
+  },
+  "criteria": {
+    "volume_within_tol": {
+      "value": 5.127900497022837e-16,
+      "limit": 1e-09,
+      "ok": true
+    },
+    "ref_check_ok": {
+      "value": 6.661338147750939e-16,
+      "limit": 1e-12,
+      "ok": true
+    },
+    "route_agreement": {
+      "value": 0.0,
+      "limit": 1e-12,
+      "ok": true
+    },
+    "watertight_ok": {
+      "ok": true,
+      "euler_characteristic": 2,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "winding_conflicts": 0,
+      "audit_passed": true
+    },
+    "invariance_controls_ok": {
+      "ok": true
+    },
+    "falsification_control_ok": {
+      "ok": true
+    }
+  },
+  "repro_cmd": "python benchmarks/CAD-HEXPRISM-VOLUME/run.py --out runs/case_cad_hexprism_volume",
+  "artifacts": [
+    "runs/case_cad_hexprism_volume/results.json",
+    "runs/case_cad_hexprism_volume/geometry.png",
+    "runs/case_cad_hexprism_volume/error_comparison.png"
+  ],
+  "notes": "Independent derivations agree with the case ref to 3.4e-16; section side length matches s=1.0 to 6.7e-16; divergence-theorem and centroid-tet routes agree to 0.0e+00; mesh watertight (open_edges=0, Euler chi=2); invariance controls (rotation/translation/x0/reversed winding) stay within 1e-12; 1% vertex perturbation shifts volume by 3.33e-03 while still matching the perturbed polygon's own area to 0.0e+00"
+}

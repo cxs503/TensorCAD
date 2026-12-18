@@ -1,0 +1,36 @@
+{
+  "code": "CAD-HEXPRISM-VOLUME",
+  "title": "Regular hexagonal prism mesh volume vs the closed form (3*sqrt(3)/2)*s^2*h",
+  "mission_id": 32992,
+  "round": 1,
+  "physics": "The divergence-theorem volume of a prism whose convex section is a regular hexagon (6 side faces + 2 hexagonal caps) must equal the exact closed form; the non-rectangular, six-fold-symmetric section isolates the general convex-polygon cap-fan regime that the rectangular box case cannot.",
+  "params": {
+    "note": "tensorcad.section_gz.prism_mesh(hexagon_section, length=2.0); hexagon side s=1.0, area (3*sqrt(3)/2)*s^2",
+    "side_m": 1.0,
+    "n_sides": 6,
+    "height_m": 2.0
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 5.196152422706632,
+      "source": "exact closed form V=(3*sqrt(3)/2)*s^2*h at s=1.0, h=2.0 (= 3*sqrt(3)) (computed, not transcribed)",
+      "locator": "derived in run.py; hexagon area = 6 equilateral triangles of side s = 6*(sqrt(3)/4)*s^2 = (3*sqrt(3)/2)*s^2 = 2.598076211353316",
+      "quantity": "volume"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "abs_rel_error_volume"
+  },
+  "predeclared_pass_criteria": {
+    "volume": "|gamma - V_ref| / V_ref <= 1e-09, where gamma is the divergence-theorem volume of the mesh from tensorcad.section_gz.prism_mesh",
+    "ref_check": "independent derivations of V_ref (equilateral-triangle area, shoelace area of the actual section vertices, section side lengths) agree with the case ref to <= 1e-12 relative; if not, the verified value supersedes and is recorded in verdict.notes",
+    "route_agreement": "centroid-tetrahedra summation route agrees with the divergence-theorem route to <= 1e-12 relative",
+    "watertight": "tensorcad.geometry_audit.audit_watertightness passes: 0 open edges, 0 non-manifold edges, 0 duplicate faces, 0 winding conflicts, Euler characteristic 2",
+    "invariance_controls": "section rotation (17 deg), section translation, and x0 offset change the mesh volume by <= 1e-12 relative",
+    "falsification_control": "a 1% radial perturbation of one section vertex changes the volume by > 1e-09 relative (a geometry-blind integrator would not notice)"
+  },
+  "suggested_command": "python benchmarks/CAD-HEXPRISM-VOLUME/run.py --out runs/case_cad_hexprism_volume",
+  "compute_estimate": "~1 min CPU"
+}

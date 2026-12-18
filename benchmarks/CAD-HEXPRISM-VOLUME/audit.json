@@ -1,0 +1,16 @@
+{
+  "mission_id": 32997,
+  "verdict": "PASS",
+  "rerun_got": {
+    "volume": 5.196152422706635
+  },
+  "rel_error": {
+    "volume": 5.127900497022837e-16
+  },
+  "ref_check": "Independent derivation: V = (3*sqrt(3)/2)*s^2*h = 5.196152422706632. Matches case.json ref exactly.",
+  "tamper_check": "No modifications to case.json or run.py found in git history. Reference value is consistent with closed form.",
+  "evidence": [
+    "runs/case_cad_hexprism_volume/results.json",
+    "runs/case_cad_hexprism_volume/verdict.json"
+  ]
+}
