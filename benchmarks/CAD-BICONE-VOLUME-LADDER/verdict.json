@@ -1,0 +1,128 @@
+{
+  "mission_id": 33007,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 2.0943951023931953,
+    "source": "exact closed form pi*R^2*L/3 = 2*(1/3)*pi*R^2*(L/2) at R=1.0, L=2.0 (= 2*pi/3)",
+    "volume_sectional_triangle_free": 2.094395102393233,
+    "sectional_vs_closed_form_rel": 1.802314319495993e-14
+  },
+  "got": {
+    "16x32": {
+      "volume_divergence": 2.0175057010048225,
+      "volume_trimesh": 2.017505701004821,
+      "volume_numpy_stl": 2.017505610680564
+    },
+    "32x64": {
+      "volume_divergence": 2.0754830961422344,
+      "volume_trimesh": 2.075483096142231,
+      "volume_numpy_stl": 2.075483115674932
+    },
+    "64x128": {
+      "volume_divergence": 2.089715306555362,
+      "volume_trimesh": 2.0897153065553744,
+      "volume_numpy_stl": 2.089715318574734
+    }
+  },
+  "rel_error": {
+    "16x32": -0.03671198490700909,
+    "32x64": -0.009029817835875753,
+    "64x128": -0.0022344379207561377
+  },
+  "abs_rel_error": {
+    "16x32": 0.03671198490700909,
+    "32x64": 0.009029817835875753,
+    "64x128": 0.0022344379207561377
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_rung"
+  },
+  "gates": {
+    "all_errors_negative": true,
+    "monotonic_decreasing_abs_rel_error": true,
+    "watertight_genus_zero": true,
+    "independent_engines_agree_1e-6": true,
+    "finest_within_tolerance": true
+  },
+  "observed_order_volume": 1.9504142901730892,
+  "ladder": [
+    {
+      "stations": 16,
+      "segments": 32,
+      "mean_axial_spacing_m": 0.13333333333333333,
+      "faces": 896,
+      "vertices": 450,
+      "mesh_values": {
+        "volume_divergence": 2.0175057010048225,
+        "volume_trimesh": 2.017505701004821,
+        "volume_numpy_stl": 2.017505610680564
+      },
+      "rel_error": -0.03671198490700909,
+      "abs_rel_error": 0.03671198490700909,
+      "engine_agreement": {
+        "trimesh_vs_divergence": 6.603538363666826e-16,
+        "stl_vs_divergence": 4.4770261739553364e-08
+      },
+      "topology": {
+        "watertight": true,
+        "closed_genus": 0,
+        "zero_area_faces": 0
+      }
+    },
+    {
+      "stations": 32,
+      "segments": 64,
+      "mean_axial_spacing_m": 0.06451612903225806,
+      "faces": 3840,
+      "vertices": 1922,
+      "mesh_values": {
+        "volume_divergence": 2.0754830961422344,
+        "volume_trimesh": 2.075483096142231,
+        "volume_numpy_stl": 2.075483115674932
+      },
+      "rel_error": -0.009029817835875753,
+      "abs_rel_error": 0.009029817835875753,
+      "engine_agreement": {
+        "trimesh_vs_divergence": 1.7117526446753729e-15,
+        "stl_vs_divergence": 9.41115719892804e-09
+      },
+      "topology": {
+        "watertight": true,
+        "closed_genus": 0,
+        "zero_area_faces": 0
+      }
+    },
+    {
+      "stations": 64,
+      "segments": 128,
+      "mean_axial_spacing_m": 0.031746031746031744,
+      "faces": 15872,
+      "vertices": 7938,
+      "mesh_values": {
+        "volume_divergence": 2.089715306555362,
+        "volume_trimesh": 2.0897153065553744,
+        "volume_numpy_stl": 2.089715318574734
+      },
+      "rel_error": -0.0022344379207561377,
+      "abs_rel_error": 0.0022344379207561377,
+      "engine_agreement": {
+        "trimesh_vs_divergence": 5.95033105073939e-15,
+        "stl_vs_divergence": 5.751679248610455e-09
+      },
+      "topology": {
+        "watertight": true,
+        "closed_genus": 0,
+        "zero_area_faces": 0
+      }
+    }
+  ],
+  "repro_cmd": "python benchmarks/CAD-BICONE-VOLUME-LADDER/run.py --out runs/case_cad_bicone_volume_ladder",
+  "artifacts": [
+    "runs/case_cad_bicone_volume_ladder/results.json",
+    "benchmarks/CAD-BICONE-VOLUME-LADDER/verdict.json",
+    "runs/case_cad_bicone_volume_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Bicone r(x)=R*(1-|2x/L-1|), R=1.0, L=2.0; ladder (stations,segments)=[(16, 32), (32, 64), (64, 128)], stations even so the cosine grid never lands on the x=L/2 kink. All volume errors negative (faceted kink cuts volume): True; monotone decrease of |rel_err|: True. Finest rung 64x128 (15872 faces): rel_err=-0.002234, |rel_err|=0.002234 vs tolerance 0.02. Observed convergence order 1.950 (second order expected: azimuthal O(1/segments^2) plus axial chord O(1/stations^2)). Engines agree < 1e-6 (trimesh ~1e-15, numpy-stl float32 ~1e-8). Watertight genus-0 at every rung. Triangle-free sectional route agrees with closed form to 1.80e-14."
+}

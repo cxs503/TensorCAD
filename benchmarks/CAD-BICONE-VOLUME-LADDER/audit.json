@@ -1,0 +1,74 @@
+{
+ "mission_id": 33009,
+ "round": 1,
+ "role": "independent re-auditor (R1) of m33007 PASS report; m33007 report not trusted a priori",
+ "case": "CAD-BICONE-VOLUME-LADDER",
+ "verdict": "PASS",
+ "rerun": {
+  "repro_cmd": "python benchmarks/CAD-BICONE-VOLUME-LADDER/run.py --out runs/case_cad_bicone_volume_ladder",
+  "config_changed": false,
+  "exit_code": 0,
+  "rerun_vs_committed_verdict": "bit-identical: 80/80 numeric leaves equal, 0 diffs (results.json vs committed verdict.json of m33007)",
+  "regenerated_verdict_json_identical_to_original": true
+ },
+ "rerun_got": {
+  "16x32": {
+   "volume_divergence": 2.0175057010048225,
+   "volume_trimesh": 2.017505701004821,
+   "volume_numpy_stl": 2.017505610680564
+  },
+  "32x64": {
+   "volume_divergence": 2.0754830961422344,
+   "volume_trimesh": 2.075483096142231,
+   "volume_numpy_stl": 2.075483115674932
+  },
+  "64x128": {
+   "volume_divergence": 2.089715306555362,
+   "volume_trimesh": 2.0897153065553744,
+   "volume_numpy_stl": 2.089715318574734
+  }
+ },
+ "rel_error": {
+  "16x32": -0.03671198490700909,
+  "32x64": -0.009029817835875753,
+  "64x128": -0.0022344379207561377,
+  "finest_abs": 0.0022344379207561377,
+  "tolerance": 0.02,
+  "finest_within_tolerance": true,
+  "margin": "finest |rel_err| uses 11.2% of the 0.02 tolerance"
+ },
+ "independent_recompute": {
+  "script": "benchmarks/CAD-BICONE-VOLUME-LADDER/audit_recompute_m33009.py",
+  "independence": "zero tensorcad imports; own mesh builder (cosine stations, uniform azimuth, pole collapse), own divergence-theorem sum (1/6)|sum a.(b x c)|, own composite Simpson (200001 nodes) for the reference",
+  "topology_fingerprint": "triangle counts 896/3840/15872 and vertex counts 450/1922/7938 match the committed verdict exactly (formula 2*segments*(stations-2) triangles, (stations-2)*segments+2 vertices)",
+  "agreement_with_reported_got": {
+   "16x32": -2.665e-15,
+   "32x64": -3.997e-15,
+   "64x128": 2.22e-15,
+   "note": "absolute differences, i.e. float64 summation-order noise; the reported got values are genuine mesh volumes, not hardcoded"
+  },
+  "auditor_winding_note": "auditor's first draft had a fore-pole fan winding bug (mixed orientation, signed sum 2.0155182670804943 at 16x32); after fixing the fan ordering the independent volume matches to 2.7e-15. The library mesh itself is consistently outward-oriented (0/896 inward normals at 16x32) and its volume_divergence equals the auditor's formula applied to the library's own ordered faces to 3.1e-14."
+ },
+ "ref_check": "PASS. Three independent routes agree: (a) closed form pi*R^2*L/3 = 2.0943951023931953; (b) Archimedes two-cone form 2*(1/3)*pi*R^2*(L/2) = 2.0943951023931953 (identical in float64); (c) auditor's own composite Simpson of pi*r(x)^2 dx on 200001 nodes (grid includes the kink x=L/2 exactly; integrand piecewise quadratic so Simpson is exact up to roundoff) = 2.0943951023931837, rel -5.5e-15. The case.json committed ref 2.0943951023931953 equals the closed form exactly (rel 0.0). Literature anchor: cone volume V=(1/3)pi*r^2*h (Archimedes, standard solid geometry); bicone = two cones base-to-base with r=R=1.0, h=L/2=1.0.",
+ "tamper_check": "PASS. git diff of the m33007 commit (6fdd0d64..1a153adc) touches exactly 4 files, all additions: benchmarks/CAD-BICONE-VOLUME-LADDER/{case.json,run.py,verdict.json} and docs/m33007/report.md. No modification of the tensorcad library (volume_xval.py and mesh.py predate m33007), no ref change, no tolerance relaxation, no test edits, no hardcoded got values (run.py evaluates the closed form in code and cross-checks case.json ref against it at 1e-15, raising on mismatch). Tolerance 0.02 is declared in case.json and read from there by run.py. ENGINE_AGREEMENT_TOLERANCE=1e-6 is a module constant in the pre-existing library, not set by m33007.",
+ "gates_reverified": {
+  "all_errors_negative": true,
+  "monotonic_decreasing_abs_rel_error": true,
+  "watertight_genus_zero": true,
+  "independent_engines_agree_1e-6": true,
+  "finest_within_tolerance": true,
+  "observed_order_volume": 1.9504142901730892
+ },
+ "evidence": [
+  "runs/case_cad_bicone_volume_ladder/results.json (fresh re-run, m33009)",
+  "runs/case_cad_bicone_volume_ladder/convergence.png (fresh re-run)",
+  "benchmarks/CAD-BICONE-VOLUME-LADDER/audit_recompute_m33009.py (independent recompute, zero tensorcad imports)",
+  "/tmp/m33009_independent_recompute.json (independent recompute output)",
+  "git diff 6fdd0d64..1a153adc --stat (tamper check: 4 added files only)",
+  "80-leaf numeric comparison rerun vs committed verdict: 0 diffs"
+ ],
+ "limitations": [
+  "knowledge_base / negative_knowledge_ledger / oss_solutions pre-flight queries could not be executed: psql default connection failed (database \"root\" does not exist) and the env-probe command was rejected by the security policy; recorded as ecosystem friction, does not affect the numeric audit",
+  "independent recompute verifies the mesh volume route; the trimesh and numpy-stl engine values were verified only through the re-run (engines are third-party libraries, unchanged by m33007)"
+ ]
+}
