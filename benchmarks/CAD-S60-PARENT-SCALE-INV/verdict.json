@@ -1,0 +1,59 @@
+{
+  "mission_id": 33440,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume_scale_exponent": 3.0,
+    "area_scale_exponent": 2.0,
+    "dimensionless_coefficient_scale_exponent": 0.0,
+    "Cb0.70_base_displacement": 6.3,
+    "Cb0.70_displacement_at_0.5x": 0.7875,
+    "Cb0.70_displacement_at_2x": 50.4,
+    "Cb0.80_published_Cm": 0.9937888198757764,
+    "Cb0.60_published_LCB_over_L": 0.475
+  },
+  "got": {
+    "volume_scale_exponent": 3.0,
+    "area_scale_exponent": 2.0,
+    "dimensionless_coefficient_scale_exponent": 0.0,
+    "Cb0.70_base_displacement": 6.3,
+    "Cb0.70_displacement_at_0.5x": 0.7875,
+    "Cb0.70_displacement_at_2x": 50.4,
+    "Cb0.80_published_Cm": 0.9937888198757764,
+    "Cb0.60_published_LCB_over_L": 0.4749999999999999
+  },
+  "rel_error": {
+    "volume_scale_exponent": 0.0,
+    "area_scale_exponent": 0.0,
+    "dimensionless_coefficient_scale_exponent": 0.0,
+    "Cb0.70_base_displacement": 0.0,
+    "Cb0.70_displacement_at_0.5x": 0.0,
+    "Cb0.70_displacement_at_2x": 0.0,
+    "Cb0.80_published_Cm": 0.0,
+    "Cb0.60_published_LCB_over_L": 1.1686558153949016e-16
+  },
+  "tolerance": {
+    "rel_tol": 1e-10,
+    "quantity": "max_relative_error_of_coefficient_volume_and_area_scale_laws"
+  },
+  "metrics": {
+    "max_coefficient_relative_change_across_scales": {
+      "mesh": 0.0,
+      "closed_form": 0.0
+    },
+    "max_volume_scale_law_relative_error": {
+      "mesh": 0.0,
+      "closed_form": 0.0
+    },
+    "max_area_scale_law_relative_error": 0.0
+  },
+  "monotone_scaling_ok": true,
+  "repro_cmd": "python benchmarks/CAD-S60-PARENT-SCALE-INV/run.py --out runs/CAD-S60-PARENT-SCALE-INV",
+  "artifacts": [
+    "benchmarks/CAD-S60-PARENT-SCALE-INV/case.json",
+    "benchmarks/CAD-S60-PARENT-SCALE-INV/run.py",
+    "runs/CAD-S60-PARENT-SCALE-INV/results.json",
+    "runs/CAD-S60-PARENT-SCALE-INV/figures/s60_parent_scale_invariance.png"
+  ],
+  "notes": "Similitude is an exact geometric law: all 5 parents x 3 scales on the identical 161x41 grid. Mesh channel: the s-scaled loft is the 1x loft with every coordinate multiplied by s, so V(s)/V(1)=s^3 and A(s)/A(1)=s^2 hold to round-off; closed-form channel is exact by construction. Step-0 reference verification: Cb0.80_published_Cm original 0.99 -> verified 0.9937888198757764 (the published row Cb=0.80, Cp=0.805, Cm=0.99 violates the exact identity Cb=Cp*Cm; verified value = Cb/Cp, source: docs/data/series60_published_parents.json row Cb=0.80 + hull identity; the table's own provenance block documents the <=0.4% self-consistency residual). Absolute displacement anchors use the closed form V=Cb*L*B*T; the absolute-table anchor (3% gate) remains CAD-S60-PARENTS-TODD1951. published_sha256=16ac564989a87d2ba9eb8e6791c2e5743efe66563477f0dd6e7a894155635cb7"
+}

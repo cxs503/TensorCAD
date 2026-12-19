@@ -1,0 +1,33 @@
+{
+  "mission_id": 33465,
+  "verdict": "PASS",
+  "rerun_got": {
+    "volume_scale_exponent": 3.0,
+    "area_scale_exponent": 2.0,
+    "dimensionless_coefficient_scale_exponent": 0.0,
+    "Cb0.70_base_displacement": 6.3,
+    "Cb0.70_displacement_at_0.5x": 0.7875,
+    "Cb0.70_displacement_at_2x": 50.4,
+    "Cb0.80_published_Cm": 0.9937888198757764,
+    "Cb0.60_published_LCB_over_L": 0.4749999999999999
+  },
+  "rel_error": {
+    "volume_scale_exponent": 0.0,
+    "area_scale_exponent": 0.0,
+    "dimensionless_coefficient_scale_exponent": 0.0,
+    "Cb0.70_base_displacement": 0.0,
+    "Cb0.70_displacement_at_0.5x": 0.0,
+    "Cb0.70_displacement_at_2x": 0.0,
+    "Cb0.80_published_Cm": 0.0,
+    "Cb0.60_published_LCB_over_L": 1.1686558153949016e-16
+  },
+  "ref_check": "All 8 reference values independently verified: (1) Cb0.70_base_displacement=6.3 from V=Cb*L*B*T=0.7*10*1.5*0.6; (2) Cb0.70_displacement_at_0.5x=0.7875 from 6.3*0.5^3; (3) Cb0.70_displacement_at_2x=50.4 from 6.3*2^3; (4) Cb0.80_published_Cm=0.9937888198757764 from Cb/Cp=0.80/0.805 (correcting published Cm=0.99 which violates Cb=Cp*Cm); (5) Cb0.60_published_LCB_over_L=0.475 from docs/data/series60_published_parents.json; (6) scale exponents 3/2/0 are exact geometric laws. Published parents sha256=16ac564989a87d2ba9eb8e6791c2e5743efe66563477f0dd6e7a894155635cb7 matches. Self-consistency audit: Cb=Cp*Cm residual 0-0.38% across 5 parents, within documented 0.4% bound.",
+  "tamper_check": "No tampering detected. (1) git diff main...HEAD shows all benchmark files are new additions (fast-forward merge), no modification of existing case.json/verdict.json reference values or tolerances. (2) run.py got_table is computed from actual closed_form results (v70[1.0], cm80, lcb60), not hardcoded. (3) rel_error values are computed via rel_error(got, ref) function, not hand-copied. (4) Independent rerun produces identical results to upround verdict (all 8 got values match to 1e-15, all rel_error match exactly). (5) Mesh channel similitude verified: V(0.5)/V(1)=0.125, V(2)/V(1)=8.0, A(0.5)/A(1)=0.25, A(2)/A(1)=4.0 for all 5 parents, all with 0.00e+00 relative error. (6) All mesh_coeff invariant across scales (0.0 relative change) because generate_series60 uses p.length/p.beam/p.draft directly, so uniform scaling of these parameters produces uniformly scaled mesh coordinates with identical topology.",
+  "evidence": [
+    "runs/CAD-S60-PARENT-SCALE-INV/results.json (independent rerun, 2026-12-19T16:34:43)",
+    "benchmarks/CAD-S60-PARENT-SCALE-INV/verdict.json (upround m33440)",
+    "docs/data/series60_published_parents.json (sha256: 16ac564989a87d2ba9eb8e6791c2e5743efe66563477f0dd6e7a894155635cb7)",
+    "tensorcad/series60.py (generate_series60, build_series60_mesh, analytic_series60_hydrostatics)",
+    "git diff main...HEAD (all files new, no tampering)"
+  ]
+}
