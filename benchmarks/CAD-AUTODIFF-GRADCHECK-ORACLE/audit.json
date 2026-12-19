@@ -1,0 +1,41 @@
+{
+  "evidence": [
+    "repro_cmd: python benchmarks/CAD-AUTODIFF-GRADCHECK-ORACLE/run.py --out runs/case_cad_autodiff_gradcheck (rc=0, PASS)",
+    "runs/case_cad_autodiff_gradcheck/results.json: max_abs_rel_error_over_gradient_components = 3.4106051316484824e-16 < 1e-12",
+    "pytest tests/test_autodiff_gradcheck.py: 23/23 passed",
+    "independent_review.py: case.json refs vs exact closed-form max rel err 3.40e-16; AD got vs exact max rel err 1.13e-16",
+    "docs/autodiff_verification.md (pre-existing m17068): complex-step oracle method + same 23-test anchor"
+  ],
+  "max_abs_rel_error_over_gradient_components": 3.402966735211268e-16,
+  "mission_id": "m33320",
+  "notes": "Non-blocking: case.json cites 'Squire & Trapp 1998, J. Comput. Appl. Math.'; the canonical venue is SIAM Review 40(1):110-112. Method and reference values are unaffected (verified independently).",
+  "ref_check": "All 10 case.json reference values independently re-derived from exact closed-form derivatives (hand-written partials evaluated with math.*, cross-checked with mpmath 50-digit): worst |case.json-exact|/|exact| = 3.40e-16 (rounding). Independent in-repo source: docs/autodiff_verification.md (pre-existing, m17068) documents the complex-step oracle (Squire & Trapp 1998) and the same tests/test_autodiff_gradcheck.py anchor (23 tests). Chain identity sin(atan2(x,y))*hypot(x,y)==x verified: value=0.37, gradient=(1,0) with rel_err 0 and 5.55e-17.",
+  "rel_error": {
+    "chain_gradient_d_dx0": 0.0,
+    "chain_gradient_d_dx1": 5.551115123125783e-17,
+    "gradient_d_dx0_fractional_pow": 1.9110556821996707e-16,
+    "gradient_d_dx0_hypot_sqrt": 1.133508643660077e-16,
+    "gradient_d_dx0_poly": 0.0,
+    "gradient_d_dx0_rational": 1.3120817563751846e-16,
+    "gradient_d_dx0_trig_atan2": 3.402966735211268e-16,
+    "gradient_d_dx1_fractional_pow": 1.1368683772161603e-16,
+    "gradient_d_dx1_hypot_sqrt": 0.0,
+    "gradient_d_dx1_poly": 0.0,
+    "gradient_d_dx1_rational": 1.6979881553090626e-16,
+    "gradient_d_dx1_trig_atan2": 0.0
+  },
+  "rerun_got": {
+    "gradient_d_dx0_fractional_pow": 2.32379000772445,
+    "gradient_d_dx0_hypot_sqrt": -0.9794570432566517,
+    "gradient_d_dx0_poly": 4.07,
+    "gradient_d_dx0_rational": 3.3846153846153855,
+    "gradient_d_dx0_trig_atan2": -0.48937726005550997,
+    "gradient_d_dx1_fractional_pow": -3.9062499999999996,
+    "gradient_d_dx1_hypot_sqrt": 0.2016529206704871,
+    "gradient_d_dx1_poly": -4.0,
+    "gradient_d_dx1_rational": -5.230769230769233,
+    "gradient_d_dx1_trig_atan2": -0.3168730962958221
+  },
+  "tamper_check": "git diff (m33314^..m33314) shows the commit added ONLY 3 new files (benchmarks/CAD-AUTODIFF-GRADCHECK-ORACLE/{case.json,run.py,verdict.json}); it did NOT modify tests/test_autodiff_gradcheck.py or tensorcad/autodiff.py, did NOT change ref values or relax tolerance (rel_tol=1e-12 unchanged from spec), and did NOT hardcode got (run.py computes AD gradient and complex-step oracle at runtime; results.json is zero-hand-copy). Test anchor is pre-existing on main. Re-run is bit-identical to previous verdict (max|delta| over shared got = 0.0).",
+  "verdict": "PASS"
+}
