@@ -1,0 +1,75 @@
+{
+  "mission_id": "m33317",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "enclosed_volume": 4.1887902047863905,
+    "enclosed_volume_archimedes_cylinder": 4.1887902047863905,
+    "enclosed_volume_divergence_area_over_3": 4.188790204786378,
+    "unit": "m^3"
+  },
+  "got": {
+    "2": {
+      "enclosed_volume": 4.108261083864913
+    },
+    "3": {
+      "enclosed_volume": 4.193919425989273
+    },
+    "4": {
+      "enclosed_volume": 4.188476108346541
+    },
+    "6": {
+      "enclosed_volume": 4.188788983059829
+    },
+    "8": {
+      "enclosed_volume": 4.188790199471039
+    },
+    "12": {
+      "enclosed_volume": 4.1887902047862715
+    },
+    "16": {
+      "enclosed_volume": 4.188790204786384
+    },
+    "24": {
+      "enclosed_volume": 4.1887902047863825
+    }
+  },
+  "rel_error": {
+    "2": {
+      "enclosed_volume": 0.019224911486247182
+    },
+    "3": {
+      "enclosed_volume": 0.0012245113629758418
+    },
+    "4": {
+      "enclosed_volume": 7.498500151438894e-05
+    },
+    "6": {
+      "enclosed_volume": 2.9166573210073037e-07
+    },
+    "8": {
+      "enclosed_volume": 1.2689467494114145e-09
+    },
+    "12": {
+      "enclosed_volume": 2.8412955154407418e-14
+    },
+    "16": {
+      "enclosed_volume": 1.4842588513496412e-15
+    },
+    "24": {
+      "enclosed_volume": 1.9083328088781103e-15
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "enclosed_volume_at_order_24"
+  },
+  "monotonicity": true,
+  "repro_cmd": "python benchmarks/CAD-NURBS-SPHERE-VOLUME-DIVERGENCE/run.py --out runs/case_cad_nurbs_sphere_volume",
+  "artifacts": [
+    "runs/case_cad_nurbs_sphere_volume/results.json",
+    "/root/tp-agent/work/m33327/benchmarks/CAD-NURBS-SPHERE-VOLUME-DIVERGENCE/verdict.json",
+    "runs/case_cad_nurbs_sphere_volume/convergence.png"
+  ],
+  "notes": "Verdict: PASS. NURBS sphere (r=1.0, arcs=3) enclosed volume integrated by the divergence theorem V=(1/3)*INT x.(S_u x S_v) du dv via Gauss-Legendre quadrature per knot span. Monotonicity of relative error (above machine epsilon 1e-10): True. Finest order (24) relative error 1.908333e-15 vs tolerance 0.01. Reference provenance: 4/3*pi*r^3 vs Archimedes circumscribed-cylinder 2/3*pi*r^2*(2r) agree to 0.0e+00; divergence-theorem area/3 cross-check agrees to 3.0e-15."
+}
