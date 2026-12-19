@@ -1,0 +1,105 @@
+{
+  "code": "CAD-CONE-CURVATURE-LADDER",
+  "title": "Right circular cone principal curvatures: developable zero mode and 1/s scaling",
+  "physics": "For a right circular cone of half-angle 30 degrees, the meridian principal curvature is zero, the circumferential curvature is cot(alpha)/s, and Gaussian curvature vanishes away from the apex.",
+  "params": {
+    "metrics": [
+      "kappa_meridian",
+      "kappa_circumferential",
+      "mean_curvature",
+      "gaussian_curvature",
+      "observed_step_order",
+      "inverse_slant_distance_exponent"
+    ],
+    "analysis": "Compare each nonzero curvature to cot(alpha)/s; require zero modes within absolute tolerance and order>=1.9 before extrapolation.",
+    "decision": "Use the cone as a developable-surface oracle for the level-set principal-curvature estimator.",
+    "hypothesis": "At fixed alpha, kappa_meridian=0, kappa_circumferential=cot(alpha)/s, H=kappa_circumferential/2, K=0, and halving s doubles the nonzero curvature.",
+    "environment": "TensorCAD curvature module; float64; deterministic; no random seed.",
+    "alternatives": [
+      "correct zero meridian mode and 1/s circumferential mode",
+      "spurious nonzero Gaussian curvature",
+      "scale-independent curvature"
+    ],
+    "stopping_rule": "Run both probes over all four steps; do not tune steps after inspecting errors.",
+    "half_angle_deg": 30.0,
+    "implicit_field": "F(r,z)=r*cos(alpha)-z*sin(alpha); probe=(s*sin(alpha),0,s*cos(alpha))",
+    "baseline_control": "Analytic cone field at two slant distances; the zero mode is the internal control.",
+    "richardson_refine": true,
+    "slant_distances_m": [
+      2.0,
+      4.0
+    ],
+    "repetition_rationale": "Two slant distances test the 1/s law; four step sizes test second-order convergence and Richardson removal.",
+    "interpretation_limits": "Infinite smooth cone away from apex/rim; no claim about singular vertices or discrete meshes.",
+    "predeclared_thresholds": {
+      "abs_tol_zero": 1e-10,
+      "rel_tol_nonzero": 1e-08,
+      "min_observed_order": 1.9
+    },
+    "safety_resource_limits": "<=1 min CPU; no mesh extraction; no network.",
+    "finite_difference_steps_m": [
+      0.008,
+      0.004,
+      0.002,
+      0.001
+    ],
+    "variables_and_confounders": {
+      "excluded": "apex and rim singularities",
+      "controlled": [
+        "alpha",
+        "probe",
+        "field normalization"
+      ]
+    }
+  },
+  "ref": [
+    {
+      "unit": "1/m",
+      "value": 0.8660254037844387,
+      "source": "M. P. do Carmo, Differential Geometry of Curves and Surfaces, 2nd ed., 1976",
+      "locator": "Ch. 4 section 2; cone p(s,theta)=(s sin(alpha) cos(theta),s sin(alpha) sin(theta),s cos(alpha)); kappa=cot(alpha)/s",
+      "quantity": "kappa_circumferential_at_s2m"
+    },
+    {
+      "unit": "1/m",
+      "value": 0.43301270189221935,
+      "source": "M. P. do Carmo, Differential Geometry of Curves and Surfaces, 2nd ed., 1976",
+      "locator": "Ch. 4 section 2; kappa=cot(alpha)/s",
+      "quantity": "kappa_circumferential_at_s4m"
+    },
+    {
+      "unit": "1/m",
+      "value": 0.43301270189221935,
+      "source": "Analytic differential geometry of a cone",
+      "locator": "H=(kappa_meridian+kappa_circumferential)/2",
+      "quantity": "mean_curvature_at_s2m"
+    },
+    {
+      "unit": "1/m",
+      "value": 0.0,
+      "source": "M. P. do Carmo, Differential Geometry of Curves and Surfaces, 2nd ed., 1976",
+      "locator": "Cone generators are straight lines; first fundamental form E=1,F=0,G=s^2 sin^2(alpha), second form e=f=0",
+      "quantity": "kappa_meridian"
+    },
+    {
+      "unit": "1/m^2",
+      "value": 0.0,
+      "source": "M. P. do Carmo, Differential Geometry of Curves and Surfaces, 2nd ed., 1976",
+      "locator": "K=kappa_meridian*kappa_circumferential=0 for a developable cone",
+      "quantity": "gaussian_curvature"
+    },
+    {
+      "unit": "1",
+      "value": -1.0,
+      "source": "Analytic differential geometry of a cone",
+      "locator": "kappa proportional to 1/s",
+      "quantity": "curvature_slant_distance_exponent"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-08,
+    "quantity": "max_relative_error_of_nonzero_cone_curvatures"
+  },
+  "suggested_command": "python benchmarks/CAD-CONE-CURVATURE-LADDER/run.py --out runs/CAD-CONE-CURVATURE-LADDER",
+  "compute_estimate": "~1 min CPU"
+}

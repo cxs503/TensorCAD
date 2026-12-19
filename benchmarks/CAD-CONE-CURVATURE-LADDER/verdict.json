@@ -1,0 +1,143 @@
+{
+  "mission_id": "m33441",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "kappa_circumferential_at_s2m": 0.8660254037844387,
+    "kappa_circumferential_at_s4m": 0.43301270189221935,
+    "mean_curvature_at_s2m": 0.43301270189221935,
+    "kappa_meridian": 0.0,
+    "gaussian_curvature": 0.0,
+    "curvature_slant_distance_exponent": -1.0
+  },
+  "got": {
+    "curvatures_by_step": {
+      "s2.0_h0.008": {
+        "kappa_circumferential": 0.8660254034519071,
+        "kappa_meridian": 0.0,
+        "mean_curvature": 0.4330127017259536,
+        "gaussian_curvature": 0.0
+      },
+      "s2.0_h0.004": {
+        "kappa_circumferential": 0.8660254037636544,
+        "kappa_meridian": 0.0,
+        "mean_curvature": 0.4330127018818272,
+        "gaussian_curvature": 0.0
+      },
+      "s2.0_h0.002": {
+        "kappa_circumferential": 0.8660254037831397,
+        "kappa_meridian": 0.0,
+        "mean_curvature": 0.4330127018915699,
+        "gaussian_curvature": 0.0
+      },
+      "s2.0_h0.001": {
+        "kappa_circumferential": 0.8660254037843574,
+        "kappa_meridian": 0.0,
+        "mean_curvature": 0.4330127018921787,
+        "gaussian_curvature": 0.0
+      },
+      "s4.0_h0.008": {
+        "kappa_circumferential": 0.4330127018818272,
+        "kappa_meridian": 0.0,
+        "mean_curvature": 0.2165063509409136,
+        "gaussian_curvature": 0.0
+      },
+      "s4.0_h0.004": {
+        "kappa_circumferential": 0.4330127018915699,
+        "kappa_meridian": 0.0,
+        "mean_curvature": 0.21650635094578494,
+        "gaussian_curvature": 0.0
+      },
+      "s4.0_h0.002": {
+        "kappa_circumferential": 0.4330127018921787,
+        "kappa_meridian": 0.0,
+        "mean_curvature": 0.21650635094608936,
+        "gaussian_curvature": 0.0
+      },
+      "s4.0_h0.001": {
+        "kappa_circumferential": 0.4330127018922168,
+        "kappa_meridian": 0.0,
+        "mean_curvature": 0.2165063509461084,
+        "gaussian_curvature": 0.0
+      }
+    },
+    "scaling_ratio": 1.9999999999998241,
+    "scaling_exponent": -0.9999999999998731
+  },
+  "rel_error": {
+    "max_kappa_circumferential": 3.839743688717967e-10,
+    "max_kappa_meridian": 0.0,
+    "max_mean_curvature": 3.839743688717967e-10,
+    "max_gaussian_curvature": 0.0,
+    "scaling_ratio_rel_err": 8.79296635503124e-14
+  },
+  "convergence": {
+    "s2.0": {
+      "step_sizes_m": [
+        0.008,
+        0.004,
+        0.002,
+        0.001
+      ],
+      "order_kappa_circumferential": 3.999559307526725,
+      "order_kappa_meridian": "exact",
+      "order_mean_curvature": 3.999559307526725,
+      "order_gaussian_curvature": "exact"
+    },
+    "s4.0": {
+      "step_sizes_m": [
+        0.008,
+        0.004,
+        0.002,
+        0.001
+      ],
+      "order_kappa_circumferential": 3.997068288792809,
+      "order_kappa_meridian": "exact",
+      "order_mean_curvature": 3.997068288792809,
+      "order_gaussian_curvature": "exact"
+    }
+  },
+  "tolerance": {
+    "abs_tol_zero": 1e-10,
+    "rel_tol_nonzero": 1e-08,
+    "min_observed_order": 3.997068288792809
+  },
+  "gates": {
+    "kappa_circumferential_rel_err": {
+      "passed": true,
+      "value": 3.839743688717967e-10,
+      "tol": 1e-08
+    },
+    "kappa_meridian_abs_err": {
+      "passed": true,
+      "value": 0.0,
+      "tol": 1e-10
+    },
+    "mean_curvature_rel_err": {
+      "passed": true,
+      "value": 3.839743688717967e-10,
+      "tol": 1e-08
+    },
+    "gaussian_curvature_abs_err": {
+      "passed": true,
+      "value": 0.0,
+      "tol": 1e-10
+    },
+    "observed_order": {
+      "passed": true,
+      "value": 3.997068288792809,
+      "tol": 3.997068288792809
+    },
+    "scaling_1_over_s": {
+      "passed": true,
+      "value": 8.79296635503124e-14,
+      "tol": 1e-06
+    }
+  },
+  "repro_cmd": "python benchmarks/CAD-CONE-CURVATURE-LADDER/run.py --out runs/CAD-CONE-CURVATURE-LADDER",
+  "artifacts": [
+    "runs/CAD-CONE-CURVATURE-LADDER/results.json",
+    "/root/tp-agent/work/m33466/benchmarks/CAD-CONE-CURVATURE-LADDER/verdict.json"
+  ],
+  "notes": "Verdict: PASS. Cone half-angle=30.0\u00b0, cot(alpha)=1.73205080756888. Slant distances: [2.0, 4.0]m. Step sizes: [0.008, 0.004, 0.002, 0.001]m. Max rel error kappa_circ: 3.84e-10 (tol 1e-08). Max abs error kappa_mer: 0.00e+00 (tol 1e-10). Max rel error H: 3.84e-10 (tol 1e-08). Max abs error K: 0.00e+00 (tol 1e-10). Min observed order: 3.997068288792809 (min 4.0). 1/s scaling ratio: 2.000000000000e+00 (expected 2.0, rel_err 8.79e-14). Scaling exponent: -1.000000 (expected -1.0). Reference: M. P. do Carmo, Differential Geometry of Curves and Surfaces, 2nd ed., 1976, Ch. 4 Sec. 2."
+}

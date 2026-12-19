@@ -1,0 +1,70 @@
+{
+  "mission_id": "m33466",
+  "case": "BENCH-CAD-CONE-CURVATURE-LADDER",
+  "subject_mission": "m33441",
+  "subject_commit": "6ecc0a59b6b5c78286893428b0d6f7799af9011e",
+  "auditor": "agent/m33466 (independent re-review R1)",
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "python benchmarks/CAD-CONE-CURVATURE-LADDER/run.py --out runs/CAD-CONE-CURVATURE-LADDER",
+    "config_modified": false,
+    "wall_seconds": 0.76,
+    "rerun_verdict": "PASS",
+    "rerun_got": {
+      "s2.0_h0.008": {"kappa_circumferential": 0.8660254034519071, "kappa_meridian": 0.0, "mean_curvature": 0.4330127017259536, "gaussian_curvature": 0.0},
+      "s2.0_h0.004": {"kappa_circumferential": 0.8660254037636544, "kappa_meridian": 0.0, "mean_curvature": 0.4330127018818272, "gaussian_curvature": 0.0},
+      "s2.0_h0.002": {"kappa_circumferential": 0.8660254037831397, "kappa_meridian": 0.0, "mean_curvature": 0.4330127018915699, "gaussian_curvature": 0.0},
+      "s2.0_h0.001": {"kappa_circumferential": 0.8660254037843574, "kappa_meridian": 0.0, "mean_curvature": 0.4330127018921787, "gaussian_curvature": 0.0},
+      "s4.0_h0.008": {"kappa_circumferential": 0.4330127018818272, "kappa_meridian": 0.0, "mean_curvature": 0.2165063509409136, "gaussian_curvature": 0.0},
+      "s4.0_h0.004": {"kappa_circumferential": 0.4330127018915699, "kappa_meridian": 0.0, "mean_curvature": 0.21650635094578494, "gaussian_curvature": 0.0},
+      "s4.0_h0.002": {"kappa_circumferential": 0.4330127018921787, "kappa_meridian": 0.0, "mean_curvature": 0.21650635094608936, "gaussian_curvature": 0.0},
+      "s4.0_h0.001": {"kappa_circumferential": 0.4330127018922168, "kappa_meridian": 0.0, "mean_curvature": 0.2165063509461084, "gaussian_curvature": 0.0},
+      "scaling_ratio": 1.9999999999998241,
+      "scaling_exponent": -0.9999999999998731
+    },
+    "rerun_matches_committed_verdict": "bit-identical on all 32 curvature values (0 mismatches); only the worktree path string in artifacts[] differs (m33441 -> m33466)"
+  },
+  "rel_error": {
+    "note": "recomputed by auditor from rerun results.json against refs derived independently (fundamental forms), not read from case.json",
+    "max_rel_err_kappa_circumferential": 3.83974497069309e-10,
+    "max_abs_err_kappa_meridian": 0.0,
+    "max_rel_err_mean_curvature": 3.83974497069309e-10,
+    "max_abs_err_gaussian_curvature": 0.0,
+    "scaling_ratio_rel_err": 8.79296635503124e-14,
+    "tolerances": {"rel_tol_nonzero": 1e-08, "abs_tol_zero": 1e-10, "min_observed_order": 1.9, "scaling_tol": 1e-06},
+    "gates": {
+      "kappa_circumferential_rel_err": "PASS (3.84e-10 <= 1e-08)",
+      "kappa_meridian_abs_err": "PASS (0.0 <= 1e-10)",
+      "mean_curvature_rel_err": "PASS (3.84e-10 <= 1e-08)",
+      "gaussian_curvature_abs_err": "PASS (0.0 <= 1e-10)",
+      "observed_order": "PASS (min 3.997 >= 1.9; consistent with O(h^4) Richardson: error ratio 16.0 per halving of h until round-off floor)",
+      "scaling_1_over_s": "PASS (8.79e-14 <= 1e-06)"
+    }
+  },
+  "independent_cross_check": {
+    "method": "auditor's own level-set estimator: 7-point central-difference Hessian of F (different code path from subject's FD-of-analytic-gradient), own tangent basis, own 2x2 eigen solve, own Richardson extrapolation; refs derived from parametric cone fundamental forms E=1, F=0, G=s^2 sin^2(a), e=f=0, g=s sin(a) cos(a)",
+    "max_abs_diff_subject_vs_auditor_kappa_circ": 9.870131378875158e-10,
+    "auditor_max_rel_err_own_estimate": 2.28e-09,
+    "conclusion": "two independent code paths agree to ~1e-9 (1/m); subject's exact-zero meridian mode is mathematically justified (Hessian xx/xy/zz entries vanish exactly at y=0 for the analytic gradient), not a hack"
+  },
+  "ref_check": "PASS. All 6 case.json refs match the task spec exactly and match the auditor's independent derivation from the parametric cone p(s,theta)=(s sin a cos t, s sin a sin t, s cos a) fundamental forms to <=1.1e-16 (machine epsilon): kappa_circ(s=2)=cot(30 deg)/2=0.8660254037844387, kappa_circ(s=4)=0.43301270189221935, H(s=2)=0.43301270189221935, kappa_mer=0, K=0, exponent=-1. Cited source (do Carmo 1976, Ch.4 Sec.2, cone E=1,F=0,G=s^2 sin^2 a, e=f=0) is the standard developable-cone result; same book is the accepted anchor in the previously audited sibling case CASE-CAD-CURVATURE-SPHERE (KB cap:TensorCAD:m20092, audit m20148). Independent source = auditor's own fundamental-forms derivation (work_m33466/independent_verify.py).",
+  "tamper_check": "PASS. (1) Subject commit 6ecc0a59 touches exactly 4 files: 3 new benchmark files + purely additive ConeField class in tensorcad/geometry_field.py (0 lines removed/modified in that file). (2) The estimator under test, tensorcad/curvature.py, was NOT modified by the subject (last commits 76fa7e0d/79665c45 predate m33441; typing-only ruff/mypy change). (3) No hardcoded got values in run.py (grep for the 6 ref constants: empty); refs computed from formula cot(alpha)/s. (4) Tolerances in case.json match the spec (rel_tol 1e-8); abs_tol_zero 1e-10 and min_observed_order 1.9 are additional stricter gates, not relaxations. (5) Rerun reproduces the committed verdict bit-identically. (6) The large `git diff main...HEAD` (3072 files) is an artefact of the stale local main ref (9f12643d vs origin/main e4842030), not subject activity.",
+  "three_checks": {
+    "knowledge_base": "sibling curvature cases found: cap:TensorCAD:m20092_CASE-CAD-CURVATURE-SPHERE (audited m20148, same tensorcad/curvature.py module, do Carmo anchor accepted), cap:TensorCAD:m17465_GAP-CAD-A3-CURVATURE-FAIRNESS; failed-lesson entries for torus/cylinder curvature cases (m29050/m29027/m30824) are generic (missing checks.reason), no cone-specific trap",
+    "negative_knowledge_ledger": "no entries matching TensorCAD curvature/cone",
+    "oss_solutions": "TensorCAD entries exist (mesh quality lib, format matrix, cross-tool volume, TKC index); none specific to cone curvature"
+  },
+  "evidence": [
+    "runs/CAD-CONE-CURVATURE-LADDER/results.json (auditor rerun, 0.76 s)",
+    "work_m33466/independent_verify.py (auditor's independent estimator + fundamental-forms refs)",
+    "work_m33466/independent_verify.json (auditor cross-check numbers)",
+    "git show 6ecc0a59 (subject commit scope: 4 files, 716 insertions, 0 deletions)",
+    "git log -- tensorcad/curvature.py (estimator untouched by subject)",
+    "KB rows: cap:TensorCAD:m20092_CASE-CAD-CURVATURE-SPHERE, lesson:m29050, lesson:m30824 (tensorplatform.knowledge_base)"
+  ],
+  "checks_not_run": [
+    "no physical experiment (analytic case; not applicable)",
+    "no mesh-based (cotangent Laplacian) cross-check: this case validates the level-set estimator principal_curvatures, not vertex_mean_curvature",
+    "auditor's own estimator convergence order is meaningless at h<=0.002 (round-off floor of the 7-point stencil); value agreement is the meaningful cross-check and it holds"
+  ]
+}
