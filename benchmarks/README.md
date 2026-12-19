@@ -30,6 +30,8 @@ read from the case's own `verdict.json` (zero hand-transcription).
 
 | CAD-SPHERE-CAP-VOLUME-AREA | spherical cap (R, h) mesh-integrated volume and curved surface area vs closed forms on a 3-rung [stations, segments] ladder (flat/curved base-junction regime) | closed forms `V=pi*h^2*(3R-h)/3` and `A_curved=2*pi*R*h` evaluated in code; independently re-derived by composite-Simpson / Gauss-Legendre quadrature and the complementary-cap identity (max spread 8.5e-16); `tensorcad/mesh_volume.py::analytic_spherical_cap_*` | rel_tol 0.02 (max abs rel err over volume and curved area @ 64×128) | PASS (m33013) |
 
+| CAD-DAMAGE-BOX-GZ-ORACLE | damaged box-barge GZ with a full-breadth 60%-permeable midships compartment vs exact piecewise-linear closed-form oracle at 13 heels (0–60 deg) | `tests/damage_gz_oracle.py::exact_damaged_arm` (no grid); design refs checked against fresh full-precision oracle evaluations | rel_tol 1e-9 (max abs rel err 3.27e-13) | PASS (m33313) |
+
 ## How to run a case
 
 ```bash

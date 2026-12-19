@@ -1,0 +1,221 @@
+{
+  "mission_id": 33313,
+  "round": 1,
+  "verdict": "PASS",
+  "headline": "PASS - damaged box GZ matches the exact oracle at all 13 heels; max abs rel error 3.268e-13 <= 1.000e-09.",
+  "ref": {
+    "heel_0deg_GZ_m": 0.0,
+    "heel_5deg_GZ_m": 0.03242379319600158,
+    "heel_10deg_GZ_m": 0.06424298328456182,
+    "heel_15deg_GZ_m": 0.09632336151328064,
+    "heel_20deg_GZ_m": 0.13019443931424377,
+    "heel_25deg_GZ_m": 0.16697520411294997,
+    "heel_30deg_GZ_m": 0.20810664152261468,
+    "heel_35deg_GZ_m": 0.25566000108671233,
+    "heel_40deg_GZ_m": 0.3127716447724925,
+    "heel_45deg_GZ_m": 0.3759178003858934,
+    "heel_50deg_GZ_m": 0.42157532228601013,
+    "heel_55deg_GZ_m": 0.4516949719687491,
+    "heel_60deg_GZ_m": 0.469985583686107
+  },
+  "got": {
+    "heel_0deg_GZ_m": -2.2615654205327326e-18,
+    "heel_5deg_GZ_m": 0.03242379319600158,
+    "heel_10deg_GZ_m": 0.06424298328457487,
+    "heel_15deg_GZ_m": 0.09632336151331211,
+    "heel_20deg_GZ_m": 0.1301944393142686,
+    "heel_25deg_GZ_m": 0.16697520411296643,
+    "heel_30deg_GZ_m": 0.20810664152262323,
+    "heel_35deg_GZ_m": 0.2556600010867124,
+    "heel_40deg_GZ_m": 0.3127716447724819,
+    "heel_45deg_GZ_m": 0.37591780038589073,
+    "heel_50deg_GZ_m": 0.421575322286025,
+    "heel_55deg_GZ_m": 0.4516949719687055,
+    "heel_60deg_GZ_m": 0.46998558368613574
+  },
+  "rel_error": {
+    "heel_0deg": 2.2615654205327326e-18,
+    "heel_5deg": 0.0,
+    "heel_10deg": 2.030590715496933e-13,
+    "heel_15deg": 3.267620881750849e-13,
+    "heel_20deg": 1.9080108418478478e-13,
+    "heel_25deg": 9.857185938179335e-14,
+    "heel_30deg": 4.10785414010188e-14,
+    "heel_35deg": 2.1712880777321942e-16,
+    "heel_40deg": 3.372146711576388e-14,
+    "heel_45deg": 7.088079511970789e-15,
+    "heel_50deg": 3.528904028183147e-14,
+    "heel_55deg": 9.647274470779865e-14,
+    "heel_60deg": 6.118225183050772e-14
+  },
+  "max_abs_error_m": 4.3576253716537394e-14,
+  "max_abs_rel_error": 3.267620881750849e-13,
+  "tolerance": {
+    "note": "The oracle is exact to double-precision round-off (no grid to refine); tests/test_damage_gz.py asserts abs=1e-11 agreement between the library and the oracle.",
+    "rel_tol": 1e-09,
+    "quantity": "max_abs_rel_error_over_righting_arm_at_all_heels_0_to_60deg"
+  },
+  "repro_cmd": "python benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/run.py --out runs/case_cad_damage_box_gz",
+  "artifacts": [
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/case.json",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/spec.json",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/run.py",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/build_report.py",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/audit_independent.py",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/README.md",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/audit.json",
+    "docs/m33313/report.md",
+    "docs/m33313/damage_gz_comparison.png",
+    "docs/m33313/report_receipt.json",
+    "runs/case_cad_damage_box_gz/results.json",
+    "runs/case_cad_damage_box_gz/result.json",
+    "runs/case_cad_damage_box_gz/damage_gz_comparison.png",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/verdict.json"
+  ],
+  "notes": "Reference values checked against a fresh full-precision exact-oracle evaluation: PASS. Zero-reference policy: absolute error at 0 deg. Max |got-ref|=4.358e-14 m; max abs rel error=3.268e-13 vs rel_tol=1.000e-09. Panel ladder max error=3.268e-13; 1-deg sweep max error=2.225e-14; permeability sweep max error=3.268e-13. The wall-sided formula is shown only as a baseline and is not used past atan(2T/B)=38.65980825409009 deg.",
+  "fail_stage": null,
+  "failure_reason": null,
+  "reference_check": [
+    {
+      "heel_deg": 0.0,
+      "quantity": "righting_arm_GZ_at_heel_0deg",
+      "design_value_m": 0.0,
+      "checked_value_m": 0.0,
+      "abs_diff_m": 0.0,
+      "design_decimal_places": 1,
+      "rounding_tolerance_m": 0.05,
+      "within_design_rounding": true,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle, piecewise-linear integral); wall-sided box formula GZ=sin(phi)(GM+BM/2 tan^2 phi)",
+      "locator": "exact_damaged_arm(heel_deg=0, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)"
+    },
+    {
+      "heel_deg": 10.0,
+      "quantity": "righting_arm_GZ_at_heel_10deg",
+      "design_value_m": 0.0642429833,
+      "checked_value_m": 0.06424298328456182,
+      "abs_diff_m": 1.54381785133495e-11,
+      "design_decimal_places": 10,
+      "rounding_tolerance_m": 5e-11,
+      "within_design_rounding": true,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=10, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)"
+    },
+    {
+      "heel_deg": 20.0,
+      "quantity": "righting_arm_GZ_at_heel_20deg",
+      "design_value_m": 0.1301944393,
+      "checked_value_m": 0.13019443931424377,
+      "abs_diff_m": 1.424377282788214e-11,
+      "design_decimal_places": 10,
+      "rounding_tolerance_m": 5e-11,
+      "within_design_rounding": true,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=20, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)"
+    },
+    {
+      "heel_deg": 30.0,
+      "quantity": "righting_arm_GZ_at_heel_30deg",
+      "design_value_m": 0.2081066415,
+      "checked_value_m": 0.20810664152261468,
+      "abs_diff_m": 2.2614687900102126e-11,
+      "design_decimal_places": 10,
+      "rounding_tolerance_m": 5e-11,
+      "within_design_rounding": true,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=30, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)"
+    },
+    {
+      "heel_deg": 40.0,
+      "quantity": "righting_arm_GZ_at_heel_40deg",
+      "design_value_m": 0.3127716448,
+      "checked_value_m": 0.3127716447724925,
+      "abs_diff_m": 2.7507551791927654e-11,
+      "design_decimal_places": 10,
+      "rounding_tolerance_m": 5e-11,
+      "within_design_rounding": true,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=40, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)"
+    },
+    {
+      "heel_deg": 50.0,
+      "quantity": "righting_arm_GZ_at_heel_50deg",
+      "design_value_m": 0.4215753223,
+      "checked_value_m": 0.42157532228601013,
+      "abs_diff_m": 1.3989864822150366e-11,
+      "design_decimal_places": 10,
+      "rounding_tolerance_m": 5e-11,
+      "within_design_rounding": true,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=50, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)"
+    },
+    {
+      "heel_deg": 60.0,
+      "quantity": "righting_arm_GZ_at_heel_60deg",
+      "design_value_m": 0.46998558,
+      "checked_value_m": 0.469985583686107,
+      "abs_diff_m": 3.6861069752092135e-09,
+      "design_decimal_places": 8,
+      "rounding_tolerance_m": 5e-09,
+      "within_design_rounding": true,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=60, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)"
+    }
+  ],
+  "sensitivity": {
+    "panel_count_ladder": [
+      {
+        "panels": 4,
+        "max_abs_rel_error": 3.267620881750849e-13,
+        "all_converged": true
+      },
+      {
+        "panels": 8,
+        "max_abs_rel_error": 3.267620881750849e-13,
+        "all_converged": true
+      },
+      {
+        "panels": 12,
+        "max_abs_rel_error": 3.267620881750849e-13,
+        "all_converged": true
+      },
+      {
+        "panels": 16,
+        "max_abs_rel_error": 3.267620881750849e-13,
+        "all_converged": true
+      },
+      {
+        "panels": 24,
+        "max_abs_rel_error": 3.267620881750849e-13,
+        "all_converged": true
+      }
+    ],
+    "dense_heel_sweep": {
+      "heel_step_deg": 1.0,
+      "point_count": 61,
+      "max_abs_rel_error": 2.22500897549132e-14,
+      "all_converged": true
+    },
+    "permeability_sweep": [
+      {
+        "permeability": 0.0,
+        "max_abs_rel_error": 1.000938342774449e-13,
+        "all_converged": true
+      },
+      {
+        "permeability": 0.3,
+        "max_abs_rel_error": 3.342089163487115e-14,
+        "all_converged": true
+      },
+      {
+        "permeability": 0.6,
+        "max_abs_rel_error": 3.267620881750849e-13,
+        "all_converged": true
+      },
+      {
+        "permeability": 0.9,
+        "max_abs_rel_error": 4.407324163330252e-14,
+        "all_converged": true
+      }
+    ]
+  }
+}

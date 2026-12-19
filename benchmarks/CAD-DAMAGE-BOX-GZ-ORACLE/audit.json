@@ -1,0 +1,453 @@
+{
+  "mission_id": 33316,
+  "round": 1,
+  "role": "independent reviewer R1",
+  "reviewed_commit": "34bccbe5a26d09a8f71b48c4ead34922a225a29f",
+  "base_commit": "d79eec79aa1ae5ebe63721a65351814b2294004d",
+  "verdict": "PASS",
+  "headline": "PASS - independent direct-library rerun max abs rel error 3.262e-13 vs tol 1.000e-09; reference and tamper checks pass=True.",
+  "rerun_got": {
+    "route": "tensorcad.damage.flooded_righting_arm_curve",
+    "mesh": "independently constructed 8-vertex/12-face box",
+    "point_count": 13,
+    "max_abs_error_m": 4.368727601899991e-14,
+    "max_abs_rel_error": 3.2618578819593994e-13,
+    "unconverged_points": 0,
+    "volume_invariant_pass": true,
+    "rows": [
+      {
+        "heel_deg": 0.0,
+        "got_GZ_m": -2.2615654205327326e-18,
+        "ref_GZ_m": 0.0,
+        "abs_error_m": 2.2615654205327326e-18,
+        "rel_error": 2.2615654205327326e-18,
+        "converged": true,
+        "volume_m3": 15.999999999999998,
+        "volume_rel_error": 1.1102230246251565e-16,
+        "numerical_vs_oracle_abs_m": 0.0,
+        "numerical_vs_oracle_base_abs_m": 2.0816681711721685e-16,
+        "numerical_vs_oracle_kb_abs_m": 1.1102230246251565e-16
+      },
+      {
+        "heel_deg": 5.0,
+        "got_GZ_m": 0.03242379319600158,
+        "ref_GZ_m": 0.03242379319600159,
+        "abs_error_m": 6.938893903907228e-18,
+        "rel_error": 2.1400623492635997e-16,
+        "converged": true,
+        "volume_m3": 15.999999999999998,
+        "volume_rel_error": 1.1102230246251565e-16,
+        "numerical_vs_oracle_abs_m": 6.938893903907228e-18,
+        "numerical_vs_oracle_base_abs_m": 3.885780586188048e-16,
+        "numerical_vs_oracle_kb_abs_m": 2.7755575615628914e-16
+      },
+      {
+        "heel_deg": 10.0,
+        "got_GZ_m": 0.06424298328457487,
+        "ref_GZ_m": 0.06424298328456184,
+        "abs_error_m": 1.3031242751537775e-14,
+        "rel_error": 2.028430512608106e-13,
+        "converged": true,
+        "volume_m3": 16.00000000000783,
+        "volume_rel_error": 4.89386309254769e-13,
+        "numerical_vs_oracle_abs_m": 1.3877787807814457e-17,
+        "numerical_vs_oracle_base_abs_m": 0.0,
+        "numerical_vs_oracle_kb_abs_m": 5.551115123125783e-17
+      },
+      {
+        "heel_deg": 15.0,
+        "got_GZ_m": 0.09632336151331211,
+        "ref_GZ_m": 0.09632336151328069,
+        "abs_error_m": 3.141931159689193e-14,
+        "rel_error": 3.2618578819593994e-13,
+        "converged": true,
+        "volume_m3": 16.00000000001492,
+        "volume_rel_error": 9.325873406851315e-13,
+        "numerical_vs_oracle_abs_m": 5.551115123125783e-17,
+        "numerical_vs_oracle_base_abs_m": 1.1102230246251565e-16,
+        "numerical_vs_oracle_kb_abs_m": 0.0
+      },
+      {
+        "heel_deg": 20.0,
+        "got_GZ_m": 0.1301944393142686,
+        "ref_GZ_m": 0.13019443931424374,
+        "abs_error_m": 2.4868995751603507e-14,
+        "rel_error": 1.9101426975370635e-13,
+        "converged": true,
+        "volume_m3": 16.000000000011514,
+        "volume_rel_error": 7.196465645620265e-13,
+        "numerical_vs_oracle_abs_m": 2.7755575615628914e-17,
+        "numerical_vs_oracle_base_abs_m": 1.3877787807814457e-17,
+        "numerical_vs_oracle_kb_abs_m": 5.551115123125783e-17
+      },
+      {
+        "heel_deg": 25.0,
+        "got_GZ_m": 0.16697520411296643,
+        "ref_GZ_m": 0.16697520411295003,
+        "abs_error_m": 1.6403545188836688e-14,
+        "rel_error": 9.823940791676197e-14,
+        "converged": true,
+        "volume_m3": 16.00000000000877,
+        "volume_rel_error": 5.482281295599023e-13,
+        "numerical_vs_oracle_abs_m": 5.551115123125783e-17,
+        "numerical_vs_oracle_base_abs_m": 1.1102230246251565e-16,
+        "numerical_vs_oracle_kb_abs_m": 2.7755575615628914e-16
+      },
+      {
+        "heel_deg": 30.0,
+        "got_GZ_m": 0.20810664152262323,
+        "ref_GZ_m": 0.20810664152261465,
+        "abs_error_m": 8.576472865229334e-15,
+        "rel_error": 4.121191328868445e-14,
+        "converged": true,
+        "volume_m3": 16.000000000007077,
+        "volume_rel_error": 4.4231285301066237e-13,
+        "numerical_vs_oracle_abs_m": 2.7755575615628914e-17,
+        "numerical_vs_oracle_base_abs_m": 4.163336342344337e-17,
+        "numerical_vs_oracle_kb_abs_m": 1.1102230246251565e-16
+      },
+      {
+        "heel_deg": 35.0,
+        "got_GZ_m": 0.2556600010867124,
+        "ref_GZ_m": 0.2556600010867124,
+        "abs_error_m": 0.0,
+        "rel_error": 0.0,
+        "converged": true,
+        "volume_m3": 16.00000000000606,
+        "volume_rel_error": 3.788080960021034e-13,
+        "numerical_vs_oracle_abs_m": 5.551115123125783e-17,
+        "numerical_vs_oracle_base_abs_m": 1.1102230246251565e-16,
+        "numerical_vs_oracle_kb_abs_m": 0.0
+      },
+      {
+        "heel_deg": 40.0,
+        "got_GZ_m": 0.3127716447724819,
+        "ref_GZ_m": 0.3127716447724924,
+        "abs_error_m": 1.049160758270773e-14,
+        "rel_error": 3.3543985709891445e-14,
+        "converged": true,
+        "volume_m3": 16.00000000000552,
+        "volume_rel_error": 3.4505731605349865e-13,
+        "numerical_vs_oracle_abs_m": 5.551115123125783e-17,
+        "numerical_vs_oracle_base_abs_m": 9.71445146547012e-17,
+        "numerical_vs_oracle_kb_abs_m": 1.1102230246251565e-16
+      },
+      {
+        "heel_deg": 45.0,
+        "got_GZ_m": 0.37591780038589073,
+        "ref_GZ_m": 0.37591780038589345,
+        "abs_error_m": 2.7200464103316335e-15,
+        "rel_error": 7.235747835136846e-15,
+        "converged": true,
+        "volume_m3": 16.00000000000143,
+        "volume_rel_error": 8.948397578478762e-14,
+        "numerical_vs_oracle_abs_m": 5.551115123125783e-17,
+        "numerical_vs_oracle_base_abs_m": 2.498001805406602e-16,
+        "numerical_vs_oracle_kb_abs_m": 1.1102230246251565e-16
+      },
+      {
+        "heel_deg": 50.0,
+        "got_GZ_m": 0.421575322286025,
+        "ref_GZ_m": 0.4215753222860099,
+        "abs_error_m": 1.509903313490213e-14,
+        "rel_error": 3.581574237559017e-14,
+        "converged": true,
+        "volume_m3": 15.999999999995591,
+        "volume_rel_error": 2.7555735471196385e-13,
+        "numerical_vs_oracle_abs_m": 2.220446049250313e-16,
+        "numerical_vs_oracle_base_abs_m": 1.3877787807814457e-16,
+        "numerical_vs_oracle_kb_abs_m": 2.220446049250313e-16
+      },
+      {
+        "heel_deg": 55.0,
+        "got_GZ_m": 0.4516949719687055,
+        "ref_GZ_m": 0.4516949719687492,
+        "abs_error_m": 4.368727601899991e-14,
+        "rel_error": 9.671853514017518e-14,
+        "converged": true,
+        "volume_m3": 16.00000000001057,
+        "volume_rel_error": 6.605826996519681e-13,
+        "numerical_vs_oracle_abs_m": 1.1102230246251565e-16,
+        "numerical_vs_oracle_base_abs_m": 1.6653345369377348e-16,
+        "numerical_vs_oracle_kb_abs_m": 1.1102230246251565e-16
+      },
+      {
+        "heel_deg": 60.0,
+        "got_GZ_m": 0.46998558368613574,
+        "ref_GZ_m": 0.4699855836861071,
+        "abs_error_m": 2.864375403532904e-14,
+        "rel_error": 6.09460269199652e-14,
+        "converged": true,
+        "volume_m3": 15.999999999993298,
+        "volume_rel_error": 4.1888714719107156e-13,
+        "numerical_vs_oracle_abs_m": 1.1102230246251565e-16,
+        "numerical_vs_oracle_base_abs_m": 2.7755575615628914e-17,
+        "numerical_vs_oracle_kb_abs_m": 1.1102230246251565e-16
+      }
+    ]
+  },
+  "rel_error": {
+    "max_abs_rel_error": 3.2618578819593994e-13,
+    "tolerance_rel_tol": 1e-09,
+    "per_heel": {
+      "heel_0deg": 2.2615654205327326e-18,
+      "heel_5deg": 2.1400623492635997e-16,
+      "heel_10deg": 2.028430512608106e-13,
+      "heel_15deg": 3.2618578819593994e-13,
+      "heel_20deg": 1.9101426975370635e-13,
+      "heel_25deg": 9.823940791676197e-14,
+      "heel_30deg": 4.121191328868445e-14,
+      "heel_35deg": 0.0,
+      "heel_40deg": 3.3543985709891445e-14,
+      "heel_45deg": 7.235747835136846e-15,
+      "heel_50deg": 3.581574237559017e-14,
+      "heel_55deg": 9.671853514017518e-14,
+      "heel_60deg": 6.09460269199652e-14
+    }
+  },
+  "ref_check": "PASS. Independent adaptive quadrature of the one-dimensional damaged-box buoyancy integral matches the closed-form oracle to <=1e-12 m, all mission design values match within their declared decimal rounding, and the pre-existing docs/damage_gz.md formula/table agrees.",
+  "tamper_check": "PASS. origin/main...HEAD changes no production solver, test, or pre-existing damage-GZ documentation; case parameters, reference values, and tolerance match the mission contract; production sources contain none of the benchmark reference constants; direct-library outputs respond to permeability and KG changes.",
+  "evidence": [
+    "reviewed commit 34bccbe5a26d09a8f71b48c4ead34922a225a29f",
+    "base commit d79eec79aa1ae5ebe63721a65351814b2294004d",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/case.json",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/spec.json",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/run.py",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/audit_m33316.py",
+    "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/audit.json",
+    "tests/damage_gz_oracle.py",
+    "tests/test_damage_gz.py",
+    "tensorcad/damage.py",
+    "docs/damage_gz.md",
+    "runs/case_cad_damage_box_gz/results.json",
+    "docs/m33316/build_report.py",
+    "docs/m33316/report.md",
+    "docs/m33316/damage_gz_audit.png",
+    "docs/m33316/report_receipt.json"
+  ],
+  "independence": {
+    "limitations": "Same repository/object database and same Python environment as m33313; no external solver or literature lookup was used. The local main ref points to a different worktree and diverges from origin/main, so origin/main is the audited baseline. Independence is methodological: direct production call plus separately implemented adaptive quadrature.",
+    "got_source": "fresh direct call to tensorcad.damage.flooded_righting_arm_curve; not read from results.json",
+    "reference_source": "independent scipy.integrate.quad + scipy.optimize.brentq implementation, cross-checked against tests/damage_gz_oracle.py and docs/damage_gz.md"
+  },
+  "configuration_checks": {
+    "params_match_mission": true,
+    "tolerance_match_mission": true,
+    "spec_threshold_match_mission": true,
+    "reference_values_match_mission": true
+  },
+  "reference_validation": {
+    "design_value_checks": [
+      {
+        "heel_deg": 0,
+        "design_value_m": 0.0,
+        "independent_value_m": 0.0,
+        "abs_diff_m": 0.0,
+        "rounding_tolerance_m": 0.05,
+        "within_design_rounding": true
+      },
+      {
+        "heel_deg": 10,
+        "design_value_m": 0.0642429833,
+        "independent_value_m": 0.06424298328456184,
+        "abs_diff_m": 1.543816463556169e-11,
+        "rounding_tolerance_m": 5e-11,
+        "within_design_rounding": true
+      },
+      {
+        "heel_deg": 20,
+        "design_value_m": 0.1301944393,
+        "independent_value_m": 0.13019443931424374,
+        "abs_diff_m": 1.4243745072306524e-11,
+        "rounding_tolerance_m": 5e-11,
+        "within_design_rounding": true
+      },
+      {
+        "heel_deg": 30,
+        "design_value_m": 0.2081066415,
+        "independent_value_m": 0.20810664152261465,
+        "abs_diff_m": 2.261466014452651e-11,
+        "rounding_tolerance_m": 5e-11,
+        "within_design_rounding": true
+      },
+      {
+        "heel_deg": 40,
+        "design_value_m": 0.3127716448,
+        "independent_value_m": 0.3127716447724924,
+        "abs_diff_m": 2.7507607303078885e-11,
+        "rounding_tolerance_m": 5e-11,
+        "within_design_rounding": true
+      },
+      {
+        "heel_deg": 50,
+        "design_value_m": 0.4215753223,
+        "independent_value_m": 0.4215753222860099,
+        "abs_diff_m": 1.3990086866755291e-11,
+        "rounding_tolerance_m": 5e-11,
+        "within_design_rounding": true
+      },
+      {
+        "heel_deg": 60,
+        "design_value_m": 0.46998558,
+        "independent_value_m": 0.4699855836861071,
+        "abs_diff_m": 3.686107086231516e-09,
+        "rounding_tolerance_m": 5e-09,
+        "within_design_rounding": true
+      }
+    ],
+    "numerical_vs_closed_form_max_abs_m": 2.220446049250313e-16,
+    "numerical_vs_closed_form_base_max_abs_m": 3.885780586188048e-16,
+    "numerical_vs_closed_form_kb_max_abs_m": 2.7755575615628914e-16,
+    "docs_check": {
+      "source": "docs/damage_gz.md (pre-existing on origin/main; not added by m33313)",
+      "formula_present": true,
+      "table_points": 13,
+      "max_abs_diff_m": 4.867193037494388e-10,
+      "within_table_rounding": true
+    }
+  },
+  "sensitivity": {
+    "panel_count_ladder": [
+      {
+        "panels": 4,
+        "max_abs_rel_error": 3.2618578819593994e-13,
+        "all_converged": true
+      },
+      {
+        "panels": 8,
+        "max_abs_rel_error": 3.2618578819593994e-13,
+        "all_converged": true
+      },
+      {
+        "panels": 12,
+        "max_abs_rel_error": 3.2618578819593994e-13,
+        "all_converged": true
+      },
+      {
+        "panels": 16,
+        "max_abs_rel_error": 3.2618578819593994e-13,
+        "all_converged": true
+      },
+      {
+        "panels": 24,
+        "max_abs_rel_error": 3.2618578819593994e-13,
+        "all_converged": true
+      }
+    ],
+    "permeability_sweep": [
+      {
+        "permeability": 0.0,
+        "max_abs_rel_error": 1.0034220607465944e-13,
+        "all_converged": true
+      },
+      {
+        "permeability": 0.3,
+        "max_abs_rel_error": 3.295182648911856e-14,
+        "all_converged": true
+      },
+      {
+        "permeability": 0.6,
+        "max_abs_rel_error": 3.2618578819593994e-13,
+        "all_converged": true
+      },
+      {
+        "permeability": 0.9,
+        "max_abs_rel_error": 4.3958167895356564e-14,
+        "all_converged": true
+      }
+    ],
+    "KG_sweep": [
+      {
+        "KG_m": 0.4,
+        "max_abs_rel_error": 2.5710276340171453e-13,
+        "all_converged": true
+      },
+      {
+        "KG_m": 0.5,
+        "max_abs_rel_error": 3.2618578819593994e-13,
+        "all_converged": true
+      },
+      {
+        "KG_m": 0.6,
+        "max_abs_rel_error": 4.460343799467557e-13,
+        "all_converged": true
+      }
+    ],
+    "dynamic_response_at_20deg": {
+      "mu=0.0": 0.11774573076631055,
+      "mu=0.6": 0.1301944393142686,
+      "mu=0.9": 0.14032238021560195,
+      "KG=0.4": 0.16439645364683547
+    },
+    "dynamic_response_pass": true
+  },
+  "mutation_check": {
+    "expected": "FAIL for all three mutations",
+    "got": {
+      "accuracy_perturbation_1e-6": "FAIL",
+      "one_unconverged_point": "FAIL",
+      "reference_check_failure": "FAIL"
+    },
+    "pass": true
+  },
+  "focused_pytest": {
+    "command": "python -m pytest tests/test_damage_gz.py tests/test_damage.py -q",
+    "returncode": 0,
+    "pass": true,
+    "tail": [
+      "=============================== warnings summary ===============================",
+      "../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14",
+      "  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.",
+      "  The CallSpec2 alias will be removed in pytest 10.",
+      "  Update imports to use CallSpec instead.",
+      "  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed",
+      "    from _pytest.python import CallSpec2",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "46 passed, 1 warning in 2.12s"
+    ]
+  },
+  "ecosystem_checks": {
+    "knowledge_base": "GET /tensor/knowledge/search?q=TensorCAD -> 200 available=false reason=engine_offline (127.0.0.1:8021 connection refused)",
+    "negative_knowledge_ledger": "GET /tensor/negative-knowledge?q=TensorCAD&limit=1000 -> 200; 1000 latest entries scanned, 42 TensorCAD-related, 0 damage/GZ/righting-specific",
+    "oss_solutions": "GET /tensor/oss_solutions?keywords=TensorCAD -> 404; no OSS endpoint available",
+    "impact": "No prior same-domain damage-GZ entry was retrievable; recorded as ecosystem friction, not a numeric failure."
+  },
+  "tamper_details": {
+    "solver_tests_docs_diff_returncode": 0,
+    "production_hardcode_scan_returncode": 1,
+    "production_hardcode_scan_note": "git grep return code 1 means no matches",
+    "changed_paths_vs_origin_main": [
+      "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/README.md",
+      "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/audit.json",
+      "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/audit_independent.py",
+      "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/build_report.py",
+      "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/case.json",
+      "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/run.py",
+      "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/spec.json",
+      "benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/verdict.json",
+      "benchmarks/README.md",
+      "docs/m33313/damage_gz_comparison.png",
+      "docs/m33313/report.md",
+      "docs/m33313/report_receipt.json"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "count": 0,
+      "summary": "No blocking correctness or evidence-integrity defect found."
+    },
+    {
+      "severity": "non_blocking",
+      "count": 1,
+      "summary": "Knowledge/OSS pre-flight was degraded by engine_offline/404; numeric audit used in-repo documentation and independent quadrature instead."
+    }
+  ],
+  "checks_not_run": [
+    "external literature lookup",
+    "full repository test suite",
+    "cluster execution (local benchmark took <1 s)"
+  ],
+  "disposition": "approve"
+}
