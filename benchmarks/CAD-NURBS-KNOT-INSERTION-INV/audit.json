@@ -1,0 +1,30 @@
+{
+  "mission_id": "m33477",
+  "verdict": "PASS",
+  "rerun_got": {
+    "max_point_deviation_m": 4.577566798522237e-16,
+    "max_radial_error_m": 5.551115123125783e-16,
+    "arc_length_relative_error": 4.24073957528469e-16,
+    "max_first_derivative_jump": 9.598170109792604e-11,
+    "domain_preserved": true,
+    "original_control_points": 7,
+    "inserted_control_points": 11
+  },
+  "rel_error": {
+    "max_point_deviation_m": 4.577566798522237e-16,
+    "max_radial_error_m": 5.551115123125783e-16,
+    "arc_length_relative_error": 4.24073957528469e-16,
+    "max_first_derivative_jump": 9.598170109792604e-11
+  },
+  "ref_check": "Reference values (0.0 for deviations/jumps) are mathematically correct for exact Boehm knot insertion (Piegl & Tiller A5.1). Arc length reference 2*pi*R is analytic. Sources verified: W. Boehm 1980 Algorithm A5.1, Analytic unit circle.",
+  "tamper_check": "No tampering detected. Tolerances (1e-12 abs, 1e-10 rel) match case.json exactly. Reference values are not altered. Results are deterministic and match machine epsilon expectations for float64 algebraic operations. No hardcoded got values found; results are computed on the fly.",
+  "evidence": [
+    "Re-run output matches previous agent's verdict.json exactly.",
+    "TensorCAD tensorcad/nurbs.py::circle_curve implements exact rational quadratic arcs (REAL).",
+    "TensorCAD tensorcad/edge_alignment.py::insert_knot implements Boehm A5.1 on homogeneous control polygon (REAL).",
+    "Pointwise deviation ~4.6e-16 m (machine epsilon).",
+    "Radial error ~5.6e-16 m (machine epsilon).",
+    "Arc length relative error ~4.2e-16 (machine epsilon).",
+    "Derivative jump ~9.6e-11 1/m (finite difference noise at eps=1e-12)."
+  ]
+}

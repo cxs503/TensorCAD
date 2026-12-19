@@ -1,0 +1,90 @@
+{
+  "code": "CAD-NURBS-KNOT-INSERTION-INV",
+  "title": "NURBS knot-insertion invariance on a rational quadratic circle",
+  "physics": "Boehm knot insertion must preserve the exact unit-circle geometry, parametrization, radius, arc length, and first-derivative continuity while changing only the B-spline representation.",
+  "params": {
+    "arcs": 3,
+    "metrics": [
+      "max_point_deviation",
+      "max_radial_error",
+      "arc_length_relative_error",
+      "max_first_derivative_jump",
+      "domain_preserved"
+    ],
+    "analysis": "Report max deviation, radial error, arc-length error, derivative jump, and control-point growth; require exact domain preservation.",
+    "decision": "Use knot insertion as an exact representation-change benchmark, distinct from degree elevation.",
+    "radius_m": 1.0,
+    "hypothesis": "After insertions at u=0.17,0.41,0.73, the curve still lies on the unit circle with length 2*pi and identical point/derivative values at common parameters.",
+    "insertions": [
+      {"u": 0.17, "times": 1},
+      {"u": 0.41, "times": 2},
+      {"u": 0.73, "times": 1}
+    ],
+    "environment": "TensorCAD NURBS and edge_alignment modules; float64; no random seed.",
+    "alternatives": [
+      "geometry- and parameter-preserving insertion",
+      "radius or arc-length drift",
+      "derivative discontinuity at inserted knots"
+    ],
+    "stopping_rule": "Evaluate the fixed 4097-point union with all knot values; no adaptive tuning.",
+    "baseline_control": "The original rational quadratic three-arc circle; CAD-NURBS-DEG-ELEV-INV is the related but different operation.",
+    "evaluation_samples": 4097,
+    "repetition_rationale": "Deterministic algebraic operation; dense fixed sampling is the repetition unit and includes every inserted knot.",
+    "interpretation_limits": "One rational quadratic circle family; does not by itself certify arbitrary trimmed surfaces or ill-conditioned knot vectors.",
+    "predeclared_thresholds": {
+      "rel_tol": 1e-10,
+      "abs_tol_m": 1e-12,
+      "derivative_jump_abs_tol_per_m": 1e-10
+    },
+    "safety_resource_limits": "<=1 min CPU; no export; no network.",
+    "include_knots_in_sampling": true,
+    "variables_and_confounders": {
+      "nuisance": "compare at the same parameter u, not by nearest point",
+      "controlled": ["radius", "arc count", "insertion parameters"]
+    },
+    "derivative_jump_probe_epsilon": 1e-12
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 0.0,
+      "source": "Analytic unit circle",
+      "locator": "C(u)=(cos(2*pi*u),sin(2*pi*u),0), 0<=u<=1",
+      "quantity": "circle_radius"
+    },
+    {
+      "unit": "m",
+      "value": 6.283185307179586,
+      "source": "Analytic unit circle",
+      "locator": "L=2*pi*R",
+      "quantity": "circle_arc_length"
+    },
+    {
+      "unit": "m",
+      "value": 0.0,
+      "source": "W. Boehm, Einfuehrung in die Computergeometrie, 1980, Algorithm A5.1",
+      "locator": "knot insertion preserves geometry and parametrization",
+      "quantity": "max_point_deviation"
+    },
+    {
+      "unit": "m",
+      "value": 0.0,
+      "source": "Analytic unit circle plus Boehm A5.1",
+      "locator": "|C(u)|=R before and after insertion",
+      "quantity": "max_radial_error"
+    },
+    {
+      "unit": "1/m",
+      "value": 0.0,
+      "source": "W. Boehm, Einfuehrung in die Computergeometrie, 1980, Algorithm A5.1",
+      "locator": "C1 continuity is preserved for inserted multiplicity below the degree",
+      "quantity": "max_first_derivative_jump"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-10,
+    "quantity": "max_relative_error_of_radius_and_arc_length"
+  },
+  "suggested_command": "python benchmarks/CAD-NURBS-KNOT-INSERTION-INV/run.py --out runs/CAD-NURBS-KNOT-INSERTION-INV",
+  "compute_estimate": "~1 min CPU"
+}

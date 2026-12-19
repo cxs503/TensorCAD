@@ -1,0 +1,220 @@
+{
+  "mission_id": "m33471",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "max_point_deviation_m": 0.0,
+    "max_radial_error_m": 0.0,
+    "arc_length_m": 6.283185307179586,
+    "max_first_derivative_jump": 0.0,
+    "domain": [
+      0.0,
+      1.0
+    ],
+    "sources": [
+      "W. Boehm, Einfuehrung in die Computergeometrie, 1980, Algorithm A5.1 (knot insertion preserves geometry and parametrization)",
+      "Analytic unit circle: C(u)=(cos(2*pi*u),sin(2*pi*u),0), L=2*pi*R"
+    ]
+  },
+  "got": {
+    "max_point_deviation_m": 4.577566798522237e-16,
+    "max_radial_error_m": 5.551115123125783e-16,
+    "arc_length_original_m": 6.283185307179585,
+    "arc_length_inserted_m": 6.283185307179588,
+    "arc_length_relative_error": 4.24073957528469e-16,
+    "max_first_derivative_jump": 9.598170109792604e-11,
+    "domain_original": [
+      0.0,
+      1.0
+    ],
+    "domain_inserted": [
+      0.0,
+      1.0
+    ],
+    "domain_preserved": true,
+    "original_control_points": 7,
+    "original_degree": 2,
+    "original_knots": [
+      0.0,
+      0.0,
+      0.0,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.6666666666666666,
+      0.6666666666666666,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "original_weights": [
+      1.0,
+      0.5000000000000001,
+      1.0,
+      0.5000000000000001,
+      1.0,
+      0.5000000000000001,
+      1.0
+    ],
+    "inserted_control_points": 11,
+    "inserted_degree": 2,
+    "inserted_knots": [
+      0.0,
+      0.0,
+      0.0,
+      0.17,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.41,
+      0.41,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.73,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "inserted_weights": [
+      1.0,
+      0.745,
+      0.7550000000000001,
+      1.0,
+      0.885,
+      0.8229,
+      0.6150000000000001,
+      1.0,
+      0.905,
+      0.5950000000000001,
+      1.0
+    ],
+    "n_evaluation_points": 4100,
+    "insertions_applied": [
+      {
+        "u": 0.17,
+        "times": 1
+      },
+      {
+        "u": 0.41,
+        "times": 2
+      },
+      {
+        "u": 0.73,
+        "times": 1
+      }
+    ]
+  },
+  "rel_error": {
+    "max_point_deviation_m": 4.577566798522237e-16,
+    "max_radial_error_m": 5.551115123125783e-16,
+    "arc_length_relative_error": 4.24073957528469e-16,
+    "max_first_derivative_jump": 9.598170109792604e-11
+  },
+  "tolerance": {
+    "abs_tol_m": 1e-12,
+    "rel_tol": 1e-10,
+    "derivative_jump_abs_tol_per_m": 1e-10,
+    "quantities": {
+      "max_point_deviation": "< 1e-12 m",
+      "max_radial_error": "< 1e-12 m",
+      "arc_length_relative_error": "< 1e-10",
+      "max_first_derivative_jump": "< 1e-10 1/m",
+      "domain_preserved": "exact"
+    }
+  },
+  "gates": {
+    "max_point_deviation": {
+      "passed": true
+    },
+    "max_radial_error": {
+      "passed": true
+    },
+    "arc_length_relative_error": {
+      "passed": true
+    },
+    "max_first_derivative_jump": {
+      "passed": true
+    },
+    "domain_preserved": {
+      "passed": true
+    }
+  },
+  "cross_checks": {
+    "endpoint_error_m": 0.0,
+    "radius_deviation_original_m": 4.440892098500626e-16,
+    "arc_length_analytic_m": 6.283185307179586,
+    "arc_length_original_vs_analytic_m": 8.881784197001252e-16,
+    "derivative_continuity_original": {
+      "record": "(ContinuityRecord(direction='u', knot=0.3333333333333333, multiplicity=2, degree=2, declared_order=0, jumps=(0.0, 1.3322676295501878e-15), scales=(0.9999999999999999, 5.196152422706632), max_measurable_order=1), ContinuityRecord(direction='u', knot=0.6666666666666666, multiplicity=2, degree=2, declared_order=0, jumps=(0.0, 1.6011864169946884e-15), scales=(1.0, 5.196152422706631), max_measurable_order=1))",
+      "jumps_at_breakpoints": [
+        {
+          "knot": 0.3333333333333333,
+          "jump": 5.400136748755938e-11
+        },
+        {
+          "knot": 0.6666666666666666,
+          "jump": 5.399734307838562e-11
+        }
+      ]
+    },
+    "evaluation_density": [
+      {
+        "n_eval": 101,
+        "max_pointwise_deviation_m": 3.5571561302006606e-16,
+        "max_radial_error_m": 4.440892098500626e-16
+      },
+      {
+        "n_eval": 501,
+        "max_pointwise_deviation_m": 4.47545209131181e-16,
+        "max_radial_error_m": 4.440892098500626e-16
+      },
+      {
+        "n_eval": 2001,
+        "max_pointwise_deviation_m": 4.47545209131181e-16,
+        "max_radial_error_m": 4.440892098500626e-16
+      },
+      {
+        "n_eval": 4097,
+        "max_pointwise_deviation_m": 4.577566798522237e-16,
+        "max_radial_error_m": 5.551115123125783e-16
+      },
+      {
+        "n_eval": 8193,
+        "max_pointwise_deviation_m": 4.577566798522237e-16,
+        "max_radial_error_m": 5.551115123125783e-16
+      }
+    ],
+    "density_stable": true,
+    "incremental_insertion": [
+      {
+        "u": 0.17,
+        "cumulative_times": 1,
+        "max_pointwise_deviation_m": 4.577566798522237e-16,
+        "control_points": 8
+      },
+      {
+        "u": 0.41,
+        "cumulative_times": 1,
+        "max_pointwise_deviation_m": 4.577566798522237e-16,
+        "control_points": 9
+      },
+      {
+        "u": 0.41,
+        "cumulative_times": 2,
+        "max_pointwise_deviation_m": 4.577566798522237e-16,
+        "control_points": 10
+      },
+      {
+        "u": 0.73,
+        "cumulative_times": 1,
+        "max_pointwise_deviation_m": 4.577566798522237e-16,
+        "control_points": 11
+      }
+    ]
+  },
+  "repro_cmd": "python benchmarks/CAD-NURBS-KNOT-INSERTION-INV/run.py --out runs/CAD-NURBS-KNOT-INSERTION-INV",
+  "artifacts": [
+    "runs/CAD-NURBS-KNOT-INSERTION-INV/results.json",
+    "/root/tp-agent/work/m33477/benchmarks/CAD-NURBS-KNOT-INSERTION-INV/verdict.json",
+    "runs/CAD-NURBS-KNOT-INSERTION-INV/deviation.png"
+  ],
+  "notes": "Verdict: PASS. Rational quadratic three-arc unit circle (radius 1 m, 7 control points, weights [1, cos(60 deg), 1, cos(60 deg), 1, cos(60 deg), 1], clamped degree-2 with interior breakpoints at u=1/3, 2/3). Knots inserted at u=0.17 (1x), u=0.41 (2x), u=0.73 (1x) -> 11 control points, degree still 2. max |C_orig(u)-C_ins(u)| = 4.578e-16 m at 4100 eval points vs abs_tol 1e-12 m (reference 0 = Boehm A5.1 invariance). max radial error = 5.551e-16 m; arc-length rel err = 4.241e-16; max derivative jump at inserted knots = 9.598e-11 1/m. Domain preserved: True. Gate summary: max_point_deviation=PASS, max_radial_error=PASS, arc_length_relative_error=PASS, max_first_derivative_jump=PASS, domain_preserved=PASS. Interpretation limits: one rational quadratic circle family; does not certify arbitrary trimmed surfaces or ill-conditioned knot vectors."
+}
