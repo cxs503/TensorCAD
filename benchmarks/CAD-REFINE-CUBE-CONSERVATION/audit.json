@@ -1,0 +1,94 @@
+{
+ "mission_id": 33478,
+ "verdict": "PASS",
+ "rerun_got": {
+  "baseline": {
+   "faces": 12,
+   "vertices": 8,
+   "volume": 1.0,
+   "surface_area": 6.0,
+   "centroid": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "rungs": [
+   {
+    "target_edge_length_m": 1.0,
+    "faces": 24,
+    "vertices": 14,
+    "volume": 1.0,
+    "surface_area": 6.0,
+    "centroid": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "centroid_shift": 0.0,
+    "euler_characteristic": 2,
+    "watertight": true,
+    "edge_manifold": true,
+    "zero_area_faces": 0,
+    "volume_relative_change": 0.0,
+    "area_relative_change": 0.0
+   },
+   {
+    "target_edge_length_m": 0.5,
+    "faces": 96,
+    "vertices": 50,
+    "volume": 1.0,
+    "surface_area": 6.0,
+    "centroid": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "centroid_shift": 0.0,
+    "euler_characteristic": 2,
+    "watertight": true,
+    "edge_manifold": true,
+    "zero_area_faces": 0,
+    "volume_relative_change": 0.0,
+    "area_relative_change": 0.0
+   },
+   {
+    "target_edge_length_m": 0.25,
+    "faces": 384,
+    "vertices": 194,
+    "volume": 1.0,
+    "surface_area": 6.0,
+    "centroid": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "centroid_shift": 0.0,
+    "euler_characteristic": 2,
+    "watertight": true,
+    "edge_manifold": true,
+    "zero_area_faces": 0,
+    "volume_relative_change": 0.0,
+    "area_relative_change": 0.0
+   }
+  ],
+  "source": "rerun of repro_cmd (unmodified config) + auditor's own independent recompute (own cube builder, own signed-tetra/cross-product/chi code), runs/CAD-REFINE-CUBE-CONSERVATION/audit_independent.json"
+ },
+ "rel_error": {
+  "cube_volume": 0.0,
+  "cube_surface_area": 0.0,
+  "centroid_shift_abs_m": 0.0,
+  "euler_characteristic_exact": "2 at all rungs (exact integer)",
+  "volume_relative_change_abs": 0.0,
+  "area_relative_change_abs": 0.0,
+  "note": "all <= rel_tol 1e-12; zero-valued refs gated by absolute error"
+ },
+ "ref_check": "PASS. Refs are exact closed-form polyhedral values (V=a^3=1 m^3, A=6a^2=6 m^2, chi=2 for sphere-topology cube, zero drift/shift under planar midpoint tiling). Independently verified by auditor's own measurement of the baseline cube (V=1.0, A=6.0, centroid=(0.5,0.5,0.5), chi=2) and by Euler's polyhedron formula V-E+F=2 (baseline 8-18+12=2; finest rung 194-576+384=2). case.json refs agree with exact formulas to 0.0.",
+ "tamper_check": "PASS. git diff main...HEAD shows the benchmark dir is all-new (case.json/run.py/verdict.json added by m33472, no prior version to alter); refs are textbook exact values, not fitted to got; run.py computes got from live tensorcad.refine.refine output via two independent routes (RefinementReport + numpy re-integration) with no hardcoded got; tolerance 1e-12 is the predeclared case.json value, not loosened; no test edits to force pass (tests/test_refine_cube_conservation_benchmark.py only re-asserts the same gates).",
+ "evidence": [
+  "runs/CAD-REFINE-CUBE-CONSERVATION/results.json (rerun, verdict PASS)",
+  "runs/CAD-REFINE-CUBE-CONSERVATION/audit_independent.json (auditor independent recompute)",
+  "benchmarks/CAD-REFINE-CUBE-CONSERVATION/case.json (predeclared refs/tolerances)",
+  "benchmarks/CAD-REFINE-CUBE-CONSERVATION/verdict.json (m33472 original, cross-checked)"
+ ]
+}

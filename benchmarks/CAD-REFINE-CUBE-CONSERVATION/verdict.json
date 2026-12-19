@@ -1,0 +1,189 @@
+{
+  "mission_id": 33472,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "cube_volume_m3": 1.0,
+    "cube_surface_area_m2": 6.0,
+    "centroid_shift_m": 0.0,
+    "euler_characteristic": 2.0,
+    "volume_relative_change": 0.0,
+    "area_relative_change": 0.0,
+    "source": "Exact polyhedral formulas V=a^3, A=6a^2 with a=1 m; chi=2 for closed sphere-topology cube; centroid/moment invariance under planar midpoint tiling; recomputed in run.py and cross-checked against case.json ref (all agree)"
+  },
+  "got": {
+    "baseline": {
+      "faces": 12,
+      "vertices": 8,
+      "volume": 1.0,
+      "surface_area": 6.0,
+      "centroid": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "rungs": [
+      {
+        "target_edge_length_m": 1.0,
+        "faces": 24,
+        "vertices": 14,
+        "max_edge": 1.0,
+        "volume": 1.0,
+        "surface_area": 6.0,
+        "centroid": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "centroid_shift": 0.0,
+        "centroid_shift_numpy": 0.0,
+        "euler_characteristic": 2,
+        "watertight": true,
+        "edge_manifold": true,
+        "zero_area_faces": 0,
+        "volume_relative_change": 0.0,
+        "area_relative_change": 0.0,
+        "min_angle_deg": 45.000000000000014,
+        "max_aspect": 2.0,
+        "numpy": {
+          "volume": 1.0,
+          "surface_area": 6.0,
+          "centroid": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      {
+        "target_edge_length_m": 0.5,
+        "faces": 96,
+        "vertices": 50,
+        "max_edge": 0.5,
+        "volume": 1.0,
+        "surface_area": 6.0,
+        "centroid": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "centroid_shift": 0.0,
+        "centroid_shift_numpy": 0.0,
+        "euler_characteristic": 2,
+        "watertight": true,
+        "edge_manifold": true,
+        "zero_area_faces": 0,
+        "volume_relative_change": 0.0,
+        "area_relative_change": 0.0,
+        "min_angle_deg": 45.000000000000014,
+        "max_aspect": 2.0,
+        "numpy": {
+          "volume": 1.0,
+          "surface_area": 6.0,
+          "centroid": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      {
+        "target_edge_length_m": 0.25,
+        "faces": 384,
+        "vertices": 194,
+        "max_edge": 0.25,
+        "volume": 1.0,
+        "surface_area": 6.0,
+        "centroid": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "centroid_shift": 0.0,
+        "centroid_shift_numpy": 0.0,
+        "euler_characteristic": 2,
+        "watertight": true,
+        "edge_manifold": true,
+        "zero_area_faces": 0,
+        "volume_relative_change": 0.0,
+        "area_relative_change": 0.0,
+        "min_angle_deg": 45.000000000000014,
+        "max_aspect": 2.0,
+        "numpy": {
+          "volume": 1.0,
+          "surface_area": 6.0,
+          "centroid": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      }
+    ]
+  },
+  "rel_error": {
+    "per_quantity_max": {
+      "cube_volume": 0.0,
+      "cube_surface_area": 0.0,
+      "centroid_shift": 0.0,
+      "volume_relative_change": 0.0,
+      "area_relative_change": 0.0
+    },
+    "per_rung": {
+      "1.0": {
+        "cube_volume": 0.0,
+        "cube_surface_area": 0.0,
+        "centroid_shift": 0.0,
+        "volume_relative_change": 0.0,
+        "area_relative_change": 0.0
+      },
+      "0.5": {
+        "cube_volume": 0.0,
+        "cube_surface_area": 0.0,
+        "centroid_shift": 0.0,
+        "volume_relative_change": 0.0,
+        "area_relative_change": 0.0
+      },
+      "0.25": {
+        "cube_volume": 0.0,
+        "cube_surface_area": 0.0,
+        "centroid_shift": 0.0,
+        "volume_relative_change": 0.0,
+        "area_relative_change": 0.0
+      }
+    },
+    "note": "rel_error = |got-ref|/|ref|; for the three zero-valued refs (centroid_shift, volume_relative_change, area_relative_change) the absolute error |got-ref| is reported, since division by zero is undefined"
+  },
+  "tolerance": {
+    "rel_tol": 1e-12,
+    "abs_tol_centroid_m": 1e-12,
+    "euler_exact": 2,
+    "zero_area_faces_exact": 0,
+    "quantity": "max_relative_error_of_volume_and_area",
+    "note": "zero-valued refs gated by absolute error <= rel_tol (1e-12)"
+  },
+  "gates": {
+    "all_rungs_passed": true,
+    "all_three_targets_run": true,
+    "max_rel_error_volume_area_within_rel_tol": true,
+    "centroid_shift_within_abs_tol": true,
+    "relative_changes_within_rel_tol": true,
+    "euler_all_2": true,
+    "watertight_all": true,
+    "edge_manifold_all": true,
+    "zero_area_faces_all_0": true,
+    "finest_faces_within_384": true,
+    "runtime_within_60s": true,
+    "baseline_valid": true,
+    "ref_values_agree_with_case_json": true
+  },
+  "repro_cmd": "python benchmarks/CAD-REFINE-CUBE-CONSERVATION/run.py --out runs/CAD-REFINE-CUBE-CONSERVATION",
+  "artifacts": [
+    "benchmarks/CAD-REFINE-CUBE-CONSERVATION/case.json",
+    "benchmarks/CAD-REFINE-CUBE-CONSERVATION/run.py",
+    "benchmarks/CAD-REFINE-CUBE-CONSERVATION/verdict.json",
+    "runs/CAD-REFINE-CUBE-CONSERVATION/results.json"
+  ],
+  "notes": "PASS: midpoint edge splitting of the outward-wound unit cube (12 faces, V=1 m^3, A=6 m^2, chi=2) at target edge lengths [1.0, 0.5, 0.25] m produced [24, 96, 384] faces; max relative error vs exact V/A = 0.000e+00, max centroid shift = 0.000e+00 m, max |volume_relative_change| = 0.000e+00, max |area_relative_change| = 0.000e+00 (all <= rel_tol=1e-12); chi=2, watertight, edge-manifold, zero degenerate faces at every rung; runtime 0.0277 s. Deviation from the rationale wording: rung target=1.0 m is not a no-split rung because the cube's face diagonals (sqrt(2) m > 1.0 m) are split, giving 24 faces instead of 12; all three rungs and all invariants were recorded as the stopping rule requires. Centre coordinates are dyadic (multiples of 0.25 m), so V/A/centroid sums are exact in float64 and round-off is genuinely 0.0 here -- the test certifies geometry-neutrality, not accuracy gain."
+}
