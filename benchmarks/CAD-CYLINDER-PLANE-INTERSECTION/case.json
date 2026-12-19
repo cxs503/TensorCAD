@@ -1,0 +1,111 @@
+{
+  "code": "CAD-CYLINDER-PLANE-INTERSECTION",
+  "title": "Oblique NURBS cylinder-plane intersection: ellipse closure and convergence",
+  "physics": "An oblique plane at 30 degrees cuts a unit NURBS cylinder in a closed ellipse; marching-squares chord length and enclosed area must converge to the analytic ellipse as the parameter grid is refined.",
+  "params": {
+    "metrics": [
+      "closed_curve_count",
+      "closure_defect",
+      "max_residual",
+      "perimeter",
+      "enclosed_area",
+      "observed_order"
+    ],
+    "analysis": "Compute Newell area from returned ordered points; compare perimeter and area to elliptic-integral/closed-form references; fit order from consecutive errors.",
+    "base_z_m": -2.0,
+    "decision": "Accept the NURBS surface-intersection route for oblique closed curves only if it closes across the periodic seam and converges to the analytic ellipse.",
+    "height_m": 4.0,
+    "radius_m": 1.0,
+    "hypothesis": "One closed branch is returned; perimeter and area errors decrease at about second order under the four predeclared grids.",
+    "environment": "TensorCAD NURBS and surface_intersection modules; float64; no random seed.",
+    "samples_u_v": [
+      [64, 16],
+      [128, 24],
+      [256, 32],
+      [512, 48]
+    ],
+    "alternatives": [
+      "correct closed ellipse with second-order chord convergence",
+      "open or duplicate seam branches",
+      "wrong ellipse axes or area"
+    ],
+    "plane_normal": [0.0, 0.49999999999999994, 0.8660254037844387],
+    "plane_point_m": [0.0, 0.0, 0.0],
+    "refine_levels": 0,
+    "stopping_rule": "Run all four grids; use the finest for the acceptance gate and all four for the order gate.",
+    "baseline_control": "Analytic ellipse with semi-axes R/cos(alpha) and R; the existing sphere-plane case is the perpendicular-control analogue.",
+    "repetition_rationale": "Four nested-ish grids bracket the discretization error and expose a false plateau; deterministic, so one run per grid is sufficient.",
+    "interpretation_limits": "Chord ladder intentionally avoids the known refined-projection seam overflow; passing does not certify refine_levels>=1.",
+    "predeclared_thresholds": {
+      "finest_rel_tol": 0.0001,
+      "closure_abs_tol_m": 1e-9,
+      "min_observed_order": 1.8,
+      "residual_abs_tol_m": 1e-9
+    },
+    "safety_resource_limits": "<=2 min CPU; <=512x48 samples; no network.",
+    "refine_levels_rationale": "The measured quantity is chord-length convergence; refine_levels>=1 currently raises NURBSError at u=1+1e-7 on this oblique seam and is recorded as a known limitation, not hidden.",
+    "variables_and_confounders": {
+      "nuisance": "periodic seam closure and chord-versus-arc length",
+      "controlled": [
+        "radius",
+        "height",
+        "plane angle",
+        "refine_levels"
+      ]
+    },
+    "implementation": {
+      "surface_a": "tensorcad.nurbs.cylinder_surface(radius, height, base_z=base_z, arcs=3)",
+      "surface_b": "tensorcad.surface_intersection.PlanePatch centred on plane_point_m, spanning 6 m along each in-plane axis",
+      "intersection_entrypoint": "tensorcad.nurbs_intersect.nurbs_surface_intersection",
+      "area_method": "Newell vector area from returned ordered points, with implicit closing edge",
+      "perimeter_method": "sum of returned point-to-point chords, including the closing chord",
+      "residual_method": "max absolute cylinder and plane implicit distances at returned points",
+      "order_metric": "minimum consecutive observed order over perimeter and area using h=1/n_u; both error sequences must decrease monotonically",
+      "order_sensitivity": "also report a least-squares fit using h=1/sqrt(n_u*n_v), but do not use it for the gate",
+      "elliptic_integral": "independent composite-Simpson evaluation of E(m)=integral_0^(pi/2) sqrt(1-m sin^2 theta) dtheta"
+    }
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 1.1547005383792515,
+      "source": "Analytic geometry of a plane cutting a right circular cylinder",
+      "locator": "a=R/cos(alpha), R=1 m, alpha=30 deg",
+      "quantity": "ellipse_semi_major"
+    },
+    {
+      "unit": "m",
+      "value": 1.0,
+      "source": "Analytic geometry of a plane cutting a right circular cylinder",
+      "locator": "b=R",
+      "quantity": "ellipse_semi_minor"
+    },
+    {
+      "unit": "m",
+      "value": 6.77791761270177,
+      "source": "M. Abramowitz and I. A. Stegun, Handbook of Mathematical Functions, 1964",
+      "locator": "Section 17.3, complete elliptic integral of the second kind E(k); perimeter=4aE(k), k^2=1-(b/a)^2=0.25",
+      "quantity": "ellipse_perimeter"
+    },
+    {
+      "unit": "m^2",
+      "value": 3.6275987284684352,
+      "source": "Analytic geometry of an ellipse",
+      "locator": "A=pi*a*b",
+      "quantity": "ellipse_area"
+    },
+    {
+      "unit": "m",
+      "value": 0.0,
+      "source": "Topology of a closed plane conic",
+      "locator": "one closed branch across the periodic cylinder seam",
+      "quantity": "closure_defect"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.0001,
+    "quantity": "relative_error_of_finest_ellipse_perimeter_and_area"
+  },
+  "suggested_command": "python benchmarks/CAD-CYLINDER-PLANE-INTERSECTION/run.py --out runs/CAD-CYLINDER-PLANE-INTERSECTION",
+  "compute_estimate": "~2 min CPU"
+}
