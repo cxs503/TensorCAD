@@ -1,0 +1,82 @@
+{
+  "code": "CAD-FREE-SURFACE-TANK-EXACT",
+  "title": "Slack-tank free-surface correction across wall-sided and triangular regimes",
+  "mission_id": 33481,
+  "round": 1,
+  "physics": "A partly-filled rectangular tank must conserve liquid volume and reproduce exact free-surface width, inertia, centroid walk, and GZ shift as heel crosses from wall-sided to bottom-emergence geometry.",
+  "params": {
+    "tank": {
+      "height_m": 1.0,
+      "length_m": 4.0,
+      "breadth_m": 2.0,
+      "density_ratio": 0.85,
+      "fill_volume_m3": 2.0
+    },
+    "metrics": [
+      "volume",
+      "free_surface_width",
+      "free_surface_area",
+      "inertia",
+      "centroid_y",
+      "centroid_z",
+      "gz_shift",
+      "free_surface_loss",
+      "cosine_law_negative_control"
+    ],
+    "analysis": "Compare 0/5/10 deg to trapezoid/cosine closed forms and 20/45 deg to the independent triangular-section formula; check oddness and small-angle slope.",
+    "decision": "Accept the slack-tank free-surface model only if it matches independent closed forms on both sides of the wall-sided window and conserves volume at every heel.",
+    "hypothesis": "At 0/5/10 deg the wall-sided trapezoid and 1/cos^3 laws hold; at 20/45 deg the triangular wetted-section closed form holds; volume remains 2 m^3 and GZ shift is negative at positive heel.",
+    "environment": "TensorCAD free_surface module; float64; deterministic; no random seed.",
+    "alternatives": [
+      "correct piecewise exact geometry",
+      "blind cosine-cubed law beyond the window",
+      "volume drift or wrong GZ sign"
+    ],
+    "stopping_rule": "Evaluate all five angles; do not omit the post-window angles that can falsify the cosine law.",
+    "heel_angles_deg": [0.0, 5.0, 10.0, 20.0, 45.0],
+    "baseline_control": "Upright tank and the classical small-angle GM loss; 20 deg is the negative control where the wall-sided cosine law must fail by >1%.",
+    "displaced_volume_m3": 100.0,
+    "repetition_rationale": "Five fixed angles cover upright, two wall-sided points, and two triangular-regime points including the 45 deg symmetry limit.",
+    "interpretation_limits": "Prismatic rectangular tank, heel about the longitudinal axis, no trim, no internal structures or multi-density layers.",
+    "wall_sided_window_deg": 14.036243467926479,
+    "predeclared_thresholds": {
+      "rel_tol": 1e-10,
+      "volume_abs_tol_m3": 1e-12,
+      "cosine_law_negative_control_min_relative_error": 0.01
+    },
+    "safety_resource_limits": "<=1 min CPU; no meshing; no network.",
+    "variables_and_confounders": {
+      "nuisance": "sign convention and transition from trapezoid to triangle",
+      "controlled": ["fill", "density ratio", "displacement", "heel axis"]
+    },
+    "predeclared_extra_checks": {
+      "reference_verification_rel_tol": 1e-9,
+      "oddness_rel_tol": 1e-10,
+      "small_angle_slope_probe_deg": 0.001,
+      "small_angle_slope_rel_tol": 1e-8,
+      "free_surface_loss_rel_tol": 1e-10,
+      "free_surface_area_rel_tol": 1e-12,
+      "note": "Extra checks are predeclared alongside the case thresholds: independent-route verification of the case refs, oddness of GZ shift, small-angle slope against the classical free-surface loss, and consistency of free-surface area with length x chord."
+    }
+  },
+  "ref": [
+    {"unit": "m^4", "value": 2.6666666666666665, "source": "K. J. Rawson and E. C. Tupper, Basic Ship Theory, 5th ed., 2001", "locator": "Chapter 5, free-surface effects; rectangular tank i_x=l*b^3/12", "quantity": "upright_free_surface_inertia"},
+    {"unit": "m", "value": 0.022666666666666665, "source": "K. J. Rawson and E. C. Tupper, Basic Ship Theory, 5th ed., 2001", "locator": "Chapter 5; delta_GM=rho_liquid*i_x/nabla", "quantity": "small_angle_free_surface_GM_loss"},
+    {"unit": "m", "value": 2.0076396750866947, "source": "Analytic rectangular-tank geometry", "locator": "wall-sided width=b/cos(phi)", "quantity": "free_surface_width_at_5deg"},
+    {"unit": "m", "value": 2.0308532237714902, "source": "Analytic rectangular-tank geometry", "locator": "wall-sided width=b/cos(phi)", "quantity": "free_surface_width_at_10deg"},
+    {"unit": "m^4", "value": 2.79199319453498, "source": "Analytic rectangular-tank geometry", "locator": "i_x=l*(b/cos(phi))^3/12", "quantity": "free_surface_inertia_at_10deg"},
+    {"unit": "m", "value": -0.003997213244413394, "source": "Analytic trapezoid centroid walk", "locator": "y_bar=b^2 tan(phi)/(12h), z_bar=(h^2+(b tan(phi))^2/12)/(2h); shift=-(rho_l*V_fill/nabla)*walk", "quantity": "GZ_shift_at_10deg"},
+    {"unit": "m", "value": 1.7639296056591445, "source": "Analytic triangular wetted section", "locator": "after bottom emergence: t=tan(phi), c=sqrt(2*(V_fill/l)*t)-t, width=1/(sqrt(t)*cos(phi)) for the half-full tank", "quantity": "free_surface_width_at_20deg"},
+    {"unit": "m^4", "value": 1.8294582109522814, "source": "Analytic triangular wetted section", "locator": "i_x=l*width^3/12", "quantity": "free_surface_inertia_at_20deg"},
+    {"unit": "m", "value": -0.007590907071473382, "source": "Analytic triangular centroid walk", "locator": "triangle vertices (y0,0),(b/2,0),(b/2,c+t); centroid average; shift=-(rho_l*V_fill/nabla)*walk", "quantity": "GZ_shift_at_20deg"},
+    {"unit": "m", "value": 1.414213562373095, "source": "Analytic triangular wetted section", "locator": "45 deg limit gives width=sqrt(2) m for the chosen half-full tank", "quantity": "free_surface_width_at_45deg"},
+    {"unit": "m", "value": -0.010518213370149895, "source": "Analytic triangular centroid walk", "locator": "45 deg triangle centroid=(2/3,1/3) m in the tank section", "quantity": "GZ_shift_at_45deg"},
+    {"unit": "m^3", "value": 2.0, "source": "Conservation of liquid mass", "locator": "fixed fill volume independent of heel", "quantity": "liquid_volume_all_heels"}
+  ],
+  "tolerance": {
+    "rel_tol": 1e-10,
+    "quantity": "max_relative_error_of_free_surface_width_inertia_and_gz_shift"
+  },
+  "suggested_command": "python benchmarks/CAD-FREE-SURFACE-TANK-EXACT/run.py --out runs/CAD-FREE-SURFACE-TANK-EXACT",
+  "compute_estimate": "~1 min CPU"
+}

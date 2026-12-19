@@ -1,0 +1,217 @@
+{
+  "mission_id": 33483,
+  "reviewed_mission_id": 33481,
+  "case_code": "CAD-FREE-SURFACE-TANK-EXACT",
+  "anchor": "BENCH-CAD-FREE-SURFACE-TANK-EXACT",
+  "headline": "PASS \u2014 independent rerun and first-principles recomputation reproduce all 12 references; max relative error 3.884e-15 <= 1e-10",
+  "verdict": "PASS",
+  "disposition": "approve_with_notes",
+  "reviewed_commit": "edb284c4a95275a07c15383f8e3dcc00ce363db7",
+  "merge_commit": "d6b4e9eb905fb5369316823ea49bb3105093bab7",
+  "rerun_command": "python benchmarks/CAD-FREE-SURFACE-TANK-EXACT/run.py --out runs/CAD-FREE-SURFACE-TANK-EXACT",
+  "rerun_exit_code": 0,
+  "rerun_verdict": "PASS",
+  "rerun_got": {
+    "upright_free_surface_inertia": 2.6666666666666665,
+    "small_angle_free_surface_GM_loss": 0.022666666666666665,
+    "free_surface_width_at_5deg": 2.0076396750866947,
+    "free_surface_width_at_10deg": 2.03085322377149,
+    "free_surface_inertia_at_10deg": 2.791993194534978,
+    "GZ_shift_at_10deg": -0.003997213244413391,
+    "free_surface_width_at_20deg": 1.7639296056591467,
+    "free_surface_inertia_at_20deg": 1.8294582109522886,
+    "GZ_shift_at_20deg": -0.007590907071473376,
+    "free_surface_width_at_45deg": 1.4142135623730951,
+    "GZ_shift_at_45deg": -0.010518213370149895,
+    "liquid_volume_all_heels": 2.0000000000000044
+  },
+  "rel_error": {
+    "upright_free_surface_inertia": 0.0,
+    "small_angle_free_surface_GM_loss": 0.0,
+    "free_surface_width_at_5deg": 0.0,
+    "free_surface_width_at_10deg": 2.1867124844470352e-16,
+    "free_surface_inertia_at_10deg": 6.3623251047935e-16,
+    "GZ_shift_at_10deg": 8.679664405702148e-16,
+    "free_surface_width_at_20deg": 1.2588064977913775e-15,
+    "free_surface_inertia_at_20deg": 3.8838970549113766e-15,
+    "GZ_shift_at_20deg": 7.998427735646552e-16,
+    "free_surface_width_at_45deg": 1.5700924586837752e-16,
+    "GZ_shift_at_45deg": 0.0,
+    "liquid_volume_all_heels": 4.440892098500626e-15
+  },
+  "ref_check": "PASS. Repo-independent sources docs/free_surface.md and tests/test_free_surface.py support the rectangular inertia, wall-sided chord/cosine law, trapezoid centroid, small-angle GM loss, window, oddness, and negative-control statements. The finite-angle triangular references have no accessed external literature source; they were independently derived from liquid-mass conservation and triangle centroid geometry and cross-checked by exact piecewise-polynomial section integration. All 12 case references match the independent closed forms; worst absolute/relative difference is 2.427e-16 (volume difference 0).",
+  "tamper_check": "PASS for the reviewed commit. git diff edb284c4^..edb284c4 shows only eight added benchmark/report files; tensorcad/free_surface.py and tests/test_free_surface.py are unchanged. The merged benchmark files are byte-identical to agent/m33481. case.json retains the task-specified refs and rel_tol=1e-10; no tolerance was loosened. run.py obtains got from TensorCAD module outputs and contains no hardcoded got map. Independent recomputation exactly matches the rerun verdict got and rel_error maps. Non-blocking harness findings are listed below.",
+  "evidence": [
+    {
+      "path": "benchmarks/CAD-FREE-SURFACE-TANK-EXACT/case.json",
+      "bytes": 6107,
+      "sha256": "ebab41c8b7959fcd127d7604fdc297191be7ce1743636701e4a20b835d4f3ef3"
+    },
+    {
+      "path": "benchmarks/CAD-FREE-SURFACE-TANK-EXACT/run.py",
+      "bytes": 27917,
+      "sha256": "0e15cd228d01e2be15c3a44d8c7acef189116ae20b78a0cd52bd3131cafe794a"
+    },
+    {
+      "path": "benchmarks/CAD-FREE-SURFACE-TANK-EXACT/independent_reference.py",
+      "bytes": 8956,
+      "sha256": "16a4e700af1e7194b87dfdfea5e29fbb7067359fc69cc6141698f840ad94e757"
+    },
+    {
+      "path": "benchmarks/CAD-FREE-SURFACE-TANK-EXACT/verdict.json",
+      "bytes": 15417,
+      "sha256": "19823c446f4a9b0ba654e4b10eae0f65610d530a79c491ed5c68b12fb60fcaca"
+    },
+    {
+      "path": "docs/m33483/independent_verify.py",
+      "bytes": 20872,
+      "sha256": "2543d2887dbefc8b8b2d8eca4e8fd6d81da188ea3a979ac79878b552854e444a"
+    },
+    {
+      "path": "docs/m33483/independent_verify.json",
+      "bytes": 22167,
+      "sha256": "4f0661f728049f345400a212eac062f75575f878de0d2c7cdebe50fdc6d7faff"
+    },
+    {
+      "path": "docs/m33483/rerun_stdout.txt",
+      "bytes": 1491,
+      "sha256": "29dd4f6879d0fc0a70669f8dc2a777a604e43964b8acd8cc05abeb120da1677e"
+    },
+    {
+      "path": "docs/m33483/pytest.txt",
+      "bytes": 690,
+      "sha256": "3e5dbedc05402d6d99062c66083a0fd82e2863bf997544313d6120cbd494ac0e"
+    },
+    {
+      "path": "docs/m33483/kb_check.json",
+      "bytes": 1009,
+      "sha256": "faf1c175404c3f54d91f172280cbb4f0b36a8210f924778c94c4e5eaf8d4bcb9"
+    },
+    {
+      "path": "docs/free_surface.md",
+      "bytes": 5653,
+      "sha256": "918d1676443a6dfa6d2695efbe586f8078196c24e1b74e0d447df66d5f375f43"
+    },
+    {
+      "path": "tests/test_free_surface.py",
+      "bytes": 14498,
+      "sha256": "d7a2b5dfd316bb5af878dc3625d92ddf500c204e0370e50f3d9e85b14c5d2650"
+    },
+    {
+      "path": "docs/m33483/REPORT.md",
+      "bytes": 7068,
+      "sha256": "767e96b5a95f84f947910b4c278cdd9939d0e895b1bb033a3db33ac5b814c88f"
+    },
+    {
+      "path": "docs/m33483/build_report.py",
+      "bytes": 16090,
+      "sha256": "3b6ddc3b5feb74c289e739d1068f8b0184f21f5f5c7eb109c5f833fe0a7522d9"
+    },
+    {
+      "path": "docs/m33483/report.json",
+      "bytes": 185257,
+      "sha256": "ea0a46ee3c86878ebeac844f8ef9651c8539be5d4b46166c00287935fb09e2f7"
+    },
+    {
+      "path": "docs/m33483/report_receipt.json",
+      "bytes": 13168,
+      "sha256": "7146829c799233b12bd5a0092b381d8c2856f53ca867b27a2af766469beb4f7d"
+    },
+    {
+      "path": "docs/m33483/audit_free_surface.png",
+      "bytes": 66219,
+      "sha256": "70ce2fca5a608cd6d140dc6e54114b60b24643a31f4c022f45d8d1d048d6fe93"
+    },
+    {
+      "path": "docs/m33483/audit_errors.png",
+      "bytes": 38813,
+      "sha256": "7b5eb733e125c8ec9f482e658c3a1e14a527f1ba3a25bbfc88d4835132e34f15"
+    },
+    {
+      "path": "docs/m33483/audit_sections.png",
+      "bytes": 27765,
+      "sha256": "72d2cd105663af9ce0cd132619b80f31504ee31144167dc25a9d3fef6df7d547"
+    }
+  ],
+  "scope_checks_performed": [
+    "Merged agent/m33481 fast-forward-equivalent into agent/m33483 and verified benchmark files unchanged from the reviewed commit.",
+    "Reran the verdict.json repro_cmd without modifying case configuration; exit 0, verdict PASS.",
+    "Recomputed all references from first-principles closed forms without importing the benchmark reference module.",
+    "Cross-checked closed forms with independent exact piecewise-polynomial section integration.",
+    "Recomputed got and rel_error directly from TensorCAD and matched the rerun verdict exactly.",
+    "Ran tests/test_free_surface.py: 20 passed.",
+    "Probed extra angles around both regime boundaries, a dense 0..80 deg volume sweep, and invalid inputs.",
+    "Attempted the three required platform knowledge-base checks; all returned HTTP 404."
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "blocking_for_current_verdict": false,
+      "title": "Reference verification is fail-open in the reusable harness",
+      "evidence": [
+        "benchmarks/CAD-FREE-SURFACE-TANK-EXACT/run.py:327-331 supersedes a mismatched ref and continues",
+        "benchmarks/CAD-FREE-SURFACE-TANK-EXACT/run.py:528 hardcodes reference_values_verified.pass=True"
+      ],
+      "reproduction": "Alter any case ref by more than reference_verification_rel_tol; run.py records it as superseded but can still return PASS.",
+      "impact": "No impact on this run because superseded is empty and every ref matches. It could mask future ref tampering or specification drift.",
+      "remediation": "Fail closed on any unapproved ref mismatch, or require an explicit reviewed ref-update record; set pass=(not superseded)."
+    },
+    {
+      "severity": "low",
+      "blocking_for_current_verdict": false,
+      "title": "Volume summary uses max volume and labels an absolute error as rel_error",
+      "evidence": [
+        "benchmarks/CAD-FREE-SURFACE-TANK-EXACT/run.py:384-387 uses max(row[\"volume\"])",
+        "benchmarks/CAD-FREE-SURFACE-TANK-EXACT/run.py:404-407 stores absolute volume difference under rel_error"
+      ],
+      "reproduction": "Inspect got/rel_error construction for liquid_volume_all_heels.",
+      "impact": "Current verdict is protected by the separate max_vol_abs_err check over every heel; only the summary field is misleading.",
+      "remediation": "Report the worst-volume row and name the field abs_error_m3, or add an explicit error_kind field."
+    },
+    {
+      "severity": "low",
+      "blocking_for_current_verdict": false,
+      "title": "Half-full wording conflicts with the numeric quarter-full tank",
+      "evidence": [
+        "benchmarks/CAD-FREE-SURFACE-TANK-EXACT/case.json ref locators say half-full",
+        "benchmarks/CAD-FREE-SURFACE-TANK-EXACT/case.json params give fill=2 m3 in an 8 m3 tank"
+      ],
+      "reproduction": "Compute fill_fraction=2/(4*2*1)=0.25 and compare with the locator text.",
+      "impact": "All numeric refs and the 14.036243467926479 deg window are self-consistent with the quarter-full machine parameters; no numeric change is warranted.",
+      "remediation": "Replace half-full wording with partly filled or quarter-full in future case text."
+    },
+    {
+      "severity": "info",
+      "blocking_for_current_verdict": false,
+      "title": "Required knowledge-base checks were unavailable",
+      "evidence": [
+        "docs/m33483/kb_check.json"
+      ],
+      "reproduction": "GET /tensor/knowledge_base, /tensor/negative_knowledge_ledger, and /tensor/oss_solutions with keywords=TensorCAD.",
+      "impact": "Same-domain ledger and OSS duplication checks remain unknown; local repo docs/tests were used instead.",
+      "remediation": "Restore or document the platform endpoints; do not treat this audit as having completed those ledger checks."
+    }
+  ],
+  "overstated_claims": [
+    "The word exact is valid only for the analytic prismatic rectangular-tank model; no physical experiment was performed.",
+    "The triangular-regime source is an independent derivation, not an accessed external finite-angle literature formula."
+  ],
+  "independence_limitations": [
+    "The reviewer and the original author share the same repository object database.",
+    "TensorCAD is imported to obtain got values; reference values do not import TensorCAD or the benchmark reference module.",
+    "No external experimental tank data were available; this is an analytic-geometry verification, not a physical experiment.",
+    "The three platform knowledge-base endpoints returned HTTP 404, so same-domain ledger/OSS checks could not be completed."
+  ],
+  "checks_not_run": [
+    "Physical slack-tank experiment",
+    "Non-prismatic tank, trim, multi-density layers, internal structure",
+    "Heel angles beyond the declared 0/5/10/20/45 degree set except the small-angle and boundary probes"
+  ],
+  "fail_stage": null,
+  "failure_reason": null,
+  "report_receipt": {
+    "id": 34852,
+    "status": "published",
+    "path": "docs/m33483/report_receipt.json"
+  }
+}

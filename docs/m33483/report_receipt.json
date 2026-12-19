@@ -1,0 +1,85 @@
+{
+  "http_status": 200,
+  "response": {
+    "id": 34852,
+    "title": "PASS \u2014 m33483 \u72ec\u7acb\u590d\u6838 CAD-FREE-SURFACE-TANK-EXACT",
+    "summary": "PASS\uff1a\u539f\u547d\u4ee4\u91cd\u8dd1\u4e0e\u72ec\u7acb\u95ed\u5f0f/\u7cbe\u786e\u79ef\u5206\u590d\u7b97\u4e00\u81f4\uff0cmax rel_err=3.884e-15\uff0cvolume abs err=4.441e-15 m3\uff1b20 tests passed\u3002",
+    "scenario_key": "BENCH-CAD-FREE-SURFACE-TANK-EXACT",
+    "mission_id": 33483,
+    "stage": null,
+    "tags": [
+      "TensorCAD",
+      "benchmark",
+      "independent-audit",
+      "free-surface",
+      "PASS"
+    ],
+    "figures": [
+      {
+        "name": "audit_free_surface.png",
+        "caption": "Figure 1. Independent closed-form curves, TensorCAD outputs, and the blind cosine-law negative control across the wall-sided/triangular transition."
+      },
+      {
+        "name": "audit_errors.png",
+        "caption": "Figure 2. Relative errors for all non-volume references against the predeclared 1e-10 tolerance; volume is checked separately by absolute error."
+      },
+      {
+        "name": "audit_sections.png",
+        "caption": "Figure 3. Wetted liquid sections at 0/5/10/20/45 deg from the independent level solve, showing the bottom-emergence transition."
+      }
+    ],
+    "status": "published",
+    "created_by": 1,
+    "created_at": "2026-12-19T17:38:13.021978+00:00",
+    "markdown": "# PASS \u2014 m33483 \u72ec\u7acb\u590d\u6838\uff1aCAD-FREE-SURFACE-TANK-EXACT \u5168\u91cf\u590d\u73b0\uff0c\u6700\u5927\u76f8\u5bf9\u8bef\u5dee 3.884e-15 \u2264 1e-10\n\n**mission**: m33483 \u00b7 **reviewed**: m33481 / `edb284c4a95275a07c15383f8e3dcc00ce363db7` \u00b7 **anchor**: BENCH-CAD-FREE-SURFACE-TANK-EXACT\n\n**headline**: PASS \u6309\u539f `repro_cmd` \u91cd\u8dd1\u9000\u51fa 0\uff1b\u72ec\u7acb\u95ed\u5f0f + \u7cbe\u786e\u5206\u6bb5\u591a\u9879\u5f0f\u79ef\u5206\u590d\u7b97 12 \u6761\u53c2\u8003\u503c\uff0cTensorCAD got \u4e0e\u91cd\u8dd1 verdict \u9010\u4f4d\u4e00\u81f4\uff1b\u975e\u4f53\u79ef\u91cf\u6700\u5927\u76f8\u5bf9\u8bef\u5dee 3.884e-15\uff0c\u4f53\u79ef\u6700\u5927\u7edd\u5bf9\u8bef\u5dee 4.441e-15 m\u00b3\u3002\u672a\u53d1\u73b0\u6539\u53c2\u8003\u503c\u3001\u653e\u5bbd\u5bb9\u5dee\u3001\u6539\u6d4b\u8bd5\u6216\u786c\u7f16\u7801 got\u3002\n\n## \u2460 \u6848\u4f8b\u4ecb\u7ecd\uff08\u7269\u7406\u80cc\u666f / \u51e0\u4f55 / \u53c2\u6570\u8868\uff09\n\n\u77e9\u5f62\u68f1\u67f1\u6db2\u8231\u6a2a\u503e\u65f6\u81ea\u7531\u6db2\u9762\u4fdd\u6301\u4e16\u754c\u6c34\u5e73\uff0c\u6db2\u4f53\u91cd\u5fc3\u5411\u4e0b\u8237\u6e38\u8d70\uff0cGZ \u4fee\u6b63\u4e3a\u8d1f\u3002\u672c\u6848\u4f8b\u8986\u76d6\u81ea\u7531\u6db2\u9762\u4ecd\u58c1\u5230\u58c1\u7684\u68af\u5f62\u533a\u4e0e\u8231\u5e95\u51fa\u9732\u540e\u7684\u4e09\u89d2\u533a\uff0c\u5e76\u68c0\u67e5\u4f53\u79ef\u5b88\u6052\u3001\u5947\u5bf9\u79f0\u3001\u5c0f\u89d2\u659c\u7387\u53ca\u4f59\u5f26\u5f8b\u8d1f\u5bf9\u7167\u3002\n\n| \u53c2\u6570 | \u503c | \u8bf4\u660e |\n|---|---:|---|\n| \u8231\u957f l | 4 m | \u7eb5\u8f74 |\n| \u8231\u5bbd b | 2 m | \u6a2a\u5256 |\n| \u8231\u9ad8 h | 1 m | \u8231\u5bb9 8 m\u00b3 |\n| \u88c5\u6db2\u4f53\u79ef | 2 m\u00b3 | \u88c5\u586b\u7387 0.25\uff0c\u6b63\u6d6e\u6db2\u9762\u9ad8 0.25 m |\n| \u5bc6\u5ea6\u6bd4 | 0.85 | rho_liquid/rho |\n| \u6392\u6c34\u4f53\u79ef | 100 m\u00b3 | GZ \u6298\u7b97\u57fa\u51c6 |\n| \u6a2a\u503e\u89d2 | 0, 5, 10, 20, 45 deg | \u9884\u58f0\u660e\u4e94\u70b9 |\n| \u58c1\u4fa7\u7a97\u53e3 | 14.03624346792648 deg | atan(2h0/b) |\n\n## \u2461 \u65b9\u6cd5\u4e0e\u5b9e\u73b0\n\n1. \u5148 `git merge --no-edit agent/m33481`\uff0c\u6838\u5bf9 `edb284c4` \u4ec5\u65b0\u589e 8 \u4e2a benchmark/report \u6587\u4ef6\uff1b\u6c42\u89e3\u5668\u4e0e\u65e2\u6709\u6d4b\u8bd5\u672a\u6539\u3002\n2. \u539f\u6837\u6267\u884c `python benchmarks/CAD-FREE-SURFACE-TANK-EXACT/run.py --out runs/CAD-FREE-SURFACE-TANK-EXACT`\uff0c\u672a\u6539 case \u914d\u7f6e\u3002\n3. \u72ec\u7acb\u53c2\u8003\u4e0d\u5bfc\u5165 benchmark \u7684 `independent_reference.py`\uff1a\u58c1\u4fa7\u7528\u68af\u5f62\u95ed\u5f0f\uff0c\u4e09\u89d2\u533a\u7531\u8d28\u91cf\u5b88\u6052 d\u00b2tan(phi)/2=V/l \u4e0e\u4e09\u89d2\u5f62\u91cd\u5fc3\u91cd\u5efa\uff1b\u518d\u7528\u81ea\u5199\u7cbe\u786e\u5206\u6bb5\u591a\u9879\u5f0f\u6761\u5e26\u79ef\u5206\u590d\u6838\u3002\n4. TensorCAD \u4ec5\u7528\u4e8e\u4ea7\u751f got\uff1b\u53c2\u8003\u503c\u3001got\u3001rel_error \u5168\u90e8\u7531 `docs/m33483/independent_verify.py` \u7a0b\u5e8f\u5316\u8f93\u51fa\u3002\n5. \u8fd0\u884c `tests/test_free_surface.py`\uff0c\u5e76\u8ffd\u52a0\u7a97\u53e3\u4e24\u4fa7\u300145\u00b0 \u8fb9\u754c\u30010\u201380\u00b0 \u4f53\u79ef\u626b\u63cf\u548c\u975e\u6cd5\u8f93\u5165\u63a2\u9488\u3002\n\n## \u2462 \u8ba1\u7b97\u7ed3\u679c\uff08ref vs got + \u8bef\u5dee\uff09\n\n| \u91cf | \u5355\u4f4d | ref | TensorCAD got | rel_error | \u5bb9\u5dee | \u5224\u5b9a |\n|---|---:|---:|---:|---:|---:|:---:|\n| upright_free_surface_inertia | m^4 | 2.666666666666667 | 2.666666666666667 | 0.000e+00 | 1e-10 | \u2705 |\n| small_angle_free_surface_GM_loss | m | 0.02266666666666666 | 0.02266666666666666 | 0.000e+00 | 1e-10 | \u2705 |\n| free_surface_width_at_5deg | m | 2.007639675086695 | 2.007639675086695 | 0.000e+00 | 1e-10 | \u2705 |\n| free_surface_width_at_10deg | m | 2.03085322377149 | 2.03085322377149 | 2.187e-16 | 1e-10 | \u2705 |\n| free_surface_inertia_at_10deg | m^4 | 2.79199319453498 | 2.791993194534978 | 6.362e-16 | 1e-10 | \u2705 |\n| GZ_shift_at_10deg | m | -0.003997213244413394 | -0.003997213244413391 | 8.680e-16 | 1e-10 | \u2705 |\n| free_surface_width_at_20deg | m | 1.763929605659144 | 1.763929605659147 | 1.259e-15 | 1e-10 | \u2705 |\n| free_surface_inertia_at_20deg | m^4 | 1.829458210952281 | 1.829458210952289 | 3.884e-15 | 1e-10 | \u2705 |\n| GZ_shift_at_20deg | m | -0.007590907071473382 | -0.007590907071473376 | 7.998e-16 | 1e-10 | \u2705 |\n| free_surface_width_at_45deg | m | 1.414213562373095 | 1.414213562373095 | 1.570e-16 | 1e-10 | \u2705 |\n| GZ_shift_at_45deg | m | -0.0105182133701499 | -0.0105182133701499 | 0.000e+00 | 1e-10 | \u2705 |\n| liquid_volume_all_heels | m^3 | 2 | 2.000000000000004 | 4.441e-15 | 1e-12 abs | \u2705 |\n\n### \u4e94\u89d2\u5168\u91cf\u5bf9\u7167\n\n| heel deg | \u533a | \u5f26\u5bbd m | \u60ef\u6027\u77e9 m\u2074 | GZ shift m | \u4f53\u79ef\u7edd\u5bf9\u8bef\u5dee m\u00b3 |\n|---:|---|---:|---:|---:|---:|\n| 0 | wall-sided | 2 | 2.666666666666667 | -0 | 3.553e-15 |\n| 5 | wall-sided | 2.007639675086695 | 2.697342244913257 | -0.001983090785891539 | 2.220e-16 |\n| 10 | wall-sided | 2.03085322377149 | 2.791993194534978 | -0.003997213244413391 | 1.332e-15 |\n| 20 | triangular | 1.763929605659147 | 1.829458210952289 | -0.007590907071473376 | 4.441e-15 |\n| 45 | triangular | 1.414213562373095 | 0.9428090415820636 | -0.0105182133701499 | 1.776e-15 |\n\n### \u8d1f\u5bf9\u7167\uff08\u76f2\u7528\u58c1\u4fa7\u4f59\u5f26\u5f8b\uff09\n\n| heel deg | \u5f26\u5bbd\u76f8\u5bf9\u8bef\u5dee | \u60ef\u6027\u77e9\u76f8\u5bf9\u8bef\u5dee | \u5224\u636e |\n|---:|---:|---:|---|\n| 20deg | 2.066e-01 | 7.567e-01 | \u22651% \u2705 |\n| 45deg | 1.000e+00 | 7.000e+00 | \u22651% \u2705 |\n\n## \u2463 \u7ed3\u679c\u56fe\n\n\u56fe 1 \u7ed9\u51fa\u72ec\u7acb\u95ed\u5f0f\u66f2\u7ebf\u3001TensorCAD got \u4e0e\u76f2\u4f59\u5f26\u5f8b\uff1b\u56fe 2 \u7ed9\u51fa\u5168\u90e8\u975e\u4f53\u79ef\u91cf\u8bef\u5dee\u4e0e 1e-10 \u5bb9\u5dee\uff1b\u56fe 3 \u7ed9\u51fa\u4e94\u4e2a\u6a2a\u503e\u89d2\u7684\u6e7f\u5256\u6db2\u4f53\u573a\u3002API \u62a5\u544a\u5185\u5d4c\u540c\u540d PNG\u3002\n\n## \u2464 \u6ce8\u610f\u70b9\u3001\u5931\u8d25\u6a21\u5f0f\u4e0e\u751f\u6001\u6469\u64e6\n\n- **\u88c5\u586b\u7387\u6587\u5b57\u4e0d\u4e00\u81f4**\uff1aref locator \u5199 half-full\uff0c\u4f46\u673a\u5668\u53c2\u6570\u4e3a 2/8=0.25\u3002\u5168\u90e8\u6570\u503c\u4e0e 14.036243468\u00b0 \u7a97\u53e3\u81ea\u6d3d\u4e8e quarter-full\uff0c\u6545\u672a\u6539\u914d\u7f6e\uff1b\u5efa\u8bae\u540e\u7eed\u53ea\u6539\u6587\u5b57\u3002\n- **45\u00b0 \u662f\u8fb9\u754c**\uff1a\u672c\u51e0\u4f55\u5728 45\u00b0 \u4e09\u89d2\u533a\u9876\u89d2\u6070\u89e6\u8231\u9876\uff1b\u66f4\u66ff\u533a\u5236\u4e0d\u5728\u672c\u6848\u4f8b\u95ed\u5f0f\u9002\u7528\u8303\u56f4\u3002\n- **\u65e0\u7269\u7406\u5b9e\u9a8c**\uff1aexact \u4ec5\u6307\u89e3\u6790\u68f1\u67f1\u8231\u6a21\u578b\u7cbe\u786e\uff1b\u975e\u68f1\u67f1\u3001\u7eb5\u503e\u3001\u5206\u5c42\u3001\u5185\u90e8\u6784\u4ef6\u672a\u9a8c\u8bc1\u3002\n- **\u77e5\u8bc6\u5e93\u4e09\u67e5\u53d7\u963b**\uff1a`knowledge_base`\u3001`negative_knowledge_ledger`\u3001`oss_solutions` \u5747 HTTP 404\uff1b\u5df2\u7528\u4ed3\u5185 `docs/free_surface.md` \u4e0e `tests/test_free_surface.py` \u4f5c\u4e3a\u72ec\u7acb\u6765\u6e90\uff0c\u4f46\u540c\u57df\u53f0\u8d26/OSS \u67e5\u91cd\u4ecd\u4e3a unknown\u3002\n- **\u53ef\u590d\u7528 harness \u975e\u963b\u585e\u95ee\u9898**\uff1a`run.py` \u7684 `reference_values_verified.pass` \u88ab\u786c\u7f16\u7801\u4e3a True\uff0c\u4e14\u4e0d\u4e00\u81f4 ref \u53ef\u88ab supersede \u540e\u4ecd PASS\uff1b\u672c\u5355 superseded \u4e3a\u7a7a\uff0c\u6545\u4e0d\u5f71\u54cd\u5f53\u524d\u5224\u5b9a\uff0c\u4f46\u5efa\u8bae\u540e\u7eed fail-closed\u3002\n- **\u4f53\u79ef\u6c47\u603b\u5b57\u6bb5**\uff1a`liquid_volume_all_heels` \u7684 got \u53d6\u6700\u5927\u4f53\u79ef\u3001rel_error \u5b9e\u4e3a\u7edd\u5bf9\u8bef\u5dee\uff1b\u72ec\u7acb\u7684\u5168\u89d2 `max_vol_abs_err` \u68c0\u67e5\u5f25\u8865\u4e86\u8be5\u5c55\u793a\u95ee\u9898\u3002\n\n### \u6536\u655b\u6027 / \u654f\u611f\u6027\n\n1. \u72ec\u7acb\u95ed\u5f0f vs \u7cbe\u786e\u5206\u6bb5\u79ef\u5206\u6700\u5927\u76f8\u5bf9\u5dee 4.127e-15\uff1b\u5206\u8fa8\u7387\u9971\u548c\uff0c\u975e\u5076\u7136\u543b\u5408\u3002\n2. \u5c0f\u89d2\u63a2\u6d4b 0.001\u00b0\uff1a\u659c\u7387\u76f8\u5bf9\u8bef\u5dee 1.515e-10\uff0c\u7b26\u5408 O(phi\u00b2) \u4f59\u9879\u3002\n3. \u533a\u5236\u8fb9\u754c 14.036243467926\u00b0\uff1a\u4e24\u95ed\u5f0f\u5f26\u5bbd/\u60ef\u6027\u77e9/\u91cd\u5fc3/GZ \u5dee\u5168\u4e3a 0\u3002\n4. \u8ffd\u52a0\u89d2\u70b9\u6700\u5927\u76f8\u5bf9\u8bef\u5dee 7.783e-13\uff1b0\u201380\u00b0 \u6bcf 0.1\u00b0 \u4f53\u79ef\u626b\u63cf\u6700\u5927\u7edd\u5bf9\u8bef\u5dee 5.773e-15 m\u00b3\uff0844.6\u00b0\uff09\u3002\n5. \u975e\u6cd5\u8f93\u5165\u63a2\u9488\uff1a{\"nonfinite_heel_rejected\": true, \"zero_displacement_rejected\": true, \"full_tank_rejected\": true}\u3002\n\n### \u5de5\u4ef6\u8def\u5f84\n\n- `benchmarks/CAD-FREE-SURFACE-TANK-EXACT/audit.json`\uff1a\u672c\u5355\u5ba1\u8ba1\u5224\u5b9a\u4e0e severity-ranked findings\n- `docs/m33483/independent_verify.py` / `.json`\uff1a\u72ec\u7acb\u590d\u7b97\u811a\u672c\u4e0e\u96f6\u624b\u6284\u6e90\n- `docs/m33483/rerun_stdout.txt`\u3001`pytest.txt`\u3001`kb_check.json`\uff1a\u539f\u59cb\u56de\u6267\n- `docs/m33483/audit_free_surface.png`\u3001`audit_errors.png`\u3001`audit_sections.png`\uff1a\u7ed3\u679c\u56fe\n- `runs/CAD-FREE-SURFACE-TANK-EXACT/`\uff1a\u539f\u547d\u4ee4\u91cd\u8dd1\u5de5\u4ef6\uff08\u4e0d\u5165 GitHub\uff09\n\n## \u2465 \u8bef\u5dee\u5224\u5b9a\n\n- \u975e\u4f53\u79ef 11 \u91cf\u6700\u5927\u76f8\u5bf9\u8bef\u5dee **3.884e-15**\uff0c\u4f53\u79ef\u6700\u5927\u7edd\u5bf9\u8bef\u5dee **4.441e-15 m\u00b3**\uff1b\u9884\u58f0\u660e\u5bb9\u5dee\u5206\u522b\u4e3a 1e-10 \u4e0e 1e-12 m\u00b3\uff0c\u5168\u90e8\u901a\u8fc7\u3002\n- \u662f\u5426 <3%\uff1a**\u662f**\uff0c\u4e14\u4f4e\u81f3 float64 \u820d\u5165\u91cf\u7ea7\u3002\n- \u72ec\u7acb\u590d\u7b97 got/rel_error \u4e0e\u539f\u91cd\u8dd1 verdict **\u9010\u4f4d\u4e00\u81f4**\uff1bpytest **20 passed**\u3002\n- \u6700\u7ec8\u5224\u5b9a\uff1a**PASS / approve with notes**\uff1b\u65e0 blocking finding\uff0cfail_stage=null\uff0cfailure_reason=null\u3002\n",
+    "ownership": {
+      "mission_id": 33483,
+      "owner": "1",
+      "bypass": null,
+      "figures_checked": 3
+    },
+    "readback": {
+      "submission_id": "db9ab275c5b24c8bb09f343e99747258",
+      "report_id": 34852,
+      "ok": true,
+      "readback": {
+        "ok": true,
+        "record_missing": false,
+        "codes": [],
+        "checks": [
+          {
+            "field": "markdown",
+            "ok": true,
+            "expected_digest": "9ab9c84a9f39434443687b7ef26dd42914b625e96481c71b73a0e2a1c5786af7",
+            "observed_digest": "9ab9c84a9f39434443687b7ef26dd42914b625e96481c71b73a0e2a1c5786af7",
+            "code": "",
+            "detail": ""
+          },
+          {
+            "field": "figures",
+            "ok": true,
+            "expected_digest": "41cfc706adcc03221b17af624a98bb5310612c0ba3fbd6d892b486f4f87c2234",
+            "observed_digest": "41cfc706adcc03221b17af624a98bb5310612c0ba3fbd6d892b486f4f87c2234",
+            "code": "",
+            "detail": ""
+          },
+          {
+            "field": "mission_id",
+            "ok": true,
+            "expected_digest": "7b868d2d705e64a79d12e41a24fd344ea2d0cd697af1b605e72b690103f46a4a",
+            "observed_digest": "7b868d2d705e64a79d12e41a24fd344ea2d0cd697af1b605e72b690103f46a4a",
+            "code": "",
+            "detail": ""
+          }
+        ],
+        "checked_fields": [
+          "markdown",
+          "figures",
+          "mission_id"
+        ]
+      },
+      "ledger_ok": true,
+      "ledger_error": null
+    }
+  }
+}

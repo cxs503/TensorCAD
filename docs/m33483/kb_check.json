@@ -1,0 +1,46 @@
+{
+  "mission_id": 33483,
+  "keywords": "TensorCAD",
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "healthy",
+      "version": "2.2.0",
+      "services": {
+        "api": "up",
+        "database": "up"
+      },
+      "capability_ledger": {
+        "path": "artifacts/capability_ledger/capability_ledger.json",
+        "sha256": "618d37ff38a162da385c05e84e23c04c9f761fc3f8355f4e37d5b4316b58ac89",
+        "schema_version": "2.0",
+        "capabilities": 21,
+        "unverified": 17,
+        "overclaim": 2,
+        "status": "OK",
+        "reasons": [],
+        "contract_version": "capability-ledger-consumer-contract/1.0"
+      }
+    }
+  },
+  "endpoints": {
+    "knowledge_base": {
+      "status": 404,
+      "body": {
+        "detail": "Not Found"
+      }
+    },
+    "negative_knowledge_ledger": {
+      "status": 404,
+      "body": {
+        "detail": "Not Found"
+      }
+    },
+    "oss_solutions": {
+      "status": 404,
+      "body": {
+        "detail": "Not Found"
+      }
+    }
+  }
+}
