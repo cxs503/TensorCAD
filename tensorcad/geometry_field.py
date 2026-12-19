@@ -787,10 +787,127 @@ def _report(checks: list[Any]) -> Any:
     return ValidationReport(tuple(checks))
 
 
+
+
+@dataclass(frozen=True)
+class ConeField(GeometryField):
+    """A right circular cone, apex at the origin, axis along +z.
+
+    Implicit field: ``F(r, z) = r * cos(alpha) - z * sin(alpha)``
+    where ``r = sqrt(x^2 + y^2)`` and ``alpha`` is the half-angle.
+
+    The zero set is the cone surface.  ``F < 0`` is inside (toward the axis),
+    ``F > 0`` is outside.  The gradient is
+
+        grad F = (cos(alpha) * x/r,  cos(alpha) * y/r,  -sin(alpha))
+
+    and the Hessian has non-zero entries only in the ``x``-``y`` block:
+
+        Hess F = cos(alpha)/r^3 * [[y^2, -xy, 0], [-xy, x^2, 0], [0, 0, 0]]
+
+    The cone is a developable surface: one principal curvature (meridian) is
+    identically zero, the other (circumferential) is ``cot(alpha) / s`` where
+    ``s`` is the slant distance from the apex.  Gaussian curvature vanishes
+    everywhere except at the apex singularity.
+
+    Reference: M. P. do Carmo, *Differential Geometry of Curves and Surfaces*,
+    2nd ed., 1976, Ch. 4 Sec. 2.
+    """
+
+    half_angle_deg: float = 30.0
+
+    kind: ClassVar[str] = "cone"
+    quantity: ClassVar[str] = IMPLICIT_FUNCTION
+
+    def __post_init__(self) -> None:
+        deg = float(self.half_angle_deg)
+        if not (0.0 < deg < 90.0):
+            raise FieldError(
+                f"half_angle_deg must be in (0, 90), got {deg}"
+            )
+        object.__setattr__(self, "half_angle_deg", deg)
+
+    @property
+    def _alpha(self) -> float:
+        return math.radians(self.half_angle_deg)
+
+    @property
+    def _cos_a(self) -> float:
+        return math.cos(self._alpha)
+
+    @property
+    def _sin_a(self) -> float:
+        return math.sin(self._alpha)
+
+    def _r(self, point: Sequence[float]) -> float:
+        """Radial distance from the z-axis."""
+        return math.sqrt(point[0] ** 2 + point[1] ** 2)
+
+    def signed_distance(self, points: Iterable[Sequence[float]]) -> list[float]:
+        """F(r, z) = r * cos(alpha) - z * sin(alpha)."""
+        cos_a = self._cos_a
+        sin_a = self._sin_a
+        values: list[float] = []
+        for point in _points(points):
+            r = self._r(point)
+            values.append(r * cos_a - point[2] * sin_a)
+        return values
+
+    def gradient(self, points: Iterable[Sequence[float]]) -> list[Point]:
+        """Analytic gradient of the implicit cone field."""
+        cos_a = self._cos_a
+        sin_a = self._sin_a
+        gradients: list[Point] = []
+        for point in _points(points):
+            r = self._r(point)
+            if r < 1e-15:
+                # On the z-axis the gradient is undefined (apex singularity).
+                # Return a zero vector; the curvature module will raise.
+                gradients.append((0.0, 0.0, 0.0))
+            else:
+                gradients.append((
+                    cos_a * point[0] / r,
+                    cos_a * point[1] / r,
+                    -sin_a,
+                ))
+        return gradients
+
+    def bounds(self) -> BoundingBox | None:
+        """Unbounded in z (cone extends to infinity); return None."""
+        return None
+
+    def state(self) -> dict[str, float]:
+        return {"half_angle_deg": self.half_angle_deg}
+
+    def with_state(self, **values: float) -> ConeField:
+        unknown = set(values) - {"half_angle_deg"}
+        if unknown:
+            raise FieldError(f"{self.kind} has no control(s) {sorted(unknown)}")
+        return ConeField(float(values.get("half_angle_deg", self.half_angle_deg)))
+
+    def parameters(self) -> dict[str, Any]:
+        return {"half_angle_deg": self.half_angle_deg}
+
+    def numpy_callable(self) -> Callable[[Any], Any] | None:
+        try:
+            import numpy as np
+        except ImportError:
+            return None
+        cos_a = self._cos_a
+        sin_a = self._sin_a
+
+        def evaluate(points: Any) -> Any:
+            arr = np.asarray(points, dtype=np.float64)
+            r = np.sqrt(arr[:, 0] ** 2 + arr[:, 1] ** 2)
+            return r * cos_a - arr[:, 2] * sin_a
+
+        return evaluate
+
 __all__ = [
     "IMPLICIT_FUNCTION",
     "SIGNED_DISTANCE",
     "TRUNCATED_SIGNED_DISTANCE",
+    "ConeField",
     "CylinderField",
     "EllipsoidField",
     "FieldError",
