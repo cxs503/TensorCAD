@@ -1,0 +1,45 @@
+{
+  "code": "CAD-S60-PARENT-SCALE-INV",
+  "title": "Series 60 five-parent similitude: coefficient invariance and volume/area scaling",
+  "physics": "The five Todd 1951 Series 60 parent forms must obey exact geometric similitude under uniform scaling: dimensionless coefficients and LCB/L stay fixed while displacement scales as s^3 and wetted area as s^2.",
+  "params": {
+    "metrics": [
+      "max_coefficient_relative_change_across_scales",
+      "max_volume_scale_law_relative_error",
+      "max_area_scale_law_relative_error"
+    ],
+    "analysis": "Report per-parent max relative coefficient change and per-scale V/A ratio errors; require monotone exact scaling, not merely a small absolute error.",
+    "decision": "Accept the Series 60 generator only if uniform scaling preserves all dimensionless parent particulars and obeys exact volume/area similitude.",
+    "cb_values": [0.6, 0.65, 0.7, 0.75, 0.8],
+    "grid_nx_nz": [161, 41],
+    "hypothesis": "For identical nx/nz topology, V(2s)/V(s)=8 and A(2s)/A(s)=4 to round-off, while Cb/Cm/Cp/Cwp/LCB-L remain unchanged for all five parents.",
+    "environment": "TensorCAD Python package; fixed grid; no random seed; standard CPU only.",
+    "alternatives": [
+      "correct similitude implementation",
+      "scale-dependent coefficient drift",
+      "mesh topology change with scale"
+    ],
+    "scale_factors": [0.5, 1.0, 2.0],
+    "stopping_rule": "Evaluate all 5 parents x 3 scales; stop only after every coefficient and both scale laws are recorded.",
+    "baseline_control": "The 1x parent is the control; the existing CAD-S60-PARENTS-TODD1951 case remains the absolute-table anchor.",
+    "base_dimensions_m": {"B": 1.5, "L": 10.0, "T": 0.6},
+    "repetition_rationale": "Five published parents and three scales cover the full table plus both refinement directions; deterministic, so no stochastic repetition is needed.",
+    "interpretation_limits": "Coefficient absoluteness is anchored by Todd 1951; similitude itself is an exact geometric law, not an empirical fit.",
+    "predeclared_thresholds": {
+      "rel_tol": 1e-10,
+      "all_parents_all_scales_must_pass": true
+    },
+    "safety_resource_limits": "<=2 min CPU; no network; no large artifacts.",
+    "variables_and_confounders": {
+      "nuisance": "mesh ratios must use identical topology; absolute mesh error is not the metric",
+      "controlled": ["nx/nz", "Cb", "Cwp", "LCB/L"]
+    }
+  },
+  "tolerance": {
+    "rel_tol": 1e-10,
+    "quantity": "max_relative_error_of_coefficient_volume_and_area_scale_laws"
+  },
+  "reference_source": "Exact geometric similitude (dimensional analysis) for the scale laws; docs/data/series60_published_parents.json (Todd 1951) for the absolute anchors. See verdict.notes for the step-0 verification of Cb0.80_published_Cm.",
+  "suggested_command": "python benchmarks/CAD-S60-PARENT-SCALE-INV/run.py --out runs/CAD-S60-PARENT-SCALE-INV",
+  "compute_estimate": "~2 min CPU"
+}
