@@ -1,0 +1,104 @@
+{
+ "code": "CAD-REFINE-CUBE-CONSERVATION",
+ "title": "Geometry-neutral mesh refinement conserves cube volume, area, centroid, and topology",
+ "physics": "Midpoint edge splitting of a closed unit-cube triangulation adds resolution but must leave all polyhedral integrals and Euler characteristic unchanged to round-off.",
+ "params": {
+  "metrics": [
+   "volume",
+   "surface_area",
+   "centroid_shift",
+   "euler_characteristic",
+   "watertight",
+   "edge_manifold",
+   "zero_area_faces",
+   "volume_relative_change",
+   "area_relative_change"
+  ],
+  "analysis": "Compare each rung to exact cube formulas and to the unrefined mesh; topology checks are exact booleans/integers.",
+  "decision": "Certify refinement as a geometry-neutral conservation operation before it is used in solver handoff ladders.",
+  "hypothesis": "For target edge lengths 1.0,0.5,0.25 m, the refined meshes remain watertight edge-manifold cubes with V=1 m^3, A=6 m^2, centroid shift zero, and chi=2.",
+  "projection": null,
+  "cube_side_m": 1.0,
+  "environment": "TensorCAD refine and mesh modules; float64; deterministic; no random seed.",
+  "alternatives": [
+   "exact conservation of V/A/centroid/topology",
+   "volume or area drift",
+   "hanging nodes or Euler-characteristic change"
+  ],
+  "stopping_rule": "Run all three targets and record every invariant; do not replace a failed rung with a coarser one.",
+  "baseline_control": "The unrefined outward-wound unit cube; no projection is allowed.",
+  "input_face_count": 12,
+  "repetition_rationale": "Three rungs exercise 0/1/2/3-edge split patterns while keeping the exact cube oracle fixed.",
+  "interpretation_limits": "Planar polyhedron only; conservation does not imply improved geometric accuracy, which is explicitly not claimed.",
+  "target_edge_lengths_m": [
+   1.0,
+   0.5,
+   0.25
+  ],
+  "predeclared_thresholds": {
+   "rel_tol": 1e-12,
+   "euler_exact": 2,
+   "abs_tol_centroid_m": 1e-12,
+   "zero_area_faces_exact": 0
+  },
+  "safety_resource_limits": "<=1 min CPU; <=384 faces at the finest rung; no network.",
+  "variables_and_confounders": {
+   "nuisance": "red-green conformity and shared midpoint indices",
+   "controlled": [
+    "input mesh",
+    "winding",
+    "no projection"
+   ]
+  }
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 1.0,
+   "source": "Exact polyhedral geometry",
+   "locator": "V=a^3 with a=1 m",
+   "quantity": "cube_volume"
+  },
+  {
+   "unit": "m^2",
+   "value": 6.0,
+   "source": "Exact polyhedral geometry",
+   "locator": "A=6a^2 with a=1 m",
+   "quantity": "cube_surface_area"
+  },
+  {
+   "unit": "m",
+   "value": 0.0,
+   "source": "Exact conservation of polyhedral first moments",
+   "locator": "midpoint subdivision tiles each planar parent exactly",
+   "quantity": "centroid_shift"
+  },
+  {
+   "unit": "1",
+   "value": 2.0,
+   "source": "Polyhedral topology",
+   "locator": "chi=V-E+F=2 for a closed sphere-topology cube",
+   "quantity": "euler_characteristic"
+  },
+  {
+   "unit": "1",
+   "value": 0.0,
+   "source": "Exact conservation of polyhedral volume",
+   "locator": "signed-volume integral invariant under planar tiling",
+   "quantity": "volume_relative_change"
+  },
+  {
+   "unit": "1",
+   "value": 0.0,
+   "source": "Exact conservation of polyhedral area",
+   "locator": "surface-area integral invariant under planar tiling",
+   "quantity": "area_relative_change"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 1e-12,
+  "quantity": "max_relative_error_of_volume_and_area"
+ },
+ "suggested_command": "python benchmarks/CAD-REFINE-CUBE-CONSERVATION/run.py --out runs/CAD-REFINE-CUBE-CONSERVATION",
+ "compute_estimate": "~1 min CPU"
+}
