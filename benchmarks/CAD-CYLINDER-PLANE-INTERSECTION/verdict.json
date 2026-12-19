@@ -1,0 +1,214 @@
+{
+  "mission_id": "m33502",
+  "round": 1,
+  "verdict": "PASS",
+  "case": "CAD-CYLINDER-PLANE-INTERSECTION",
+  "params": {
+    "radius_m": 1.0,
+    "height_m": 4.0,
+    "base_z_m": -2.0,
+    "plane_normal": [
+      0.0,
+      0.49999999999999994,
+      0.8660254037844387
+    ],
+    "plane_point_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "plane_patch_m": "6 x 6",
+    "samples_u_v": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        24
+      ],
+      [
+        256,
+        32
+      ],
+      [
+        512,
+        48
+      ]
+    ],
+    "refine_levels": 0
+  },
+  "ref": {
+    "ellipse_semi_major": 1.1547005383792515,
+    "ellipse_semi_minor": 1.0,
+    "ellipse_perimeter": 6.777917612701769,
+    "ellipse_area": 3.6275987284684352,
+    "closure_defect": 0.0,
+    "elliptic_parameter_m": 0.2499999999999999,
+    "complete_elliptic_E": 1.467462209339427,
+    "plane_angle_deg": 29.999999999999993
+  },
+  "reference_check": {
+    "spec_values": {
+      "ellipse_semi_major": 1.1547005383792515,
+      "ellipse_semi_minor": 1.0,
+      "ellipse_perimeter": 6.77791761270177,
+      "ellipse_area": 3.6275987284684352,
+      "closure_defect": 0.0
+    },
+    "checked_values": {
+      "ellipse_semi_major": 1.1547005383792515,
+      "ellipse_semi_minor": 1.0,
+      "ellipse_perimeter": 6.777917612701769,
+      "ellipse_area": 3.6275987284684352,
+      "closure_defect": 0.0
+    },
+    "signed_diff": {
+      "ellipse_semi_major": 0.0,
+      "ellipse_semi_minor": 0.0,
+      "ellipse_perimeter": -8.881784197001252e-16,
+      "ellipse_area": 0.0,
+      "closure_defect": 0.0
+    },
+    "match_within_1e-12_relative": true,
+    "method": "a=R/|n_z|, b=R, A=pi*a*b, P=4*a*E(m), E(m) by composite Simpson"
+  },
+  "got": {
+    "closed_curve_count": 1,
+    "closure_defect": 0.0,
+    "max_residual": 4.440892098500626e-16,
+    "perimeter": 6.777875130755991,
+    "enclosed_area": 3.627507973265314,
+    "observed_order": 1.9480803816631362
+  },
+  "rel_error": {
+    "perimeter": -6.267698754325256e-06,
+    "enclosed_area": -2.50179829452609e-05
+  },
+  "abs_rel_error": {
+    "perimeter": 6.267698754325256e-06,
+    "enclosed_area": 2.50179829452609e-05
+  },
+  "tolerance": {
+    "rel_tol": 0.0001,
+    "closure_abs_tol_m": 1e-09,
+    "residual_abs_tol_m": 1e-09,
+    "min_observed_order": 1.8,
+    "quantity": "relative_error_of_finest_ellipse_perimeter_and_area"
+  },
+  "gates": {
+    "one_closed_branch_at_finest": true,
+    "closure_within_tolerance": true,
+    "residual_within_tolerance": true,
+    "perimeter_within_tolerance": true,
+    "area_within_tolerance": true,
+    "observed_order_at_least_minimum": true,
+    "errors_decrease_monotonically": true,
+    "all_grids_executed": true
+  },
+  "convergence": {
+    "pairwise_order_perimeter": [
+      1.9955525210807543,
+      1.9517656173677238,
+      1.9954977663312046
+    ],
+    "pairwise_order_area": [
+      2.0015434809522104,
+      1.9480803816631362,
+      1.9966896211769551
+    ],
+    "global_order_perimeter_h_u": 1.9780213331706773,
+    "global_order_area_h_u": 1.9787020833040043,
+    "global_order_perimeter_h_uv": 2.6067697148559503,
+    "global_order_area_h_uv": 2.607709727202912,
+    "monotonic_perimeter": true,
+    "monotonic_area": true,
+    "observed_order": 1.9480803816631362
+  },
+  "repro_cmd": "python benchmarks/CAD-CYLINDER-PLANE-INTERSECTION/run.py --out runs/CAD-CYLINDER-PLANE-INTERSECTION",
+  "artifacts": [
+    "runs/CAD-CYLINDER-PLANE-INTERSECTION/results.json",
+    "benchmarks/CAD-CYLINDER-PLANE-INTERSECTION/verdict.json",
+    "runs/CAD-CYLINDER-PLANE-INTERSECTION/curve_vs_analytic.png",
+    "runs/CAD-CYLINDER-PLANE-INTERSECTION/convergence.png"
+  ],
+  "notes": "Reference values independently recomputed; spec match=True. Order gate uses the minimum consecutive order over perimeter and area with h=1/n_u; both error sequences must decrease. All branches closed on every grid=True. refine_levels=0 only; the known refine_levels>=1 oblique-seam NURBSError is outside this case and is not certified. Ecosystem friction: /tensor/knowledge_base, /tensor/negative_knowledge_ledger, and /tensor/oss_solutions returned HTTP 404 during the required opening check.",
+  "rungs": [
+    {
+      "samples": [
+        64,
+        16
+      ],
+      "wall_s": 0.2469796109944582,
+      "cpu_s": 0.24621822999999998,
+      "branch_count": 1,
+      "closed_curve_count": 1,
+      "closed_by": [
+        "seam"
+      ],
+      "closure_defect": 0.0,
+      "max_residual": 3.608224830031759e-16,
+      "perimeter": 6.775304427161947,
+      "enclosed_area": 3.622002566761846,
+      "abs_rel_error_perimeter": 0.0003855440105859116,
+      "abs_rel_error_area": 0.0015426628261477676
+    },
+    {
+      "samples": [
+        128,
+        24
+      ],
+      "wall_s": 0.6620256006717682,
+      "cpu_s": 0.66064022,
+      "branch_count": 1,
+      "closed_curve_count": 1,
+      "closed_by": [
+        "seam"
+      ],
+      "closure_defect": 0.0,
+      "max_residual": 4.440892098500626e-16,
+      "perimeter": 6.7772622992550415,
+      "enclosed_area": 3.626201184018053,
+      "abs_rel_error_perimeter": 9.66835957845312e-05,
+      "abs_rel_error_area": 0.00038525331906609934
+    },
+    {
+      "samples": [
+        256,
+        32
+      ],
+      "wall_s": 1.7271870989352465,
+      "cpu_s": 1.7222633299999999,
+      "branch_count": 1,
+      "closed_curve_count": 1,
+      "closed_by": [
+        "seam"
+      ],
+      "closure_defect": 0.0,
+      "max_residual": 4.440892098500626e-16,
+      "perimeter": 6.777748214387497,
+      "enclosed_area": 3.627236539681216,
+      "abs_rel_error_perimeter": 2.4992678275466545e-05,
+      "abs_rel_error_area": 9.984257199585016e-05
+    },
+    {
+      "samples": [
+        512,
+        48
+      ],
+      "wall_s": 5.0063990000635386,
+      "cpu_s": 4.98977239,
+      "branch_count": 1,
+      "closed_curve_count": 1,
+      "closed_by": [
+        "seam"
+      ],
+      "closure_defect": 0.0,
+      "max_residual": 4.440892098500626e-16,
+      "perimeter": 6.777875130755991,
+      "enclosed_area": 3.627507973265314,
+      "abs_rel_error_perimeter": 6.267698754325256e-06,
+      "abs_rel_error_area": 2.50179829452609e-05
+    }
+  ]
+}

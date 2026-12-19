@@ -1,0 +1,130 @@
+{
+  "mission_id": "m33505",
+  "role": "independent_reviewer",
+  "reviewed_mission": "m33502",
+  "case": "CAD-CYLINDER-PLANE-INTERSECTION",
+  "verdict": "PASS",
+  "headline": "PASS — m33502 report independently reproduced; all reference values, got values, gates, and convergence claims verified; no tampering found.",
+  "rerun": {
+    "repro_cmd": "python benchmarks/CAD-CYLINDER-PLANE-INTERSECTION/run.py --out runs/CAD-CYLINDER-PLANE-INTERSECTION",
+    "config_unchanged": true,
+    "config_note": "Re-run used the committed case.json/run.py verbatim (fast-forward merge of agent/m33502 onto origin/main 2e89e8d5). Only wall_s/cpu_s timing differs from the m33502 run (expected for wall-clock); every numerical quantity is bit-identical.",
+    "exit_code": 0,
+    "wall_s_total": 11.239,
+    "determinism": "bit-identical numerical reproduction across all four grids"
+  },
+  "rerun_got": {
+    "closed_curve_count": 1,
+    "closure_defect": 0.0,
+    "max_residual": 4.440892098500626e-16,
+    "perimeter": 6.777875130755991,
+    "enclosed_area": 3.627507973265314,
+    "observed_order": 1.9480803816631362
+  },
+  "rel_error": {
+    "perimeter": -6.267698754325256e-06,
+    "enclosed_area": -2.50179829452609e-05
+  },
+  "abs_rel_error": {
+    "perimeter": 6.267698754325256e-06,
+    "enclosed_area": 2.50179829452609e-05
+  },
+  "ref_check": {
+    "status": "PASS",
+    "method": "Independent recomputation of all five spec references from first principles, cross-checked by three independent libraries/methods.",
+    "details": {
+      "ellipse_semi_major": {
+        "spec": 1.1547005383792515,
+        "independent": 1.1547005383792515,
+        "formula": "a = R/cos(alpha) = 1/cos(30 deg) = 2/sqrt(3)",
+        "match": "exact"
+      },
+      "ellipse_semi_minor": {
+        "spec": 1.0,
+        "independent": 1.0,
+        "formula": "b = R = 1",
+        "match": "exact"
+      },
+      "ellipse_area": {
+        "spec": 3.6275987284684352,
+        "independent": 3.6275987284684352,
+        "formula": "A = pi*a*b = pi*2/sqrt(3)",
+        "match": "exact"
+      },
+      "ellipse_perimeter": {
+        "spec": 6.77791761270177,
+        "independent": 6.77791761270177,
+        "formula": "P = 4*a*E(m), m = 1-(b/a)^2 = 0.25",
+        "cross_checks": [
+          "mpmath.ellipe(0.25) = 1.4674622093394272 -> P = 6.77791761270177",
+          "scipy.special.ellipe(0.25) = 1.4674622093394272 -> P = 6.77791761270177",
+          "direct Gauss-Legendre 64-pt quadrature of ellipse arc length int_0^(2pi) sqrt((a sin t)^2+(b cos t)^2) dt = 6.77791761270177 (rel diff 0.0)"
+        ],
+        "match": "exact to machine precision"
+      },
+      "closure_defect": {
+        "spec": 0.0,
+        "independent": 0.0,
+        "formula": "topological: a closed plane conic has no seam defect",
+        "match": "exact"
+      }
+    },
+    "source_attribution": "Spec sources (analytic geometry of a plane cutting a right circular cylinder; Abramowitz & Stegun 1964 Section 17.3 complete elliptic integral E(k)) are standard and correct. E(0.5)=1.467462209339427 is a canonical tabulated value, confirmed by mpmath and scipy.",
+    "conclusion": "All five reference values trace to correct independent sources; no reference was altered to fit the result."
+  },
+  "tamper_check": {
+    "status": "PASS",
+    "method": "git diff origin/main(2e89e8d5)..HEAD(917207d2) — the complete m33502 delta",
+    "delta": "exactly 9 new files, 1497 insertions, 0 deletions: benchmarks/CAD-CYLINDER-PLANE-INTERSECTION/{README.md, build_report.py, case.json, report.md, run.py, verdict.json}, docs/m33502/{report.md, summary.json}, tests/test_benchmark_cad_cylinder_plane_intersection.py",
+    "findings": {
+      "ref_modified": false,
+      "tolerance_loosened": false,
+      "test_modified_to_pass": false,
+      "got_hardcoded": false,
+      "existing_code_touched": false
+    },
+    "evidence": [
+      "No pre-existing file (tensorcad/, tests/, benchmarks/ other than this case) was modified by the m33502 commit.",
+      "run.py computes all references from geometry (a=R/|n_z|, b=R, A=pi*a*b, P=4*a*E(m) with independent composite-Simpson E(m)); nothing is hardcoded.",
+      "got values are produced by the live tensorcad.nurbs_intersect.nurbs_surface_intersection call and written by run.py; the committed verdict.json is the run.py output, not a hand-edited file.",
+      "Independent re-run reproduced every numerical got value bit-identically, which is impossible if got were hardcoded to a different run."
+    ]
+  },
+  "gates_verified": {
+    "one_closed_branch_at_finest": true,
+    "closure_within_tolerance": true,
+    "residual_within_tolerance": true,
+    "perimeter_within_tolerance": true,
+    "area_within_tolerance": true,
+    "observed_order_at_least_minimum": true,
+    "errors_decrease_monotonically": true,
+    "all_grids_executed": true
+  },
+  "convergence_verified": {
+    "pairwise_order_perimeter": [1.9955525210807543, 1.9517656173677238, 1.9954977663312046],
+    "pairwise_order_area": [2.0015434809522104, 1.9480803816631362, 1.9966896211769551],
+    "observed_order": 1.9480803816631362,
+    "min_observed_order_gate": 1.8,
+    "monotonic_decrease": true,
+    "independent_recheck": "Pairwise orders recomputed by hand from the four rungs' abs_rel_error values with h=1/n_u; all >= 1.8 and both error sequences strictly decrease."
+  },
+  "cross_checks": {
+    "library_length_property": "reported_length matches independently-computed chord perimeter to <= 3.6e-15 on every grid (max_gap ~1e-15), confirming the returned polyline is dense and uniformly sampled.",
+    "pytest": "3/3 passed: tests/test_benchmark_cad_cylinder_plane_intersection.py (reference reproduction, Newell-area vs shoelace on analytic ellipse, chord-perimeter vs analytic, verdict contract + predeclared gates).",
+    "geometry_sanity": "Cylinder radius 1.0 m, height 4.0 m, base_z -2.0 m; plane normal [0, 0.5, 0.8660254] is unit length (|n|=1) and 30 deg from the cylinder axis; ellipse semi-axes 1.1547 x 1.0 m fit inside the 6 m x 6 m plane patch."
+  },
+  "scope_limitations": {
+    "refine_levels": "Certified only at refine_levels=0, as predeclared. The known refine_levels>=1 oblique-seam NURBSError is documented as a limitation in case.json/README/report, not hidden.",
+    "not_covered": "No OCCT industrial-kernel parity claim; no tangent/coincident/truncated-patch cases; no arc-length (only chord-length) measurement.",
+    "opening_three_checks": "/tensor/knowledge_base, /tensor/negative_knowledge_ledger, /tensor/oss_solutions returned HTTP 401 (auth) / 404 (as reported by m33502) — endpoint unavailable in this environment; recorded as ecosystem friction, not used to substitute evidence."
+  },
+  "evidence": [
+    "runs/CAD-CYLINDER-PLANE-INTERSECTION/results.json (independent re-run, mission_id m33502, verdict PASS, all 8 gates true)",
+    "benchmarks/CAD-CYLINDER-PLANE-INTERSECTION/verdict.json (re-run output; bit-identical to committed m33502 verdict except wall_s/cpu_s)",
+    "git diff origin/main..HEAD = 9 new files only (tamper-clean)",
+    "mpmath + scipy + direct Gauss-Legendre quadrature all reproduce P=6.77791761270177 and A=3.6275987284684352",
+    "pytest 3/3 PASS",
+    "runs/CAD-CYLINDER-PLANE-INTERSECTION/curve_vs_analytic.png and convergence.png (regenerated by re-run)"
+  ],
+  "disposition": "APPROVE — m33502 PASS is fully supported by independent reproduction. No blocking correctness or security issues found. Non-blocking notes: (1) order gate uses h=1/n_u while n_v also refines — predeclared and mitigated by the h_uv sensitivity diagnostic; (2) the three opening knowledge-base endpoints are unavailable in this environment (friction, not a defect of the benchmark)."
+}
