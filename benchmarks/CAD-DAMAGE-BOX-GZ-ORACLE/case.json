@@ -1,0 +1,75 @@
+{
+  "code": "CAD-DAMAGE-BOX-GZ-ORACLE",
+  "title": "Damaged box barge righting arm vs the exact closed-form oracle (midships 60%-permeable compartment)",
+  "physics": "The damaged righting arm GZ(phi) of a box hull with a full-breadth, 60%-permeable midships flooded compartment must match the exact closed-form oracle (piecewise-linear one-dimensional buoyancy integral, no grid) at every heel from 0 to 60 deg.",
+  "params": {
+    "B_m": 2.0,
+    "L_m": 10.0,
+    "T_m": 0.8,
+    "KG_m": 0.5,
+    "heels_deg": [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60],
+    "compartment": [4.0, 6.0, -0.8, 0.0, 0.6],
+    "freeboard_m": 1.0,
+    "displacement_m3": 16.0,
+    "compartment_note": "x0=4.0, x1=6.0 (midships), full breadth, z0=-0.8 (keel) to z1=0.0 (waterline), permeability 0.6",
+    "wall_sided_limit_deg": 38.65980825409009
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 0.0,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle, piecewise-linear integral); wall-sided box formula GZ=sin(phi)(GM+BM/2 tan^2 phi)",
+      "locator": "exact_damaged_arm(heel_deg=0, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)",
+      "quantity": "righting_arm_GZ_at_heel_0deg"
+    },
+    {
+      "unit": "m",
+      "value": 0.0642429833,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=10, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)",
+      "quantity": "righting_arm_GZ_at_heel_10deg"
+    },
+    {
+      "unit": "m",
+      "value": 0.1301944393,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=20, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)",
+      "quantity": "righting_arm_GZ_at_heel_20deg"
+    },
+    {
+      "unit": "m",
+      "value": 0.2081066415,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=30, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)",
+      "quantity": "righting_arm_GZ_at_heel_30deg"
+    },
+    {
+      "unit": "m",
+      "value": 0.3127716448,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=40, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)",
+      "quantity": "righting_arm_GZ_at_heel_40deg"
+    },
+    {
+      "unit": "m",
+      "value": 0.4215753223,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=50, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)",
+      "quantity": "righting_arm_GZ_at_heel_50deg"
+    },
+    {
+      "unit": "m",
+      "value": 0.46998558,
+      "source": "tests/damage_gz_oracle.py exact_damaged_arm (exact closed-form oracle)",
+      "locator": "exact_damaged_arm(heel_deg=60, ...) with L=10, B=2, T=0.8, KG=0.5, compartment=(4,6,-0.8,0,0.6)",
+      "quantity": "righting_arm_GZ_at_heel_60deg"
+    }
+  ],
+  "tolerance": {
+    "note": "The oracle is exact to double-precision round-off (no grid to refine); tests/test_damage_gz.py asserts abs=1e-11 agreement between the library and the oracle.",
+    "rel_tol": 1e-09,
+    "quantity": "max_abs_rel_error_over_righting_arm_at_all_heels_0_to_60deg"
+  },
+  "suggested_command": "python benchmarks/CAD-DAMAGE-BOX-GZ-ORACLE/run.py --out runs/case_cad_damage_box_gz",
+  "compute_estimate": "~1 min CPU"
+}
