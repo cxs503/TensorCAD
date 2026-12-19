@@ -1,0 +1,13 @@
+verdict=PASS max_rel_err=3.884e-15 max_vol_abs_err=4.441e-15 elapsed=2.03s
+  ok upright_free_surface_inertia             ref=2.6666666666666665       got=2.6666666666666665       err=0.000e+00
+  ok small_angle_free_surface_GM_loss         ref=0.022666666666666665     got=0.022666666666666665     err=0.000e+00
+  ok free_surface_width_at_5deg               ref=2.0076396750866947       got=2.0076396750866947       err=0.000e+00
+  ok free_surface_width_at_10deg              ref=2.0308532237714902       got=2.03085322377149         err=2.187e-16
+  ok free_surface_inertia_at_10deg            ref=2.79199319453498         got=2.791993194534978        err=6.362e-16
+  ok GZ_shift_at_10deg                        ref=-0.003997213244413394    got=-0.003997213244413391    err=8.680e-16
+  ok free_surface_width_at_20deg              ref=1.7639296056591445       got=1.7639296056591467       err=1.259e-15
+  ok free_surface_inertia_at_20deg            ref=1.8294582109522814       got=1.8294582109522886       err=3.884e-15
+  ok GZ_shift_at_20deg                        ref=-0.007590907071473382    got=-0.007590907071473376    err=7.998e-16
+  ok free_surface_width_at_45deg              ref=1.414213562373095        got=1.4142135623730951       err=1.570e-16
+  ok GZ_shift_at_45deg                        ref=-0.010518213370149895    got=-0.010518213370149895    err=0.000e+00
+  ok liquid_volume_all_heels                  ref=2.0                      got=2.0000000000000044       err=4.441e-15
