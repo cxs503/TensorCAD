@@ -1,0 +1,54 @@
+{
+  "mission_id": "m33534",
+  "round": 1,
+  "role": "independent_reviewer",
+  "verdict": "PASS",
+  "rerun_got": {
+    "box": {
+      "material_volume": 0.4880000000000154,
+      "outer_volume": 1.0,
+      "inner_volume": 0.5119999999999846
+    },
+    "sphere": {
+      "1": {
+        "grid": {"meridians": 12, "parallels": 6},
+        "material_volume": 1.9051959178631706,
+        "outer_volume": 3.7320508075688754,
+        "inner_volume": 1.8268548897057049
+      },
+      "2": {
+        "grid": {"meridians": 24, "parallels": 12},
+        "material_volume": 2.008892286080449,
+        "outer_volume": 4.070552360820178,
+        "inner_volume": 2.0616600747397293
+      },
+      "3": {
+        "grid": {"meridians": 48, "parallels": 24},
+        "material_volume": 2.035288247621593,
+        "outer_volume": 4.158971436341031,
+        "inner_volume": 2.123683188719438
+      }
+    }
+  },
+  "rel_error": {
+    "box_material_volume": 3.185066054252499e-14,
+    "sphere_material_volume": {
+      "1": 0.0679671683818925,
+      "2": 0.01723830696040526,
+      "3": 0.004325250330477093
+    },
+    "max_over_box_and_finest_sphere": 0.004325250330477093
+  },
+  "ref_check": "PASS. Both references are closed-form analytic outer-minus-inner volumes, re-derived independently in this audit: box V=1^3-(1-2*0.1)^3=1-0.8^3=0.488 m^3 (independent eval 0.4879999999999999, |diff|=1.1e-16); sphere V=(4*pi/3)*(1^3-0.8^3)=(4*pi/3)*0.488=2.0441296199357586 m^3 (independent eval 2.044129619935758, |diff|=4.4e-16). Both agree with case.json to 1e-12. Independent in-repo source: docs/shelling.md (GAP-CAD-011 acceptance-criterion doc) tabulates the same box value '0.488 = 1 - 0.8^3' and the same sphere ladder (12x6: 1.905196/2.044130/6.797%, 24x12: 2.008892/2.044130/1.724%, 48x24: 2.035288/2.044130/0.433%) to 6 significant figures.",
+  "tamper_check": "PASS. git diff origin/main...HEAD shows exactly 3 new files added by the m33527 branch (benchmarks/CAD-SHELL-VOLUME-LADDER/{case.json,run.py,verdict.json}), 445 insertions, 0 deletions; no existing ref/tolerance/test/gate file was modified. run.py evaluates both analytic references in code (never transcribed) and raises if they disagree with case.json beyond 1e-12; the tolerance (rel_tol=0.01) and gate (max_relative_error_over_box_and_finest_sphere_material_volume) are read from case.json, not hardcoded. No evidence of got-hardcoding, tolerance-widening or test-fudging.",
+  "independent_volume_check": "PASS. Independent signed-tetrahedron (divergence-theorem) volume computation on the same meshes reproduces run.py's volumes to round-off: outer 4.158971436340973 vs 4.158971436341031 (|diff|~6e-14), inner 2.12368318871943 vs 2.123683188719438 (|diff|~8e-15), material 2.0352882476215433 vs 2.035288247621593 (|diff|~5e-14). The inner surface is a genuine face-plane offset (d -> d-t, angle-weighted least-squares vertex solve), not a scaled sphere, so the O(h^2) material-volume deficit is a real geometric effect.",
+  "convergence_check": "PASS. Sphere rung errors 6.7967e-02 -> 1.7238e-02 -> 4.3253e-03 are strictly monotonic; refinement ratios 3.9428 and 3.9855 (both >3, approaching 4 as h->0) give observed orders 1.98 and 1.99, i.e. O(h^2). Finest rung (48x24) rel err 4.3253e-03 <= rel_tol 0.01; max over box+finest sphere = 4.3253e-03 <= 0.01. Hollow body watertight+edge-manifold: True.",
+  "evidence": [
+    "runs/CAD-SHELL-VOLUME-LADDER/results.json (rerun, identical to committed verdict.json except worktree path)",
+    "benchmarks/CAD-SHELL-VOLUME-LADDER/verdict.json (committed by m33527, reproduced bit-for-bit numerically)",
+    "docs/shelling.md (independent in-repo reference source: box 0.488=1-0.8^3 and sphere ladder table)",
+    "git diff origin/main...HEAD (tamper check: 3 new files, 0 modified)",
+    "independent tetrahedron volume recomputation (this audit, matches to ~1e-14)"
+  ],
+  "notes": "Independent review of m33527's PASS claim. Rerun via repro_cmd 'python benchmarks/CAD-SHELL-VOLUME-LADDER/run.py --out runs/CAD-SHELL-VOLUME-LADDER' (3.6 s wall, local) reproduced every number in the committed verdict.json. References re-derived independently and cross-checked against docs/shelling.md. No tampering found. Verdict: PASS."
+}
