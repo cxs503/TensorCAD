@@ -1,0 +1,224 @@
+{
+  "code": "CAD-SHEARFLOW-MULTICELL-SYMMETRY",
+  "mission_id": 33530,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "shear_centre_y": 2.0,
+    "shear_centre_z": 1.5
+  },
+  "ref_verification": {
+    "method": "independent wall-midline area integration + double mirror symmetry (Timoshenko/Megson thin-walled shear centre)",
+    "independent_centroid": {
+      "y": 2.0,
+      "z": 1.4999999999999996
+    },
+    "centroid_vs_ref_abs": {
+      "centroid_y_vs_ref_shear_centre_y": 0.0,
+      "centroid_z_vs_ref_shear_centre_z": 4.440892098500626e-16
+    },
+    "ref_values_unchanged": true
+  },
+  "got": {
+    "shear_centre_y": 2.0000000000000004,
+    "shear_centre_z": 1.5,
+    "section_centroid_y": 2.0,
+    "section_centroid_z": 1.4999999999999996,
+    "independent_centroid_y": 2.0,
+    "independent_centroid_z": 1.4999999999999996,
+    "cell_count": 2,
+    "cell_areas_m2": [
+      6.0,
+      6.0
+    ],
+    "torque_vertical_Nm": 4.440892098500626e-16,
+    "torque_horizontal_Nm": -5.412337245047638e-16,
+    "resultant_vertical": [
+      -4.753142324176451e-16,
+      1.0000000000000004
+    ],
+    "resultant_horizontal": [
+      0.9999999999999998,
+      4.0032080214849394e-17
+    ],
+    "residuals_vertical_shear": {
+      "equilibrium": 4.440892098500626e-16,
+      "transverse": 4.753142324176451e-16,
+      "continuity_N_per_m": 2.7755575615628914e-16,
+      "twist_dimensionless": 4.482688730015923e-17,
+      "junction_outflow_N_per_m": 2.7755575615628914e-16,
+      "cell_twist_integral": 3.552713678800501e-15
+    },
+    "residuals_horizontal_shear": {
+      "equilibrium": 2.220446049250313e-16,
+      "transverse": 4.0032080214849394e-17,
+      "continuity_N_per_m": 5.551115123125783e-17,
+      "twist_dimensionless": 6.652630516185253e-18,
+      "junction_outflow_N_per_m": 5.551115123125783e-17,
+      "cell_twist_integral": 8.155869142438651e-16
+    },
+    "global_sign": {
+      "vertical": -1,
+      "horizontal": -1
+    }
+  },
+  "rel_error": {
+    "shear_centre_y": 2.220446049250313e-16,
+    "shear_centre_z": 0.0
+  },
+  "max_relative_error": 2.220446049250313e-16,
+  "max_residual": 3.552713678800501e-15,
+  "tolerance": {
+    "rel_tol": 1e-10,
+    "residual_abs_tol": 1e-10,
+    "quantity": "max_relative_error_over_shear_centre_y_and_z"
+  },
+  "gates": {
+    "shear_centre_y": {
+      "passed": true,
+      "value": 2.220446049250313e-16,
+      "tol": 1e-10
+    },
+    "shear_centre_z": {
+      "passed": true,
+      "value": 0.0,
+      "tol": 1e-10
+    },
+    "residuals": {
+      "passed": true,
+      "value": 3.552713678800501e-15,
+      "tol": 1e-10
+    }
+  },
+  "sensitivity": {
+    "thickness_invariance": [
+      {
+        "thickness_m": 0.01,
+        "shear_centre_y": 2.0000000000000004,
+        "shear_centre_z": 1.5,
+        "err_y": 2.220446049250313e-16,
+        "err_z": 0.0
+      },
+      {
+        "thickness_m": 0.02,
+        "shear_centre_y": 2.0000000000000004,
+        "shear_centre_z": 1.5,
+        "err_y": 2.220446049250313e-16,
+        "err_z": 0.0
+      },
+      {
+        "thickness_m": 0.04,
+        "shear_centre_y": 2.0000000000000004,
+        "shear_centre_z": 1.5,
+        "err_y": 2.220446049250313e-16,
+        "err_z": 0.0
+      },
+      {
+        "thickness_m": 0.08,
+        "shear_centre_y": 2.0000000000000004,
+        "shear_centre_z": 1.5,
+        "err_y": 2.220446049250313e-16,
+        "err_z": 0.0
+      }
+    ],
+    "depth_scaling": [
+      {
+        "height_m": 1.0,
+        "shear_centre_y": 2.0000000000000004,
+        "shear_centre_z": 0.5000000000000001,
+        "expected_z": 0.5,
+        "err_z_vs_H_over_2": 2.220446049250313e-16
+      },
+      {
+        "height_m": 2.0,
+        "shear_centre_y": 2.0,
+        "shear_centre_z": 0.9999999999999997,
+        "expected_z": 1.0,
+        "err_z_vs_H_over_2": 3.3306690738754696e-16
+      },
+      {
+        "height_m": 3.0,
+        "shear_centre_y": 2.0000000000000004,
+        "shear_centre_z": 1.5,
+        "expected_z": 1.5,
+        "err_z_vs_H_over_2": 0.0
+      },
+      {
+        "height_m": 4.0,
+        "shear_centre_y": 2.0000000000000004,
+        "shear_centre_z": 2.0,
+        "expected_z": 2.0,
+        "err_z_vs_H_over_2": 0.0
+      }
+    ],
+    "force_magnitude_invariance": [
+      {
+        "shear_force_N": 1.0,
+        "shear_centre_y": 2.0000000000000004,
+        "shear_centre_z": 1.5
+      },
+      {
+        "shear_force_N": 100.0,
+        "shear_centre_y": 2.0000000000000004,
+        "shear_centre_z": 1.5
+      },
+      {
+        "shear_force_N": 8000.0,
+        "shear_centre_y": 2.0000000000000004,
+        "shear_centre_z": 1.5
+      }
+    ],
+    "unequal_cell_positive_control": {
+      "cell_widths_m": [
+        1.0,
+        3.0
+      ],
+      "height_m": 2.0,
+      "shear_centre_y": 1.7333333333333334,
+      "centroid_y": 1.857142857142857,
+      "offset_y": -0.12380952380952359,
+      "shear_centre_z": 0.9999999999999998,
+      "centroid_z": 1.0,
+      "documented_y_s": 1.733333333,
+      "documented_abs_diff": 3.33333360913457e-10,
+      "residuals_vertical": {
+        "equilibrium": 2.220446049250313e-16,
+        "transverse": 6.661338147750939e-16,
+        "continuity_N_per_m": 1.1102230246251565e-16,
+        "twist_dimensionless": 3.383536836952856e-17,
+        "junction_outflow_N_per_m": 1.1102230246251565e-16,
+        "cell_twist_integral": 3.552713678800501e-15
+      }
+    },
+    "vanishing_internal_web_limit": [
+      {
+        "inner_thickness_m": 0.1,
+        "side_web_q_mid_N_per_m": 544.1734417344177,
+        "merged_single_cell_q_mid_N_per_m": 1466.6666666666667,
+        "rel_diff_vs_single_cell": 0.6289726533628971,
+        "shared_web_q_mid_N_per_m": 2200.542005420054
+      },
+      {
+        "inner_thickness_m": 0.001,
+        "side_web_q_mid_N_per_m": 1417.5839960303483,
+        "merged_single_cell_q_mid_N_per_m": 1466.6666666666667,
+        "rel_diff_vs_single_cell": 0.033465457252035286,
+        "shared_web_q_mid_N_per_m": 103.47214060928957
+      },
+      {
+        "inner_thickness_m": 1e-09,
+        "side_web_q_mid_N_per_m": 1466.6666148888928,
+        "merged_single_cell_q_mid_N_per_m": 1466.6666666666667,
+        "rel_diff_vs_single_cell": 3.530302768178279e-08,
+        "shared_web_q_mid_N_per_m": 0.00010888888315925964
+      }
+    ]
+  },
+  "wall_time_s": 0.01249529980123043,
+  "repro_cmd": "python benchmarks/CAD-SHEARFLOW-MULTICELL-SYMMETRY/run.py --out runs/CAD-SHEARFLOW-MULTICELL-SYMMETRY",
+  "artifacts": [
+    "runs/CAD-SHEARFLOW-MULTICELL-SYMMETRY/results.json",
+    "runs/CAD-SHEARFLOW-MULTICELL-SYMMETRY/shear_flow_multicell.png"
+  ],
+  "notes": "Verdict: PASS. Symmetric two-cell box: cells [2.0, 2.0] m wide, H=3.0 m, t=0.02 m, unit shear force 1.0 N on both axes. Shear centre y=2.0000000000000004 (ref 2.0, rel err 2.220e-16); z=1.5 (ref 1.5, rel err 0.000e+00); tolerance 1e-10. Max residual (force/transverse/continuity/twist) 3.553e-15 vs tol 1e-10. Reference confirmed by independent wall-midline centroid (2, 1.5) and double mirror symmetry; no ref correction needed. Closed-form thin-walled solver => no discretisation error; residuals at round-off."
+}
