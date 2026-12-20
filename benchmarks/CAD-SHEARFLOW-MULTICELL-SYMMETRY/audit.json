@@ -1,0 +1,53 @@
+{
+  "mission_id": 33531,
+  "case": "CAD-SHEARFLOW-MULTICELL-SYMMETRY",
+  "round": 1,
+  "verdict": "PASS",
+  "subject": "m33530 (agent/m33530, commit 1b5153cb) — symmetric two-cell box shear centre, claimed PASS",
+  "rerun_got": {
+    "shear_centre_y": 2.0000000000000004,
+    "shear_centre_z": 1.5,
+    "section_centroid_y": 2.0,
+    "section_centroid_z": 1.4999999999999996,
+    "cell_count": 2,
+    "cell_areas_m2": [6.0, 6.0],
+    "torque_vertical_Nm": 4.440892098500626e-16,
+    "torque_horizontal_Nm": -5.412337245047638e-16,
+    "max_residual": 3.552713678800501e-15,
+    "wall_time_s": 0.0125
+  },
+  "rel_error": {
+    "shear_centre_y": 2.220446049250313e-16,
+    "shear_centre_z": 0.0,
+    "max_relative_error": 2.220446049250313e-16,
+    "tolerance": {"rel_tol": 1e-10, "residual_abs_tol": 1e-10,
+                  "quantity": "max_relative_error_over_shear_centre_y_and_z"},
+    "gates": {
+      "shear_centre_y": "PASS (2.22e-16 <= 1e-10)",
+      "shear_centre_z": "PASS (0.0 <= 1e-10)",
+      "residuals": "PASS (3.55e-15 <= 1e-10)"
+    }
+  },
+  "rerun_matches_committed_verdict": "bit-identical on all numeric/string fields (0 mismatches) between runs/CAD-SHEARFLOW-MULTICELL-SYMMETRY/results.json (auditor rerun) and benchmarks/CAD-SHEARFLOW-MULTICELL-SYMMETRY/verdict.json (committed by m33530)",
+  "ref_check": "PASS. Reference shear_centre_y=2.0 m, shear_centre_z=1.5 m confirmed by three independent routes: (1) pre-existing in-repo doc docs/shear_flow_multicell.md (present in main at 88c8aa15, NOT part of the m33530 branch) documents the same two-cell box 2x2 m wide / 3 m deep / 0.020 m plate with shear centre y=2.000000000000 m, z=1.500000000000 m at round-off; (2) auditor's own hand-written wall-midline area-weighted centroid (independent_review.py, route A) gives exactly y=2.0, z=1.5 (0.0 error vs ref); (3) standard thin-walled shear-centre theorem: a doubly symmetric section (mirror planes y=2.0 and z=1.5) has its shear centre at the centroid (Timoshenko & Gere 'Theory of Elastic Stability' / Megson 'Aircraft Structures for Engineering Students', Bredt-Batho no-twist condition). The solver's torque about the centroid is at round-off (4.44e-16, -5.41e-16 Nm), which is the mechanism that pins the shear centre to the centroid — the symmetry was not fed to the solver.",
+  "tamper_check": "PASS. (1) m33530 branch delta (88c8aa15..HEAD) = exactly 3 new files: benchmarks/CAD-SHEARFLOW-MULTICELL-SYMMETRY/{case.json, run.py, verdict.json}, 618 insertions, 0 deletions; no existing file modified. (2) The solver under test tensorcad/shear_flow_multicell.py was NOT touched by the branch (pre-existing in main; last commit 746b5a79 predates m33530). (3) No hardcoded got values: auditor re-derived y_s=2.0000000000000004, z_s=1.5 from the returned flow field (y_s = c_y + T_z/V_z, z_s = c_z - T_y/V_y) and it matches the solver's own output exactly; refs are not constants in run.py (they are read from case.json and cross-checked by an independent centroid routine). (4) Tolerances in case.json match the task spec (rel_tol 1e-10, residual_abs_tol 1e-10); no relaxation. (5) Rerun reproduces the committed verdict bit-identically. (6) The large `git diff main...HEAD` (3125 files) is an artefact of the stale local main ref (9f12643d vs the branch point 88c8aa15), not subject activity.",
+  "three_checks": {
+    "knowledge_base": "endpoint /tensor/knowledge_base unavailable in this environment (HTTP 404/401, as recorded by m33502 and sibling audits CAD-CYLINDER-PLANE-INTERSECTION / CAD-CONE-CURVATURE-LADDER); recorded as ecosystem friction. In-repo independent source used instead: docs/shear_flow_multicell.md (pre-existing, generated from artifacts, same case + same shear-centre values).",
+    "negative_knowledge_ledger": "endpoint /tensor/negative_knowledge_ledger unavailable (HTTP 404); no TensorCAD shear-flow negative entries found in worktree; recorded as ecosystem friction.",
+    "oss_solutions": "endpoint /tensor/oss_solutions unavailable (HTTP 404); no TensorCAD shear-flow-specific OSS entry found in worktree; recorded as ecosystem friction."
+  },
+  "evidence": [
+    "runs/CAD-SHEARFLOW-MULTICELL-SYMMETRY/results.json (auditor rerun via repro_cmd, 0.0125 s, bit-identical to committed verdict)",
+    "benchmarks/CAD-SHEARFLOW-MULTICELL-SYMMETRY/independent_review.py (auditor's independent hand-written centroid + flow-field re-derivation)",
+    "git diff 88c8aa15..HEAD --stat (subject branch scope: 3 new files, 618 insertions, 0 deletions)",
+    "git show 1b5153cb (subject commit: only the 3 benchmark files)",
+    "git log -- tensorcad/shear_flow_multicell.py (solver untouched by subject; last commit 746b5a79 predates m33530)",
+    "docs/shear_flow_multicell.md (pre-existing in-repo doc confirming ref values y=2.0, z=1.5)"
+  ],
+  "checks_not_run": [
+    "no physical experiment (analytic thin-walled case; not applicable)",
+    "no mesh/FEM cross-check: the solver is closed-form (continuity + Bredt no-twist per cell, no discretisation), so residuals at round-off are the expected and sufficient check",
+    "knowledge_base / negative_knowledge_ledger / oss_solutions platform queries not executed (endpoints 404 in this environment); recorded as ecosystem friction, not used to substitute evidence"
+  ],
+  "notes": "Independent review (m33531) of m33530's PASS claim: rerun reproduces the committed verdict bit-identically; reference values confirmed by an independent hand-written centroid and the pre-existing in-repo doc; no tampering (branch adds only the 3 benchmark files, solver untouched, no hardcoded got, no tolerance relaxation). Shear centre y=2.0000000000000004 (ref 2.0, rel err 2.22e-16), z=1.5 (ref 1.5, rel err 0.0); max residual 3.55e-15 vs tol 1e-10. The m33530 PASS claim is upheld."
+}

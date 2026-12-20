@@ -1,0 +1,42 @@
+{
+  "code": "CAD-SHEARFLOW-MULTICELL-SYMMETRY",
+  "title": "Symmetric two-cell box shear flow: exact shear centre and closed-cell equilibrium",
+  "physics": "A symmetric two-cell rectangular box under unit vertical and horizontal shear must have its shear centre at the section centroid and satisfy force, torque, continuity and twist compatibility.",
+  "params": {
+    "height_m": 3.0,
+    "shear_axes": [
+      "z",
+      "y"
+    ],
+    "cell_widths_m": [
+      2.0,
+      2.0
+    ],
+    "residual_abs_tol": 1e-10,
+    "wall_thickness_m": 0.02,
+    "unit_shear_force_N": 1.0
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 2.0,
+      "source": "Thin-walled multi-cell shear-flow symmetry; linear elasticity. Doubly symmetric section (mirror planes y=2.0 and z=1.5) => shear centre coincides with centroid; verified independently in run.py by wall-midline area integration (centroid y=2.0) and graph symmetry reflection. Thin-walled shear centre theory: Timoshenko & Gere, 'Theory of Elastic Stability' / Megson, 'Aircraft Structures for Engineering Students' ch. on multi-cell shear flow (Bredt-Batho no-twist condition).",
+      "locator": "Mirror axis of two equal 2 m cells; y=(0+4)/2",
+      "quantity": "shear_centre_y"
+    },
+    {
+      "unit": "m",
+      "value": 1.5,
+      "source": "Thin-walled multi-cell shear-flow symmetry; linear elasticity. Doubly symmetric section => shear centre at centroid z=H/2; verified independently in run.py by wall-midline area integration (centroid z=1.5).",
+      "locator": "Mid-depth of H=3 m box; z=H/2",
+      "quantity": "shear_centre_z"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-10,
+    "quantity": "max_relative_error_over_shear_centre_y_and_z"
+  },
+  "suggested_command": "python benchmarks/CAD-SHEARFLOW-MULTICELL-SYMMETRY/run.py --out runs/CAD-SHEARFLOW-MULTICELL-SYMMETRY",
+  "compute_estimate": "~1 min CPU",
+  "implementation": "tensorcad.shear_flow_multicell: multi_cell_box_section / multi_cell_shear_flow / multi_cell_shear_centre (closed-form thin-walled graph solver; no discretisation)"
+}
