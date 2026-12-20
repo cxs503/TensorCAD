@@ -1,0 +1,101 @@
+{
+  "code": "CAD-BOX-INCLINED-HALFVOLUME",
+  "title": "Combined heel-trim box: exact half-volume moments and world-frame waterplane centroid",
+  "physics": "A rectangular barge at simultaneous 30 deg heel and 5 deg trim is cut by a half-volume plane; exact polyhedron moments, waterplane inertia and GZ provide a closed-form oracle.",
+  "params": {
+    "kg_m": 1.2,
+    "beam_m": 3.0,
+    "depth_m": 2.0,
+    "heel_deg": 30.0,
+    "length_m": 10.0,
+    "trim_deg": 5.0,
+    "displacement_m3": 30.0,
+    "waterplane_centroid_frame": "world body frame",
+    "reference_precision_decimal_digits": 80
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 30.0,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; V=LBD/2",
+      "quantity": "displacement_volume"
+    },
+    {
+      "unit": "m",
+      "value": 0.8021098131552493,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; first moment / V",
+      "quantity": "centre_of_buoyancy_x"
+    },
+    {
+      "unit": "m",
+      "value": 0.4199693181817913,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; first moment / V",
+      "quantity": "centre_of_buoyancy_y"
+    },
+    {
+      "unit": "m",
+      "value": 0.6568810417038327,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; first moment / V",
+      "quantity": "centre_of_buoyancy_z"
+    },
+    {
+      "unit": "m^2",
+      "value": 32.03590612218242,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; Green theorem on cut polygon",
+      "quantity": "waterplane_area"
+    },
+    {
+      "unit": "m",
+      "value": 0.0,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; central symmetry gives x=0",
+      "quantity": "waterplane_centroid_x"
+    },
+    {
+      "unit": "m",
+      "value": 0.0,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; central symmetry gives y=0",
+      "quantity": "waterplane_centroid_y"
+    },
+    {
+      "unit": "m",
+      "value": 1.0,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; plane passes through z=D/2",
+      "quantity": "waterplane_centroid_z"
+    },
+    {
+      "unit": "m^4",
+      "value": 27.76141772321732,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; polygon second moment about centroid",
+      "quantity": "waterplane_transverse_inertia"
+    },
+    {
+      "unit": "m^4",
+      "value": 250.61064318823347,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; polygon second moment about centroid",
+      "quantity": "waterplane_longitudinal_inertia"
+    },
+    {
+      "unit": "m",
+      "value": 0.09214461920737754,
+      "source": "Exact rectangular-box half-space moments; independent 80-digit polyhedron calculation",
+      "locator": "Plane through box centre; six-face clipping plus signed-tetrahedron volume/moment formula; heel=30 deg, trim=5 deg; GZ=t.(B-G), t=normalize(n x forward_projected)",
+      "quantity": "righting_arm_at_kg_1.2"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "max_scaled_error_with_zero_floor_1e-12_over_all_listed_quantities"
+  },
+  "suggested_command": "python benchmarks/CAD-BOX-INCLINED-HALFVOLUME/run.py --out runs/CAD-BOX-INCLINED-HALFVOLUME",
+  "compute_estimate": "~1 min CPU"
+}

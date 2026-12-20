@@ -394,7 +394,7 @@ def submerged_box(
         coords = [(_dot(p, u), _dot(p, v)) for p in cap]
         area, cu, cv, ixx, iyy = _polygon_props(coords)
         area, ixx, iyy = abs(area), abs(ixx), abs(iyy)
-        centroid = tuple(cu * u[k] + cv * v[k] for k in range(3))  # type: ignore[assignment]
+        centroid = tuple(c * n[k] + cu * u[k] + cv * v[k] for k in range(3))  # type: ignore[assignment]
         i_trans, i_long = ixx, iyy
 
     vertices = len({tuple(round(co, 12) for co in p) for poly in faces for p in poly})
