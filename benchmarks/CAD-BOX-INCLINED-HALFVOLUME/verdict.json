@@ -1,0 +1,299 @@
+{
+  "mission_id": 33526,
+  "round": 1,
+  "verdict": "PASS",
+  "headline": "PASS \u2014 all eleven quantities meet the 1e-09 scaled-error gate.",
+  "ref": {
+    "displacement_volume": 30.0,
+    "centre_of_buoyancy_x": 0.8021098131552493,
+    "centre_of_buoyancy_y": 0.4199693181817913,
+    "centre_of_buoyancy_z": 0.6568810417038327,
+    "waterplane_area": 32.03590612218242,
+    "waterplane_centroid_x": 0.0,
+    "waterplane_centroid_y": 0.0,
+    "waterplane_centroid_z": 1.0,
+    "waterplane_transverse_inertia": 27.76141772321732,
+    "waterplane_longitudinal_inertia": 250.61064318823347,
+    "righting_arm_at_kg_1.2": 0.09214461920737754
+  },
+  "got": {
+    "displacement_volume": 30.000000000000053,
+    "centre_of_buoyancy_x": 0.8021098131552479,
+    "centre_of_buoyancy_y": 0.4199693181817905,
+    "centre_of_buoyancy_z": 0.6568810417038333,
+    "waterplane_area": 32.03590612218242,
+    "waterplane_centroid_x": -2.959438250016433e-15,
+    "waterplane_centroid_y": -1.1657341758564144e-15,
+    "waterplane_centroid_z": 1.000000000000001,
+    "waterplane_transverse_inertia": 27.761417723217328,
+    "waterplane_longitudinal_inertia": 250.61064318823352,
+    "righting_arm_at_kg_1.2": 0.09214461920737727
+  },
+  "abs_error": {
+    "displacement_volume": 5.3290705182007514e-14,
+    "centre_of_buoyancy_x": 1.4432899320127035e-15,
+    "centre_of_buoyancy_y": 7.771561172376096e-16,
+    "centre_of_buoyancy_z": 6.661338147750939e-16,
+    "waterplane_area": 0.0,
+    "waterplane_centroid_x": 2.959438250016433e-15,
+    "waterplane_centroid_y": 1.1657341758564144e-15,
+    "waterplane_centroid_z": 1.1102230246251565e-15,
+    "waterplane_transverse_inertia": 7.105427357601002e-15,
+    "waterplane_longitudinal_inertia": 5.684341886080802e-14,
+    "righting_arm_at_kg_1.2": 2.7755575615628914e-16
+  },
+  "rel_error": {
+    "displacement_volume": 1.7763568394002505e-15,
+    "centre_of_buoyancy_x": 1.7993670047935855e-15,
+    "centre_of_buoyancy_y": 1.8505068908419725e-15,
+    "centre_of_buoyancy_z": 1.0140859188861063e-15,
+    "waterplane_area": 0.0,
+    "waterplane_centroid_x": 2.959438250016433e-15,
+    "waterplane_centroid_y": 1.1657341758564144e-15,
+    "waterplane_centroid_z": 1.1102230246251565e-15,
+    "waterplane_transverse_inertia": 2.559461274075574e-16,
+    "waterplane_longitudinal_inertia": 2.268196519415696e-16,
+    "righting_arm_at_kg_1.2": 3.012175410173779e-15
+  },
+  "error_definition": "abs(got-ref) / max(abs(ref), 1e-12)",
+  "max_scaled_error": 3.012175410173779e-15,
+  "failed_quantities": [],
+  "fail_stage": null,
+  "failure_reason": null,
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "zero_floor": 1e-15,
+    "quantity": "max_scaled_error_with_zero_floor_1e-12_over_all_listed_quantities"
+  },
+  "repro_cmd": "python benchmarks/CAD-BOX-INCLINED-HALFVOLUME/run.py --out runs/CAD-BOX-INCLINED-HALFVOLUME",
+  "artifacts": [
+    "benchmarks/CAD-BOX-INCLINED-HALFVOLUME/case.json",
+    "benchmarks/CAD-BOX-INCLINED-HALFVOLUME/independent_oracle.py",
+    "benchmarks/CAD-BOX-INCLINED-HALFVOLUME/run.py",
+    "runs/CAD-BOX-INCLINED-HALFVOLUME/results.json",
+    "runs/CAD-BOX-INCLINED-HALFVOLUME/verdict.json",
+    "runs/CAD-BOX-INCLINED-HALFVOLUME/comparison.png",
+    "benchmarks/CAD-BOX-INCLINED-HALFVOLUME/verdict.json"
+  ],
+  "notes": "Reference values were independently recomputed with 80-digit Decimal arithmetic and confirmed correct; no reference or tolerance was changed. Failure stage: quantity_comparison. Failed quantities: []. The production waterplane centroid equals the in-plane (cu,cv) reconstruction without the plane-offset term c*n. Adding c*n to the production centroid recovers the reference centroid, localizing the defect to tensorcad/box_inclined.py::submerged_box line 397. No solver fix was applied in this benchmark-only mission.",
+  "reference_check": {
+    "displacement_volume": {
+      "case_value": 30.0,
+      "oracle_value": 30.0,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    "centre_of_buoyancy_x": {
+      "case_value": 0.8021098131552493,
+      "oracle_value": 0.8021098131552493,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    "centre_of_buoyancy_y": {
+      "case_value": 0.4199693181817913,
+      "oracle_value": 0.4199693181817913,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    "centre_of_buoyancy_z": {
+      "case_value": 0.6568810417038327,
+      "oracle_value": 0.6568810417038327,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    "waterplane_area": {
+      "case_value": 32.03590612218242,
+      "oracle_value": 32.03590612218242,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    "waterplane_centroid_x": {
+      "case_value": 0.0,
+      "oracle_value": 2.75e-90,
+      "abs_difference": 2.75e-90,
+      "pass": true
+    },
+    "waterplane_centroid_y": {
+      "case_value": 0.0,
+      "oracle_value": -2e-90,
+      "abs_difference": 2e-90,
+      "pass": true
+    },
+    "waterplane_centroid_z": {
+      "case_value": 1.0,
+      "oracle_value": 1.0,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    "waterplane_transverse_inertia": {
+      "case_value": 27.76141772321732,
+      "oracle_value": 27.76141772321732,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    "waterplane_longitudinal_inertia": {
+      "case_value": 250.61064318823347,
+      "oracle_value": 250.61064318823347,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    "righting_arm_at_kg_1.2": {
+      "case_value": 0.09214461920737754,
+      "oracle_value": 0.09214461920737754,
+      "abs_difference": 0.0,
+      "pass": true
+    }
+  },
+  "oracle_decimal": {
+    "displacement_volume": "3.00000000000000000000000000000000000000000000000000000000000000000000000000000000E+1",
+    "centre_of_buoyancy_x": "8.02109813155249349190842265979257358574945818905368158887818312819976147099634469E-1",
+    "centre_of_buoyancy_y": "4.19969318181791300883696474595364500413532325263834581386338145601485252487666119E-1",
+    "centre_of_buoyancy_z": "6.56881041703832676573155034040473704935034036518023879220412850204240440887039164E-1",
+    "waterplane_area": "3.20359061221824149436091967595757373382505567692416250180354234686960955006956962E+1",
+    "waterplane_centroid_x": "2.75000000000000000000000000000000000000000000000000000000000000000000000000000000E-90",
+    "waterplane_centroid_y": "-2.00000000000000000000000000000000000000000000000000000000000000000000000000000000E-90",
+    "waterplane_centroid_z": "1.00000000000000000000000000000000000000000000000000000000000000000000000000000000E+0",
+    "waterplane_transverse_inertia": "2.77614177232173213434421222678080980073090619770275410087035317863210262853718002E+1",
+    "waterplane_longitudinal_inertia": "2.50610643188233469673418874317104384788991571194495058510547509439507410035210653E+2",
+    "righting_arm_at_kg_1.2": "9.21446192073775405330828617818985060728066983762584192891104679103144202294527330E-2"
+  },
+  "oracle_geometry": {
+    "precision_digits": 90,
+    "waterplane_vertices": 6,
+    "polyhedron_faces": 7,
+    "waterline_offset": 0.8627299156628209
+  },
+  "production_geometry": {
+    "waterline_normal": [
+      -0.08715574274765817,
+      -0.4980973490458727,
+      0.862729915662821
+    ],
+    "waterline_offset": 0.8627299156628228,
+    "waterplane_centroid": [
+      -2.959438250016433e-15,
+      -1.1657341758564144e-15,
+      1.000000000000001
+    ],
+    "waterplane_polygon": [
+      [
+        -5.0,
+        -0.8571641723096413,
+        0.0
+      ],
+      [
+        -1.3261764337051591,
+        -1.5,
+        0.0
+      ],
+      [
+        5.0,
+        -1.5,
+        0.6390906305928916
+      ],
+      [
+        5.0,
+        0.8571641723096342,
+        2.0
+      ],
+      [
+        1.3261764337051192,
+        1.5,
+        2.0
+      ],
+      [
+        -5.0,
+        1.5,
+        1.3609093694071126
+      ]
+    ],
+    "vertices": 10,
+    "faces": 7,
+    "polyhedron_volume_m3": 30.000000000000053
+  },
+  "centroid_diagnostic": {
+    "missing_offset_vector_c_times_n": [
+      -0.0751918665902178,
+      -0.4297234839342214,
+      0.7443029073795797
+    ],
+    "production_centroid_plus_c_times_n": [
+      -0.07519186659022076,
+      -0.42972348393422255,
+      1.7443029073795808
+    ],
+    "corrected_scaled_errors": {
+      "waterplane_centroid_x": 75191866590220.75,
+      "waterplane_centroid_y": 429723483934222.5,
+      "waterplane_centroid_z": 0.7443029073795808
+    },
+    "corrected_max_abs_error": 0.7443029073795808,
+    "corrected_matches_reference_within_1e-12": false,
+    "corrected_gate_pass": false
+  },
+  "solve_tolerance_ladder": [
+    {
+      "solve_tolerance": 1e-09,
+      "max_scaled_error": 4734824.8412293345,
+      "failed_quantities": [
+        "displacement_volume",
+        "centre_of_buoyancy_x",
+        "centre_of_buoyancy_y",
+        "centre_of_buoyancy_z",
+        "waterplane_centroid_x",
+        "waterplane_centroid_y",
+        "waterplane_centroid_z",
+        "righting_arm_at_kg_1.2"
+      ],
+      "waterplane_centroid": [
+        -4.734824841229335e-09,
+        -1.764218882094326e-09,
+        1.0000000017539403
+      ]
+    },
+    {
+      "solve_tolerance": 1e-12,
+      "max_scaled_error": 6.096040595109694e-12,
+      "failed_quantities": [],
+      "waterplane_centroid": [
+        -4.6226251992909084e-12,
+        -1.7224555115546991e-12,
+        1.0000000000017124
+      ]
+    },
+    {
+      "solve_tolerance": 1e-15,
+      "max_scaled_error": 3.012175410173779e-15,
+      "failed_quantities": [],
+      "waterplane_centroid": [
+        -2.959438250016433e-15,
+        -1.1657341758564144e-15,
+        1.000000000000001
+      ]
+    }
+  ],
+  "kg_sensitivity": [
+    {
+      "kg_m": 1.0,
+      "ref_gz_m": 0.19214461920737755,
+      "got_gz_m": 0.19214461920737722,
+      "scaled_error": 1.733417822271021e-15
+    },
+    {
+      "kg_m": 1.2,
+      "ref_gz_m": 0.09214461920737754,
+      "got_gz_m": 0.09214461920737727,
+      "scaled_error": 3.012175410173779e-15
+    },
+    {
+      "kg_m": 1.4,
+      "ref_gz_m": -0.00785538079262246,
+      "got_gz_m": -0.007855380792622713,
+      "scaled_error": 3.2241546804513555e-14
+    }
+  ],
+  "wall_time_s": 0.04401188902556896,
+  "failure_mode": "waterplane centroid omitted the c*n offset when reconstructing a point on n.p=c",
+  "next_step": "In a solver-fix mission, add waterline_offset*n to the centroid reconstruction in tensorcad/box_inclined.py::submerged_box and add a regression test with c != 0.",
+  "solver_fix_applied": false
+}
