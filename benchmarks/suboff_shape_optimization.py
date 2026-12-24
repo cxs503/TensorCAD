@@ -5,7 +5,7 @@ import torch
 
 from tensorcad.suboff import SUBOFF_LENGTH_M, SUBOFF_RADIUS_M, suboff_radius_fraction
 from tensorcad.neural.meridian_properties import meridian_measures
-from tensorcad.neural.constrained_optimizer import minimize_constrained
+from tensorcad.neural.constraint_exchange import optimize_exchange
 
 
 def sample(n):
@@ -15,9 +15,11 @@ def sample(n):
     return x, r
 
 
-def run(modes, n=128, constraint_n=1024, validation_n=4096, jacobian_mode="forward", coefficient_bound=0.5):
+def run(modes, n=128, constraint_n=1024, validation_n=32768, jacobian_mode="forward", coefficient_bound=1.0, exchange_n=8192):
     if not 0 < coefficient_bound <= 2:
         raise ValueError("coefficient bound must be in (0, 2]")
+    if not 0 < n < constraint_n < exchange_n < validation_n or exchange_n % constraint_n:
+        raise ValueError("require ordered resolutions and nested exchange grid")
     x, r = sample(n)
     v, a = meridian_measures(x, r)
     xc, rc = sample(constraint_n)
@@ -36,11 +38,14 @@ def run(modes, n=128, constraint_n=1024, validation_n=4096, jacobian_mode="forwa
     def objective(q):
         return meridian_measures(*shape(q))[1]/a
 
+    xe, re = sample(exchange_n)
+
     def constraints(q):
-        return raw(xc, rc, q)*scale(q)/SUBOFF_RADIUS_M-1
+        return raw(xe, re, q)*scale(q)/SUBOFF_RADIUS_M-1
 
     start = time.perf_counter()
-    result = minimize_constrained(objective, constraints, [0.]*modes,
+    result, history = optimize_exchange(objective, constraints, [0.]*modes,
+                                  range(0, exchange_n+1, exchange_n//constraint_n),
                                   jacobian_mode=jacobian_mode,
                                   bounds=[(-coefficient_bound, coefficient_bound)]*modes)
     elapsed = time.perf_counter()-start
@@ -50,7 +55,7 @@ def run(modes, n=128, constraint_n=1024, validation_n=4096, jacobian_mode="forwa
     # Apply the coarse design's radial scaling unchanged on the dense grid.
     dense = raw(xd, rd, q)*scale(q)
     vf, af = meridian_measures(xd, dense)
-    return dict(coefficient_bound=coefficient_bound, jacobian_mode=jacobian_mode, optimization_seconds=elapsed, modes=modes, segments=n, constraint_segments=constraint_n, validation_segments=validation_n,
+    return dict(exchange_segments=exchange_n, exchange_history=history, coefficient_bound=coefficient_bound, jacobian_mode=jacobian_mode, optimization_seconds=elapsed, modes=modes, segments=n, constraint_segments=constraint_n, validation_segments=validation_n,
                 coefficients=result.x.tolist(), iterations=int(result.nit),
                 coarse_area_ratio=float(result.fun),
                 dense_area_ratio=float(af/ad),
