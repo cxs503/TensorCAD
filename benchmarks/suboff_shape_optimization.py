@@ -1,0 +1,60 @@
+"""Geometry-only benchmark; run as python -m benchmarks.suboff_shape_optimization."""
+import json
+import torch
+
+from tensorcad.suboff import SUBOFF_LENGTH_M, SUBOFF_RADIUS_M, suboff_radius_fraction
+from tensorcad.neural.meridian_properties import meridian_measures
+from tensorcad.neural.meridian_modes import deform_meridian
+from tensorcad.neural.constrained_optimizer import minimize_constrained
+
+
+def sample(n):
+    x = torch.linspace(0, SUBOFF_LENGTH_M, n+1, dtype=torch.float64)
+    r = torch.tensor([SUBOFF_RADIUS_M*suboff_radius_fraction(i/n)
+                      for i in range(n+1)], dtype=x.dtype)
+    return x, r
+
+
+def run(modes, n=128, validation_n=1024):
+    x, r = sample(n)
+    v, a = meridian_measures(x, r)
+    target = v.item()
+
+    def shape(q):
+        return deform_meridian(x, r, q, target)
+
+    def objective(q):
+        return meridian_measures(*shape(q))[1]/a
+
+    def constraints(q):
+        return shape(q)[1]/SUBOFF_RADIUS_M-1
+
+    result = minimize_constrained(objective, constraints, [0.]*modes)
+    q = torch.tensor(result.x, dtype=x.dtype)
+    xd, rd = sample(validation_n)
+    vd, ad = meridian_measures(xd, rd)
+    # Apply the coarse design's radial scaling unchanged on the dense grid.
+    k = torch.arange(1, modes+1, dtype=x.dtype)
+    raw = r*torch.exp(torch.sin(torch.pi*x[:, None]/SUBOFF_LENGTH_M*k)@q)
+    scale = (target/meridian_measures(x, raw)[0]).sqrt()
+    dense = rd*torch.exp(torch.sin(torch.pi*xd[:, None]/SUBOFF_LENGTH_M*k)@q)*scale
+    vf, af = meridian_measures(xd, dense)
+    return dict(modes=modes, segments=n, validation_segments=validation_n,
+                coefficients=result.x.tolist(), iterations=int(result.nit),
+                coarse_area_ratio=float(result.fun),
+                dense_area_ratio=float(af/ad),
+                dense_relative_volume_error=float(abs(vf/vd-1)),
+                dense_max_radius_ratio=float(dense.max()/SUBOFF_RADIUS_M),
+                dense_pass=bool(af<ad and abs(vf/vd-1)<=1e-3
+                                and dense.max()/SUBOFF_RADIUS_M<=1+1e-6))
+
+
+if __name__ == "__main__":
+    records = []
+    for modes in (4, 8, 16, 32):
+        try:
+            records.append(run(modes))
+        except Exception as exc:
+            records.append(dict(modes=modes, error=str(exc), dense_pass=False))
+    print(json.dumps(records, indent=2))
+    raise SystemExit(0 if all(r["dense_pass"] for r in records) else 1)
