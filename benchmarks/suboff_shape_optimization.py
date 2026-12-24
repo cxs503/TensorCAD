@@ -1,5 +1,6 @@
 """Geometry-only benchmark; run as python -m benchmarks.suboff_shape_optimization."""
 import json
+import time
 import torch
 
 from tensorcad.suboff import SUBOFF_LENGTH_M, SUBOFF_RADIUS_M, suboff_radius_fraction
@@ -14,7 +15,7 @@ def sample(n):
     return x, r
 
 
-def run(modes, n=128, constraint_n=1024, validation_n=4096):
+def run(modes, n=128, constraint_n=1024, validation_n=4096, jacobian_mode="forward"):
     x, r = sample(n)
     v, a = meridian_measures(x, r)
     xc, rc = sample(constraint_n)
@@ -36,14 +37,17 @@ def run(modes, n=128, constraint_n=1024, validation_n=4096):
     def constraints(q):
         return raw(xc, rc, q)*scale(q)/SUBOFF_RADIUS_M-1
 
-    result = minimize_constrained(objective, constraints, [0.]*modes)
+    start = time.perf_counter()
+    result = minimize_constrained(objective, constraints, [0.]*modes,
+                                  jacobian_mode=jacobian_mode)
+    elapsed = time.perf_counter()-start
     q = torch.tensor(result.x, dtype=x.dtype)
     xd, rd = sample(validation_n)
     vd, ad = meridian_measures(xd, rd)
     # Apply the coarse design's radial scaling unchanged on the dense grid.
     dense = raw(xd, rd, q)*scale(q)
     vf, af = meridian_measures(xd, dense)
-    return dict(modes=modes, segments=n, constraint_segments=constraint_n, validation_segments=validation_n,
+    return dict(jacobian_mode=jacobian_mode, optimization_seconds=elapsed, modes=modes, segments=n, constraint_segments=constraint_n, validation_segments=validation_n,
                 coefficients=result.x.tolist(), iterations=int(result.nit),
                 coarse_area_ratio=float(result.fun),
                 dense_area_ratio=float(af/ad),
