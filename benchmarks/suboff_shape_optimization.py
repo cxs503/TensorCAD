@@ -4,7 +4,7 @@ import time
 import torch
 
 from tensorcad.suboff import SUBOFF_LENGTH_M, SUBOFF_RADIUS_M, suboff_radius_fraction
-from tensorcad.neural.meridian_properties import meridian_measures
+from tensorcad.neural.meridian_properties import meridian_measures, meridian_measures_kernel
 from tensorcad.neural.constraint_exchange import optimize_exchange
 
 
@@ -30,7 +30,7 @@ def run(modes, n=128, constraint_n=1024, validation_n=32768, jacobian_mode="forw
         return rr*torch.exp(torch.sin(torch.pi*xx[:, None]/SUBOFF_LENGTH_M*k)@q)
 
     def scale(q):
-        return (target/meridian_measures(xc, raw(xc, rc, q))[0]).sqrt()
+        return (target/meridian_measures_kernel(xc, raw(xc, rc, q))[0]).sqrt()
 
     def shape(q):
         return x, raw(x, r, q)*scale(q)

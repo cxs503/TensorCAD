@@ -13,6 +13,12 @@ def meridian_measures(x: torch.Tensor, r: torch.Tensor) -> tuple[torch.Tensor, t
         raise ValueError("finite coordinates required")
     if not bool((dx > 0).all() & (r >= 0).all()):
         raise ValueError("increasing x and nonnegative radii required")
+    return meridian_measures_kernel(x, r)
+
+
+def meridian_measures_kernel(x: torch.Tensor, r: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Pure tensor kernel for prevalidated inputs and torch.func transforms."""
+    dx, dr = x.diff(), r.diff()
     a, b = r[:-1], r[1:]
     volume = torch.pi / 3 * (dx * (a.square() + a*b + b.square())).sum()
     area = torch.pi * ((a+b)*torch.hypot(dx, dr)).sum()
