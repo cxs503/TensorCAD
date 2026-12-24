@@ -8,6 +8,7 @@ on:
       - 'examples/neural_geometry/**'
       - 'examples/geometry_core/**'
       - 'tensorcad/neural/**'
+      - 'tests/test_tensor_sphere_reference.py'
       - 'tensorcad/neural_geometry.py'
       - 'tensorcad/geometry_field.py'
       - 'tensorcad/cli_neural.py'
@@ -18,6 +19,7 @@ on:
       - 'examples/neural_geometry/**'
       - 'examples/geometry_core/**'
       - 'tensorcad/neural/**'
+      - 'tests/test_tensor_sphere_reference.py'
       - 'tensorcad/neural_geometry.py'
       - 'tensorcad/geometry_field.py'
       - 'tensorcad/cli_neural.py'
@@ -45,7 +47,8 @@ jobs:
           coverage run --rcfile=/dev/null --branch -m pytest \
             tests/test_extract.py tests/test_neural_pipeline.py tests/test_cli_neural.py \
             tests/test_neural_mesh_fit.py tests/test_neural_normalization_contract.py \
-            tests/test_neural_feature_samples.py tests/test_field_validity_domain.py -q
+            tests/test_neural_feature_samples.py tests/test_field_validity_domain.py \
+            tests/test_tensor_sphere_reference.py -q -rs
           coverage report --include='tensorcad/neural/*,tensorcad/cli_neural.py' --fail-under=85
 
       - name: Object pipeline (fit, edit, extract, verify, reject)
