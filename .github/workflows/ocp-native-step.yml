@@ -1,0 +1,30 @@
+name: ocp-native-step
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  native-step:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[test]' cadquery-ocp==7.9.3.1.1
+      - run: python -c "import OCP"
+      - run: python -m pip freeze > environment.txt
+      - run: pytest tests/test_ocp_frustum.py tests/test_ocp_native_step.py -v --junitxml=result.xml
+      - run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = list(ET.parse("result.xml").iter("testcase"))
+          assert len(cases) == 4
+          assert all(c.find(t) is None for c in cases for t in ("skipped", "error", "failure"))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-step-evidence
+          path: |
+            environment.txt
+            result.xml
