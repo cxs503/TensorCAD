@@ -22,8 +22,8 @@ def fuse_meridian(points: Sequence[tuple[float, float]]) -> Any:
         if x1 <= x0 or max(r0, r1) <= 0:
             raise ValueError("positive segment length and nonzero cross section required")
         axis = gp_Ax2(gp_Pnt(x0, 0, 0), gp_Dir(1, 0, 0))
-        if r0 == r1:
-            builder = BRepPrimAPI_MakeCylinder(axis, r0, x1-x0)
+        if abs(r0-r1) <= 1e-7:
+            builder = BRepPrimAPI_MakeCylinder(axis, (r0+r1)/2, x1-x0)
         else:
             builder = BRepPrimAPI_MakeCone(axis, r0, r1, x1-x0)
         shape = builder.Shape()
