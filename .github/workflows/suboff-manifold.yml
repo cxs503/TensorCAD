@@ -1,0 +1,36 @@
+name: suboff-manifold
+on:
+  pull_request:
+    paths:
+      - 'tensorcad/adapters/manifold_mesh.py'
+      - 'tensorcad/adapters/ocp_revolution.py'
+      - 'tests/test_manifold_mesh.py'
+      - 'tests/test_ocp_revolution.py'
+      - '.github/workflows/suboff-manifold.yml'
+  workflow_dispatch:
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[ocp,test]' manifold3d==3.0.1
+      - run: python -c "import manifold3d, OCP"
+      - run: python -m pip freeze > environment.txt
+      - run: pytest tests/test_manifold_mesh.py tests/test_ocp_revolution.py -v --junitxml=geometry.xml
+      - run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = list(ET.parse("geometry.xml").iter("testcase"))
+          assert len(cases) == 3
+          assert all(not any(c.find(t) is not None for t in ("skipped", "error", "failure")) for c in cases)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geometry-evidence
+          path: |
+            geometry.xml
+            environment.txt
