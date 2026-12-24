@@ -35,7 +35,7 @@ def mesh_exterior_step(
         ids = {}
         for i, (name, tags) in enumerate(groups.items(), 1):
             ids[name] = gmsh.model.addPhysicalGroup(2, tags, i)
-            gmsh.model.setPhysicalName(2, ids[name], name)
+            gmsh.model.setPhysicalName(2, ids[name], "far-field" if name == "farfield" else name)
         ids["fluid"] = gmsh.model.addPhysicalGroup(3, [volumes[0][1]], 5)
         gmsh.model.setPhysicalName(3, ids["fluid"], "fluid")
         gmsh.option.setNumber("Mesh.MeshSizeMax", max_size)
