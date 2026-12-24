@@ -3,13 +3,15 @@ import numpy as np
 import torch
 
 
-def minimize_constrained(objective, inequalities, initial, *, maxiter=200, tolerance=1e-8):
+def minimize_constrained(objective, inequalities, initial, *, maxiter=200, tolerance=1e-8, jacobian_mode="reverse"):
     """Minimize scalar objective subject to vector inequalities <= 0.
 
     CPU FP64 only. Return SciPy result; reject failed or infeasible solutions.
     """
     from scipy.optimize import minimize
 
+    if jacobian_mode not in {"reverse", "forward"}:
+        raise ValueError("unknown Jacobian mode")
     initial = np.asarray(initial, dtype=np.float64)
     if initial.ndim != 1 or not initial.size or not np.isfinite(initial).all():
         raise ValueError("finite nonempty initial vector required")
@@ -27,7 +29,12 @@ def minimize_constrained(objective, inequalities, initial, *, maxiter=200, toler
         return -inequalities(tensor(p)).detach().numpy()
 
     def jacobian(p):
-        return -torch.autograd.functional.jacobian(inequalities, tensor(p)).detach().numpy()
+        q = tensor(p)
+        if jacobian_mode == "forward":
+            jac = torch.func.jacfwd(inequalities)(q)
+        else:
+            jac = torch.autograd.functional.jacobian(inequalities, q)
+        return -jac.detach().numpy()
 
     result = minimize(value_grad, initial, jac=True, method="SLSQP",
                       constraints=[{"type": "ineq", "fun": residual, "jac": jacobian}],
