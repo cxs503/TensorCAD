@@ -41,15 +41,33 @@ def run() -> list[dict[str, object]]:
         if len(errors) != 2048:
             results.append({"control_points": count, "status": "invalid_profile", "validation_samples": len(errors)})
             continue
-        results.append({
-            "status": "evaluated",
-            "control_points": count,
-            "max_radial_error_m": max(errors),
-            "rms_radial_error_m": math.sqrt(sum(e*e for e in errors)/len(errors)),
-            "fit_seconds": fit_seconds,
-            "evaluation_seconds": evaluation_seconds,
-            "validation_samples": len(errors),
-        })
+        # Integrate the piecewise-linear meridian as conical frusta.
+        # Include both endpoints; report lateral area, not artificial end caps.
+        meridian = [curve.evaluate_single(0.), *points, curve.evaluate_single(1.)]
+        volume = area = 0.
+        for (x0, r0), (x1, r1) in zip(meridian, meridian[1:]):
+            dx = x1-x0
+            if dx <= 0 or min(r0, r1) < 0:
+                break
+            volume += math.pi*dx*(r0*r0+r0*r1+r1*r1)/3
+            area += math.pi*(r0+r1)*math.hypot(dx, r1-r0)
+        else:
+            results.append({
+                "status": "evaluated",
+                "control_points": count,
+                "max_radial_error_m": max(errors),
+                "rms_radial_error_m": math.sqrt(sum(e*e for e in errors)/len(errors)),
+                "volume_m3": volume,
+                "lateral_area_m2": area,
+                "volume_relative_error_published": abs(volume/.699211-1),
+                "area_relative_error_published": abs(area/5.998-1),
+                "fit_seconds": fit_seconds,
+                "evaluation_seconds": evaluation_seconds,
+                "validation_samples": len(errors),
+            })
+            continue
+        results.append({"control_points": count, "status": "invalid_meridian"})
+        continue
     return results
 
 
