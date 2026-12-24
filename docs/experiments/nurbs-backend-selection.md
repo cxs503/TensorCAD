@@ -1,0 +1,5 @@
+# Differentiable NURBS backend selection
+
+Candidate primary: https://github.com/HelmholtzAI-FZJ/Diff-NURBS (repository declares Apache-2.0). Candidate comparison: https://github.com/idealab-isu/NURBSDiff (current README describes pure PyTorch; older implementations differ; LICENSE at exact revision must be audited before adoption). Independent non-AD reference: https://github.com/orbingol/NURBS-Python (MIT).
+
+Do not vendor code or add mandatory dependencies. Pin exact revisions after verifying license, installation and API. Preserve existing hull_nurbs and CPU reference. Test a bilinear planar patch, rational quarter circle, nonuniform knots, bicubic hull, positive nonunit weights, endpoint and repeated-knot behavior. Compare positions and normals with independent geomdl and analytic references. Verify gradients w.r.t. control points and weights by float64 finite differences; knot gradients only on supported smooth branches. Record CPU/GPU timing and memory separately. No unsupported operation or skipped GPU test counts as pass. Compare same sample coordinates and precision. Only select a backend after measured evidence; no current runtime validation claimed.
