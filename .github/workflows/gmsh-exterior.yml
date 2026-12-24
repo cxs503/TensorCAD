@@ -1,0 +1,33 @@
+name: gmsh-exterior
+on:
+  pull_request:
+  push:
+    branches: [geometry/gmsh-physical-mesh]
+  workflow_dispatch:
+jobs:
+  mesh:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y libglu1-mesa libgl1
+      - run: python -m pip install -e '.[test]' gmsh==4.15.0 cadquery-ocp==7.9.3.1.1
+      - run: python -c "import gmsh, OCP"
+      - run: python -m pip freeze > environment.txt
+      - run: pytest tests/test_box_boundary_groups.py tests/test_gmsh_physical.py -v --junitxml=result.xml
+      - run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = list(ET.parse("result.xml").iter("testcase"))
+          assert len(cases) == 2
+          assert all(c.find(t) is None for c in cases for t in ("skipped", "error", "failure"))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gmsh-evidence
+          path: |
+            environment.txt
+            result.xml
