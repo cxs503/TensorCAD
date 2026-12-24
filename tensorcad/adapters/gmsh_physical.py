@@ -9,10 +9,13 @@ from .box_boundary_groups import classify_faces
 
 def mesh_exterior_step(
     source: Path, target: Path, lower: tuple[float, float, float],
-    upper: tuple[float, float, float], *, max_size: float, tolerance: float,
+    upper: tuple[float, float, float], *, max_size: float, tolerance: float, msh_version: str = "4.1",
 ) -> dict[str, int]:
     """Generate tagged first-order tetrahedra; all coordinates in imported CAD units."""
     import gmsh
+
+    if msh_version not in {"2.2", "4.1"}:
+        raise ValueError("supported MSH versions are 2.2 and 4.1")
 
     if not source.is_file() or not math.isfinite(max_size) or max_size <= 0:
         raise ValueError("existing STEP and positive mesh size required")
@@ -37,7 +40,8 @@ def mesh_exterior_step(
         gmsh.model.setPhysicalName(3, ids["fluid"], "fluid")
         gmsh.option.setNumber("Mesh.MeshSizeMax", max_size)
         gmsh.option.setNumber("Mesh.ElementOrder", 1)
-        gmsh.option.setNumber("Mesh.MshFileVersion", 4.1)
+        gmsh.option.setNumber("Mesh.MshFileVersion", float(msh_version))
+        gmsh.option.setNumber("Mesh.Binary", 0)
         gmsh.model.mesh.generate(3)
         types, elements, _ = gmsh.model.mesh.getElements(3)
         if not len(types) or any(t != 4 for t in types) or not sum(map(len, elements)):
