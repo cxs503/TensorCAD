@@ -1,0 +1,36 @@
+name: warp-geometry
+on:
+  push:
+    paths:
+      - 'tensorcad/adapters/warp_queries.py'
+      - 'tests/test_warp_queries.py'
+      - 'pyproject.toml'
+      - '.github/workflows/warp-geometry.yml'
+  pull_request:
+    paths:
+      - 'tensorcad/adapters/warp_queries.py'
+      - 'tests/test_warp_queries.py'
+      - 'pyproject.toml'
+      - '.github/workflows/warp-geometry.yml'
+  workflow_dispatch:
+jobs:
+  warp-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[warp,test,dev]'
+      - name: Require actual Warp installation
+        run: python -c "import warp as wp; wp.init(); print(wp.__version__); assert wp.__version__ == '1.9.1'"
+      - name: Execute real CPU kernel
+        run: pytest 'tests/test_warp_queries.py::test_triangle_distance[cpu]' -v --junitxml=warp-cpu.xml
+      - name: Publish test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: warp-cpu-evidence
+          path: warp-cpu.xml
+          if-no-files-found: error
