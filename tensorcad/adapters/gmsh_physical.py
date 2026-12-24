@@ -22,6 +22,8 @@ def mesh_exterior_step(
     if msh_version not in {"2.2", "4.1"}:
         raise ValueError("supported MSH versions are 2.2 and 4.1")
 
+    if output_length_scale != 1.0 and msh_version != "2.2":
+        raise ValueError("node-only scaling requires MSH 2.2 to avoid stale entity bounds")
     if not source.is_file() or not math.isfinite(max_size) or max_size <= 0:
         raise ValueError("existing STEP and positive mesh size required")
     if gmsh.isInitialized():
