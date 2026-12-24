@@ -1,0 +1,31 @@
+name: oss-geometry-1059
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  upstream:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y libgl1 libegl1
+      - run: python -m pip install -e '.[test]' open3d==0.19.0
+      - run: python -c "import open3d"
+      - run: python -m pip freeze > environment.txt
+      - run: pytest tests/test_open3d_reconstruction.py -v --junitxml=result.xml
+      - run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = list(ET.parse("result.xml").iter("testcase"))
+          assert len(cases) == 1
+          assert all(c.find(t) is None for c in cases for t in ("skipped", "error", "failure"))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upstream-evidence
+          path: |
+            result.xml
+            environment.txt
