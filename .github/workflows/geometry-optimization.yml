@@ -10,6 +10,9 @@ on:
       - 'tests/test_bounded_shape_search.py'
       - 'tests/test_constraint_jacobian_modes.py'
       - '.github/workflows/geometry-optimization.yml'
+  push:
+    branches:
+      - geometry/optimization-ci
   workflow_dispatch:
 jobs:
   geometry:
@@ -27,6 +30,14 @@ jobs:
       - run: pip install -e . scipy==1.17.0 pytest
       - run: python -c "import torch, scipy; print(torch.__version__, scipy.__version__)"
       - run: python -m pytest -q tests/test_constraint_exchange.py tests/test_bounded_shape_search.py tests/test_constraint_jacobian_modes.py tests/test_meridian_forward_ad.py --junitxml=geometry-tests.xml
+      - name: Reject skipped or missing regressions
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = ET.parse('geometry-tests.xml').findall('.//testcase')
+          assert len(cases) >= 4, 'missing regression cases'
+          assert all(c.find('skipped') is None for c in cases), 'skipped regression'
+          PY
       - name: Run actual SUBOFF cases
         run: |
           python - <<'PY'
