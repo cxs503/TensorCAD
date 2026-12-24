@@ -1,0 +1,56 @@
+name: Geometry optimization
+on:
+  pull_request:
+    paths:
+      - 'tensorcad/neural/**'
+      - 'tensorcad/suboff.py'
+      - 'benchmarks/suboff_shape_optimization.py'
+      - 'tests/test_constraint_exchange.py'
+      - 'tests/test_bounded_shape_search.py'
+      - 'tests/test_constraint_jacobian_modes.py'
+      - '.github/workflows/geometry-optimization.yml'
+  workflow_dispatch:
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e . scipy==1.17.0 pytest
+      - run: python -c "import torch, scipy; print(torch.__version__, scipy.__version__)"
+      - run: python -m pytest -q tests/test_constraint_exchange.py tests/test_bounded_shape_search.py tests/test_constraint_jacobian_modes.py --junitxml=geometry-tests.xml
+      - name: Run actual SUBOFF cases
+        run: |
+          python - <<'PY'
+          import json
+          from benchmarks.suboff_shape_optimization import run
+          records = []
+          for modes in (4, 8, 16, 32):
+              try:
+                  records.append(run(modes, coefficient_bound=1.0))
+              except Exception as exc:
+                  records.append(dict(modes=modes, error=str(exc), dense_pass=False))
+          with open("geometry-results.json", "w") as f:
+              json.dump(records, f, indent=2)
+          print(json.dumps(records, indent=2))
+          # Keep the four-mode no-benefit case visible; require all three
+          # optimization candidates to pass the unchanged geometry gate.
+          assert all(r["dense_pass"] for r in records if r["modes"] in (8, 16, 32))
+          assert "error" not in records[0]
+          assert records[0]["dense_relative_volume_error"] <= 1e-3
+          assert records[0]["dense_max_radius_ratio"] <= 1+1e-6
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geometry-evidence
+          path: |
+            geometry-tests.xml
+            geometry-results.json
