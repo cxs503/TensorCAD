@@ -31,6 +31,8 @@ neural = ["torch>=2.2", "safetensors>=0.4", "numpy>=1.24"]
 # Optional kernel bridge (tensorcad/adapters/ocp.py). Nothing in the core may import
 # it; the FEM handoff (tensorcad/adapters/fem.py) needs no extra at all.
 ocp = ["cadquery-ocp>=7"]
+# Experimental backend; exact version must pass the dedicated integration gate.
+warp = ["warp-lang==1.9.1", "numpy>=1.24"]
 
 [project.urls]
 Homepage = "https://github.com/cxs503/TensorCAD"
@@ -95,7 +97,7 @@ show_error_codes = true
 # installed, so `mypy` gives the same answer in the torch-free CI job and in an
 # environment with the `neural` extra. The alternative -- different results per
 # machine -- made the type check environment-dependent.
-module = ["torch", "torch.*", "safetensors", "safetensors.*"]
+module = ["torch", "torch.*", "safetensors", "safetensors.*", "warp", "warp.*"]
 ignore_missing_imports = true
 follow_imports = "skip"
 
@@ -113,6 +115,7 @@ branch = true
 omit = [
   "tensorcad/neural/field.py",
   "tensorcad/neural/tensor_sphere_reference.py",
+  "tensorcad/adapters/warp_queries.py",
   "tensorcad/neural/objects.py",
   "tensorcad/neural/mesh_fit.py",
   "tensorcad/cli_neural.py",
