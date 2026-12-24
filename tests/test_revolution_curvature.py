@@ -22,3 +22,16 @@ def test_cylinder_and_pole():
                                torch.tensor([[0., -.5]], dtype=r.dtype))
     with pytest.raises(ValueError):
         principal_curvatures(r*0, first, second)
+
+
+def test_smooth_poles_and_invariants():
+    from tensorcad.neural.revolution_curvature import smooth_pole_curvature, curvature_invariants
+    first = torch.tensor([[0., 2.], [0., -2.]], dtype=torch.float64)
+    second = torch.tensor([[2., 0.], [-2., 0.]], dtype=first.dtype)
+    k = smooth_pole_curvature(first, second)
+    torch.testing.assert_close(k, torch.full_like(first, -.5))
+    H, K = curvature_invariants(k)
+    torch.testing.assert_close(H, torch.full_like(H, -.5))
+    torch.testing.assert_close(K, torch.full_like(K, .25))
+    with pytest.raises(ValueError):
+        smooth_pole_curvature(first + 1., second)
