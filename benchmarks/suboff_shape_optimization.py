@@ -15,7 +15,9 @@ def sample(n):
     return x, r
 
 
-def run(modes, n=128, constraint_n=1024, validation_n=4096, jacobian_mode="forward"):
+def run(modes, n=128, constraint_n=1024, validation_n=4096, jacobian_mode="forward", coefficient_bound=0.5):
+    if not 0 < coefficient_bound <= 2:
+        raise ValueError("coefficient bound must be in (0, 2]")
     x, r = sample(n)
     v, a = meridian_measures(x, r)
     xc, rc = sample(constraint_n)
@@ -39,7 +41,8 @@ def run(modes, n=128, constraint_n=1024, validation_n=4096, jacobian_mode="forwa
 
     start = time.perf_counter()
     result = minimize_constrained(objective, constraints, [0.]*modes,
-                                  jacobian_mode=jacobian_mode)
+                                  jacobian_mode=jacobian_mode,
+                                  bounds=[(-coefficient_bound, coefficient_bound)]*modes)
     elapsed = time.perf_counter()-start
     q = torch.tensor(result.x, dtype=x.dtype)
     xd, rd = sample(validation_n)
@@ -47,7 +50,7 @@ def run(modes, n=128, constraint_n=1024, validation_n=4096, jacobian_mode="forwa
     # Apply the coarse design's radial scaling unchanged on the dense grid.
     dense = raw(xd, rd, q)*scale(q)
     vf, af = meridian_measures(xd, dense)
-    return dict(jacobian_mode=jacobian_mode, optimization_seconds=elapsed, modes=modes, segments=n, constraint_segments=constraint_n, validation_segments=validation_n,
+    return dict(coefficient_bound=coefficient_bound, jacobian_mode=jacobian_mode, optimization_seconds=elapsed, modes=modes, segments=n, constraint_segments=constraint_n, validation_segments=validation_n,
                 coefficients=result.x.tolist(), iterations=int(result.nit),
                 coarse_area_ratio=float(result.fun),
                 dense_area_ratio=float(af/ad),
@@ -59,10 +62,11 @@ def run(modes, n=128, constraint_n=1024, validation_n=4096, jacobian_mode="forwa
 
 if __name__ == "__main__":
     records = []
-    for modes in (4, 8, 16, 32):
-        try:
-            records.append(run(modes))
-        except Exception as exc:
-            records.append(dict(modes=modes, error=str(exc), dense_pass=False))
+    for bound in (0.25, 0.5, 1.0):
+        for modes in (4, 8, 16, 32):
+            try:
+                records.append(run(modes, coefficient_bound=bound))
+            except Exception as exc:
+                records.append(dict(modes=modes, coefficient_bound=bound, error=str(exc), dense_pass=False))
     print(json.dumps(records, indent=2))
     raise SystemExit(0 if all(r["dense_pass"] for r in records) else 1)
