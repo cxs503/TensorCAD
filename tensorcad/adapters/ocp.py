@@ -42,6 +42,7 @@ __all__ = [
     "have_ocp",
     "read_step",
     "write_step",
+    "write_brep_step",
 ]
 
 
@@ -342,3 +343,50 @@ def read_step(path: str | Path, *, length_scale: float = 1000.0) -> StepImport:
         valid=bool(ocp["Analyzer"](shape).IsValid()),
         length_scale=length_scale,
     )
+
+
+def write_brep_step(
+    shape: Any, path: str | Path, *, length_scale: float = 1000.0
+) -> StepImport:
+    """Export a native solid without tessellation and verify STEP round-trip.
+
+    Input coordinates are metres by default; STEP coordinates are millimetres.
+    """
+    import math
+    import tempfile
+
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
+    from OCP.gp import gp_Pnt, gp_Trsf
+    from OCP.TopAbs import TopAbs_SOLID
+
+    if not math.isfinite(length_scale) or length_scale <= 0:
+        raise ValueError("positive finite length scale required")
+    ocp = _ocp()
+    if shape.IsNull() or shape.ShapeType() != TopAbs_SOLID or not ocp["Analyzer"](shape).IsValid():
+        raise ValueError("one valid native solid required")
+    volume = _measure(ocp, shape, "VolumeProperties_s")
+    area = _measure(ocp, shape, "SurfaceProperties_s")
+    if not math.isfinite(volume) or not math.isfinite(area) or min(volume, area) <= 0:
+        raise ValueError("positive finite geometry properties required")
+    transform = gp_Trsf()
+    transform.SetScale(gp_Pnt(0, 0, 0), length_scale)
+    scaled = BRepBuilderAPI_Transform(shape, transform, True).Shape()
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as directory:
+        temporary = Path(directory) / "solid.step"
+        writer = ocp["Writer"]()
+        if writer.Transfer(scaled, ocp["AsIs"]) != ocp["RetDone"]:
+            raise RuntimeError("STEP transfer failed")
+        if writer.Write(str(temporary)) != ocp["RetDone"]:
+            raise RuntimeError("STEP write failed")
+        record = read_step(temporary, length_scale=length_scale)
+        if not record.valid or record.solids != 1:
+            raise RuntimeError("invalid STEP round-trip")
+        if not math.isclose(record.volume_m3, volume, rel_tol=1e-8):
+            raise RuntimeError("STEP round-trip volume mismatch")
+        if not math.isclose(record.area_m2, area, rel_tol=1e-8):
+            raise RuntimeError("STEP round-trip area mismatch")
+        temporary.replace(target)
+    return StepImport(str(target), record.volume_m3, record.area_m2,
+                      record.faces, record.solids, record.valid, record.length_scale)
