@@ -6,6 +6,7 @@ import math
 import time
 
 from tensorcad.adapters.geomdl_profile import fit_profile
+from tensorcad.meridian_properties import meridian_properties
 from tensorcad.suboff import SUBOFF_LENGTH_M, SUBOFF_RADIUS_M, suboff_radius_fraction
 
 
@@ -44,13 +45,11 @@ def run() -> list[dict[str, object]]:
         # Integrate the piecewise-linear meridian as conical frusta.
         # Include both endpoints; report lateral area, not artificial end caps.
         meridian = [curve.evaluate_single(0.), *points, curve.evaluate_single(1.)]
-        volume = area = 0.
-        for (x0, r0), (x1, r1) in zip(meridian, meridian[1:]):
-            dx = x1-x0
-            if dx <= 0 or min(r0, r1) < 0:
-                break
-            volume += math.pi*dx*(r0*r0+r0*r1+r1*r1)/3
-            area += math.pi*(r0+r1)*math.hypot(dx, r1-r0)
+        try:
+            volume, area = meridian_properties(meridian)
+        except ValueError:
+            results.append({"control_points": count, "status": "invalid_meridian"})
+            continue
         else:
             results.append({
                 "status": "evaluated",
@@ -66,8 +65,6 @@ def run() -> list[dict[str, object]]:
                 "validation_samples": len(errors),
             })
             continue
-        results.append({"control_points": count, "status": "invalid_meridian"})
-        continue
     return results
 
 
