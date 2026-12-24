@@ -1,0 +1,30 @@
+name: suboff-geomdl
+on:
+  pull_request:
+    paths:
+      - 'tensorcad/adapters/geomdl_profile.py'
+      - 'benchmarks/suboff_geomdl_compare.py'
+      - 'tensorcad/suboff.py'
+      - '.github/workflows/suboff-geomdl.yml'
+  workflow_dispatch:
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e . geomdl==5.3.1
+      - run: python -m pip freeze > environment.txt
+      - run: python benchmarks/suboff_geomdl_compare.py > suboff-geomdl.json
+      - run: python -c "import json; r=json.load(open('suboff-geomdl.json')); assert [x['control_points'] for x in r]==[8,16,32,64,128]; assert all(x['validation_samples']==2048 for x in r)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: suboff-geomdl-evidence
+          path: |
+            environment.txt
+            suboff-geomdl.json
+          if-no-files-found: error
