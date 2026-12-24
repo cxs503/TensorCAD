@@ -10,10 +10,15 @@ from .box_boundary_groups import classify_faces
 def mesh_exterior_step(
     source: Path, target: Path, lower: tuple[float, float, float],
     upper: tuple[float, float, float], *, max_size: float, tolerance: float, msh_version: str = "4.1",
+    output_length_scale: float = 1.0,
 ) -> dict[str, int]:
-    """Generate tagged first-order tetrahedra; all coordinates in imported CAD units."""
+    """Generate tagged first-order tetrahedra; bounds and mesh sizes in imported CAD units.
+
+    output_length_scale multiplies node coordinates only, after meshing."""
     import gmsh
 
+    if not math.isfinite(output_length_scale) or output_length_scale <= 0:
+        raise ValueError("positive finite output length scale required")
     if msh_version not in {"2.2", "4.1"}:
         raise ValueError("supported MSH versions are 2.2 and 4.1")
 
@@ -46,6 +51,11 @@ def mesh_exterior_step(
         types, elements, _ = gmsh.model.mesh.getElements(3)
         if not len(types) or any(t != 4 for t in types) or not sum(map(len, elements)):
             raise RuntimeError("expected nonempty first-order tetrahedral mesh")
+        if output_length_scale != 1.0:
+            tags, coordinates, _ = gmsh.model.mesh.getNodes()
+            for i, tag in enumerate(tags):
+                xyz = [float(x)*output_length_scale for x in coordinates[3*i:3*i+3]]
+                gmsh.model.mesh.setNode(int(tag), xyz, [])
         gmsh.write(str(target))
         return ids
     finally:
