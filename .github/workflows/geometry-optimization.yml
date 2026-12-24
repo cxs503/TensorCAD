@@ -5,6 +5,9 @@ on:
       - 'tensorcad/neural/**'
       - 'tensorcad/suboff.py'
       - 'benchmarks/suboff_shape_optimization.py'
+      - 'benchmarks/suboff_curvature_sweep.py'
+      - 'tests/test_*curvature*.py'
+      - 'tests/test_*derivatives.py'
       - 'tests/test_meridian_forward_ad.py'
       - 'tests/test_constraint_exchange.py'
       - 'tests/test_bounded_shape_search.py'
@@ -59,6 +62,9 @@ jobs:
           assert records[0]["dense_relative_volume_error"] <= 1e-3
           assert records[0]["dense_max_radius_ratio"] <= 1+1e-6
           PY
+      - name: Curvature sensitivity sweep
+        if: always() && !cancelled()
+        run: python -m benchmarks.suboff_curvature_sweep
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -66,3 +72,4 @@ jobs:
           path: |
             geometry-tests.xml
             geometry-results.json
+            curvature-sweep.json
