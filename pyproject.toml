@@ -112,6 +112,7 @@ branch = true
 # installs the extra and runs its own coverage gate.
 omit = [
   "tensorcad/neural/field.py",
+  "tensorcad/neural/tensor_sphere_reference.py",
   "tensorcad/neural/objects.py",
   "tensorcad/neural/mesh_fit.py",
   "tensorcad/cli_neural.py",
