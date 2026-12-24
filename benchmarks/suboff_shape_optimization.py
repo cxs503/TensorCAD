@@ -4,7 +4,6 @@ import torch
 
 from tensorcad.suboff import SUBOFF_LENGTH_M, SUBOFF_RADIUS_M, suboff_radius_fraction
 from tensorcad.neural.meridian_properties import meridian_measures
-from tensorcad.neural.meridian_modes import deform_meridian
 from tensorcad.neural.constrained_optimizer import minimize_constrained
 
 
@@ -15,31 +14,36 @@ def sample(n):
     return x, r
 
 
-def run(modes, n=128, validation_n=1024):
+def run(modes, n=128, constraint_n=1024, validation_n=4096):
     x, r = sample(n)
     v, a = meridian_measures(x, r)
-    target = v.item()
+    xc, rc = sample(constraint_n)
+    target = meridian_measures(xc, rc)[0].item()
+    k = torch.arange(1, modes+1, dtype=x.dtype)
+
+    def raw(xx, rr, q):
+        return rr*torch.exp(torch.sin(torch.pi*xx[:, None]/SUBOFF_LENGTH_M*k)@q)
+
+    def scale(q):
+        return (target/meridian_measures(xc, raw(xc, rc, q))[0]).sqrt()
 
     def shape(q):
-        return deform_meridian(x, r, q, target)
+        return x, raw(x, r, q)*scale(q)
 
     def objective(q):
         return meridian_measures(*shape(q))[1]/a
 
     def constraints(q):
-        return shape(q)[1]/SUBOFF_RADIUS_M-1
+        return raw(xc, rc, q)*scale(q)/SUBOFF_RADIUS_M-1
 
     result = minimize_constrained(objective, constraints, [0.]*modes)
     q = torch.tensor(result.x, dtype=x.dtype)
     xd, rd = sample(validation_n)
     vd, ad = meridian_measures(xd, rd)
     # Apply the coarse design's radial scaling unchanged on the dense grid.
-    k = torch.arange(1, modes+1, dtype=x.dtype)
-    raw = r*torch.exp(torch.sin(torch.pi*x[:, None]/SUBOFF_LENGTH_M*k)@q)
-    scale = (target/meridian_measures(x, raw)[0]).sqrt()
-    dense = rd*torch.exp(torch.sin(torch.pi*xd[:, None]/SUBOFF_LENGTH_M*k)@q)*scale
+    dense = raw(xd, rd, q)*scale(q)
     vf, af = meridian_measures(xd, dense)
-    return dict(modes=modes, segments=n, validation_segments=validation_n,
+    return dict(modes=modes, segments=n, constraint_segments=constraint_n, validation_segments=validation_n,
                 coefficients=result.x.tolist(), iterations=int(result.nit),
                 coarse_area_ratio=float(result.fun),
                 dense_area_ratio=float(af/ad),
