@@ -29,13 +29,13 @@ jobs:
       - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e . scipy==1.17.0 pytest
       - run: python -c "import torch, scipy; print(torch.__version__, scipy.__version__)"
-      - run: python -m pytest -q tests/test_constraint_exchange.py tests/test_bounded_shape_search.py tests/test_constraint_jacobian_modes.py tests/test_meridian_forward_ad.py tests/test_meridian_curvature.py tests/test_revolution_curvature.py tests/test_curvature_energy.py tests/test_meridian_derivatives.py --junitxml=geometry-tests.xml
+      - run: python -m pytest -q tests/test_constraint_exchange.py tests/test_bounded_shape_search.py tests/test_constraint_jacobian_modes.py tests/test_meridian_forward_ad.py tests/test_meridian_curvature.py tests/test_revolution_curvature.py tests/test_curvature_energy.py tests/test_meridian_derivatives.py tests/test_suboff_derivatives.py --junitxml=geometry-tests.xml
       - name: Reject skipped or missing regressions
         run: |
           python - <<'PY'
           import xml.etree.ElementTree as ET
           cases = ET.parse('geometry-tests.xml').findall('.//testcase')
-          assert len(cases) >= 10, 'missing regression cases'
+          assert len(cases) >= 11, 'missing regression cases'
           assert all(c.find('skipped') is None for c in cases), 'skipped regression'
           PY
       - name: Run actual SUBOFF cases
