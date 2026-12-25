@@ -1,0 +1,46 @@
+{
+  "mission_id": 35251,
+  "round": 1,
+  "verdict": "PASS",
+  "case": "CAD-SUBOFF-FULL-VOLUME",
+  "ref": {
+    "quantity": "full_model_volume",
+    "value": 0.70754064,
+    "unit": "m^3",
+    "source": "closed-form quadrature of the published DARPA SUBOFF sections (AFF-1 hull 0.69921079 + sail outside hull 0.00423434 + fins outside hull 0.00409551), 'Volumes' table of docs/suboff_appendages.md; sections published in Groves, Huang & Chang (1989), DTRC/SHD-1298-01",
+    "locator": "docs/suboff_appendages.md, 'Volumes: quadrature over the sections' table, row 'full model = hull + the parts that stick out'"
+  },
+  "got": {
+    "rung1_218x26x38_volume_m3": 0.7089422227065887,
+    "rung2_436x52x76_volume_m3": 0.708101791546133,
+    "max_abs_rel_err": 0.001980921840176747
+  },
+  "rel_error": {
+    "rung1_218x26x38_volume_m3": 0.001980921840176747,
+    "rung2_436x52x76_volume_m3": 0.0007931015045763288,
+    "max": 0.001980921840176747
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max abs rel err over the 2-rung voxel ladder"
+  },
+  "reference_crosscheck": {
+    "method": "suboff_appendage_volumes(): quadrature over the published AFF-8 sections",
+    "hull_volume_m3": 0.6992107853547926,
+    "sail_outside_hull_m3": 0.004234357364360069,
+    "fins_outside_hull_m3": 0.0040954950525203485,
+    "full_model_volume_m3": 0.7075406377716731,
+    "quadrature_coarse_to_fine_rel_change": 6.0279453280021045e-05,
+    "rel_diff_vs_case_ref": 3.149397845741574e-09,
+    "stations": 40001,
+    "sections": 4001,
+    "span_stations": 4001
+  },
+  "repro_cmd": "python benchmarks/CAD-SUBOFF-FULL-VOLUME/run.py --out runs/case_cad_suboff_full_volume",
+  "artifacts": [
+    "benchmarks/CAD-SUBOFF-FULL-VOLUME/case.json",
+    "benchmarks/CAD-SUBOFF-FULL-VOLUME/run.py",
+    "runs/case_cad_suboff_full_volume/results.json"
+  ],
+  "notes": "Reference verified before the run: independent section quadrature gives 0.70754064 m^3 vs the case reference 0.70754064 m^3 (rel diff 3.15e-09, quadrature self-convergence 6.0e-05); the designed value stands, no correction needed. Gate is the predeclared max abs rel err over the 2-rung ladder; monotone decrease is a diagnostic only. occupied_volume (first-order hard counting) errors are reported for context and are not gated."
+}
