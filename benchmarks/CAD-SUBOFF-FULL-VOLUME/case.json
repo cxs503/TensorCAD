@@ -1,0 +1,36 @@
+{
+  "code": "CAD-SUBOFF-FULL-VOLUME",
+  "title": "DARPA SUBOFF full configuration (bare hull + sail + cruciform fins, min-union) voxel volume vs the closed-form union volume",
+  "physics": "The multi-body boolean union of the AFF-1 hull with the AFF-8 sail and stern fins must conserve volume against the closed-form quadrature of the published sections -- a partial-overlap union regime absent from the bare-hull SUBOFF cases.",
+  "params": {
+    "note": "to_voxel_grid + VoxelGrid.volume(); pilot (m35233) measured rel err +1.981e-03 @ (218,26,38) and +7.931e-04 @ (436,52,76), wall time 1.4 s / 11.1 s. Reference decomposition verified at generation time: 0.69921079 + 0.00423434 + 0.00409551 = 0.70754064.",
+    "model": "SuboffFullField (default length, sail_scale=1, fin_scale=1)",
+    "voxel_grids": [
+      [
+        218,
+        26,
+        38
+      ],
+      [
+        436,
+        52,
+        76
+      ]
+    ]
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 0.70754064,
+      "source": "closed-form quadrature of the published DARPA SUBOFF sections (AFF-1 hull 0.69921079 + sail outside hull 0.00423434 + fins outside hull 0.00409551), 'Volumes' table of docs/suboff_appendages.md; sections published in Groves, Huang & Chang (1989), DTRC/SHD-1298-01",
+      "locator": "docs/suboff_appendages.md, 'Volumes: quadrature over the sections' table, row 'full model = hull + the parts that stick out'",
+      "quantity": "full_model_volume"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max abs rel err over the 2-rung voxel ladder"
+  },
+  "suggested_command": "python benchmarks/CAD-SUBOFF-FULL-VOLUME/run.py --out runs/case_cad_suboff_full_volume",
+  "compute_estimate": "~1 min CPU"
+}

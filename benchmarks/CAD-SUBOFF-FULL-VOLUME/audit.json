@@ -1,0 +1,22 @@
+{
+  "mission_id": 35266,
+  "verdict": "PASS",
+  "rerun_got": {
+    "rung1_218x26x38_volume_m3": 0.708942223,
+    "rung2_436x52x76_volume_m3": 0.708101792,
+    "max_abs_rel_err": 0.001980921840176747
+  },
+  "rel_error": {
+    "rung1_218x26x38_volume_m3": 0.001980921840176747,
+    "rung2_436x52x76_volume_m3": 0.0007931015045763288,
+    "max": 0.001980921840176747
+  },
+  "ref_check": "Reference value 0.70754064 m^3 verified by independent section quadrature in run.py (suboff_appendage_volumes). Quadrature self-convergence 6.028e-05. Rel diff vs case ref 3.149e-09. Source: docs/suboff_appendages.md, Groves, Huang & Chang (1989), DTRC/SHD-1298-01.",
+  "tamper_check": "git diff main...HEAD shows only addition of benchmark files (case.json, run.py, verdict.json, gen_fig.py, tests, report). No modification of ref value, tolerance, or test logic. Results are dynamically computed, not hardcoded.",
+  "evidence": [
+    "benchmarks/CAD-SUBOFF-FULL-VOLUME/run.py (reproducible runner with independent ref cross-check)",
+    "benchmarks/CAD-SUBOFF-FULL-VOLUME/case.json (spec with ref=0.70754064, tol=0.02)",
+    "runs/case_cad_suboff_full_volume/results.json (raw output)",
+    "benchmarks/CAD-SUBOFF-FULL-VOLUME/verdict.json (verdict PASS)"
+  ]
+}
