@@ -1,0 +1,40 @@
+{
+  "mission_id": 35124,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "M(45 deg)": 6367381.815619548,
+    "N(45 deg)": 6388838.290121148,
+    "parallel(45 deg)": 4517590.878848932,
+    "M(60 deg)": 6383453.857229077,
+    "N(60 deg)": 6394209.173847894,
+    "parallel(60 deg)": 3197104.586923948
+  },
+  "got": {
+    "M(45 deg)": 6367381.815619548,
+    "N(45 deg)": 6388838.290121148,
+    "parallel(45 deg)": 4517590.878848932,
+    "M(60 deg)": 6383453.857229077,
+    "N(60 deg)": 6394209.173847894,
+    "parallel(60 deg)": 3197104.586923948
+  },
+  "rel_error": {
+    "M(45 deg)": 0.0,
+    "N(45 deg)": 0.0,
+    "parallel(45 deg)": 0.0,
+    "M(60 deg)": 0.0,
+    "N(60 deg)": 0.0,
+    "parallel(60 deg)": 0.0
+  },
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "max abs rel error over the 6 radius comparisons (M, N, parallel at 45 deg and 60 deg)",
+    "all_6_within_bar": true
+  },
+  "repro_cmd": "python3 benchmarks/CAD-WGS84-CURVATURE-RADII/run.py --out runs/case_cad_wgs84_curvature_radii",
+  "artifacts": [
+    "runs/case_cad_wgs84_curvature_radii/results.json",
+    "runs/case_cad_wgs84_curvature_radii/figures/curvature_radii.png"
+  ],
+  "notes": "Reference values are closed forms evaluated in-repo from tensorcad.geodesy.WGS84_A (a=6378137.0 m) and WGS84_F (f=1/298.257223563, e2=f(2-f)=0.0066943799901413165). All 6 comparisons (M, N, parallel at 45 deg and 60 deg) are within the predeclared 1e-09 relative tolerance. Worst relative error: 0.000e+00 for M(45 deg). Cross-checks: equator identity (M=a(1-e2), N=a, parallel=a) holds to <0.0 femto-rel>; pole identity (M=N=a^2/b, parallel=0) holds to <391862.1 femto-rel>; M/N ratio consistency holds to <0.2 femto-rel>."
+}
