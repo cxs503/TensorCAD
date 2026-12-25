@@ -1,0 +1,50 @@
+{
+  "code": "CAD-PC6-HYDRO-LADDER",
+  "title": "PC6 ice-class hull (raked stem, flared topsides, transom stern) mesh hydrostatics vs analytic closed form: 3-rung resolution ladder",
+  "physics": "The parametric PC6 ice-class hull, lofted into a closed watertight mesh, must have mesh-integrated displacement volume, waterplane area and block coefficient that converge to the analytic closed forms as the station/level grid is refined; the form carries geometric features (raked stem, topside flare, transom stern) absent from the Series 60 / Wigley / planing ladders.",
+  "params": {
+    "B_m": 24.0,
+    "L_m": 200.0,
+    "T_m": 11.0,
+    "note": "3-rung ladder over [longitudinal_stations, vertical_levels]. Gated quantities: displacement volume, waterplane area, block coefficient (all converge to <1e-3 at the finest rung). The prismatic coefficient stalls at ~7e-3 (midship-section sensitivity) and is reported but excluded from the gate - documented limitation.",
+    "flare": 0.15,
+    "ladders": [
+      [49, 11],
+      [97, 19],
+      [193, 37]
+    ],
+    "bilge_ratio": 0.95,
+    "stem_rake_m": 8.0,
+    "aft_exponent": 1.1,
+    "bilge_height": 0.08,
+    "fore_exponent": 0.22,
+    "transom_ratio": 0.88,
+    "midship_fraction": 0.62
+  },
+  "ref": {
+    "displacement_volume": {
+      "unit": "m^3",
+      "value": 41629.88428822215,
+      "source": "PC6 analytic closed form (double integral of the parametric half-breadth over the waterplane)",
+      "locator": "tensorcad/pc6.py::analytic_form -> volume (evaluated in code)"
+    },
+    "waterplane_area": {
+      "unit": "m^2",
+      "value": 4284.019110070258,
+      "source": "PC6 analytic closed form",
+      "locator": "tensorcad/pc6.py::analytic_form -> waterplane_area (evaluated in code)"
+    },
+    "block_coefficient": {
+      "unit": "dimensionless",
+      "value": 0.7884447781860255,
+      "source": "PC6 analytic closed form Cb = V/(L*B*T)",
+      "locator": "tensorcad/pc6.py::analytic_form -> block_coefficient (evaluated in code)"
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.001,
+    "quantity": "max abs rel error over {displacement_volume, waterplane_area, block_coefficient} at the finest rung (193x37), plus monotone convergence"
+  },
+  "suggested_command": "python3 benchmarks/CAD-PC6-HYDRO-LADDER/run.py --out runs/case_cad_pc6_hydro_ladder",
+  "compute_estimate": "~5 min CPU"
+}

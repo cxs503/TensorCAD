@@ -1,0 +1,96 @@
+{
+  "mission_id": "m35131",
+  "benchmark": "CAD-PC6-HYDRO-LADDER",
+  "predeclared_thresholds": {
+    "ref_rel_dev": 1e-06,
+    "got_rel_dev": 1e-09
+  },
+  "direct_2d_convergence": {
+    "V_direct_2d_ladder": [
+      41628.05704654271,
+      41629.09938739789,
+      41629.547221453206,
+      41629.73955962158,
+      41629.822151418084,
+      41629.85761193914
+    ],
+    "declared": 41629.88428822215,
+    "rel_dev_ladder": [
+      4.389254764177863e-05,
+      1.8854263894385595e-05,
+      8.096750080096684e-06,
+      3.4765554371801134e-06,
+      1.4926009314928563e-06,
+      6.40796472782581e-07
+    ],
+    "Cb_direct_2d_ladder": [
+      0.7884101713360362,
+      0.7884299126401115,
+      0.7884383943457046,
+      0.788442037114045,
+      0.7884436013526153,
+      0.7884442729533927
+    ]
+  },
+  "ref_check": {
+    "displacement_volume": {
+      "declared": 41629.88428822215,
+      "independent": [
+        41629.85761193914,
+        41629.88428822212
+      ],
+      "max_abs_rel_dev": 6.40796472782581e-07,
+      "supported": true
+    },
+    "waterplane_area": {
+      "declared": 4284.019110070258,
+      "independent": [
+        4284.018426323372,
+        4284.019110070257
+      ],
+      "max_abs_rel_dev": 1.596040698874478e-07,
+      "supported": true
+    },
+    "block_coefficient": {
+      "declared": 0.7884447781860255,
+      "independent": [
+        0.7884442729533927,
+        0.788444778186025
+      ],
+      "max_abs_rel_dev": 6.407964727774606e-07,
+      "supported": true
+    }
+  },
+  "got_check_finest_rung": {
+    "displacement_volume": {
+      "independent_got": 41593.26082346476,
+      "rerun_got": 41593.260823464756,
+      "abs_rel_dev": 1.7493116601424788e-16,
+      "independent_rel_error_vs_declared_ref": 0.0008797397682834505,
+      "rerun_rel_error": 0.0008797397682836252,
+      "rel_error_match": true,
+      "agrees": true
+    },
+    "waterplane_area": {
+      "independent_got": 4280.741691783158,
+      "rerun_got": 4280.741691783159,
+      "abs_rel_dev": 2.1246194404084094e-16,
+      "independent_rel_error_vs_declared_ref": 0.0007650335357738667,
+      "rerun_rel_error": 0.0007650335357736543,
+      "rel_error_match": true,
+      "agrees": true
+    },
+    "block_coefficient": {
+      "independent_got": 0.7877511519595599,
+      "rerun_got": 0.7877511519595598,
+      "abs_rel_dev": 1.4093575386890087e-16,
+      "independent_rel_error_vs_declared_ref": 0.0008797397682833948,
+      "rerun_rel_error": 0.0008797397682835357,
+      "rel_error_match": true,
+      "agrees": true
+    }
+  },
+  "ref_ok": true,
+  "got_ok": true,
+  "verdict": "PASS"
+}
