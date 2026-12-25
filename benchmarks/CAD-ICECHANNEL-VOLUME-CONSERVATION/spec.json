@@ -1,0 +1,113 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.geometry.icechannel_volume_conservation",
+    "name": "Ice-channel corridor: 3-D mesh volume vs 2-D plan volume conservation across two independent integration paths",
+    "domain": "geometry",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "The mitered ice-channel corridor solid (great-circle centreline, walls offset width/2 and mitered at turns), built as a 3-D closed triangle mesh, must have a signed mesh volume that conserves with the 2-D plan (polygon-area x depth) volume to machine precision. The two are independent integration paths (3-D divergence theorem vs 2-D planar shoelace quadrature); their agreement is a conservation invariant of the corridor builder."
+  },
+  "workload": {
+    "kind": "correctness",
+    "description": "Build the DE_LONG_PEVEK_ROUTE corridor (250 m wide, 11 m deep, ~1061.79 km great-circle centreline) as a closed mesh; evaluate the 3-D divergence-theorem volume and two independent 2-D plan routes (mitered plan formula plan_length x width x depth, and shoelace polygon-area x depth); gate on their agreement plus watertightness, rigid-motion invariance and a falsification control.",
+    "configuration": {
+      "route": "DE_LONG_PEVEK_ROUTE",
+      "width_m": 250.0,
+      "depth_m": 11.0,
+      "great_circle_length_km": 1061.7911774462696,
+      "rel_tol": 1e-06,
+      "invariance_tol": 1e-09,
+      "plan_route_tol": 1e-09,
+      "perturb_fraction_of_width": 0.01
+    }
+  },
+  "metrics": [
+    {
+      "name": "mesh_vs_plan_rel",
+      "unit": "dimensionless",
+      "kind": "relative_error",
+      "better": "lower",
+      "description": "abs rel error of the 3-D divergence-theorem signed mesh volume vs the 2-D shoelace plan quadrature volume"
+    },
+    {
+      "name": "plan_route_rel",
+      "unit": "dimensionless",
+      "kind": "relative_error",
+      "better": "lower",
+      "description": "abs rel error between the two independent 2-D plan routes (mitered formula vs shoelace quadrature); mitered area preservation"
+    },
+    {
+      "name": "translation_rel",
+      "unit": "dimensionless",
+      "kind": "relative_error",
+      "better": "lower",
+      "description": "mesh volume change under a rigid translation (invariance control)"
+    },
+    {
+      "name": "rotation_rel",
+      "unit": "dimensionless",
+      "kind": "relative_error",
+      "better": "lower",
+      "description": "mesh volume change under a rigid rotation about z (invariance control)"
+    },
+    {
+      "name": "perturb_rel",
+      "unit": "dimensionless",
+      "kind": "relative_error",
+      "better": "higher",
+      "description": "volume shift when one wall vertex is moved by 1% of the corridor width (falsification control; must exceed rel_tol)"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "mesh_vs_plan_rel",
+        "metric": "mesh_vs_plan_rel",
+        "comparator": "<=",
+        "threshold": 1e-06,
+        "unit": "dimensionless",
+        "rationale": "Reference: 2-D plan (polygon-area x depth) integration of the mitered corridor, tensorcad/icechannel.py::channel_measurements -> volume_from_plan_m3 (evaluated in code, declared in case.json). The 3-D mesh volume is an independent integration path (divergence theorem over the closed surface); for a prism built from exact plan coordinates the two must agree to floating-point round-off, so the bar is set at 1e-6 to catch any builder defect (leak, winding flip, offset error) which would show up orders of magnitude above it."
+      },
+      {
+        "criterion_id": "plan_route_agreement",
+        "metric": "plan_route_rel",
+        "comparator": "<=",
+        "threshold": 1e-09,
+        "unit": "dimensionless",
+        "rationale": "A mitered offset preserves area exactly: the corridor polygon area equals plan_length x width to machine precision. The two 2-D routes (closed-form formula vs shoelace quadrature) must therefore agree at round-off level; a violation means the offsetting or the projection is broken."
+      },
+      {
+        "criterion_id": "watertight_topology",
+        "metric": "watertight_ok",
+        "comparator": "==",
+        "threshold": 1,
+        "unit": "boolean",
+        "rationale": "The divergence-theorem volume is only meaningful for a closed, edge-manifold, consistently wound surface: open_edges = nonmanifold_edges = duplicate_faces = winding_conflicts = 0 and Euler characteristic 2 (genus-0 sphere topology)."
+      },
+      {
+        "criterion_id": "rigid_motion_invariance",
+        "metric": "max(translation_rel, rotation_rel)",
+        "comparator": "<=",
+        "threshold": 1e-09,
+        "unit": "dimensionless",
+        "rationale": "The enclosed volume of a closed surface is invariant under rigid motions; the divergence-theorem sum must reproduce it to round-off (large translations lose digits through cancellation, so the control uses 100-300 m offsets)."
+      },
+      {
+        "criterion_id": "falsification_control",
+        "metric": "perturb_rel",
+        "comparator": ">",
+        "threshold": 1e-06,
+        "unit": "dimensionless",
+        "rationale": "Moving one wall vertex by 1% of the corridor width must shift the mesh volume by far more than rel_tol; otherwise the measurement could be hard-coded rather than integrated."
+      }
+    ]
+  },
+  "execution": {
+    "timeout_seconds": 300,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}

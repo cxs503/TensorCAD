@@ -1,6 +1,6 @@
 {
-  "mission_id": 35133,
-  "round": 2,
+  "mission_id": 35155,
+  "round": 3,
   "verdict": "PASS",
   "ref": {
     "volume_from_plan_m3": 2920607332.310435
@@ -51,7 +51,10 @@
   },
   "repro_cmd": "python3 benchmarks/CAD-ICECHANNEL-VOLUME-CONSERVATION/run.py --out runs/case_cad_icechannel_volume_conservation",
   "artifacts": [
-    "results.json"
+    "results.json",
+    "result.json",
+    "figures/corridor_plan.png",
+    "figures/conservation_controls.png"
   ],
   "notes": "2-D plan routes agree to 4.6e-14 (mitered area preservation); 3-D divergence-theorem mesh volume conserves with the 2-D shoelace quadrature to 3.2e-13; mesh watertight (open_edges=0, Euler chi=2); invariance controls (translation 2.7e-12, rotation 3.5e-13) stay within 1e-9; 1% vertex perturbation shifts volume by 2.87e-04 (> tol 1e-06)"
 }
