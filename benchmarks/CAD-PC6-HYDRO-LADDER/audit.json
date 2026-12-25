@@ -1,0 +1,70 @@
+{
+  "mission_id": "m35131",
+  "benchmark": "CAD-PC6-HYDRO-LADDER",
+  "audited_mission": "m35127",
+  "audited_commit": "d9e4ca7d",
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "python3 benchmarks/CAD-PC6-HYDRO-LADDER/run.py --out runs/case_cad_pc6_hydro_ladder",
+    "config_changed": false,
+    "deterministic": true,
+    "note": "re-run reproduced the committed verdict.json byte-for-byte (git status clean after run); all rung values identical to m35127's report"
+  },
+  "rerun_got": {
+    "49x11": {
+      "displacement_volume": 41445.65451795372,
+      "waterplane_area": 4266.312469513712,
+      "block_coefficient": 0.7849555779915477,
+      "prismatic_coefficient": 0.8798294928256635,
+      "midship_coefficient": 0.8921678397828898
+    },
+    "97x19": {
+      "displacement_volume": 41544.87559844311,
+      "waterplane_area": 4276.396928388299,
+      "block_coefficient": 0.7868347651220287,
+      "prismatic_coefficient": 0.8678051316536524,
+      "midship_coefficient": 0.9066952204150602
+    },
+    "193x37": {
+      "displacement_volume": 41593.260823464756,
+      "waterplane_area": 4280.741691783159,
+      "block_coefficient": 0.7877511519595598,
+      "prismatic_coefficient": 0.8688158206006081,
+      "midship_coefficient": 0.9066952204150602
+    }
+  },
+  "rel_error": {
+    "49x11": {
+      "displacement_volume": 0.004425421146811882,
+      "waterplane_area": 0.004133184306980185,
+      "block_coefficient": 0.004425421146811891
+    },
+    "97x19": {
+      "displacement_volume": 0.002042011195382768,
+      "waterplane_area": 0.001779212810708928,
+      "block_coefficient": 0.0020420111953826886
+    },
+    "193x37": {
+      "displacement_volume": 0.0008797397682836252,
+      "waterplane_area": 0.0007650335357736543,
+      "block_coefficient": 0.0008797397682835357
+    },
+    "gate": "max abs rel error over gated set at 193x37 = 8.797e-04 <= 1e-3; monotone convergence of all three gated quantities: PASS"
+  },
+  "ref_check": "Declared refs independently supported. (1) Adaptive Gauss-Kronrod quadrature (scipy.integrate.quad, epsrel=1e-12, kink points at midship_fraction and bilge_height) of the parametric factors: V=41629.88428822212 (dev 7e-16), Awp=4284.019110070257 (dev 2e-16), Cb=0.788444778186025 (dev 6e-16) vs declared. (2) Direct 2-D quadrature of the non-separated volume integral (independent formulation, u=v^2 substitution, chunked trapezoid): monotone convergence ladder 4.389e-05 / 1.885e-05 / 8.097e-06 / 3.477e-06 / 1.493e-06 / 6.408e-07 at N=2001..64001 (ratio 2.33 per doubling, consistent with the C0 kink at s=0.62 and the infinite-slope endpoint at the stem, fore_exponent=0.22<1); final rung 6.408e-07 < predeclared 1e-6. (3) In-repo documentation docs/pc6.md (pre-existing, commit 535e8831, predates m35127) lists the same values 41,629.884 / 4,284.019 / 0.78844. Mesh-side got independently recomputed with a from-scratch vectorised signed-tetra sum and deck-triangle waterplane area: agrees with the re-run to <=2.2e-16 and the recomputed rel_errors match to <1e-9. Full machine-readable detail: docs/m35131/independent_verify.json.",
+  "tamper_check": "git diff origin/main...HEAD (merge base d7c43660) shows the m35127 commit d9e4ca7d adds exactly 7 files: benchmarks/CAD-PC6-HYDRO-LADDER/{case.json,run.py,make_figures.py,verdict.json}, docs/m35127/figures/{convergence_ladder.png,hull_form.png}, post_report_m35127.py. No modification of tensorcad/ source, no modification of tests/, no modification of any pre-existing reference value or tolerance; the analytic reference (tensorcad/pc6.py::analytic_form) and its documentation (docs/pc6.md) predate the commit (535e8831). run.py computes all 'got' values from the mesh at run time (no hard-coded results); it cross-checks the declared refs against the closed form at 1e-12 and FAILs on mismatch. Re-run is deterministic and reproduced the committed verdict.json byte-for-byte. No tamper indicators found.",
+  "evidence": [
+    "runs/case_cad_pc6_hydro_ladder/result.json",
+    "runs/case_cad_pc6_hydro_ladder/results.json",
+    "benchmarks/CAD-PC6-HYDRO-LADDER/verdict.json",
+    "docs/m35131/independent_verify.py",
+    "docs/m35131/independent_verify.json",
+    "docs/m35131/figures/convergence_ladder_audit.png",
+    "docs/m35131/figures/independent_ref_check.png"
+  ],
+  "predeclared_thresholds": {
+    "ref_independent_rel_dev": 1e-06,
+    "got_independent_rel_dev": 1e-09
+  },
+  "notes": "Prismatic coefficient (reported, not gated) stalls at 7.14e-03 at 193x37 - documented midship-section sensitivity, unchanged from m35127. Knowledge-base pre-flight (ke_service.ke_ko, 251 entries): no TensorCAD/PC6/hydrostatics entries; negative_knowledge_ledger and oss_solutions tables not present in any accessible database - nothing to reconcile."
+}
