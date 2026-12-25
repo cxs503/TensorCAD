@@ -1,0 +1,35 @@
+{
+  "code": "CAD-LATTICE-POISEUILLE-DUCT",
+  "title": "Hagen-Poiseuille duct flow on a CAD voxel lattice: LBM flow rate & peak velocity vs the exact parabolic closed form",
+  "physics": "A closed CAD cylinder is voxelised into an occupancy lattice and a 3-D LBM solve of the fully-developed, body-force-driven duct flow is gated against the exact Hagen-Poiseuille closed form u(r)=g(R^2-r^2)/(4 nu), Q=pi g R^4/(8 nu); the staircase boundary the CAD lattice imposes has a measurable first-order cost that a finer lattice must reduce (isolated via the area-equivalent radius).",
+  "params": {
+    "tau": 0.8,
+    "nu_lattice": 0.1,
+    "radius_m": 0.05,
+    "body_force": 2e-05,
+    "axial_cells": 4,
+    "resolutions_radial_cells": [6, 10, 14],
+    "max_steps": 40000,
+    "tol": 1e-13
+  },
+  "ref": {
+    "r6": {
+      "u_max": 0.0018,
+      "flow_rate": 0.10178760197630929
+    },
+    "r10": {
+      "u_max": 0.005,
+      "flow_rate": 0.7853981633974483
+    },
+    "r14": {
+      "u_max": 0.0098,
+      "flow_rate": 3.0171855845076374
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "flow_rate & u_max rel error vs area-equivalent reference at finest rung (r=14), plus monotone decrease across the ladder and the mass-drift / transverse-speed gates"
+  },
+  "suggested_command": "python3 -m tensorcad.lattice_flow --out runs/case_cad_lattice_poiseuille_duct --resolutions 6,10,14 --tau 0.8 --body-force 2e-5 --max-steps 40000",
+  "compute_estimate": "~20 min CPU (cluster; requires tensorlbm)"
+}

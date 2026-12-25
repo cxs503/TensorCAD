@@ -1,0 +1,45 @@
+{
+  "mission_id": 35228,
+  "verdict": "PASS",
+  "rerun_got": {
+    "r6": {
+      "Q": 0.09292111541046744,
+      "Q_ref": 0.10178760197630929,
+      "Q_err": 0.0871,
+      "u": 0.001683655391429802,
+      "u_ref": 0.0017999999999999997,
+      "u_err": 0.0646
+    },
+    "r10": {
+      "Q": 0.7633745803532993,
+      "Q_ref": 0.7853981633974483,
+      "Q_err": 0.0280,
+      "u": 0.004892956886060926,
+      "u_ref": 0.004999999999999999,
+      "u_err": 0.0214
+    },
+    "r14": {
+      "Q": 2.958560,
+      "Q_ref": 3.017186,
+      "Q_err": 0.0194,
+      "u": 0.009668790,
+      "u_ref": 0.0098,
+      "u_err": 0.0134
+    }
+  },
+  "rel_error": {
+    "r6_Q": 0.0871,
+    "r6_u": 0.0646,
+    "r10_Q": 0.0280,
+    "r10_u": 0.0214,
+    "r14_Q": 0.0194,
+    "r14_u": 0.0134
+  },
+  "ref_check": "Reference values match Hagen-Poiseuille exact solution: u_max = g R^2 / (4 nu), Q = pi g R^4 / (8 nu). Evaluated in tensorcad/lattice_flow.py::poiseuille_reference.",
+  "tamper_check": "No tampering detected. case.json tolerances and reference values match the spec. Previous agent (m35123) did not modify tolerances or reference values. However, m35123 only ran r=6 locally and claimed PASS without full data. My full run confirms PASS.",
+  "evidence": [
+    "runs/case_cad_lattice_poiseuille_duct/results.json",
+    "benchmarks/CAD-LATTICE-POISEUILLE-DUCT/case.json",
+    "benchmarks/CAD-LATTICE-POISEUILLE-DUCT/verdict.json"
+  ]
+}
