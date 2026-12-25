@@ -1,0 +1,65 @@
+{
+  "params": {
+    "w": 2.0,
+    "h": 1.0,
+    "L": 4.0,
+    "r": 0.25,
+    "rungs": [
+      8,
+      16,
+      32
+    ]
+  },
+  "ref_case_json": 7.785398163397448,
+  "ref_check": {
+    "closed_form_textbook": 7.785398163397448,
+    "dense_green_quadrature_area": 1.9463495406474867,
+    "dense_green_quadrature_volume": 7.785398162589947,
+    "ref_vs_closed_form_rel": 0.0,
+    "ref_vs_dense_rel": 1.037200158888797e-10,
+    "closed_form_vs_dense_rel": 1.037200158888797e-10
+  },
+  "rungs": [
+    {
+      "arc_points": 8,
+      "mesh_watertight": true,
+      "bad_edges": 0,
+      "n_edges": 210,
+      "n_faces": 140,
+      "volume_my_divergence": 7.780361288064511,
+      "volume_module_reported": 7.780361288064511,
+      "my_vs_module_rel": 0.0,
+      "rel_error_vs_ref": 0.0006469643847655515,
+      "rel_error_vs_my_closed_form": 0.0006469643847655515
+    },
+    {
+      "arc_points": 16,
+      "mesh_watertight": true,
+      "bad_edges": 0,
+      "n_edges": 402,
+      "n_faces": 268,
+      "volume_my_divergence": 7.784137122636487,
+      "volume_module_reported": 7.784137122636487,
+      "my_vs_module_rel": 0.0,
+      "rel_error_vs_ref": 0.00016197511475905395,
+      "rel_error_vs_my_closed_form": 0.00016197511475905395
+    },
+    {
+      "arc_points": 32,
+      "mesh_watertight": true,
+      "bad_edges": 0,
+      "n_edges": 786,
+      "n_faces": 524,
+      "volume_my_divergence": 7.78508278923869,
+      "volume_module_reported": 7.78508278923869,
+      "my_vs_module_rel": 0.0,
+      "rel_error_vs_ref": 4.050841744246546e-05,
+      "rel_error_vs_my_closed_form": 4.050841744246546e-05
+    }
+  ],
+  "monotone_decrease": true,
+  "finest_rel_error": 4.050841744246546e-05,
+  "tolerance": 0.0001,
+  "pass_tolerance": true,
+  "verdict_independent": "PASS"
+}

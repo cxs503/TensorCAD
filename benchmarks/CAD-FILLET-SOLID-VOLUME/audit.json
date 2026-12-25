@@ -1,0 +1,42 @@
+{
+  "mission_id": "m35136",
+  "case": "CAD-FILLET-SOLID-VOLUME",
+  "review_round": "R1",
+  "reviewed_commit": "d6c2bacceeb76aa5a592c449f016d6aba8a1a69f",
+  "base_commit": "d7c43660",
+  "verdict": "PASS",
+  "rerun_got": {
+    "arc_points_8": 7.780361288064511,
+    "arc_points_16": 7.784137122636487,
+    "arc_points_32": 7.78508278923869,
+    "note": "rerun via repro_cmd (PYTHONPATH pinned to this worktree because the site-packages editable install dangles at a removed worktree); bit-identical to m35125's recorded got values"
+  },
+  "rel_error": {
+    "arc_points_8": 0.0006469643847655515,
+    "arc_points_16": 0.00016197511475905395,
+    "arc_points_32": 4.050841744246546e-05,
+    "monotone_decrease": true,
+    "finest_vs_tol_1e-4": "4.0508e-05 <= 1e-04, PASS"
+  },
+  "independent_recompute": {
+    "method": "docs/m35136/independent_verify.py: own divergence-theorem sum over the module mesh (no reuse of tensorcad.mesh.total_signed_volume), own watertightness check, own textbook closed form, own dense Green's-theorem quadrature (80000 arc samples, no closed form)",
+    "mesh_volume_my_vs_module_rel": 0.0,
+    "meshes_watertight": [true, true, true],
+    "ref_vs_my_closed_form_rel": 0.0,
+    "ref_vs_my_dense_quadrature_rel": 1.037200158888797e-10,
+    "error_fully_explained_by_chord_deficit": true,
+    "analytic_chord_deficit_prediction_vs_observed": "match to <1e-15 relative at all 3 rungs",
+    "convergence_order": "3.994 / 3.999 (O(h^2), as expected for chord discretisation of a smooth arc)"
+  },
+  "ref_check": "PASS. ref=7.785398163397448 m^3 confirmed by three independent routes: (1) reviewer's own textbook closed form V=(w*h-(4-pi)*r^2)*L = 7.785398163397448 (bit-identical, rel diff 0.0); (2) reviewer's own dense Green's-theorem quadrature of the filleted section (no closed form used) = 7.785398162589947 (rel 1.04e-10, pure quadrature error); (3) in-repo docs: docs/fillet_chamfer.md per-corner closed form A=A0-sum sign(phi) r^2 (tan(|phi|/2)-|phi|/2) and docs/fillet_independent_verification.md (m16561) hand-derived A=wh-(4-pi)r^2 cross-checked against 5-point Gauss-Legendre quadrature of A(r(x)). The module's volume_exact (tensorcad/fillet.py::_sweep) evaluates exactly A0*L+K*L*(r0^2+r0*r1+r1^2)/3 in code with K=-(4-pi)=-0.8584073464102069, matching case.json provenance (base_area=2.0, area_coefficient=-0.858407).",
+  "tamper_check": "PASS. git diff d7c43660..d6c2bacc touches only 4 files: benchmarks/CAD-FILLET-SOLID-VOLUME/case.json (new), benchmarks/CAD-FILLET-SOLID-VOLUME/run.py (new), convergence_base64.txt (report figure), report.json (report payload). No changes to tensorcad/, tests/, ref values, or tolerance. run.py computes got from solid.volume_mesh (genuine divergence-theorem integration, independently re-derived by reviewer); no hardcoding of got. Rerun is deterministic: bit-identical to m35125's recorded values.",
+  "evidence": [
+    "runs/case_cad_fillet_solid_volume/results.json (reviewer rerun)",
+    "runs/case_cad_fillet_solid_volume/verdict.json (reviewer rerun, deterministic)",
+    "docs/m35136/independent_verify.py (reviewer's independent recompute, no shared code with the module's volume functions)",
+    "docs/m35136/independent_verify.json (machine-readable independent results)",
+    "docs/m35136/convergence_review.png (reviewer figure: ladder + analytic chord-deficit prediction)",
+    "git show d6c2bacc (tamper audit of the reviewed commit)"
+  ],
+  "notes": "Non-blocking observations: (1) run.py's sys.path.insert adds benchmarks/ instead of the repo root, so the bare repro_cmd only works when tensorcad is importable from site-packages; the installed editable hook dangles at removed worktree /root/tp-agent/work/m33028, so a fresh environment needs PYTHONPATH=<repo root>. (2) verdict.json still carries mission_id m35125 (written by run.py); this audit supersedes it for R1. Neither affects the numbers."
+}

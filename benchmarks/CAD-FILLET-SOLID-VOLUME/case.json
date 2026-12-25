@@ -1,0 +1,27 @@
+{
+  "code": "CAD-FILLET-SOLID-VOLUME",
+  "title": "3-D fillet solid (swept filleted section, constant radius) mesh volume vs the A0*L + K*L*r^2 closed form: 3-rung arc-point ladder",
+  "physics": "A filleted rectangular section swept along +x into a closed watertight mesh must have a mesh-integrated volume that converges to the closed form A0*L + K*L*(r0^2+r0*r1+r1^2)/3 as the fillet-arc chord discretisation (arc_points) is refined; the mesh_volume_error is the chord discretisation and nothing else.",
+  "params": {
+    "note": "3-rung ladder over the fillet-arc chord count. r0=r1=0.25 (constant radius) so the closed form reduces to A0*L + K*L*r^2. base_area and area_coefficient are reported by the module for provenance.",
+    "section": "rectangle 2.0 x 1.0 (width x height)",
+    "length_m": 4.0,
+    "radius_m": 0.25,
+    "arc_points": [8, 16, 32]
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 7.785398163397448,
+      "source": "closed form A0*L + K*L*(r0^2+r0*r1+r1^2)/3 (standard calculus: integral of the quadratic area along the sweep)",
+      "locator": "tensorcad/fillet.py::FilletSolid.volume_exact (evaluated in code); base_area=2.000000, area_coefficient=-0.858407",
+      "quantity": "volume_exact"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.0001,
+    "quantity": "abs rel error of mesh volume vs closed form at the finest rung (arc_points=32), plus monotone decrease across the ladder"
+  },
+  "suggested_command": "python3 benchmarks/CAD-FILLET-SOLID-VOLUME/run.py --out runs/case_cad_fillet_solid_volume",
+  "compute_estimate": "~1 min CPU"
+}
