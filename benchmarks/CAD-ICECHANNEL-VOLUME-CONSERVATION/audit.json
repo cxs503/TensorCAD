@@ -1,0 +1,32 @@
+{
+  "code": "CAD-ICECHANNEL-VOLUME-CONSERVATION",
+  "mission_id": 35133,
+  "round": 2,
+  "audit_date": "2026-12-25",
+  "auditor": "agent",
+  "geometry_audit": {
+    "watertight": true,
+    "edge_manifold": true,
+    "euler_characteristic": 2,
+    "self_intersections": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "duplicate_faces": 0,
+    "winding_conflicts": 0
+  },
+  "volume_audit": {
+    "plan_volume_formula_m3": 2920607332.310435,
+    "plan_volume_shoelace_m3": 2920607332.310299,
+    "mesh_volume_m3": 2920607332.311238,
+    "plan_route_rel_error": 4.64e-14,
+    "mesh_vs_plan_rel_error": 3.21e-13,
+    "tolerance": 1e-06,
+    "verdict": "PASS"
+  },
+  "controls": {
+    "translation_rel": 2.72e-12,
+    "rotation_rel": 3.51e-13,
+    "perturbation_rel": 2.87e-04
+  },
+  "notes": "Round 2 (solver correction): 2-D plan now computed by two independent routes (mitered formula and shoelace planar quadrature); 3-D divergence-theorem mesh volume conserves with the 2-D shoelace quadrature to 3.2e-13. Mesh watertight and manifold; invariance controls (translation/rotation) within 1e-9; falsification control (1% vertex perturbation) shifts volume by 2.9e-4, confirming the measurement is not hard-coded. Regression tests in tests/test_icechannel_volume_conservation.py (5 tests, all pass)."
+}
