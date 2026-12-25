@@ -1,0 +1,73 @@
+{
+  "published_constants": {
+    "a": 6378137.0,
+    "f": 0.0033528106647474805,
+    "e2": 0.0066943799901413165,
+    "b": 6356752.314245179
+  },
+  "rows": [
+    {
+      "quantity": "M",
+      "lat_deg": 45,
+      "independent_m": 6367381.815619548,
+      "case_ref_m": 6367381.815619548,
+      "verdict_got_m": 6367381.815619548,
+      "rel_indep_vs_ref": 0.0,
+      "rel_indep_vs_got": 0.0
+    },
+    {
+      "quantity": "N",
+      "lat_deg": 45,
+      "independent_m": 6388838.290121148,
+      "case_ref_m": 6388838.290121148,
+      "verdict_got_m": 6388838.290121148,
+      "rel_indep_vs_ref": 0.0,
+      "rel_indep_vs_got": 0.0
+    },
+    {
+      "quantity": "parallel",
+      "lat_deg": 45,
+      "independent_m": 4517590.878848932,
+      "case_ref_m": 4517590.878848932,
+      "verdict_got_m": 4517590.878848932,
+      "rel_indep_vs_ref": 0.0,
+      "rel_indep_vs_got": 0.0
+    },
+    {
+      "quantity": "M",
+      "lat_deg": 60,
+      "independent_m": 6383453.857229077,
+      "case_ref_m": 6383453.857229077,
+      "verdict_got_m": 6383453.857229077,
+      "rel_indep_vs_ref": 0.0,
+      "rel_indep_vs_got": 0.0
+    },
+    {
+      "quantity": "N",
+      "lat_deg": 60,
+      "independent_m": 6394209.173847894,
+      "case_ref_m": 6394209.173847894,
+      "verdict_got_m": 6394209.173847894,
+      "rel_indep_vs_ref": 0.0,
+      "rel_indep_vs_got": 0.0
+    },
+    {
+      "quantity": "parallel",
+      "lat_deg": 60,
+      "independent_m": 3197104.586923948,
+      "case_ref_m": 3197104.586923948,
+      "verdict_got_m": 3197104.586923948,
+      "rel_indep_vs_ref": 0.0,
+      "rel_indep_vs_got": 0.0
+    }
+  ],
+  "max_rel_indep_vs_ref": 0.0,
+  "max_rel_indep_vs_got": 0.0,
+  "identities": {
+    "M0": 6335439.3272928195,
+    "N0": 6378137.0,
+    "M90": 6399593.625758492,
+    "N90": 6399593.625758493,
+    "par90": 3.9186209248144716e-10
+  }
+}

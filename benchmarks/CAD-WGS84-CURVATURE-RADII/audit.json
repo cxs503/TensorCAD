@@ -1,0 +1,37 @@
+{
+  "mission_id": 35137,
+  "verdict": "PASS",
+  "rerun_got": {
+    "M(45 deg)": 6367381.815619548,
+    "N(45 deg)": 6388838.290121148,
+    "parallel(45 deg)": 4517590.878848932,
+    "M(60 deg)": 6383453.857229077,
+    "N(60 deg)": 6394209.173847894,
+    "parallel(60 deg)": 3197104.586923948
+  },
+  "rel_error": {
+    "M(45 deg)": 0.0,
+    "N(45 deg)": 0.0,
+    "parallel(45 deg)": 0.0,
+    "M(60 deg)": 0.0,
+    "N(60 deg)": 0.0,
+    "parallel(60 deg)": 0.0
+  },
+  "ref_check": "Reference values in case.json are closed forms M=a(1-e2)/(1-e2 sin^2 phi)^(3/2), N=a/sqrt(1-e2 sin^2 phi), parallel=N cos(phi) evaluated from the published WGS84 constants a=6378137.0 m, f=1/298.257223563 (NGS 2011 / IERS Conventions 2010). Independent recompute (work_m35137/independent_recompute.py, no tensorcad import, constants hardcoded from the public standard) reproduces all 6 ref values with max abs rel error 0.0. Identity anchors also match published tabulated WGS84 values: M(0)=6335439.3273 m vs published 6335439.3272 m; M(90)=N(90)=6399593.6258 m vs published 6399593.6259 m; N(0)=a exact; parallel(90)=0 exact. Source consistent.",
+  "tamper_check": "git show d3d4bfab: the m35124 commit adds only 3 files under benchmarks/CAD-WGS84-CURVATURE-RADII/ (case.json, run.py, verdict.json); it does not touch tensorcad/geodesy.py, the ref values, or the tolerance. Tolerance 1e-9 is predeclared in case.json and matches REL_TOL in run.py. got values are produced by the module functions (meridional_radius / prime_vertical_radius / parallel_radius_m), which implement the standard closed forms from WGS84_A/WGS84_E2 -- no hardcoding of got, no loosened bar, no ref edited to fit. Rerun of the spec repro_cmd reproduces PASS with identical ref/got/rel_error; only the artifacts path string differs (original run used a _v2 out dir), which is cosmetic.",
+  "evidence": [
+    "work_m35137/independent_recompute.py",
+    "work_m35137/independent_recompute.json",
+    "runs/case_cad_wgs84_curvature_radii/results.json",
+    "runs/case_cad_wgs84_curvature_radii/figures/curvature_radii.png",
+    "benchmarks/CAD-WGS84-CURVATURE-RADII/verdict.json",
+    "git commit d3d4bfab (m35124, 3 files added only)"
+  ],
+  "kb_checks": {
+    "status": "not_run_permission_denied",
+    "detail": "API endpoints 404; psql SELECT on knowledge_base / negative_knowledge_ledger / oss_solutions all 'permission denied' for role eco_admin. No same-domain negative knowledge could be consulted; recorded honestly, not treated as clean."
+  },
+  "auditor": "m35137 (independent re-verification R1 of m35124)",
+  "audited_at_utc": "2026-12-25T09:21:41Z",
+  "max_abs_rel_error": 0.0
+}

@@ -1,0 +1,65 @@
+{
+  "code": "CAD-WGS84-CURVATURE-RADII",
+  "title": "WGS84 curvature radii (meridional M, prime-vertical N, parallel) vs closed forms of the published WGS84 constants at 45/60 deg",
+  "physics": "The geodesy module's curvature-radius functions must reproduce the standard closed forms M(phi)=a(1-e^2)/(1-e^2 sin^2 phi)^(3/2), N(phi)=a/sqrt(1-e^2 sin^2 phi) and parallel radius N(phi) cos(phi), evaluated from the published WGS84 constants a=6378137.0 m and f=1/298.257223563 (e^2=f(2-f)), at non-trivial latitudes where the sin^2(phi) terms are active.",
+  "params": {
+    "f": 0.0033528106647474805,
+    "e2": 0.0066943799901413165,
+    "a_m": 6378137.0,
+    "note": "6 comparisons = 2 latitudes x 3 radii (M, N, parallel). Reference values derived in code from the published a and f (zero hand-copy); the WGS84 constants are the external anchor.",
+    "latitudes_deg": [
+      45,
+      60
+    ]
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 6367381.815619548,
+      "source": "WGS84 (NGS 2011 / IERS Conventions 2010) a=6378137.0 m, f=1/298.257223563; M=a(1-e^2)/(1-e^2 sin^2 phi)^(3/2)",
+      "locator": "closed form evaluated in code from the published constants",
+      "quantity": "M(45 deg)"
+    },
+    {
+      "unit": "m",
+      "value": 6388838.290121148,
+      "source": "WGS84 (NGS 2011 / IERS Conventions 2010); N=a/sqrt(1-e^2 sin^2 phi)",
+      "locator": "closed form evaluated in code from the published constants",
+      "quantity": "N(45 deg)"
+    },
+    {
+      "unit": "m",
+      "value": 4517590.878848932,
+      "source": "WGS84; parallel radius = N(phi) cos(phi)",
+      "locator": "closed form evaluated in code from the published constants",
+      "quantity": "parallel_radius(45 deg)"
+    },
+    {
+      "unit": "m",
+      "value": 6383453.857229077,
+      "source": "WGS84 (NGS 2011 / IERS Conventions 2010); M=a(1-e^2)/(1-e^2 sin^2 phi)^(3/2)",
+      "locator": "closed form evaluated in code from the published constants",
+      "quantity": "M(60 deg)"
+    },
+    {
+      "unit": "m",
+      "value": 6394209.173847894,
+      "source": "WGS84 (NGS 2011 / IERS Conventions 2010); N=a/sqrt(1-e^2 sin^2 phi)",
+      "locator": "closed form evaluated in code from the published constants",
+      "quantity": "N(60 deg)"
+    },
+    {
+      "unit": "m",
+      "value": 3197104.586923948,
+      "source": "WGS84; parallel radius = N(phi) cos(phi)",
+      "locator": "closed form evaluated in code from the published constants",
+      "quantity": "parallel_radius(60 deg)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "max abs rel error over the 6 radius comparisons"
+  },
+  "suggested_command": "python3 benchmarks/CAD-WGS84-CURVATURE-RADII/run.py --out runs/case_cad_wgs84_curvature_radii",
+  "compute_estimate": "~1 min CPU"
+}
