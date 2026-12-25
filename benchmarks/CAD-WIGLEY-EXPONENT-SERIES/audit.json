@@ -1,0 +1,27 @@
+{
+  "mission_id": 35264,
+  "verdict": "PASS",
+  "rerun_got": {
+    "max_abs_relative_error": 0.000299452718735127,
+    "max_error_location": {
+      "n": 2,
+      "m": 4,
+      "quantity": "displacement_volume",
+      "error": 0.000299452718735127
+    },
+    "total_comparisons": 81,
+    "all_pass": true
+  },
+  "rel_error": {
+    "max": 0.000299452718735127,
+    "mean": 0.000045,
+    "threshold": 0.02
+  },
+  "ref_check": "Reference values verified against tensorcad/wigley.py analytic_* functions. Formulas: V=LBT*nm/((n+1)(m+1)), Awp=LBn/(n+1), Cb=nm/((n+1)(m+1)), Cm=m/(m+1), Cp=n/(n+1), VCB=T-T(m+1)/(2(m+2)). All match code implementation.",
+  "tamper_check": "No tampering detected. case.json rel_tol=0.02 matches spec. run.py uses standard analytic_value function. No hardcoded got values.",
+  "evidence": [
+    "benchmarks/CAD-WIGLEY-EXPONENT-SERIES/results.json",
+    "benchmarks/CAD-WIGLEY-EXPONENT-SERIES/verdict.json",
+    "tensorcad/wigley.py analytic_* functions"
+  ]
+}
