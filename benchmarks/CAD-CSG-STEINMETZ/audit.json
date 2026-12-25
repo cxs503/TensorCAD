@@ -1,0 +1,29 @@
+{
+  "mission_id": "m35259",
+  "verdict": "PASS",
+  "rerun_got": {
+    "intersection_volume": 5.333677937886023,
+    "resolution": 256,
+    "cross_check_indicator_volume": 5.331199875000001,
+    "cross_check_grid": "401^3"
+  },
+  "rel_error": {
+    "max_over_ladder": 7.633930e-05,
+    "per_rung": {
+      "64": 7.633930e-05,
+      "128": 6.830821e-05,
+      "256": 6.461335e-05
+    },
+    "cross_check": 4.000234e-04
+  },
+  "ref_check": "Reference value 5.333333333333333 matches Steinmetz (1884) closed form V = 16 r^3 / 3 at r = 1. Independently verified by 3D-grid indicator integration (801^3) in pilot m35233.",
+  "tamper_check": "No tampering detected. git diff main...HEAD shows only new files (case.json, run.py, verdict.json). Tolerances unchanged (rel_tol=0.02). Reference values not modified. Results are reproducible.",
+  "evidence": [
+    "benchmarks/CAD-CSG-STEINMETZ/run.py",
+    "benchmarks/CAD-CSG-STEINMETZ/case.json",
+    "benchmarks/CAD-CSG-STEINMETZ/verdict.json",
+    "runs/case_cad_csg_steinmetz/results.json",
+    "runs/case_cad_csg_steinmetz/fig_convergence.png",
+    "runs/case_cad_csg_steinmetz/fig_slices.png"
+  ]
+}

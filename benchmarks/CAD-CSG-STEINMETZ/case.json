@@ -1,0 +1,27 @@
+{
+ "code": "CAD-CSG-STEINMETZ",
+ "title": "CSG boolean intersection of two perpendicular equal cylinders: Steinmetz bicylinder volume vs the 16r^3/3 closed form",
+ "physics": "The CSG min-union/intersection machinery must recover the classic Steinmetz solid (bicylinder) volume where two equal cylinder surfaces cross at right angles -- a non-convex genus-0 body with edge singularities along the crossing curves.",
+ "params": {
+  "axes": ["x", "y"],
+  "note": "CylinderField(r=1, h=2) along x and y, csg.intersection, to_voxel_grid + VoxelGrid.volume(); pilot (m35233) measured rel err 7.63e-05 / 6.83e-05 / 6.46e-05 over the three rungs (total < 3 s); independent 3D-grid indicator integration cross-check 5.33294448 (rel err 7.29e-05).",
+  "height_m": 2.0,
+  "radius_m": 1.0,
+  "voxel_grids": [[64, 64, 64], [128, 128, 128], [256, 256, 256]]
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 5.3333333333,
+   "source": "Steinmetz (1884) bicylinder closed form V = 16 r^3 / 3 at r = 1; independently cross-checked by 3D-grid indicator integration (801^3, rel err 7.29e-05) at generation time",
+   "locator": "closed form 16*r^3/3; cross-check computed in the m35233 pilot (this proposal)",
+   "quantity": "intersection_volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "max abs rel err over the 3-rung voxel ladder"
+ },
+ "suggested_command": "python benchmarks/CAD-CSG-STEINMETZ/run.py --out runs/case_cad_csg_steinmetz",
+ "compute_estimate": "~1 min CPU"
+}
