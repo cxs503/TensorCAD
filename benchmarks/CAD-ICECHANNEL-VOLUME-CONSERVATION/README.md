@@ -1,75 +1,123 @@
 # CAD-ICECHANNEL-VOLUME-CONSERVATION
 
-## 1. 案例介绍 (Case Introduction)
+**Status: PASS** (mission m35147, round 3; all numbers below are injected from `verdict.json` / `results.json` — zero hand-transcription)
 
-**物理背景**: 冰区航道走廊（Ice-channel corridor）是船舶总体性能中冰区航行模块的关键几何组件。本案例验证航道走廊生成器在三维网格体积与二维平面体积之间的一致性。
+## 1. Case (physical background / geometry / parameters)
 
-**几何描述**: 航道走廊由一条大圆中心线（Great-circle centreline）生成，两侧偏移半宽（width/2）并在地形转弯处进行倒角（mitered）。走廊深度延伸至冰龙骨线（ice keel line）。
+The mitered ice-channel corridor solid (great-circle centreline, walls offset
+width/2 and mitered at turns), built as a 3-D closed triangle mesh, must have a
+signed mesh volume that conserves with the 2-D plan (polygon-area x depth)
+volume to machine precision. The two are **independent integration paths**
+(3-D divergence theorem vs 2-D planar quadrature); their agreement is a
+conservation invariant of the corridor builder
+(`tensorcad/icechannel.py::build_channel_mesh`).
 
-**参数表**:
-| 参数 | 值 | 单位 |
-|------|----|----|
-| 路线 | DE_LONG_PEVEK_ROUTE | - |
-| 宽度 (Width) | 250.0 | m |
-| 深度 (Depth) | 11.0 | m |
-| 大圆中心线长度 | ~1061.79 | km |
+| parameter | value | unit |
+|---|---|---|
+| route | DE_LONG_PEVEK_ROUTE (default) | — |
+| width | 250.0 | m |
+| depth | 11.0 | m |
+| great-circle centreline length | 1061.791177 | km |
+| plan (projected) polyline length | 1,062,039.030 | m |
+| mesh | 32 vertices / 60 triangles | — |
 
-## 2. 方法与实现 (Method & Implementation)
+## 2. Method & implementation
 
-**验证原理**: 航道走廊是一个封闭的三维实体。其体积可以通过两条**独立**的积分路径计算：
+Three volume routes over the same corridor:
 
-1.  **三维网格路径 (3-D Mesh)**: 使用散度定理（Divergence Theorem）对封闭三角网格进行积分，得到有符号网格体积 $V_{mesh}$（`tensorcad.mesh.total_signed_volume`）。
-2.  **二维平面路径 (2-D Plan)**: 平面求积（planar quadrature）——对走廊多边形（左墙 + 反向右墙）用鞋带公式（shoelace formula）求面积，再乘以深度：$V_{plan} = A_{polygon} \times D$。
+1. **3-D mesh route** — divergence theorem over the closed triangle mesh
+   (`tensorcad.mesh.total_signed_volume`, origin-based tetrahedral sum).
+2. **2-D plan route A (closed form)** — mitered plan formula
+   `plan_length x width x depth`.
+3. **2-D plan route B (quadrature)** — shoelace formula over the corridor
+   polygon (left wall forward + right wall reversed) x depth.
 
-**守恒不变量**: 两条路径（3-D 散度定理 vs 2-D 平面求积）的体积应当一致到机器精度。这是走廊生成器的守恒不变量。
+The case reference is the 2-D plan integration declared in `case.json`
+(`volume_from_plan_m3`); the 3-D mesh volume is the measurement. Gates
+(predeclared in `spec.json` before this round's numbers were computed):
+mesh-vs-plan rel err <= 1e-06, plan-route agreement <= 1e-9, watertight
+topology (Euler chi = 2, no open/non-manifold edges, no winding conflicts),
+rigid-motion invariance <= 1e-9, falsification control (1 % vertex perturbation
+must move the volume by > 1e-06).
 
-**第二参考（mitered 面积保持）**: 斜接偏移（mitered offset）的走廊多边形面积等于 `plan_length × width`（到机器精度），因此 `plan_length × width × depth` 是第二个 2-D 闭式参考。两条 2-D 路径（公式 vs 鞋带求积）也必须一致。
+Toolchain: `tensorcad.icechannel` (geometry), `tensorcad.mesh` (integration),
+`tensorcad.geometry_audit` (topology audit), matplotlib (figures).
 
-**验证控制**:
-- **拓扑审计**: 网格必须水密（watertight）、边流形（edge-manifold）、Euler 特征数 2、无自交。
-- **不变性控制**: 散度定理体积在刚体运动（平移/旋转）下不变（< 1e-9）。
-- **证伪控制**: 移动一个顶点（1% 宽度）必须使体积变化超过容差（> 1e-6），证明测量不是硬编码。
+## 3. Results (ref vs got)
 
-**工具链**:
--   `tensorcad.icechannel.ice_channel`: 生成航道几何（中心线、倒角墙壁）。
--   `tensorcad.icechannel.build_channel_mesh`: 构建结构化四边形条带的三维网格。
--   `tensorcad.mesh.total_signed_volume`: 计算网格的有符号体积（散度定理）。
--   `tensorcad.geometry_audit.audit_watertightness`: 水密性拓扑审计。
+| quantity | ref (m^3) | got (m^3) | abs rel error | within rel_tol 1e-06 |
+|---|---|---|---|---|
+| 2-D plan volume (case reference, formula route) | 2,920,607,332.310435 | 2,920,607,332.310435 | 0.0 (identity) | — |
+| 2-D plan volume (shoelace quadrature route) | 2,920,607,332.310435 | 2,920,607,332.310299 | 4.637e-14 | yes (bar 1e-9) |
+| **3-D mesh volume (divergence theorem)** | 2,920,607,332.310435 | **2,920,607,332.311238** | **3.213e-13** | **yes** |
 
-## 3. 计算结果 (Results)
+Verdict: **PASS** — mesh volume conserves with the 2-D plan
+volume to 3.21e-13 relative error.
 
-| 物理量 | 参考值 (Ref) | 计算值 (Got) | 相对误差 | 判定 |
-|--------|-------------|-------------|----------|------|
-| 平面体积（公式）($V_{plan}$) | 2,920,607,332.310435 m³ | 2,920,607,332.310435 m³ | - | - |
-| 平面体积（鞋带求积） | - | 2,920,607,332.310299 m³ | 4.64e-14 | PASS |
-| 网格体积 ($V_{mesh}$) | - | 2,920,607,332.311238 m³ | 3.21e-13 | PASS |
+Acceptance criteria (from `verdict.json`):
 
-**判定标准**: 相对误差 $\le 1.0 \times 10^{-6}$。
-**结果**: 网格体积 vs 平面求积体积的相对误差为 $3.21 \times 10^{-13}$，远小于容差，**PASS**。
+| criterion | value | bar | state |
+|---|---|---|---|
+| `volume_within_tol` | 3.213e-13 | 1e-06 | PASS |
+| `ref_check_ok` | 0.000e+00 | 1e-09 | PASS |
+| `plan_route_agreement` | 4.637e-14 | 1e-09 | PASS |
 
-**验证控制结果**:
-| 控制 | 值 | 判定 |
-|------|-----|------|
-| 水密性 | open_edges=0, Euler χ=2 | PASS |
-| 平移不变性 | 2.72e-12 | PASS (< 1e-9) |
-| 旋转不变性 | 3.51e-13 | PASS (< 1e-9) |
-| 证伪（1% 顶点扰动） | 2.87e-04 | PASS (> 1e-6) |
+**Error judgement vs the 3 % report bar: is the key quantity within 3 % of the
+reference?** Yes — 3.21e-11 % , i.e. ~13 orders of magnitude below 3 % and
+~6 orders below the predeclared 1e-06 bar.
 
-## 4. 误差分析 (Error Analysis)
+## 4. Convergence / sensitivity (two independent axes)
 
--   **误差来源**: 网格体积的微小误差主要来源于浮点数运算的舍入误差（Floating-point rounding error）。由于网格由结构化四边形构成，且中心线投影是精确的，几何构造本身没有近似。
--   **一致性**: 三条独立路径（2-D 公式、2-D 鞋带求积、3-D 散度定理）的结果高度一致，验证了航道走廊生成器的几何守恒性。
--   **mitered 面积保持**: 鞋带求积面积与 `plan_length × width` 的相对差为 4.64e-14，确认斜接偏移保持面积（到机器精度）。
+**(a) Resolution ladder — the invariant is exact, not asymptotic.** Densifying
+the route polyline (same path, more vertices) must leave the conservation error
+at round-off for *every* k, while the volume itself converges as the polyline
+smooths (geometric effect, separate axis):
 
-## 5. 注意点 (Notes & Limitations)
+| rung | route points | triangles | mesh volume (m^3) | plan volume (m^3) | rel conservation | within 1e-9 |
+|---|---|---|---|---|---|---|
+| k=1 | 8 | 60 | 2,920,607,332.311 | 2,920,607,332.310 | 3.21e-13 | yes |
+| k=2 | 15 | 116 | 2,921,674,133.975 | 2,921,674,133.974 | 2.68e-13 | yes |
+| k=4 | 29 | 228 | 2,921,940,927.646 | 2,921,940,927.645 | 5.78e-14 | yes |
+| k=8 | 57 | 452 | 2,922,007,631.891 | 2,922,007,631.891 | 1.98e-13 | yes |
+| k=16 | 113 | 900 | 2,922,024,308.317 | 2,922,024,308.315 | 6.25e-13 | yes |
+| k=32 | 225 | 1796 | 2,922,028,477.447 | 2,922,028,477.447 | 1.88e-13 | yes |
 
--   **投影精度**: 中心线使用方位等距投影（Azimuthal-equidistant projection）转换到大圆距离平面。该投影在径向保持距离精确，切向有微小膨胀（在 1061 km 尺度上约 0.46%），但走廊宽度（250 m）远小于投影尺度，因此宽度方向的投影误差可忽略（二阶小量 $\sim 1.5 \times 10^{-9}$）。
--   **倒角限制**: 转弯处的倒角长度受 `MAX_MITER_FACTOR` 限制，防止尖锐转弯产生异常尖刺。本案例路线转弯平缓，未触发限制。
--   **适用范围**: 本验证针对默认参数（250 m 宽，11 m 深）和标准路线。极端宽度或深度可能需要额外验证。
--   **平移不变性**: 大平移（> 1e6 m）下浮点消减使体积误差升至 ~1e-7；本验证使用 100-300 m 平移（< 1e-9）。
+**(b) Parameter sensitivity.** Conservation holds across widths/depths
+(w=100/d=5: 5.95e-13; w=400/d=15.5: 1.55e-14; w=63.7/d=3.3: 2.29e-13 — from
+`audit.json`), across a perturbed route (2.16e-13) and across a 90-degree-turn
+route with an active miter cap (4.89e-15). Depth scaling is exactly linear
+(V(11)/V(5) = 2.2000000000005455 vs 2.2, rel dev 2.5e-13).
 
-## 6. 失败模式与工件 (Failure Modes & Artifacts)
+## 5. Notes & limitations
 
--   **失败模式**: 如果中心线自相交或转弯过锐导致走廊自重叠，网格体积可能失效（`ice_channel` 的 `MIN_SEGMENT_KM` 与 `mitre_excursion_m` 守卫拒绝此类输入）。
--   **回归测试**: `tests/test_icechannel_volume_conservation.py`（5 个测试：散度定理 vs 鞋带求积守恒、mitered 面积保持、水密性、刚体不变性、证伪控制）。
--   **工件路径**: `runs/case_cad_icechannel_volume_conservation/results.json`, `verdict.json`；`benchmarks/CAD-ICECHANNEL-VOLUME-CONSERVATION/verdict.json`。
+- The corridor is a prism: the exact invariant (mesh volume = plan area x
+  depth) holds because the builder emits vertical walls and flat caps from
+  exact plan coordinates; any leak, winding flip or offset error shows up
+  orders of magnitude above the 1e-6 bar (falsification control: 1 % vertex
+  move -> 2.87e-04).
+- Rigid-motion invariance is checked at 100-300 m offsets; very large
+  translations lose digits through floating-point cancellation (~1e-7 at 1e6 m)
+  — a property of the origin-based tetrahedral sum, not of the geometry.
+- The azimuthal-equidistant projection keeps radial distances exact; the
+  corridor width (250 m) is far below the projection scale, so width-direction
+  distortion is second-order (~1.5e-9) and does not enter the invariant (both
+  routes use the same projected plan).
+- Single-run deterministic case (no RNG, no time stepping); repetitions = 1 is
+  sufficient because the rung-to-rung spread observed across the ladder
+  (5.8e-14 .. 6.3e-13) is the float-noise floor itself.
+
+## 6. Failure modes & artifacts
+
+- **Failure modes**: self-intersecting or too-sharp turns are rejected by the
+  builder guards (`MIN_SEGMENT_KM`, miter-excursion limit); a non-watertight or
+  inconsistently wound mesh fails the topology gate before the volume gate.
+- **Regression tests**: `tests/test_icechannel_volume_conservation.py`
+  (8 tests: conservation, plan-route agreement, watertightness, rigid-motion
+  invariance, falsification, per-cell divergence re-integration, winding
+  consistency, densification invariance).
+- **Artifacts**: `runs/case_cad_icechannel_volume_conservation/` (`results.json`,
+  `result.json` TensorBench schema v1.0.0, `figures/*.png`);
+  `benchmarks/CAD-ICECHANNEL-VOLUME-CONSERVATION/` (`verdict.json`, `audit.json`,
+  `spec.json`).
+- **Reproduce**:
+  `python3 benchmarks/CAD-ICECHANNEL-VOLUME-CONSERVATION/run.py --out runs/case_cad_icechannel_volume_conservation`

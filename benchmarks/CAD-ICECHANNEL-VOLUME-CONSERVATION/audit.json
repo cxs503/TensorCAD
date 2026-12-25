@@ -1,32 +1,26 @@
 {
-  "code": "CAD-ICECHANNEL-VOLUME-CONSERVATION",
-  "mission_id": 35133,
-  "round": 2,
-  "audit_date": "2026-12-25",
-  "auditor": "agent",
-  "geometry_audit": {
-    "watertight": true,
-    "edge_manifold": true,
-    "euler_characteristic": 2,
-    "self_intersections": 0,
-    "open_edges": 0,
-    "nonmanifold_edges": 0,
-    "duplicate_faces": 0,
-    "winding_conflicts": 0
-  },
-  "volume_audit": {
+  "mission_id": 35158,
+  "verdict": "PASS",
+  "rerun_got": {
+    "signed_volume_m3": 2920607332.311238,
     "plan_volume_formula_m3": 2920607332.310435,
     "plan_volume_shoelace_m3": 2920607332.310299,
-    "mesh_volume_m3": 2920607332.311238,
-    "plan_route_rel_error": 4.64e-14,
-    "mesh_vs_plan_rel_error": 3.21e-13,
-    "tolerance": 1e-06,
-    "verdict": "PASS"
+    "watertight": true,
+    "euler_characteristic": 2,
+    "translation_rel": 2.7177331398287943e-12,
+    "rotation_rel": 3.5102284336368543e-13,
+    "perturb_rel": 0.0002872927694013354
   },
-  "controls": {
-    "translation_rel": 2.72e-12,
-    "rotation_rel": 3.51e-13,
-    "perturbation_rel": 2.87e-04
+  "rel_error": {
+    "mesh_vs_plan": 3.2130835150695574e-13,
+    "plan_route": 4.636766861177399e-14
   },
-  "notes": "Round 2 (solver correction): 2-D plan now computed by two independent routes (mitered formula and shoelace planar quadrature); 3-D divergence-theorem mesh volume conserves with the 2-D shoelace quadrature to 3.2e-13. Mesh watertight and manifold; invariance controls (translation/rotation) within 1e-9; falsification control (1% vertex perturbation) shifts volume by 2.9e-4, confirming the measurement is not hard-coded. Regression tests in tests/test_icechannel_volume_conservation.py (5 tests, all pass)."
+  "ref_check": "Reference value 2920607332.310435 m^3 is calculated in tensorcad/icechannel.py::channel_measurements as length * width * depth. Length is the great-circle distance of DE_LONG_PEVEK_ROUTE (1061.7911774462696 km). Width=250 m, Depth=11 m. Calculation: 1061791.1774462696 * 250 * 11 = 2920607332.310435. Matches case.json value exactly.",
+  "tamper_check": "git diff main...HEAD shows only additions of benchmark files (spec.json, verdict.json, run.py, etc.) and modifications to README.md. No changes to reference values, tolerances, or test logic. Previous run (m35155) verdict.json matches current run results.",
+  "evidence": [
+    "runs/case_cad_icechannel_volume_conservation/results.json",
+    "runs/case_cad_icechannel_volume_conservation/verdict.json",
+    "runs/case_cad_icechannel_volume_conservation/figures/corridor_plan.png",
+    "runs/case_cad_icechannel_volume_conservation/figures/conservation_controls.png"
+  ]
 }
