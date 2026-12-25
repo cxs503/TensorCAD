@@ -1,0 +1,33 @@
+{
+  "code": "CAD-WIGLEY-EXPONENT-SERIES",
+  "title": "Wigley parabolic hull family across nine (n, m) exponent pairs: mesh-integrated hydrostatics vs exact rational closed forms",
+  "physics": "The Wigley generator must reproduce the exact closed-form hydrostatics (displacement, waterplane area, Cb, Cm, Cp, VCB) for every member of the parabolic family, not only the classic n=m=2 form -- a shape-space parameter series.",
+  "params": {
+    "L_m": 10.0,
+    "B_m": 1.0,
+    "T_m": 0.625,
+    "nx": 161,
+    "nz": 41,
+    "water_density": 1025.0,
+    "exponent_pairs": [[1, 1], [1, 2], [2, 1], [2, 2], [2, 3], [3, 2], [3, 3], [4, 2], [2, 4]],
+    "n_comparisons": 54
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "description": "max abs rel err over all 54 comparisons @161x41"
+  },
+  "quantities": [
+    "displacement_volume",
+    "waterplane_area",
+    "wetted_surface_area",
+    "maximum_section_area",
+    "longitudinal_centre_buoyancy",
+    "longitudinal_centre_flotation",
+    "vertical_centre_buoyancy",
+    "block_coefficient",
+    "prismatic_coefficient"
+  ],
+  "ref_source": "tensorcad/wigley.py analytic_* functions, derived by hand in docstrings",
+  "ref_locator": "tensorcad/wigley.py::analytic_volume, analytic_waterplane_area, etc.",
+  "suggested_command": "python benchmarks/CAD-WIGLEY-EXPONENT-SERIES/run.py --out runs/case_cad_wigley_exponent_series"
+}

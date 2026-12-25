@@ -1,0 +1,650 @@
+{
+  "mission_id": 35249,
+  "round": 1,
+  "verdict": "PASS",
+  "benchmark": "CAD-WIGLEY-EXPONENT-SERIES",
+  "grid": {
+    "nx": 161,
+    "nz": 41
+  },
+  "tolerance": {
+    "rel_tol": 0.02
+  },
+  "total_comparisons": 81,
+  "max_abs_relative_error": 0.000299452718735127,
+  "max_error_location": {
+    "n": 2,
+    "m": 4,
+    "quantity": "displacement_volume",
+    "error": 0.000299452718735127
+  },
+  "pair_results": [
+    {
+      "n": 1,
+      "m": 1,
+      "quantity_results": [
+        {
+          "quantity": "displacement_volume",
+          "reference": 1.5625,
+          "measured": 1.562500000000001,
+          "abs_rel_error": 7.105427357601002e-16,
+          "pass": true
+        },
+        {
+          "quantity": "waterplane_area",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "wetted_surface_area",
+          "reference": 13.74693162298594,
+          "measured": 13.747018818391972,
+          "abs_rel_error": 6.342899522809045e-06,
+          "pass": true
+        },
+        {
+          "quantity": "maximum_section_area",
+          "reference": 0.3125,
+          "measured": 0.3125,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_buoyancy",
+          "reference": 5.0,
+          "measured": 4.999999999999999,
+          "abs_rel_error": 1.7763568394002506e-16,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_flotation",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "vertical_centre_buoyancy",
+          "reference": -0.20833333333333337,
+          "measured": -0.20833333333333334,
+          "abs_rel_error": 1.3322676295501876e-16,
+          "pass": true
+        },
+        {
+          "quantity": "block_coefficient",
+          "reference": 0.25,
+          "measured": 0.25000000000000017,
+          "abs_rel_error": 6.661338147750939e-16,
+          "pass": true
+        },
+        {
+          "quantity": "prismatic_coefficient",
+          "reference": 0.5,
+          "measured": 0.5000000000000003,
+          "abs_rel_error": 6.661338147750939e-16,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "m": 2,
+      "quantity_results": [
+        {
+          "quantity": "displacement_volume",
+          "reference": 2.0833333333333335,
+          "measured": 2.083007812499999,
+          "abs_rel_error": 0.00015625000000049738,
+          "pass": true
+        },
+        {
+          "quantity": "waterplane_area",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "wetted_surface_area",
+          "reference": 14.044105493316685,
+          "measured": 14.044014196573514,
+          "abs_rel_error": 6.500716134260039e-06,
+          "pass": true
+        },
+        {
+          "quantity": "maximum_section_area",
+          "reference": 0.4166666666666667,
+          "measured": 0.4166015624999999,
+          "abs_rel_error": 0.00015625000000025756,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_buoyancy",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_flotation",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "vertical_centre_buoyancy",
+          "reference": -0.234375,
+          "measured": -0.23436279106110325,
+          "abs_rel_error": 5.209147262614048e-05,
+          "pass": true
+        },
+        {
+          "quantity": "block_coefficient",
+          "reference": 0.3333333333333333,
+          "measured": 0.33328124999999986,
+          "abs_rel_error": 0.0001562500000003575,
+          "pass": true
+        },
+        {
+          "quantity": "prismatic_coefficient",
+          "reference": 0.5,
+          "measured": 0.4999999999999999,
+          "abs_rel_error": 2.220446049250313e-16,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "m": 1,
+      "quantity_results": [
+        {
+          "quantity": "displacement_volume",
+          "reference": 2.0833333333333335,
+          "measured": 2.083251953125001,
+          "abs_rel_error": 3.906249999964473e-05,
+          "pass": true
+        },
+        {
+          "quantity": "waterplane_area",
+          "reference": 6.666666666666667,
+          "measured": 6.66640625,
+          "abs_rel_error": 3.90625000000977e-05,
+          "pass": true
+        },
+        {
+          "quantity": "wetted_surface_area",
+          "reference": 14.4515092849541,
+          "measured": 14.451515867505167,
+          "abs_rel_error": 4.5549229066565456e-07,
+          "pass": true
+        },
+        {
+          "quantity": "maximum_section_area",
+          "reference": 0.3125,
+          "measured": 0.3125,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_buoyancy",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_flotation",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "vertical_centre_buoyancy",
+          "reference": -0.20833333333333337,
+          "measured": -0.20833333333333331,
+          "abs_rel_error": 2.664535259100375e-16,
+          "pass": true
+        },
+        {
+          "quantity": "block_coefficient",
+          "reference": 0.3333333333333333,
+          "measured": 0.33332031250000016,
+          "abs_rel_error": 3.906249999946487e-05,
+          "pass": true
+        },
+        {
+          "quantity": "prismatic_coefficient",
+          "reference": 0.6666666666666666,
+          "measured": 0.6666406250000003,
+          "abs_rel_error": 3.906249999946487e-05,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "m": 2,
+      "quantity_results": [
+        {
+          "quantity": "displacement_volume",
+          "reference": 2.7777777777777777,
+          "measured": 2.777235260009765,
+          "abs_rel_error": 0.0001953063964845825,
+          "pass": true
+        },
+        {
+          "quantity": "waterplane_area",
+          "reference": 6.666666666666667,
+          "measured": 6.66640625,
+          "abs_rel_error": 3.90625000000977e-05,
+          "pass": true
+        },
+        {
+          "quantity": "wetted_surface_area",
+          "reference": 14.879063104957783,
+          "measured": 14.87879518241892,
+          "abs_rel_error": 1.800668072808373e-05,
+          "pass": true
+        },
+        {
+          "quantity": "maximum_section_area",
+          "reference": 0.4166666666666667,
+          "measured": 0.4166015624999999,
+          "abs_rel_error": 0.00015625000000025756,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_buoyancy",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_flotation",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "vertical_centre_buoyancy",
+          "reference": -0.234375,
+          "measured": -0.23436279106110336,
+          "abs_rel_error": 5.2091472625666786e-05,
+          "pass": true
+        },
+        {
+          "quantity": "block_coefficient",
+          "reference": 0.4444444444444444,
+          "measured": 0.4443576416015624,
+          "abs_rel_error": 0.00019530639648458747,
+          "pass": true
+        },
+        {
+          "quantity": "prismatic_coefficient",
+          "reference": 0.6666666666666666,
+          "measured": 0.666640625,
+          "abs_rel_error": 3.906249999996447e-05,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "m": 3,
+      "quantity_results": [
+        {
+          "quantity": "displacement_volume",
+          "reference": 3.125,
+          "measured": 3.124226913452148,
+          "abs_rel_error": 0.0002473876953126819,
+          "pass": true
+        },
+        {
+          "quantity": "waterplane_area",
+          "reference": 6.666666666666667,
+          "measured": 6.66640625,
+          "abs_rel_error": 3.90625000000977e-05,
+          "pass": true
+        },
+        {
+          "quantity": "wetted_surface_area",
+          "reference": 15.348937462070364,
+          "measured": 15.348472838869151,
+          "abs_rel_error": 3.0270707816784703e-05,
+          "pass": true
+        },
+        {
+          "quantity": "maximum_section_area",
+          "reference": 0.46875,
+          "measured": 0.46865234375,
+          "abs_rel_error": 0.0002083333333333807,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_buoyancy",
+          "reference": 5.0,
+          "measured": 5.000000000000001,
+          "abs_rel_error": 1.7763568394002506e-16,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_flotation",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "vertical_centre_buoyancy",
+          "reference": -0.25,
+          "measured": -0.24996528139542962,
+          "abs_rel_error": 0.00013887441828153158,
+          "pass": true
+        },
+        {
+          "quantity": "block_coefficient",
+          "reference": 0.5,
+          "measured": 0.4998763061523437,
+          "abs_rel_error": 0.0002473876953126286,
+          "pass": true
+        },
+        {
+          "quantity": "prismatic_coefficient",
+          "reference": 0.6666666666666666,
+          "measured": 0.6666406249999999,
+          "abs_rel_error": 3.9062500000131006e-05,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "m": 2,
+      "quantity_results": [
+        {
+          "quantity": "displacement_volume",
+          "reference": 3.125,
+          "measured": 3.124348983764649,
+          "abs_rel_error": 0.00020832519531225558,
+          "pass": true
+        },
+        {
+          "quantity": "waterplane_area",
+          "reference": 7.5,
+          "measured": 7.499609375,
+          "abs_rel_error": 5.2083333333285964e-05,
+          "pass": true
+        },
+        {
+          "quantity": "wetted_surface_area",
+          "reference": 15.333338320809293,
+          "measured": 15.33302248297072,
+          "abs_rel_error": 2.0598113207057323e-05,
+          "pass": true
+        },
+        {
+          "quantity": "maximum_section_area",
+          "reference": 0.4166666666666667,
+          "measured": 0.4166015624999999,
+          "abs_rel_error": 0.00015625000000025756,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_buoyancy",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_flotation",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "vertical_centre_buoyancy",
+          "reference": -0.234375,
+          "measured": -0.2343627910611033,
+          "abs_rel_error": 5.209147262590364e-05,
+          "pass": true
+        },
+        {
+          "quantity": "block_coefficient",
+          "reference": 0.5,
+          "measured": 0.4998958374023439,
+          "abs_rel_error": 0.00020832519531222005,
+          "pass": true
+        },
+        {
+          "quantity": "prismatic_coefficient",
+          "reference": 0.75,
+          "measured": 0.7499609375000004,
+          "abs_rel_error": 5.2083333332841875e-05,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "m": 3,
+      "quantity_results": [
+        {
+          "quantity": "displacement_volume",
+          "reference": 3.515625,
+          "measured": 3.514709510803223,
+          "abs_rel_error": 0.0002604058159720858,
+          "pass": true
+        },
+        {
+          "quantity": "waterplane_area",
+          "reference": 7.5,
+          "measured": 7.499609375,
+          "abs_rel_error": 5.2083333333285964e-05,
+          "pass": true
+        },
+        {
+          "quantity": "wetted_surface_area",
+          "reference": 15.87190889278951,
+          "measured": 15.8713792422136,
+          "abs_rel_error": 3.3370313519782666e-05,
+          "pass": true
+        },
+        {
+          "quantity": "maximum_section_area",
+          "reference": 0.46875,
+          "measured": 0.46865234375,
+          "abs_rel_error": 0.0002083333333333807,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_buoyancy",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_flotation",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "vertical_centre_buoyancy",
+          "reference": -0.25,
+          "measured": -0.24996528139542967,
+          "abs_rel_error": 0.00013887441828130953,
+          "pass": true
+        },
+        {
+          "quantity": "block_coefficient",
+          "reference": 0.5625,
+          "measured": 0.5623535217285157,
+          "abs_rel_error": 0.0002604058159720621,
+          "pass": true
+        },
+        {
+          "quantity": "prismatic_coefficient",
+          "reference": 0.75,
+          "measured": 0.7499609375000001,
+          "abs_rel_error": 5.2083333333137936e-05,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "m": 2,
+      "quantity_results": [
+        {
+          "quantity": "displacement_volume",
+          "reference": 3.3333333333333335,
+          "measured": 3.332595523409843,
+          "abs_rel_error": 0.00022134297704714533,
+          "pass": true
+        },
+        {
+          "quantity": "waterplane_area",
+          "reference": 8.0,
+          "measured": 7.999479174804687,
+          "abs_rel_error": 6.5103149414103e-05,
+          "pass": true
+        },
+        {
+          "quantity": "wetted_surface_area",
+          "reference": 15.61917632314423,
+          "measured": 15.618825724500871,
+          "abs_rel_error": 2.244667939629659e-05,
+          "pass": true
+        },
+        {
+          "quantity": "maximum_section_area",
+          "reference": 0.4166666666666667,
+          "measured": 0.4166015624999999,
+          "abs_rel_error": 0.00015625000000025756,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_buoyancy",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_flotation",
+          "reference": 5.0,
+          "measured": 5.000000000000001,
+          "abs_rel_error": 1.7763568394002506e-16,
+          "pass": true
+        },
+        {
+          "quantity": "vertical_centre_buoyancy",
+          "reference": -0.234375,
+          "measured": -0.23436279106110328,
+          "abs_rel_error": 5.209147262602206e-05,
+          "pass": true
+        },
+        {
+          "quantity": "block_coefficient",
+          "reference": 0.5333333333333333,
+          "measured": 0.5332152837455749,
+          "abs_rel_error": 0.0002213429770470121,
+          "pass": true
+        },
+        {
+          "quantity": "prismatic_coefficient",
+          "reference": 0.8,
+          "measured": 0.7999479174804688,
+          "abs_rel_error": 6.510314941407525e-05,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "m": 4,
+      "quantity_results": [
+        {
+          "quantity": "displacement_volume",
+          "reference": 3.3333333333333335,
+          "measured": 3.3323351576042164,
+          "abs_rel_error": 0.000299452718735127,
+          "pass": true
+        },
+        {
+          "quantity": "waterplane_area",
+          "reference": 6.666666666666667,
+          "measured": 6.66640625,
+          "abs_rel_error": 3.90625000000977e-05,
+          "pass": true
+        },
+        {
+          "quantity": "wetted_surface_area",
+          "reference": 15.725857777722677,
+          "measured": 15.725125446949574,
+          "abs_rel_error": 4.656857409328996e-05,
+          "pass": true
+        },
+        {
+          "quantity": "maximum_section_area",
+          "reference": 0.5,
+          "measured": 0.4998697998046876,
+          "abs_rel_error": 0.00026040039062480425,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_buoyancy",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "longitudinal_centre_flotation",
+          "reference": 5.0,
+          "measured": 5.0,
+          "abs_rel_error": 0.0,
+          "pass": true
+        },
+        {
+          "quantity": "vertical_centre_buoyancy",
+          "reference": -0.2604166666666667,
+          "measured": -0.2603624202614219,
+          "abs_rel_error": 0.00020830619613988686,
+          "pass": true
+        },
+        {
+          "quantity": "block_coefficient",
+          "reference": 0.5333333333333333,
+          "measured": 0.5331736252166747,
+          "abs_rel_error": 0.0002994527187349938,
+          "pass": true
+        },
+        {
+          "quantity": "prismatic_coefficient",
+          "reference": 0.6666666666666666,
+          "measured": 0.6666406249999997,
+          "abs_rel_error": 3.906250000046407e-05,
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "repro_cmd": "python benchmarks/CAD-WIGLEY-EXPONENT-SERIES/run.py --out runs/case_cad_wigley_exponent_series",
+  "artifacts": [
+    "benchmarks/CAD-WIGLEY-EXPONENT-SERIES/results.json",
+    "benchmarks/CAD-WIGLEY-EXPONENT-SERIES/verdict.json"
+  ],
+  "notes": "9 exponent pairs \u00d7 9 quantities = 81 comparisons. Max abs rel error: 2.99e-04 at n=2, m=4, quantity=displacement_volume. Reference values from tensorcad/wigley.py analytic_* closed forms."
+}
