@@ -1,0 +1,57 @@
+{
+  "mission_id": 35133,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "volume_from_plan_m3": 2920607332.310435
+  },
+  "got": {
+    "signed_volume_m3": 2920607332.311238
+  },
+  "rel_error": {
+    "mesh_vs_plan": 3.2130835150695574e-13
+  },
+  "tolerance": {
+    "rel_tol": 1e-06
+  },
+  "criteria": {
+    "volume_within_tol": {
+      "value": 3.2130835150695574e-13,
+      "limit": 1e-06,
+      "ok": true
+    },
+    "ref_check_ok": {
+      "value": 0.0,
+      "limit": 1e-09,
+      "ok": true
+    },
+    "plan_route_agreement": {
+      "value": 4.636766861177399e-14,
+      "limit": 1e-09,
+      "ok": true
+    },
+    "watertight_ok": {
+      "ok": true,
+      "euler_characteristic": 2,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_faces": 0,
+      "winding_conflicts": 0,
+      "audit_passed": true
+    },
+    "invariance_controls_ok": {
+      "ok": true,
+      "translation_rel": 2.7177331398287943e-12,
+      "rotation_rel": 3.5102284336368543e-13
+    },
+    "falsification_control_ok": {
+      "ok": true,
+      "perturb_rel": 0.0002872927694013354
+    }
+  },
+  "repro_cmd": "python3 benchmarks/CAD-ICECHANNEL-VOLUME-CONSERVATION/run.py --out runs/case_cad_icechannel_volume_conservation",
+  "artifacts": [
+    "results.json"
+  ],
+  "notes": "2-D plan routes agree to 4.6e-14 (mitered area preservation); 3-D divergence-theorem mesh volume conserves with the 2-D shoelace quadrature to 3.2e-13; mesh watertight (open_edges=0, Euler chi=2); invariance controls (translation 2.7e-12, rotation 3.5e-13) stay within 1e-9; 1% vertex perturbation shifts volume by 2.87e-04 (> tol 1e-06)"
+}

@@ -1,0 +1,29 @@
+{
+  "code": "CAD-ICECHANNEL-VOLUME-CONSERVATION",
+  "title": "Ice-channel corridor: 3-D mesh volume vs 2-D plan volume - conservation across two independent integration paths",
+  "mission_id": 35126,
+  "round": 1,
+  "physics": "The mitered ice-channel corridor solid (great-circle centreline, walls offset width/2 and mitered at turns), built as a 3-D mesh, must have a signed mesh volume that conserves with the 2-D plan (polygon-area x depth) volume to machine precision; the two are independent integration paths (3-D divergence theorem vs 2-D planar quadrature) and their agreement is a conservation invariant of the corridor builder.",
+  "params": {
+    "note": "Default corridor: 250 m wide, 11 m deep, ~1062 km great-circle centreline. The plan volume is the 2-D reference; the mesh volume is the 3-D measurement.",
+    "route": "DE_LONG_PEVEK_ROUTE (default)",
+    "depth_m": 11.0,
+    "width_m": 250.0,
+    "great_circle_length_km": 1061.7911774462696
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 2920607332.310435,
+      "source": "2-D plan (polygon-area x depth) integration of the mitered corridor",
+      "locator": "tensorcad/icechannel.py::channel_measurements -> volume_from_plan_m3 (evaluated in code)",
+      "quantity": "volume_from_plan_m3"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-06,
+    "quantity": "abs rel error of 3-D mesh signed volume vs 2-D plan volume"
+  },
+  "suggested_command": "python3 benchmarks/CAD-ICECHANNEL-VOLUME-CONSERVATION/run.py --out runs/case_cad_icechannel_volume_conservation",
+  "compute_estimate": "~2 min CPU"
+}
