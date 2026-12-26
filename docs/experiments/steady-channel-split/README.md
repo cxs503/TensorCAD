@@ -40,9 +40,13 @@ python -m pytest -q tests/test_axisymmetric_field.py tests/test_implicit_links.p
 export PYTHONPATH="../TensorLBM/src${PYTHONPATH:+:$PYTHONPATH}"
 python examples/geometry_core/validate_channel_links.py
 python examples/geometry_core/optimize_channel_split.py channel-split-reference.json
+python -O examples/geometry_core/certify_channel_split.py channel-split-reference.json
+python -m pytest -q tests/test_channel_split_certificate.py tests/test_split_steady.py
+python examples/geometry_core/replay_split_steady.py channel-split-reference.json
+python examples/geometry_core/replay_split_from_rest.py channel-split-reference.json
 ```
 
-The workflow builds the reference afresh and uploads both reports. A missing
+The workflow builds the reference afresh and uploads the measured reports. A missing
 Python report is an unverified cross-repository run. The checked-in
 [reference.json](reference.json) contains only the measured JavaScript
 reference, executed in V8 with binary64 arrays. It is never used to populate
@@ -130,3 +134,76 @@ slack is just 0.00001136 percentage points. Sampling is finite and there
 is no guarantee for all offsets or uncertain physical inputs. The test
 checks one-dimensional wall editing, with no inference about drag,
 general three-dimensional geometry or engineering performance.
+
+## Exact check between the samples
+
+[Certificate](certificate.json) covers **common vertical translation** of both
+channels by any fraction of one cell at 8x, 16x and 32x under the discrete
+profile above. Node and half-link ties are excluded, with both one-sided
+limits checked. The certificate uses rational arithmetic throughout. It is
+specific to this stencil, quadrature, forcing, and one-parameter wall family.
+
+On each of the seven pieces per grid, the wall fractions vary with opposite
+slopes. The cubic contributions to the trapezoidal flux cancel. Three
+evaluations therefore determine its quadratic Bernstein coefficients.
+All denominator coefficients are positive. The ratio is a convex combination
+of the left-to-total coefficient ratios. The middle ratio lies between the
+endpoints on every piece, making the endpoint bounds sharp. The tests compare
+these quadratics with 126 separate row-by-row rational quadratures.
+
+| Grid | Infimum | Supremum | Phase at lower limit |
+| --- | ---: | ---: | ---: |
+| 8x | 51.000010985% | 51.011962386% | 0.74968 |
+| 16x | 51.000860905% | 51.003972564% | 0.99936 |
+| 32x | 51.001315880% | 51.002124872% | 0.49872 |
+
+For **every** smaller candidate in [0.055, 0.06879) at 0.00001 increments,
+an exact 8x counterexample falls below 51%. Phase 3/4 excludes 1,377 edits
+and phase 47/64 excludes the other two. The previous tick at phase 3/4
+yields 50.99987114%. Hence 0.06879 is minimal for this quantized problem.
+This argument makes no monotonicity assumption across changes of stencil.
+Independent shifts of the channels and tolerances on physical inputs remain
+outside the certificate.
+
+## CPU cross-checks with pinned TensorLBM
+
+Local CPU execution used Python 3.12.16, torch 2.16.0+cpu (FP64, one torch
+thread) and Node 24.24.0. The selected CAD and LBM Python source files were
+compared with the Git blobs at TensorCAD cf02843576552da211ddbda0c5b60736b1acdcd2
+and the pinned LBM revision above before running the new checks. The local
+environment used source subsets on PYTHONPATH. The complete repository suite
+and GitHub Actions have separate status. The Node output matched the saved
+reference byte for byte.
+
+- [Original channel](channel-links.json) reproduces the 1,800-step velocity
+  profile error of 0.78399% and 120-step derivative check.
+- [Coarse design](torch.json) reached x = 0.07181545611093 in two Newton
+  evaluations. The longer replay gave 0.510000000002027. Reverse gradient
+  0.139245791108 and central difference 0.139245791342 differ by 1.68e-9
+  relative. The translated vertical wall audit checked both channels at
+  3 × 509 positions. The coarse design differs from the offset-safe geometry.
+- [Refined replays](steady.json) use the 8x, 16x and 32x least favorable
+  sampled phases. A linear solve for the three odd moments initializes the
+  populations using the CAD wall fractions. All nine populations then take
+  24 TensorLBM steps to relax, followed by a 128-step drift check. The
+  periodic halo provides upstream data for q below 1/2. The largest
+  absolute split discrepancy was 3.07e-13 and the largest population
+  drift was 3.72e-15. The warm start is restricted to fully developed flow.
+- At the sampled 8x minimum, a perturbation of 0.0001 would cross a BFL
+  interpolation switch. The branch guard rejects it. The admissible
+  0.00001 step gives a 2.47e-8 relative FD discrepancy. At each exact
+  limiting phase we also replayed both sides, displaced by one millionth
+  of a lattice spacing. At 8x the two shape derivatives were 0.14278821
+  and 0.14400138. No single derivative at that switch is assumed.
+- [8x cold start](from-rest.json) integrates both channels together from
+  equilibrium at zero raw velocity. The angular populations use the same
+  pinned BFL adapter with real periodic upstream data. The integration
+  reached 131,072 steps at the worst sampled phase 0.74950884. Both
+  profile changes over the last two 4,096-step windows fell below 1e-9.
+  The fraction 0.510000113558437 differs from the discrete reference by
+  2.41e-11. The largest relative mass drift was 7.93e-12 or less.
+  Only the 8x sampled point received this long cold-start check.
+
+The very small lower margin (0.000010985 percentage points) is meaningful
+for the specified discrete verification case. It does not establish a
+tolerance to real manufacturing, forcing or geometry uncertainty.

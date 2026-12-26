@@ -1,0 +1,18 @@
+{
+  "torch": "2.16.0+cpu",
+  "steps_steady": 1800,
+  "steps_gradient": 120,
+  "grid": [
+    4,
+    12
+  ],
+  "tau": 0.85,
+  "force": 2e-05,
+  "viscosity": 0.11666666666666665,
+  "profile_relative_l2": 0.00783993367544063,
+  "relative_mass_error": 1.0409451078885468e-13,
+  "peak_velocity": 0.0022387142787894214,
+  "ad": 0.0001181879009354669,
+  "fd": 0.00011818790147943846,
+  "gradient_relative_error": 4.6025994080103695e-09
+}
