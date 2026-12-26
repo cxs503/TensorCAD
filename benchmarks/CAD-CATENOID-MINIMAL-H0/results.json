@@ -1,0 +1,392 @@
+{
+  "schema": "tensorcad.benchmark.cad-catenoid-minimal-h0/1",
+  "case_code": "CAD-CATENOID-MINIMAL-H0",
+  "mission_id": 35374,
+  "round": 1,
+  "generated_at_utc": "2026-12-26T09:06:40Z",
+  "implementation": {
+    "project": "TensorCAD",
+    "revision": "fe5842e47a10",
+    "python": "3.11.6",
+    "numpy": "2.4.6",
+    "estimator": "tensorcad.curvature.vertex_mean_curvature"
+  },
+  "params": {
+    "a_m": 1.0,
+    "h_m": 1.5,
+    "grids": [
+      [
+        16,
+        32
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        64,
+        128
+      ]
+    ],
+    "metric": "max |H| over interior vertices (the two boundary rings at v=+-h are excluded: their one-ring is incomplete)",
+    "estimator": "tensorcad.curvature.vertex_mean_curvature (cotangent Laplacian, outward normals, convex-positive field convention)",
+    "grid_meaning": "[n_axial, n_circumferential] of the open surface-of-revolution grid (no caps -- the catenoid is an open minimal surface)"
+  },
+  "reference_verification": {
+    "closed_form": {
+      "statement": "k_meridian = +1/(a cosh^2(v/a)), k_circumferential = -1/(a cosh^2(v/a)); H = (k_meridian + k_circumferential)/2 = 0 identically",
+      "curvature_scale_1_over_a_per_m": 1.0,
+      "max_abs_principal_curvature_on_sample_per_m": 1.0,
+      "source": "do Carmo, Differential Geometry of Curves and Surfaces (Prentice-Hall 1976), ch. 4 standard example of a minimal surface"
+    },
+    "fundamental_forms_analytic": {
+      "sample_grid": [
+        13,
+        17
+      ],
+      "max_abs_H_per_m": 1.9620481150372566e-16,
+      "max_abs_K_per_m2": 1.0000000000000002,
+      "max_abs_principal_curvature_per_m": 1.0000000000000002
+    },
+    "fundamental_forms_finite_difference": {
+      "sample_grid": [
+        13,
+        17
+      ],
+      "step": 0.0001,
+      "max_abs_H_per_m": 1.793186954372116e-08
+    },
+    "tensorcad_principal_curvatures": {
+      "field": "f = sqrt(x^2+y^2) - a cosh(z/a)  (implicit, outward normal)",
+      "sample_grid": [
+        13,
+        17
+      ],
+      "max_abs_mean_curvature_per_m": 7.912559496503491e-13,
+      "neck_point": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "neck_kappa_max_per_m": 0.9999999999999999,
+      "neck_kappa_min_per_m": -1.0,
+      "neck_mean_curvature_per_m": -5.551115123125783e-17
+    }
+  },
+  "rungs": [
+    {
+      "ring_max_abs_H_per_m": [
+        0.09534255895701838,
+        0.0002088306864392653,
+        0.0004056331956048192,
+        0.0007432078942541203,
+        0.0012587638029086792,
+        0.001925831220232918,
+        0.0026002068464690727,
+        0.003038393594053823,
+        0.003038393594053977,
+        0.0026002068464679212,
+        0.0019258312202329907,
+        0.0012587638029094854,
+        0.0007432078942539999,
+        0.0004056331956045968,
+        0.000208830686439408,
+        0.09534255895701904
+      ],
+      "grid": [
+        16,
+        32
+      ],
+      "n_axial": 16,
+      "n_circ": 32,
+      "h_m": 1.5,
+      "a_m": 1.0,
+      "vertex_count": 512,
+      "face_count": 960,
+      "outward_normal_fraction": 1.0,
+      "max_abs_mean_curvature_interior_per_m": 0.003038393594053977,
+      "mean_abs_mean_curvature_interior_per_m": 0.0014544096057064568,
+      "rms_mean_curvature_interior_per_m": 0.001774692327304147,
+      "interior": {
+        "max_abs_per_m": 0.003038393594053977,
+        "mean_abs_per_m": 0.0014544096057064568,
+        "rms_per_m": 0.001774692327304147,
+        "signed_value_at_max_per_m": 0.003038393594053977,
+        "argmax_vertex": 271,
+        "argmax_axial_index": 8,
+        "argmax_circ_index": 15,
+        "interior_vertex_count": 448
+      },
+      "runtime_seconds": 0.018225450068712234
+    },
+    {
+      "ring_max_abs_H_per_m": [
+        0.09269372378735152,
+        3.763729608692932e-05,
+        5.2799109338112315e-05,
+        7.336191316206168e-05,
+        0.00010078793461184145,
+        0.00013664663944945688,
+        0.00018243203223692228,
+        0.00023926564678391403,
+        0.00030748322606857613,
+        0.0003861453008518076,
+        0.00047257315706804905,
+        0.0005620749540957247,
+        0.0006480568023012246,
+        0.0007226671134812498,
+        0.0007779757133996242,
+        0.0008074718738418724,
+        0.0008074718738401859,
+        0.0007779757134032541,
+        0.0007226671134759313,
+        0.0006480568023077427,
+        0.0005620749540923301,
+        0.0004725731570728913,
+        0.00038614530084731257,
+        0.00030748322606850603,
+        0.00023926564678840501,
+        0.00018243203223524375,
+        0.0001366466394492141,
+        0.00010078793461038355,
+        7.336191316427754e-05,
+        5.27991093365585e-05,
+        3.763729608712205e-05,
+        0.09269372378735108
+      ],
+      "grid": [
+        32,
+        64
+      ],
+      "n_axial": 32,
+      "n_circ": 64,
+      "h_m": 1.5,
+      "a_m": 1.0,
+      "vertex_count": 2048,
+      "face_count": 3968,
+      "outward_normal_fraction": 1.0,
+      "max_abs_mean_curvature_interior_per_m": 0.0008074718738418724,
+      "mean_abs_mean_curvature_interior_per_m": 0.00036715858083869677,
+      "rms_mean_curvature_interior_per_m": 0.0004554365286303215,
+      "interior": {
+        "max_abs_per_m": 0.0008074718738418724,
+        "mean_abs_per_m": 0.00036715858083869677,
+        "rms_per_m": 0.0004554365286303215,
+        "signed_value_at_max_per_m": 0.0008074718738418724,
+        "argmax_vertex": 977,
+        "argmax_axial_index": 15,
+        "argmax_circ_index": 17,
+        "interior_vertex_count": 1920
+      },
+      "runtime_seconds": 0.08462389931082726
+    },
+    {
+      "ring_max_abs_H_per_m": [
+        0.09148480698818195,
+        8.014598869555247e-06,
+        9.497410985743988e-06,
+        1.1232673471144573e-05,
+        1.3256886342617402e-05,
+        1.5609933713739538e-05,
+        1.833482392967947e-05,
+        2.1477209738666123e-05,
+        2.5084636267084724e-05,
+        2.920546113687955e-05,
+        3.388739596116079e-05,
+        3.9175624365944095e-05,
+        4.511046891568656e-05,
+        5.172460309790714e-05,
+        5.903984056320093e-05,
+        6.706357899459607e-05,
+        7.578503221518841e-05,
+        8.517144638092147e-05,
+        9.516456203095362e-05,
+        0.00010567764054838457,
+        0.00011659342192305918,
+        0.00012776339175188015,
+        0.00013900872420488072,
+        0.0001501231913872295,
+        0.00016087822179318252,
+        0.00017103011281825433,
+        0.0001803292071808291,
+        0.00018853060930085655,
+        0.00019540581031688947,
+        0.00020075441159327952,
+        0.00020441503637182864,
+        0.00020627451255469148,
+        0.0002062745125544676,
+        0.00020441503637823232,
+        0.00020075441158164662,
+        0.00019540581032253195,
+        0.00018853060931285499,
+        0.00018032920715695382,
+        0.00017103011287195827,
+        0.0001608782217622302,
+        0.0001501231914647318,
+        0.00013900872415311373,
+        0.00012776339175265088,
+        0.0001165934219521858,
+        0.00010567764056488069,
+        9.51645619700745e-05,
+        8.517144643916672e-05,
+        7.57850321783698e-05,
+        6.706357902043588e-05,
+        5.9039840558001914e-05,
+        5.1724603091756387e-05,
+        4.511046891863468e-05,
+        3.917562437096291e-05,
+        3.388739595908588e-05,
+        2.9205461148227368e-05,
+        2.5084636268145117e-05,
+        2.1477209753881166e-05,
+        1.8334823907083784e-05,
+        1.5609933719319513e-05,
+        1.3256886337776843e-05,
+        1.1232673466709184e-05,
+        9.497410988213923e-06,
+        8.014598869661792e-06,
+        0.09148480698818284
+      ],
+      "grid": [
+        64,
+        128
+      ],
+      "n_axial": 64,
+      "n_circ": 128,
+      "h_m": 1.5,
+      "a_m": 1.0,
+      "vertex_count": 8192,
+      "face_count": 16128,
+      "outward_normal_fraction": 1.0,
+      "max_abs_mean_curvature_interior_per_m": 0.00020627451255469148,
+      "mean_abs_mean_curvature_interior_per_m": 9.195549925511683e-05,
+      "rms_mean_curvature_interior_per_m": 0.00011491537288310464,
+      "interior": {
+        "max_abs_per_m": 0.00020627451255469148,
+        "mean_abs_per_m": 9.195549925511683e-05,
+        "rms_per_m": 0.00011491537288310464,
+        "signed_value_at_max_per_m": 0.00020627451255469148,
+        "argmax_vertex": 4054,
+        "argmax_axial_index": 31,
+        "argmax_circ_index": 86,
+        "interior_vertex_count": 7936
+      },
+      "runtime_seconds": 0.31546787172555923
+    }
+  ],
+  "control_cylinder": {
+    "16x32": {
+      "max_abs_H_interior_per_m": 0.5000000000000018,
+      "signed_H_at_max_per_m": 0.5000000000000018,
+      "min_signed_H_interior_per_m": 0.4999999999999982,
+      "exact_H_per_m": 0.5,
+      "outward_normal_fraction": 1.0
+    },
+    "32x64": {
+      "max_abs_H_interior_per_m": 0.5000000000000092,
+      "signed_H_at_max_per_m": 0.5000000000000092,
+      "min_signed_H_interior_per_m": 0.49999999999999023,
+      "exact_H_per_m": 0.5,
+      "outward_normal_fraction": 1.0
+    },
+    "64x128": {
+      "max_abs_H_interior_per_m": 0.5000000000000313,
+      "signed_H_at_max_per_m": 0.5000000000000313,
+      "min_signed_H_interior_per_m": 0.49999999999996625,
+      "exact_H_per_m": 0.5,
+      "outward_normal_fraction": 1.0
+    }
+  },
+  "sensitivity": {
+    "diagonal_split_bd": {
+      "max_abs_H_interior_per_m": 0.00020627451255477783,
+      "relative_change": 4.18554080283684e-13
+    },
+    "clamp_cotangents_off": {
+      "max_abs_H_interior_per_m": 0.00020627451255469148
+    },
+    "inward_normals": {
+      "max_abs_H_interior_per_m": 0.00020627451255469148,
+      "note": "|H| is orientation independent; the sign flips, the metric does not"
+    },
+    "mixed_voronoi_area_variant": {
+      "max_abs_H_interior_per_m": 0.00016487495980855067,
+      "relative_change": -0.20070125113088877,
+      "note": "same cotangent weights, Meyer et al. (2003) mixed area instead of the barycentric area used by tensorcad.curvature.vertex_mean_curvature; diagnostic only"
+    },
+    "truncation_extent": {
+      "rungs": {
+        "h_1.0": {
+          "max_abs_H_interior_per_m": 0.0002589285347716285,
+          "mean_abs_H_interior_per_m": 0.0001610019758511126,
+          "argmax_axial_index": 31,
+          "argmax_v_m": -0.015873015873015928,
+          "axial_spacing_m": 0.031746031746031744
+        },
+        "h_2.0": {
+          "max_abs_H_interior_per_m": 0.00013275496279026026,
+          "mean_abs_H_interior_per_m": 4.497220535734907e-05,
+          "argmax_axial_index": 31,
+          "argmax_v_m": -0.031746031746031855,
+          "axial_spacing_m": 0.06349206349206349
+        }
+      },
+      "note": "spec h = 1.5 (max at axial ring 31, v = -0.0238 m, i.e. the neck). At fixed n_axial the axial spacing 2h/(n_axial-1) is the only thing that changes, so this is a cell-aspect-ratio sweep, not a geometry sweep; every variant stays two orders of magnitude below the 0.02 1/m bound."
+    }
+  },
+  "acceptance": {
+    "A1_finest_rung_absolute_bound": {
+      "bound_per_m": 0.02,
+      "value_per_m": 0.00020627451255469148,
+      "margin_factor": 96.95817361195904,
+      "passed": true
+    },
+    "A2_monotone_decrease": {
+      "steps": [
+        {
+          "from": [
+            16,
+            32
+          ],
+          "to": [
+            32,
+            64
+          ],
+          "ratio": 3.7628475894740414,
+          "strictly_decreasing": true
+        },
+        {
+          "from": [
+            32,
+            64
+          ],
+          "to": [
+            64,
+            128
+          ],
+          "ratio": 3.914549906536707,
+          "strictly_decreasing": true
+        }
+      ],
+      "passed": true
+    },
+    "A3_control_cylinder": {
+      "finest_rung": {
+        "max_abs_H_interior_per_m": 0.5000000000000313,
+        "signed_H_at_max_per_m": 0.5000000000000313,
+        "min_signed_H_interior_per_m": 0.49999999999996625,
+        "exact_H_per_m": 0.5,
+        "outward_normal_fraction": 1.0
+      },
+      "passed": true
+    }
+  },
+  "verdict": "PASS",
+  "runtime_seconds": 3.782005652785301,
+  "figures": [
+    "runs/case_cad_catenoid_minimal_h0/figures/h_field_finest.png",
+    "runs/case_cad_catenoid_minimal_h0/figures/convergence.png",
+    "benchmarks/CAD-CATENOID-MINIMAL-H0/figures/h_field_finest.png",
+    "benchmarks/CAD-CATENOID-MINIMAL-H0/figures/convergence.png"
+  ]
+}

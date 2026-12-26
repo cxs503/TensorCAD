@@ -1,0 +1,75 @@
+{
+  "mission_id": 35384,
+  "reference": {
+    "claim": "catenoid is a minimal surface, H = 0 identically",
+    "fundamental_forms_analytic_max_abs_H_per_m": 2.0600189443850562e-16,
+    "fundamental_forms_analytic_max_abs_K_per_m": 1.0000000000000002,
+    "neck_principal_curvatures_per_m": [
+      1.0,
+      -1.0
+    ],
+    "finite_difference_max_abs_H_per_m": 1.135423368147177e-07,
+    "finite_difference_samples": 25
+  },
+  "rungs": [
+    {
+      "grid": [
+        16,
+        32
+      ],
+      "max_abs_H_interior_per_m": 0.0030383935940538538,
+      "mean_abs_H_interior_per_m": 0.0014544096057064536,
+      "rms_H_interior_per_m": 0.0017746923273041502,
+      "max_abs_H_boundary_per_m": 0.0953425589570192
+    },
+    {
+      "grid": [
+        32,
+        64
+      ],
+      "max_abs_H_interior_per_m": 0.0008074718738419432,
+      "mean_abs_H_interior_per_m": 0.0003671585808386918,
+      "rms_H_interior_per_m": 0.00045543652863031875,
+      "max_abs_H_boundary_per_m": 0.09269372378735152
+    },
+    {
+      "grid": [
+        64,
+        128
+      ],
+      "max_abs_H_interior_per_m": 0.00020627451255469047,
+      "mean_abs_H_interior_per_m": 9.195549925512857e-05,
+      "rms_H_interior_per_m": 0.00011491537288312197,
+      "max_abs_H_boundary_per_m": 0.09148480698818343
+    }
+  ],
+  "control_cylinder": {
+    "grid": [
+      64,
+      128
+    ],
+    "max_abs_H_interior_per_m": 0.5000000000000312,
+    "signed_H_at_max_per_m": 0.5000000000000312,
+    "min_signed_H_interior_per_m": 0.4999999999999664,
+    "exact_H_per_m": 0.5,
+    "outward_normal_fraction": 1.0
+  },
+  "acceptance": {
+    "A1_finest_rung_absolute_bound": {
+      "bound_per_m": 0.02,
+      "value_per_m": 0.00020627451255469047,
+      "passed": true
+    },
+    "A2_monotone_decrease": {
+      "values": [
+        0.0030383935940538538,
+        0.0008074718738419432,
+        0.00020627451255469047
+      ],
+      "passed": true
+    },
+    "A3_control_cylinder": {
+      "passed": true
+    }
+  }
+}

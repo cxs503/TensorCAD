@@ -1,0 +1,68 @@
+{
+  "mission_id": 35384,
+  "case": "CAD-CATENOID-MINIMAL-H0",
+  "anchor": "BENCH-CAD-CATENOID-MINIMAL-H0",
+  "audited_mission": 35374,
+  "audited_commit": "fe5842e47a1020761f281e8704670518971259b4",
+  "verdict": "PASS",
+  "rerun_got": {
+    "quantity": "max_abs_mean_curvature_interior",
+    "unit": "1/m",
+    "repro_cmd": "python benchmarks/CAD-CATENOID-MINIMAL-H0/run.py --out runs/case_cad_catenoid_minimal_h0",
+    "per_rung": {
+      "16x32": 0.003038393594053977,
+      "32x64": 0.0008074718738418724,
+      "64x128": 0.00020627451255469148
+    },
+    "finest_rung": 0.00020627451255469148,
+    "bit_identical_to_previous_verdict": true,
+    "independent_recompute": {
+      "method": "pure-numpy cotangent-Laplacian re-implementation (no tensorcad import, no run.py code reuse); grid rebuilt from spec",
+      "per_rung": {
+        "16x32": 0.0030383935940538538,
+        "32x64": 0.0008074718738419432,
+        "64x128": 0.00020627451255469047
+      },
+      "max_abs_difference_vs_rerun_per_m": 1.01e-16,
+      "cylinder_control_signed_H_per_m": 0.5000000000000312,
+      "cylinder_control_exact_per_m": 0.5,
+      "outward_normal_fraction": 1.0
+    }
+  },
+  "rel_error": {
+    "max_abs_mean_curvature_interior": null,
+    "note": "undefined: ref = 0 makes |got-ref|/|ref| undefined; the case declares an ABSOLUTE bound",
+    "abs_error_per_m": 0.00020627451255469148,
+    "abs_error_normalised_by_1_over_a": 0.00020627451255469148,
+    "absolute_bound_per_m": 0.02,
+    "margin_factor": 96.95817361195904
+  },
+  "ref_check": "PASS. Reference H = 0 (catenoid is a minimal surface) re-derived independently from first principles with reviewer-owned numpy code: (1) analytic first/second fundamental forms on a 25x41 (v,u) grid give max|H| = 2.060e-16 1/m (machine zero) and K = -1/(a^2 cosh^2(v/a)) with max|K| = 1.000 1/m^2; (2) central finite differences (step 1e-5) at 25 sample points give max|H| = 1.135e-07 1/m; (3) neck principal curvatures = +1.0 / -1.0 1/m exactly (k1 = +1/a, k2 = -1/a, a = 1 m). The cited source (do Carmo, Differential Geometry of Curves and Surfaces, 1976, ch. 4) is the standard textbook statement; the catenoid being a minimal surface is a classical result (Bernoulli 1744; one of the two minimal surfaces of revolution), so the reference is corroborated by the mathematical literature in general, not only by the in-repo re-verification.",
+  "tamper_check": "PASS. (1) git diff c5d43a97..HEAD (origin/main tip .. audited commit fe5842e4) touches ONLY new files: benchmarks/CAD-CATENOID-MINIMAL-H0/* and tests/test_case_cad_catenoid_minimal_h0.py; the tensorcad/ library diff is 0 lines, so the estimator under test (tensorcad.curvature.vertex_mean_curvature) is pre-existing code, not modified to pass. (2) The spec embedded in this mission (ref value 0.0 1/m, absolute bound 0.02*(1/a), suggested_command) matches case.json verbatim; no tolerance was relaxed relative to the spec. (3) No hardcoding of got: run.py computes every number from the mesh at runtime, and the reviewer's independent pure-numpy re-implementation reproduces all three rung values to 1e-16 1/m. (4) The pytest guard asserts real invariants (absolute bound, strict rung-to-rung decrease with ratio > 3, cylinder control = 0.5 1/m at rel 1e-6, outward-normal fraction 1.0, boundary rings > 100x interior max) rather than tautologies; all 5 tests pass on this tree. (5) The committed results.json is byte-identical in every numeric field to a fresh rerun.",
+  "acceptance": {
+    "A1_finest_rung_absolute_bound": {
+      "bound_per_m": 0.02,
+      "value_per_m": 0.00020627451255469148,
+      "passed": true
+    },
+    "A2_monotone_decrease": {
+      "values_per_m": [0.003038393594053977, 0.0008074718738418724, 0.00020627451255469148],
+      "ratios": [3.7628475894740414, 3.914549906536707],
+      "passed": true
+    },
+    "A3_control_cylinder": {
+      "signed_H_at_max_per_m": 0.5000000000000313,
+      "exact_H_per_m": 0.5,
+      "passed": true
+    }
+  },
+  "evidence": [
+    "runs/case_cad_catenoid_minimal_h0/results.json (fresh rerun, repro_cmd verbatim)",
+    "runs/case_cad_catenoid_minimal_h0/verdict.json",
+    "benchmarks/CAD-CATENOID-MINIMAL-H0/independent_recompute.py (reviewer-owned, no tensorcad import)",
+    "benchmarks/CAD-CATENOID-MINIMAL-H0/independent_recompute.json",
+    "git diff c5d43a97..fe5842e4 --stat (8 new files, 0 library lines)",
+    "pytest tests/test_case_cad_catenoid_minimal_h0.py: 5 passed"
+  ],
+  "notes": "Reviewer's first independent implementation carried a numpy advanced-indexing bug (A_v[F[:,k]] += area/3 drops repeated indices; np.add.at required), which inflated H by up to 2x; after the fix the independent pipeline matches the library to machine precision. The discrepancy was caught by direct comparison, not by trusting either side. knowledge_base and oss_solutions API endpoints returned 404 on this platform build (recorded as friction); negative_knowledge_ledger was checked: two TensorCAD entries exist, both about benchmark design-phase reporting (m35119, m35233), none about this case."
+}

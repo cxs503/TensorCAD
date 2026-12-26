@@ -1,0 +1,50 @@
+{
+  "code": "CAD-CATENOID-MINIMAL-H0",
+  "title": "Truncated catenoid: cotangent-Laplacian discrete mean curvature vs the exact H = 0 of the canonical minimal surface",
+  "physics": "The catenoid x=a*cosh(v/a)cos(u), y=a*cosh(v/a)sin(u), z=v is the canonical minimal surface: its principal curvatures are equal and opposite (k1=+1/a, k2=-1/a at the neck) so the mean curvature vanishes identically. The discrete cotangent-Laplacian estimator must reproduce H=0 on the interior vertices, with the error shrinking as the mesh is refined.",
+  "params": {
+    "a_m": 1.0,
+    "h_m": 1.5,
+    "grids": [
+      [16, 32],
+      [32, 64],
+      [64, 128]
+    ],
+    "metric": "max |H| over interior vertices (the two boundary rings at v=+-h are excluded: their one-ring is incomplete)",
+    "estimator": "tensorcad.curvature.vertex_mean_curvature (cotangent Laplacian, outward normals, convex-positive field convention)",
+    "grid_meaning": "[n_axial, n_circumferential] of the open surface-of-revolution grid (no caps -- the catenoid is an open minimal surface)"
+  },
+  "ref": [
+    {
+      "unit": "1/m",
+      "value": 0.0,
+      "source": "exact: the catenoid is a minimal surface, H = 0 identically (do Carmo, Differential Geometry of Curves and Surfaces, Prentice-Hall 1976, ch. 4 standard example); verified by direct first/second fundamental-form computation, max|H| < 2e-16 on a 13x17 sample grid",
+      "locator": "computed in this proposal generator (m35352); a=1.0",
+      "quantity": "mean_curvature"
+    }
+  ],
+  "tolerance": {
+    "note": "ref = 0 makes a relative error undefined; the acceptance bound is ABSOLUTE: max|H|_interior <= 0.02 * (1/a) = 0.02 1/m at the finest rung (2 percent of the curvature scale 1/a), AND max|H|_interior must decrease rung to rung. Prototype finest-rung (64x128) value: 2.063e-04 1/m.",
+    "rel_tol": 0.02,
+    "quantity": "max_abs_mean_curvature_interior"
+  },
+  "suggested_command": "python benchmarks/CAD-CATENOID-MINIMAL-H0/run.py --out runs/case_cad_catenoid_minimal_h0",
+  "compute_estimate": "~1 min CPU",
+  "implementation": {
+    "mission_id": 35374,
+    "round": 1,
+    "runner": "benchmarks/CAD-CATENOID-MINIMAL-H0/run.py",
+    "grid_semantics_resolved": "grids[i] = [n_axial, n_circumferential] are VERTEX counts: n_axial vertices uniformly spaced in v over [-h, +h] (both boundary rings included, open ends), n_circumferential vertices uniformly spaced in u over [0, 2*pi) with periodic wrap. Resolution of this reading is not a free choice: with vertex counts the finest rung reproduces the prototype value quoted in the spec (2.0627e-04 1/m vs 2.063e-04), whereas interval counts give 2.0944e-04.",
+    "triangulation": "same split as tensorcad.mesh_formats.torus: quad (i,j),(i+1,j),(i+1,j+1),(i,j+1) -> (a,b,c),(a,c,d); winding flipped so that the area-weighted vertex normals of tensorcad.curvature._vertex_normals point radially outward (the estimator is sign-convention sensitive; |H| is not).",
+    "acceptance": [
+      "A1: max|H|_interior(finest rung) <= 0.02 * (1/a)  [absolute, ref = 0]",
+      "A2: max|H|_interior strictly decreasing rung to rung",
+      "A3 (anti-vacuity control): the same pipeline on a cylinder of radius a must return H = +1/(2a) on the interior vertices, i.e. the estimator is not trivially zero and the outward/convex-positive sign convention holds"
+    ],
+    "reference_reverification": [
+      "closed form: k_meridian = +1/(a cosh^2(v/a)), k_circumferential = -1/(a cosh^2(v/a)) => H = 0 identically",
+      "independent numpy first/second fundamental-form evaluation on a 13x17 (v,u) sample grid",
+      "in-repo analytic estimator tensorcad.curvature.principal_curvatures on the implicit field f = sqrt(x^2+y^2) - a*cosh(z/a)"
+    ]
+  }
+}
