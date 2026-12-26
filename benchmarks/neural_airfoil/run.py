@@ -72,6 +72,62 @@ def roots(model, x, t, side):
     return side * (lo + hi) / 2
 
 
+def link_roots(model, start, delta, t):
+    """Fixed-topology, fluid-to-solid segment intersections and dq/dt.
+
+    The implicit correction preserves the numerical bisection root and supplies
+    its first derivative. Tangent or ambiguous crossings must not be used.
+    """
+    with torch.no_grad():
+        lo, hi = torch.zeros_like(t), torch.ones_like(t)
+        if not (field(model, start, t) > 0).all() or not (field(model, start + delta, t) < 0).all():
+            raise ValueError("invalid fluid-to-solid bracket")
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            fluid = field(model, start + mid[:, None] * delta, t) > 0
+            lo, hi = torch.where(fluid, mid, lo), torch.where(fluid, hi, mid)
+        q0 = (lo + hi) / 2
+    q = q0.requires_grad_()
+    value = field(model, start + q[:, None] * delta, t)
+    slope = torch.autograd.grad(value.sum(), q, retain_graph=True)[0]
+    if not torch.isfinite(slope).all() or (slope >= -1e-5).any():
+        raise ValueError("unresolved or grazing cut link")
+    return q0.detach() - value / slope.detach()
+
+
+def cut_link_check(model):
+    """D2Q9 geometry-side check; no populations or CFD are simulated."""
+    x = torch.arange(-8, 73) / 64 + 0.003
+    y = torch.arange(-13, 14) / 64 + 0.004
+    points = torch.cartesian_prod(x, y)
+    directions = torch.tensor([(a, b) for a in (-1., 0., 1.) for b in (-1., 0., 1.)
+                               if a or b]) / 64
+    start = points.repeat_interleave(8, dim=0)
+    delta = directions.repeat(len(points), 1)
+    t = torch.full((len(start),), 0.11)
+    eps = 1e-5
+    with torch.no_grad():
+        mask = (field(model, start, t) > 0) & (field(model, start + delta, t) < 0)
+        plus = (field(model, start, t + eps) > 0) & (field(model, start + delta, t + eps) < 0)
+        minus = (field(model, start, t - eps) > 0) & (field(model, start + delta, t - eps) < 0)
+    changed = int((mask != plus).sum() + (mask != minus).sum())
+    start, delta, t = start[mask], delta[mask], t[mask].requires_grad_()
+    if not len(t) or changed:
+        raise ValueError("empty or changing cut-link topology")
+    q = link_roots(model, start, delta, t)
+    derivative = torch.autograd.grad(q.sum(), t)[0]
+    qp = link_roots(model, start, delta, (t + eps).detach())
+    qm = link_roots(model, start, delta, (t - eps).detach())
+    error = float((derivative - (qp - qm) / (2 * eps)).detach().abs().max())
+    residual = float(field(model, start + q[:, None] * delta, t).detach().abs().max())
+    return {
+        "cut_links": len(t), "topology_changes": changed, "q_min": float(q.detach().min()),
+        "q_max": float(q.detach().max()), "q_residual_max": residual,
+        "q_gradient_max_abs_error": error,
+        "q_passed": bool(error <= 0.005 and residual <= 1e-9 and (q > 0).all() and (q < 1).all()),
+    }
+
+
 def run(output: Path, steps: int = 2000, seed: int = 42):
     torch.set_num_threads(1)
     torch.manual_seed(seed)
@@ -129,6 +185,8 @@ def run(output: Path, steps: int = 2000, seed: int = 42):
         mae <= 0.005 and sign >= 0.97 and result["surface_max_error_chord"] <= 0.006
         and result["implicit_gradient_max_abs_error"] <= 0.002 and result["min_abs_crossing_slope"] >= 0.2
     )
+    result.update(cut_link_check(model))
+    result["passed"] = result["passed"] and result["q_passed"]
     output.mkdir(parents=True, exist_ok=True)
     save_file(model.state_dict(), str(output / "weights.safetensors"))
     (output / "result.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
