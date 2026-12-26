@@ -99,6 +99,9 @@ __all__ = [
     "analytic_sphere_area",
     "analytic_sphere_volume",
     "analytic_sphere_volume_via_cylinder",
+    "analytic_spherical_wedge_volume",
+    "analytic_spherical_wedge_curved_area",
+    "analytic_spherical_wedge_cut_face_area",
     "analytic_torus_area",
     "analytic_torus_volume",
     "as_geometry_mesh",
@@ -114,6 +117,8 @@ __all__ = [
     "observed_order",
     "torus_convergence_study",
     "torus_mesh",
+    "spherical_wedge_mesh",
+    "spherical_wedge_curved_area",
     "triangle_area",
     "volume_by_tet_centroid",
 ]
@@ -373,6 +378,70 @@ def spherical_cap_curved_area(mesh: TriMesh) -> float:
     """
     z = mesh.points[mesh.faces][:, :, 2]
     curved = ~np.all(np.abs(z) <= 1.0e-14, axis=1)
+    return triangle_area(TriMesh(mesh.points, mesh.faces[curved], mesh.name))
+
+
+def analytic_spherical_wedge_volume(radius: float, theta: float) -> float:
+    """``V = (2/3) theta r^3`` -- volume of a spherical wedge (lune solid).
+
+    A wedge of dihedral angle ``theta`` cut from a sphere of radius ``r`` by
+    two half-planes through the centre is the fraction ``theta / 2 pi`` of the
+    sphere, so ``V = (theta/2 pi) (4/3 pi r^3) = (2/3) theta r^3``.
+    Equivalently ``int_{-r}^{r} (theta/2) (r^2 - z^2) dz``: the horizontal
+    cross-section at height ``z`` is a circular sector of angle ``theta`` and
+    radius ``sqrt(r^2 - z^2)``.
+    """
+    r, th = float(radius), float(theta)
+    return 2.0 / 3.0 * th * r**3
+
+
+def analytic_spherical_wedge_curved_area(radius: float, theta: float) -> float:
+    """Curved (spherical lune) surface area of a wedge: ``A = 2 theta r^2``.
+
+    The lune is the fraction ``theta / 2 pi`` of the sphere surface:
+    ``(theta/2 pi) 4 pi r^2 = 2 theta r^2`` (Archimedes' hat-box theorem on
+    the zone of full height ``2r``).
+    """
+    r, th = float(radius), float(theta)
+    return 2.0 * th * r**2
+
+
+def analytic_spherical_wedge_cut_face_area(radius: float) -> float:
+    """Area of one flat cut face (half-disk of radius ``r``): ``pi r^2 / 2``."""
+    r = float(radius)
+    return math.pi * r * r / 2.0
+
+
+def spherical_wedge_mesh(
+    radius: float,
+    theta: float,
+    n_polar: int = 12,
+    n_dihedral: int = 8,
+) -> TriMesh:
+    """Closed spherical-wedge mesh (curved lune + two flat half-disk cut faces).
+
+    Thin wrapper around :func:`tensorcad.mesh_xval.spherical_wedge`; vertices
+    on the curved surface lie exactly on the sphere and the cut-face fan
+    vertices lie on the semicircles, so the mesh is an inscribed polyhedron
+    of a convex body (negative volume and total-area deficits).
+    """
+    from .mesh_xval import spherical_wedge
+    return spherical_wedge(float(radius), float(theta), int(n_polar), int(n_dihedral))
+
+
+def spherical_wedge_curved_area(mesh: TriMesh, radius: float) -> float:
+    """Area of the *curved* (spherical lune) faces of a spherical-wedge mesh.
+
+    The two flat cut faces are fans from the sphere centre, so every flat
+    triangle has one vertex at the centre (norm 0) while every curved triangle
+    has all three vertices on the sphere (norm ``radius``).  Excluding the
+    centre-touching faces is therefore a geometric test, not an index
+    convention.
+    """
+    norms = np.linalg.norm(mesh.points, axis=1)
+    curved = np.all(
+        np.abs(norms[mesh.faces] - float(radius)) <= 1.0e-12 * float(radius), axis=1
+    )
     return triangle_area(TriMesh(mesh.points, mesh.faces[curved], mesh.name))
 
 

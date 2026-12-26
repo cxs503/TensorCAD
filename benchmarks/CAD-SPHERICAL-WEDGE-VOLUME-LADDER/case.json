@@ -1,0 +1,57 @@
+{
+ "code": "CAD-SPHERICAL-WEDGE-VOLUME-LADDER",
+ "title": "Spherical wedge (dihedral cut of a sphere) mesh volume vs (2/3)*theta*r^3: 3-rung resolution ladder",
+ "physics": "A 'pizza-slice' of a sphere of radius r bounded by two half-planes at dihedral angle theta and the sphere surface: the mesh-integrated volume must converge to (theta/2pi)*(4/3 pi r^3) = (2/3)*theta*r^3. The two planar cut faces (half-disks) plus the curved patch exercise the integrator on a body with both curved and flat boundary components.",
+ "params": {
+  "r_m": 1.0,
+  "grids": [
+   [
+    12,
+    8
+   ],
+   [
+    24,
+    16
+   ],
+   [
+    48,
+    32
+   ]
+  ],
+  "theta_rad": 1.5707963267948966,
+  "grid_meaning": "[n_polar, n_dihedral] of the curved patch (single pole vertices); the two half-disk cut faces are fans from the sphere centre",
+  "monotonicity": "abs(volume rel_err) must decrease rung to rung"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 1.0471975511965976,
+   "source": "closed form (2/3)*theta*r^3 = (theta/2pi)*(4/3 pi r^3) (a wedge is the fraction theta/2pi of the sphere); cross-checked (rel diff 0)",
+   "locator": "computed in this proposal generator (m35352); r=1.0, theta=pi/2",
+   "quantity": "displacement_volume"
+  },
+  {
+   "unit": "m^2",
+   "value": 6.283185307179586,
+   "source": "closed form: curved patch (theta/2pi)*4*pi*r^2 = 2*theta*r^2 plus two half-disk cut faces 2*(pi*r^2/2) = pi*r^2",
+   "locator": "computed in this proposal generator (m35352); curved=3.141593 flat=3.141593",
+   "quantity": "total_surface_area"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "displacement_volume"
+ },
+ "gates": {
+  "rel_tol": 0.02,
+  "gate_quantities": [
+   "displacement_volume",
+   "total_surface_area"
+  ],
+  "gate_rung": "finest",
+  "monotonicity": "abs(volume rel_err) strictly decreases rung to rung (declared in params.monotonicity)",
+  "topology": "watertight (0 open edges, no audit defects) at every rung"
+ },
+ "suggested_command": "python benchmarks/CAD-SPHERICAL-WEDGE-VOLUME-LADDER/run.py --out runs/case_cad_spherical_wedge_volume_ladder",
+ "compute_estimate": "~1 min CPU"
+}

@@ -41,6 +41,7 @@ Nothing in this module is ship-specific: it is pure geometry-exchange plumbing.
 
 from __future__ import annotations
 
+import math
 import struct
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -498,6 +499,120 @@ def spherical_cap(
     if mesh.volume() < 0.0:  # defensive: orientation is geometry-derived
         mesh = TriMesh(points, face_arr[:, ::-1].copy(), mesh.name)
     return mesh
+
+def spherical_wedge(
+    radius: float = 1.0,
+    theta: float = math.pi / 2.0,
+    n_polar: int = 12,
+    n_dihedral: int = 8,
+) -> TriMesh:
+    """Closed spherical wedge (dihedral cut of a sphere) as a triangle mesh.
+
+    The wedge is the "pizza slice" of a sphere of radius ``r`` centred at the
+    origin bounded by the two half-planes at dihedral angles ``0`` and
+    ``theta`` (azimuth measured from the ``+x`` axis in the ``xy`` plane) and
+    the sphere surface:
+
+        { (x, y, z) : x^2 + y^2 + z^2 <= r^2,  0 <= atan2(y, x) <= theta }.
+
+    Boundary components:
+
+    * the **curved patch** -- the spherical lune ``0 <= phi <= theta`` over all
+      polar angles ``0 <= a <= pi``, triangulated on an ``n_polar x
+      n_dihedral`` grid with *single pole vertices* (the north/south poles are
+      shared by every meridian, so the pole fans close without a seam);
+    * the **two flat cut faces** -- the half-disks of radius ``r`` in the
+      planes ``phi = 0`` and ``phi = theta``, each triangulated as a fan from
+      the sphere centre ``(0, 0, 0)`` to the polygonal semicircle that the
+      curved patch's edge already provides (shared vertices, watertight join).
+
+    Every curved-patch vertex lies exactly on the sphere and every fan vertex
+    of a cut face lies on the semicircle, so the mesh is an inscribed
+    polyhedron of a convex body: the volume deficit and the total-area deficit
+    are negative and converge at ``O(h^2)`` as both grid directions are
+    refined.  Faces are oriented with outward normals (curved patch away from
+    the centre; cut face ``phi = 0`` along ``-y``; cut face ``phi = theta``
+    along ``(-sin theta, cos theta, 0)``).
+
+    Parameters
+    ----------
+    radius : float
+        Sphere radius ``r``.
+    theta : float
+        Dihedral angle of the wedge in radians (``0 < theta < 2 pi``).
+    n_polar : int
+        Number of polar intervals along a meridian (``a`` from 0 to pi).
+    n_dihedral : int
+        Number of dihedral intervals across the lune (``phi`` from 0 to
+        theta).
+    """
+    r = float(radius)
+    th = float(theta)
+    npol = int(n_polar)
+    ndih = int(n_dihedral)
+    if r <= 0.0:
+        raise ValueError(f"radius must be > 0, got {r}")
+    if not (0.0 < th < 2.0 * math.pi):
+        raise ValueError(f"theta must lie in (0, 2*pi), got {th}")
+    if npol < 2:
+        raise ValueError(f"n_polar must be >= 2, got {npol}")
+    if ndih < 2:
+        raise ValueError(f"n_dihedral must be >= 2, got {ndih}")
+
+    alpha = np.linspace(0.0, math.pi, npol + 1)
+    phi = np.linspace(0.0, th, ndih + 1)
+
+    pts: list[tuple[float, float, float]] = [
+        (0.0, 0.0, r),      # 0: north pole
+        (0.0, 0.0, -r),     # 1: south pole
+    ]
+    # grid vertex (i, j): i in 1..npol-1 (polar), j in 0..ndih (dihedral)
+    def gidx(i: int, j: int) -> int:
+        return 2 + (i - 1) * (ndih + 1) + j
+
+    for i in range(1, npol):
+        sa, ca = math.sin(alpha[i]), math.cos(alpha[i])
+        for j in range(ndih + 1):
+            cp, sp = math.cos(phi[j]), math.sin(phi[j])
+            pts.append((r * sa * cp, r * sa * sp, r * ca))
+    centre = len(pts)
+    pts.append((0.0, 0.0, 0.0))
+
+    N, S = 0, 1
+    faces: list[tuple[int, int, int]] = []
+    # curved patch: north pole fan (outward)
+    for j in range(ndih):
+        faces.append((N, gidx(1, j), gidx(1, j + 1)))
+    # curved patch: middle bands (outward)
+    for i in range(1, npol - 1):
+        for j in range(ndih):
+            a = gidx(i, j)
+            b = gidx(i, j + 1)
+            c = gidx(i + 1, j + 1)
+            d = gidx(i + 1, j)
+            faces.append((a, c, b))
+            faces.append((a, d, c))
+    # curved patch: south pole fan (outward)
+    for j in range(ndih):
+        faces.append((gidx(npol - 1, j), S, gidx(npol - 1, j + 1)))
+    # cut face phi = 0 (xz half-disk, x >= 0): fan from centre, outward -y
+    for k in range(npol):
+        pk = N if k == 0 else (S if k == npol else gidx(k, 0))
+        pk1 = N if k + 1 == 0 else (S if k + 1 == npol else gidx(k + 1, 0))
+        faces.append((centre, pk1, pk))
+    # cut face phi = theta: fan from centre, outward (-sin theta, cos theta, 0)
+    for k in range(npol):
+        pk = N if k == 0 else (S if k == npol else gidx(k, ndih))
+        pk1 = N if k + 1 == 0 else (S if k + 1 == npol else gidx(k + 1, ndih))
+        faces.append((centre, pk, pk1))
+
+    points = np.array(pts, dtype=np.float64)
+    face_arr = np.array(faces, dtype=np.int64)
+    mesh = TriMesh(points, face_arr, f"spherical_wedge_r{r:g}_th{th:g}_np{npol}_nd{ndih}")
+    if mesh.volume() < 0.0:  # defensive: orientation is geometry-derived
+        mesh = TriMesh(points, face_arr[:, ::-1].copy(), mesh.name)
+    return mesh
+
 
 def torus(major: float = 1.0, minor: float = 0.3, nu: int = 64, nv: int = 32) -> TriMesh:
     u = np.linspace(0, 2 * np.pi, nu, endpoint=False)

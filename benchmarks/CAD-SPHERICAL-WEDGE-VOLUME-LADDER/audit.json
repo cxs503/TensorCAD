@@ -1,0 +1,49 @@
+{
+  "mission_id": "m35409",
+  "case": "CAD-SPHERICAL-WEDGE-VOLUME-LADDER",
+  "audited_mission": "m35376",
+  "verdict": "PASS",
+  "rerun_got": {
+    "12x8": {
+      "volume": 1.0227549400281528,
+      "total_surface_area": 6.210527845727696
+    },
+    "24x16": {
+      "volume": 1.0410438956579153,
+      "total_surface_area": 6.264976389785751
+    },
+    "48x32": {
+      "volume": 1.0456564373077102,
+      "total_surface_area": 6.27863028533821
+    },
+    "note": "Re-run via the committed repro_cmd (python benchmarks/CAD-SPHERICAL-WEDGE-VOLUME-LADDER/run.py --out runs/case_cad_spherical_wedge_volume_ladder) in this worktree; all numbers identical to the committed verdict.json (only the worktree-absolute artifact path differs). Independently reproduced bit-for-bit (abs_diff 0.0) by independent_verify.py, which shares no code with run.py (own mesh construction, own divergence-theorem integrator, own edge-pairing watertight check)."
+  },
+  "rel_error": {
+    "12x8": {
+      "volume": -0.023340974337186963,
+      "total_surface_area": -0.011563794142577204
+    },
+    "24x16": {
+      "volume": -0.005876308182396649,
+      "total_surface_area": -0.002898039211580852
+    },
+    "48x32": {
+      "volume": -0.0014716553597040665,
+      "total_surface_area": -0.0007249542419466286
+    },
+    "finest_rung_vs_tol": "max abs rel err at 48x32 = 1.471655e-03 <= 0.02 (PASS); also < 3% for both quantities"
+  },
+  "ref_check": "PASS. Spec refs (V=1.0471975511965976 m^3, A=6.283185307179586 m^2) are exactly pi/3 and 2*pi, the closed forms V=(2/3)*theta*r^3 and A=2*theta*r^2+pi*r^2 at r=1.0, theta=pi/2. Independent sources: (1) symmetry argument - the wedge {0<=phi<=theta} is the fraction theta/2pi of the rotationally symmetric sphere, so V=(theta/2pi)*(4/3*pi*r^3) and the curved lune is (theta/2pi)*4*pi*r^2=2*theta*r^2 (Archimedes hat-box), plus two half-disk cut faces 2*(pi*r^2/2)=pi*r^2; (2) my own numerical re-derivation in independent_verify.py: composite Simpson on the exact sector cross-section (theta/2)(r^2-z^2) (exact for this quadratic integrand) agrees to 0.0, 2-D Gauss-Legendre of the exact surface element agrees to 3.8e-15, and a 40M-sample Monte Carlo point-in-wedge count (own seed 35409) gives 1.0468668 vs 1.0471976 (rel diff 3.16e-4, within ~0.8 sigma of the MC standard error 4.1e-4). case.json refs, tolerance 0.02, grids [[12,8],[24,16],[48,32]], theta, r all match the task spec bit-for-bit.",
+  "tamper_check": "PASS - no tampering. (1) git log origin/main..agent/m35376 shows 3 commits; the benchmark commit 1d4d5a36 is purely additive (996 insertions, 0 deletions) - no existing ref, tolerance, or test was modified; the other two commits only touch the R1 report payload/headline. (2) case.json refs/tolerance/grids are identical to the machine-injected spec (verified bit-for-bit). (3) run.py computes every got value from the mesh (no hardcoding): refs are evaluated in code and cross-checked against case.json at 1e-15 (raises on mismatch), and an independent Simpson/Gauss-Legendre/sphere-fraction reference proof raises if routes disagree by >1e-10. (4) Decisive: my code-independent mesh+integrator reproduces all six got values with abs_diff 0.0, so the got values are genuine integrations. (5) The gate is not loosened: tolerance 0.02 unchanged; the case adds total_surface_area to the finest-rung gate (stricter, not looser); the spec-minimal gate (volume only @ finest) also passes. (6) Re-run is deterministic: only diff vs committed verdict.json is the worktree-absolute artifact path.",
+  "evidence": [
+    "Re-run (repro_cmd, this worktree): verdict PASS, monotonicity true, watertight all rungs, observed order 2.057, max abs rel err finest rung 1.471655e-03 (runs/case_cad_spherical_wedge_volume_ladder/results.json, convergence.png).",
+    "Independent re-derivation (benchmarks/CAD-SPHERICAL-WEDGE-VOLUME-LADDER/independent_verify.py + independent_verify.json): own mesh/own integrator/own watertight check; got values reproduced with abs_diff 0.0 at all 3 rungs; ref routes agree to <=3.2e-4 (MC noise floor) / 3.8e-15.",
+    "Monotone convergence: |volume rel err| 2.334e-02 > 5.876e-03 > 1.472e-03; observed order 2.057 ~ O(h^2) expected for a piecewise-linear inscribed polyhedron; all errors negative at every rung (inscribed-polyhedron signature).",
+    "Watertightness: own directed-edge-pairing check passes at all 3 rungs; all vertices on the sphere or at the centre (inscribed property).",
+    "Committed test suite tests/test_cad_spherical_wedge_volume_ladder.py: 5 passed (closed-form identities incl. complementary-wedge sphere closure, vertex geometry, monotone ladder, verdict provenance).",
+    "Finest-rung errors vs 3%: volume 0.147% < 3%, total area 0.072% < 3%."
+  ],
+  "checks_not_run": [
+    "knowledge_base search (engine offline: connection refused on 127.0.0.1:8021) - negative_knowledge_ledger checked via /tensor/negative-knowledge (2 TensorCAD entries, both unrelated design-mission failures: missing checks.reason); oss_solutions not queryable (no API endpoint, psql SELECT denied) - recorded as unavailable, not as clean."
+  ]
+}
