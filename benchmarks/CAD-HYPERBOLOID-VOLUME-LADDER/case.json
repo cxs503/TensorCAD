@@ -1,0 +1,48 @@
+{
+ "code": "CAD-HYPERBOLOID-VOLUME-LADDER",
+ "title": "One-sheet hyperboloid (truncated, capped) mesh volume vs the closed form 2*pi*a^2*h*(1+h^2/(3c^2)): 3-rung resolution ladder",
+ "physics": "A doubly-ruled surface of revolution (cooling-tower profile) truncated at z=+-h and capped with two disks: the mesh-integrated volume must converge monotonically to the closed form obtained by integrating the circular cross-section area pi*a^2*(1+(z/c)^2) over z in [-h,h].",
+ "params": {
+  "a_m": 1.0,
+  "c_m": 1.5,
+  "h_m": 2.0,
+  "grids": [
+   [
+    16,
+    24
+   ],
+   [
+    32,
+    48
+   ],
+   [
+    64,
+    96
+   ]
+  ],
+  "grid_meaning": "[n_axial, n_circumferential] of the lateral surface-of-revolution grid; caps are flat fans from the axis centre",
+  "monotonicity": "abs(volume rel_err) must decrease rung to rung"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 20.013108756201646,
+   "source": "closed form 2*pi*a^2*h*(1+h^2/(3c^2)) from integrating A(z)=pi*a^2*(1+(z/c)^2); cross-checked against 400-node Gauss-Legendre quadrature (rel diff < 1e-12)",
+   "locator": "computed in this proposal generator (m35352); a=1.0, c=1.5, h=2.0",
+   "quantity": "displacement_volume"
+  },
+  {
+   "unit": "m^2",
+   "value": 50.99440810729425,
+   "source": "lateral area by converged trapezoid quadrature of 2*pi*r(z)*sqrt(1+r'(z)^2) (n=8000, stable to 6 digits) + two cap disks 2*pi*r(h)^2 (closed form); r(z)=a*sqrt(1+(z/c)^2)",
+   "locator": "computed in this proposal generator (m35352); lateral=33.541116 caps=17.453293",
+   "quantity": "total_surface_area"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "displacement_volume"
+ },
+ "suggested_command": "python benchmarks/CAD-HYPERBOLOID-VOLUME-LADDER/run.py --out runs/case_cad_hyperboloid_volume_ladder",
+ "compute_estimate": "~1 min CPU"
+}

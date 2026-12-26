@@ -1,0 +1,71 @@
+{
+  "mission_id": "m35373",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "volume": 20.013108756201646,
+    "volume_case_json": 20.013108756201646,
+    "area": 50.99440810729425,
+    "area_evaluated": 50.99440810724975
+  },
+  "got": {
+    "16x24": {
+      "volume": 19.825335359326665,
+      "tet_volume": 19.82533535932667,
+      "area": 50.69151497106746
+    },
+    "32x48": {
+      "volume": 19.966094452097764,
+      "tet_volume": 19.966094452097764,
+      "area": 50.9184813590699
+    },
+    "64x96": {
+      "volume": 20.001350741167204,
+      "tet_volume": 20.001350741167204,
+      "area": 50.97541354907712
+    }
+  },
+  "rel_error": {
+    "16x24": {
+      "volume": -0.00938252018526576,
+      "area": -0.005939732364173859
+    },
+    "32x48": {
+      "volume": -0.0023491754667706814,
+      "area": -0.001488923022002617
+    },
+    "64x96": {
+      "volume": -0.0005875156717368091,
+      "area": -0.00037248315888214985
+    }
+  },
+  "abs_rel_error": {
+    "16x24": {
+      "volume": 0.00938252018526576,
+      "area": 0.005939732364173859
+    },
+    "32x48": {
+      "volume": 0.0023491754667706814,
+      "area": 0.001488923022002617
+    },
+    "64x96": {
+      "volume": 0.0005875156717368091,
+      "area": 0.00037248315888214985
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "abs_rel_error_volume_at_finest_level"
+  },
+  "monotonicity": true,
+  "integrator_reproduces_exact_polyhedron": true,
+  "all_watertight": true,
+  "observed_order_volume": 1.99863812414507,
+  "repro_cmd": "python benchmarks/CAD-HYPERBOLOID-VOLUME-LADDER/run.py --out runs/case_cad_hyperboloid_volume_ladder",
+  "artifacts": [
+    "runs/case_cad_hyperboloid_volume_ladder/results.json",
+    "/root/tp-agent/work/m35390/benchmarks/CAD-HYPERBOLOID-VOLUME-LADDER/verdict.json",
+    "runs/case_cad_hyperboloid_volume_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Hyperboloid a=1.0, c=1.5, h=2.0; resolution ladder [[16, 24], [32, 48], [64, 96]] ([n_axial, n_circumferential]). Monotonicity: True; Finest rung (64x96, 12480 faces) abs rel errors: Vol=0.000588, Area=0.000372; tolerance 0.02. Observed order of the volume deficit against 2*h/n_axial: 1.999 (second order expected for piecewise-linear approximation). Integrator route difference < 1e-10 at all rungs. All rungs watertight (Euler=2, no open edges). Reference provenance: 2*pi*a^2*h*(1+h^2/(3*c^2)) evaluated in code agrees with case.json to 0.0e+00."
+}

@@ -1154,3 +1154,91 @@ __all__ = [
     "read_su2_strict", "read_cgns_sids", "weld", "CGNS_RULES", "meshio_mesh", "trimesh_mesh",
     "numpy_stl_mesh", "meshio_cgns_status", "compare_meshes", "run_matrix", "summarise",
 ]
+
+def hyperboloid(a: float = 1.0, c: float = 1.5, h: float = 2.0,
+                n_axial: int = 32, n_circumferential: int = 16) -> TriMesh:
+    """One-sheet hyperboloid of revolution (truncated at z=+-h, capped).
+
+    The surface is ``x^2/a^2 + y^2/a^2 - z^2/c^2 = 1``, a doubly-ruled
+    surface of revolution (cooling-tower profile).  The radius at height z is
+    ``r(z) = a * sqrt(1 + (z/c)^2)``.
+
+    The mesh consists of:
+    - A lateral surface-of-revolution grid (``n_axial`` rings × ``n_circumferential``
+      vertices per ring), triangulated into quads split into two triangles each.
+    - Two flat circular caps at ``z = +h`` and ``z = -h``, triangulated from the
+      axis centre.
+
+    The mesh is consistently oriented with outward normals.
+
+    Parameters
+    ----------
+    a : float
+        Waist radius (radius at z=0).
+    c : float
+        Shape parameter (controls how fast radius grows with z).
+    h : float
+        Half-height: the surface is truncated at ``z = +-h``.
+    n_axial : int
+        Number of axial divisions (number of rings minus 1).
+    n_circumferential : int
+        Number of circumferential divisions per ring.
+    """
+    a, c, h = float(a), float(c), float(h)
+    na, nc = int(n_axial), int(n_circumferential)
+    if na < 1:
+        raise ValueError(f"n_axial must be >= 1, got {na}")
+    if nc < 3:
+        raise ValueError(f"n_circumferential must be >= 3, got {nc}")
+
+    # z positions for the rings
+    z_vals = np.linspace(-h, h, na + 1)
+    # circumferential angles
+    theta = np.linspace(0, 2 * np.pi, nc, endpoint=False)
+
+    # Build vertices: (na+1) rings × nc vertices per ring
+    pts = []
+    for z in z_vals:
+        r_z = a * np.sqrt(1.0 + (z / c) ** 2)
+        for t in theta:
+            pts.append((r_z * np.cos(t), r_z * np.sin(t), z))
+
+    # Top centre and bottom centre for the caps
+    top_center_idx = len(pts)
+    pts.append((0.0, 0.0, h))
+    bot_center_idx = len(pts)
+    pts.append((0.0, 0.0, -h))
+
+    points = np.array(pts, dtype=np.float64)
+    faces = []
+
+    # Lateral surface: each quad between adjacent rings split into 2 triangles
+    for iz in range(na):
+        for ic in range(nc):
+            ic_next = (ic + 1) % nc
+            v0 = iz * nc + ic
+            v1 = iz * nc + ic_next
+            v2 = (iz + 1) * nc + ic_next
+            v3 = (iz + 1) * nc + ic
+            # Outward orientation: normal points radially outward
+            faces.append((v0, v1, v2))
+            faces.append((v0, v2, v3))
+
+    # Top cap: triangles from top centre to top ring (z = +h)
+    top_ring_start = na * nc
+    for ic in range(nc):
+        ic_next = (ic + 1) % nc
+        v0 = top_ring_start + ic
+        v1 = top_ring_start + ic_next
+        faces.append((top_center_idx, v0, v1))  # outward = +z
+
+    # Bottom cap: triangles from bottom centre to bottom ring (z = -h)
+    bot_ring_start = 0
+    for ic in range(nc):
+        ic_next = (ic + 1) % nc
+        v0 = bot_ring_start + ic
+        v1 = bot_ring_start + ic_next
+        faces.append((bot_center_idx, v1, v0))  # outward = -z (reversed)
+
+    return TriMesh(points, np.array(faces, dtype=np.int64),
+                   f"hyperboloid_a{a:g}_c{c:g}_h{h:g}_na{na}_nc{nc}")
