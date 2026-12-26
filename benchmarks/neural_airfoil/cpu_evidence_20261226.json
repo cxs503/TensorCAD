@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "steps": 2000,
+  "torch": "2.16.0+cpu",
+  "dtype": "float64",
+  "architecture": {
+    "coordinate_dim": 3,
+    "state_dim": 1,
+    "hidden_width": 64,
+    "hidden_layers": 3,
+    "coordinate_encoding": "fourier",
+    "fourier_bands": 4,
+    "output_dim": 1
+  },
+  "train_thickness": [
+    0.08,
+    0.1,
+    0.12,
+    0.14,
+    0.16
+  ],
+  "heldout_thickness": [
+    0.09,
+    0.11,
+    0.13,
+    0.15
+  ],
+  "tsdf_mae_chord": 0.0017995476697768922,
+  "sign_accuracy": 0.9940185546875,
+  "surface_max_error_chord": 0.0033854558942237774,
+  "implicit_gradient_max_abs_error": 1.7202313732367358e-06,
+  "min_abs_crossing_slope": 0.43930706336270575,
+  "seconds": 7.061027390001982,
+  "passed": true,
+  "cut_links": 374,
+  "topology_changes": 0,
+  "q_min": 0.008833336778225946,
+  "q_max": 0.996445771559704,
+  "q_residual_max": 8.326672684688674e-17,
+  "q_gradient_max_abs_error": 0.00010211484914179891,
+  "q_passed": true
+}
