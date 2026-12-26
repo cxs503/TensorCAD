@@ -8,12 +8,18 @@ on:
       - 'tensorcad/neural/**'
       - 'tests/test_implicit_links.py'
       - 'examples/geometry_core/validate_channel_links.py'
+      - 'examples/geometry_core/channel_split_reference.cjs'
+      - 'examples/geometry_core/optimize_channel_split.py'
+      - 'tests/test_axisymmetric_field.py'
       - '.github/workflows/implicit-lattice-links.yml'
   pull_request:
     paths:
       - 'tensorcad/neural/**'
       - 'tests/test_implicit_links.py'
       - 'examples/geometry_core/validate_channel_links.py'
+      - 'examples/geometry_core/channel_split_reference.cjs'
+      - 'examples/geometry_core/optimize_channel_split.py'
+      - 'tests/test_axisymmetric_field.py'
       - '.github/workflows/implicit-lattice-links.yml'
 
 permissions:
@@ -27,6 +33,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Steady split, grid convergence and wall offsets
+        run: |
+          set -o pipefail
+          node examples/geometry_core/channel_split_reference.cjs | tee channel-split-reference.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -58,10 +71,19 @@ jobs:
         run: |
           set -o pipefail
           python examples/geometry_core/validate_channel_links.py | tee channel-links.json
+      - name: Steady optimization through TensorCAD and pinned TensorLBM
+        env:
+          PYTHONPATH: _reference_lbm/src
+        run: |
+          set -o pipefail
+          python examples/geometry_core/optimize_channel_split.py channel-split-reference.json | tee channel-split-torch.json
       - name: Upload measured results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: channel-links
-          path: channel-links.json
+          path: |
+            channel-links.json
+            channel-split-reference.json
+            channel-split-torch.json
           if-no-files-found: warn
