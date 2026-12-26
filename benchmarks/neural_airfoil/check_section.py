@@ -70,6 +70,25 @@ def verify(weights, output):
                 "area_error": abs(float(2 * torch.trapezoid(half, x) - area)),
             }
         )
+    endpoints = []
+    for z in (-0.65, 0.65):
+        _, half, _, dt = table(model, 0.12, z).T
+        upper = section(model, x, t0 + eps, x.new_tensor(z), area).detach()
+        lower = section(model, x, t0 - eps, x.new_tensor(z), area).detach()
+        err_t = float(((upper - lower) / (2 * eps) - dt).abs().max())
+        if not err_t < 2e-6:
+            raise ValueError("thickness derivative at redistribution bound")
+        endpoints.append(
+            {
+                "t": 0.12,
+                "z": z,
+                "max_dt_error": err_t,
+                "area": float(2 * torch.trapezoid(half, x)),
+                "max_full_thickness": float(2 * half.max()),
+                "max_thickness_location": float(x[half.argmax()]),
+                "min_interior_half_width": float(half[1:-1].min()),
+            }
+        )
     for t in (0.08, 0.16):
         for z in (-0.65, 0.65):
             table(model, t, z)
@@ -87,6 +106,7 @@ def verify(weights, output):
         "area_difference_4097_samples": area_error,
         "raw_area_derivative_t": float(2 * torch.trapezoid(raw_dt, x)),
         "derivative_checks": report,
+        "redistribution_bounds": endpoints,
     }
 
 
