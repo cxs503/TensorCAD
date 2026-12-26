@@ -8,12 +8,28 @@ on:
       - 'tensorcad/neural/**'
       - 'tests/test_implicit_links.py'
       - 'examples/geometry_core/validate_channel_links.py'
+      - 'examples/geometry_core/channel_split_reference.cjs'
+      - 'examples/geometry_core/optimize_channel_split.py'
+      - 'tests/test_axisymmetric_field.py'
+      - 'examples/geometry_core/certify_channel_split.py'
+      - 'examples/geometry_core/replay_split_steady.py'
+      - 'examples/geometry_core/replay_split_from_rest.py'
+      - 'tests/test_channel_split_certificate.py'
+      - 'tests/test_split_steady.py'
       - '.github/workflows/implicit-lattice-links.yml'
   pull_request:
     paths:
       - 'tensorcad/neural/**'
       - 'tests/test_implicit_links.py'
       - 'examples/geometry_core/validate_channel_links.py'
+      - 'examples/geometry_core/channel_split_reference.cjs'
+      - 'examples/geometry_core/optimize_channel_split.py'
+      - 'tests/test_axisymmetric_field.py'
+      - 'examples/geometry_core/certify_channel_split.py'
+      - 'examples/geometry_core/replay_split_steady.py'
+      - 'examples/geometry_core/replay_split_from_rest.py'
+      - 'tests/test_channel_split_certificate.py'
+      - 'tests/test_split_steady.py'
       - '.github/workflows/implicit-lattice-links.yml'
 
 permissions:
@@ -22,11 +38,21 @@ permissions:
 jobs:
   cpu-reference:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Steady split, grid convergence and wall offsets
+        run: |
+          set -o pipefail
+          node examples/geometry_core/channel_split_reference.cjs | tee channel-split-reference.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -36,6 +62,11 @@ jobs:
           python -m pip install -e '.[test]'
       - name: Geometry and differentiability tests
         run: python -m pytest tests/test_axisymmetric_field.py tests/test_implicit_links.py -q
+      - name: Bound all common wall offsets and exclude smaller edits
+        run: |
+          set -o pipefail
+          python -m pytest tests/test_channel_split_certificate.py -q
+          python -O examples/geometry_core/certify_channel_split.py channel-split-reference.json | tee channel-split-certificate.json
       - name: Checkout pinned public TensorLBM reference
         uses: actions/checkout@v4
         with:
@@ -58,10 +89,35 @@ jobs:
         run: |
           set -o pipefail
           python examples/geometry_core/validate_channel_links.py | tee channel-links.json
+      - name: Steady optimization through TensorCAD and pinned TensorLBM
+        env:
+          PYTHONPATH: _reference_lbm/src
+        run: |
+          set -o pipefail
+          python examples/geometry_core/optimize_channel_split.py channel-split-reference.json | tee channel-split-torch.json
+      - name: Replay the refined geometries with both periodic BFL stencils
+        env:
+          PYTHONPATH: _reference_lbm/src
+        run: |
+          set -o pipefail
+          python -m pytest tests/test_split_steady.py -q
+          python examples/geometry_core/replay_split_steady.py channel-split-reference.json | tee channel-split-steady.json
+      - name: Independently integrate both 8x channels from rest
+        env:
+          PYTHONPATH: _reference_lbm/src
+        run: |
+          set -o pipefail
+          python examples/geometry_core/replay_split_from_rest.py channel-split-reference.json | tee channel-split-from-rest.json
       - name: Upload measured results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: channel-links
-          path: channel-links.json
+          path: |
+            channel-links.json
+            channel-split-reference.json
+            channel-split-torch.json
+            channel-split-certificate.json
+            channel-split-steady.json
+            channel-split-from-rest.json
           if-no-files-found: warn
