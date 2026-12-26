@@ -1,0 +1,59 @@
+{
+  "schema": "tensorcad.symmetric_section.v1",
+  "weights_sha256": "102f10e928dc82aef1a6cc16766ada420945404736565bcfb1b35eb674fb4f14",
+  "csv_sha256": "5fb1640cb767dd247e89a7b814e1f36dd5c3e63df7b3ffee1521c8c5fe4444ef",
+  "t": 0.12,
+  "z": 0.0,
+  "n": 1025,
+  "torch": "2.16.0+cpu",
+  "dtype": "float64",
+  "area": 0.08172488439806427,
+  "max_full_thickness": 0.1183959723173353,
+  "max_reference_drift_chord": 0.002403221416193875,
+  "max_linear_interpolation_error_chord": 6.831580781506123e-05,
+  "area_difference_4097_samples": 1.2019166592547315e-07,
+  "raw_area_derivative_t": 0.6523390112028203,
+  "derivative_checks": [
+    {
+      "t": 0.12,
+      "z": 0.0,
+      "max_dt_error": 6.081918857425705e-10,
+      "max_dz_error": 8.626658415389343e-13,
+      "area_error": 0.0
+    },
+    {
+      "t": 0.11,
+      "z": -0.4,
+      "max_dt_error": 5.740399267040175e-10,
+      "max_dz_error": 1.294856583067272e-12,
+      "area_error": 0.0
+    },
+    {
+      "t": 0.13,
+      "z": 0.4,
+      "max_dt_error": 6.477096081702882e-10,
+      "max_dz_error": 8.949022078930113e-13,
+      "area_error": 2.7755575615628914e-17
+    }
+  ],
+  "redistribution_bounds": [
+    {
+      "t": 0.12,
+      "z": -0.65,
+      "max_dt_error": 6.981125677540945e-10,
+      "area": 0.08172488439806427,
+      "max_full_thickness": 0.14733530924248417,
+      "max_thickness_location": 0.17925949359570842,
+      "min_interior_half_width": 1.5387200981183857e-07
+    },
+    {
+      "t": 0.12,
+      "z": 0.65,
+      "max_dt_error": 8.716075101250498e-10,
+      "area": 0.08172488439806427,
+      "max_full_thickness": 0.11060113933856151,
+      "max_thickness_location": 0.5092033649529023,
+      "min_interior_half_width": 6.928507798040134e-07
+    }
+  ]
+}
