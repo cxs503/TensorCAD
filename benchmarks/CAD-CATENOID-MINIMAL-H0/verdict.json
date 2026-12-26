@@ -1,0 +1,115 @@
+{
+  "mission_id": 35374,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "quantity": "max_abs_mean_curvature_interior",
+    "value": 0.0,
+    "unit": "1/m",
+    "source": "exact: the catenoid is a minimal surface, H = 0 identically (do Carmo, Differential Geometry of Curves and Surfaces, Prentice-Hall 1976, ch. 4 standard example); verified by direct first/second fundamental-form computation, max|H| < 2e-16 on a 13x17 sample grid",
+    "locator": "computed in this proposal generator (m35352); a=1.0",
+    "reverified": {
+      "fundamental_forms_analytic_max_abs_H_per_m": 1.9620481150372566e-16,
+      "fundamental_forms_finite_difference_max_abs_H_per_m": 1.793186954372116e-08,
+      "tensorcad_principal_curvatures_max_abs_H_per_m": 7.912559496503491e-13,
+      "neck_principal_curvatures_per_m": [
+        0.9999999999999999,
+        -1.0
+      ]
+    }
+  },
+  "got": {
+    "quantity": "max_abs_mean_curvature_interior",
+    "unit": "1/m",
+    "grid": [
+      64,
+      128
+    ],
+    "value": 0.00020627451255469148,
+    "per_rung": {
+      "16x32": 0.003038393594053977,
+      "32x64": 0.0008074718738418724,
+      "64x128": 0.00020627451255469148
+    },
+    "mean_abs_finest_per_m": 9.195549925511683e-05,
+    "rms_finest_per_m": 0.00011491537288310464
+  },
+  "rel_error": {
+    "max_abs_mean_curvature_interior": null,
+    "note": "undefined: ref = 0 makes |got-ref|/|ref| undefined; the case declares an ABSOLUTE bound, so abs_error is the meaningful figure"
+  },
+  "abs_error": {
+    "max_abs_mean_curvature_interior": 0.00020627451255469148,
+    "normalised_by_curvature_scale_1_over_a": 0.00020627451255469148
+  },
+  "tolerance": {
+    "quantity": "max_abs_mean_curvature_interior",
+    "rel_tol": 0.02,
+    "absolute_bound_per_m": 0.02,
+    "normalisation": "0.02 * (1/a), a = 1.0 m",
+    "monotone_decrease_required": true,
+    "note": "ref = 0 makes a relative error undefined; the acceptance bound is ABSOLUTE: max|H|_interior <= 0.02 * (1/a) = 0.02 1/m at the finest rung (2 percent of the curvature scale 1/a), AND max|H|_interior must decrease rung to rung. Prototype finest-rung (64x128) value: 2.063e-04 1/m."
+  },
+  "acceptance": {
+    "A1_finest_rung_absolute_bound": {
+      "bound_per_m": 0.02,
+      "value_per_m": 0.00020627451255469148,
+      "margin_factor": 96.95817361195904,
+      "passed": true
+    },
+    "A2_monotone_decrease": {
+      "steps": [
+        {
+          "from": [
+            16,
+            32
+          ],
+          "to": [
+            32,
+            64
+          ],
+          "ratio": 3.7628475894740414,
+          "strictly_decreasing": true
+        },
+        {
+          "from": [
+            32,
+            64
+          ],
+          "to": [
+            64,
+            128
+          ],
+          "ratio": 3.914549906536707,
+          "strictly_decreasing": true
+        }
+      ],
+      "passed": true
+    },
+    "A3_control_cylinder": {
+      "finest_rung": {
+        "max_abs_H_interior_per_m": 0.5000000000000313,
+        "signed_H_at_max_per_m": 0.5000000000000313,
+        "min_signed_H_interior_per_m": 0.49999999999996625,
+        "exact_H_per_m": 0.5,
+        "outward_normal_fraction": 1.0
+      },
+      "passed": true
+    }
+  },
+  "repro_cmd": "python benchmarks/CAD-CATENOID-MINIMAL-H0/run.py --out runs/case_cad_catenoid_minimal_h0",
+  "artifacts": [
+    "runs/case_cad_catenoid_minimal_h0/results.json",
+    "runs/case_cad_catenoid_minimal_h0/verdict.json",
+    "runs/case_cad_catenoid_minimal_h0/figures/h_field_finest.png",
+    "runs/case_cad_catenoid_minimal_h0/figures/convergence.png",
+    "benchmarks/CAD-CATENOID-MINIMAL-H0/figures/h_field_finest.png",
+    "benchmarks/CAD-CATENOID-MINIMAL-H0/figures/convergence.png",
+    "benchmarks/CAD-CATENOID-MINIMAL-H0/results.json",
+    "benchmarks/CAD-CATENOID-MINIMAL-H0/verdict.json",
+    "benchmarks/CAD-CATENOID-MINIMAL-H0/case.json",
+    "benchmarks/CAD-CATENOID-MINIMAL-H0/run.py"
+  ],
+  "headline": "PASS catenoid discrete mean curvature max|H|_interior = 2.0627e-04 1/m <= 0.02 1/m (97x margin), second-order decay over three rungs, cylinder control exact",
+  "notes": "Cotangent-Laplacian mean curvature on an open catenoid grid (a=1 m, v in [-1.5,1.5] m). grids = vertex counts [n_axial, n_circumferential]; that reading reproduces the prototype finest-rung value quoted in the spec (2.0627e-04 measured vs 2.063e-04 quoted, 0.01% apart). Acceptance is absolute because ref = 0: A1 max|H|_interior = 2.0627e-04 1/m <= 0.02 1/m (97x margin); A2 strictly decreasing over the three rungs; A3 the same pipeline on a cylinder of radius a returns the exact +1/(2a), so the zero is not a vacuous estimator. The largest interior error sits on the neck ring (v ~ 0), not on the flared end rings; the excluded boundary rings carry |H| ~ 9.1e-02 1/m because their one-ring is incomplete."
+}
