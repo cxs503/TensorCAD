@@ -83,9 +83,11 @@ def run(output: Path, steps: int = 2000, seed: int = 42):
     model = ConditionalTSDF(cfg)
     opt = torch.optim.Adam(model.parameters(), lr=0.002)
     started = time.perf_counter()
+    data, states = samples(32768, train, gen)
+    targets = torch.cat([labels(a, b) for a, b in zip(data.split(256), states.split(256), strict=True)])
     for _ in range(steps):
-        xy, t = samples(512, train, gen)
-        truth = labels(xy, t)
+        idx = torch.randint(len(data), (512,), generator=gen)
+        xy, t, truth = data[idx], states[idx], targets[idx]
         pred = field(model, xy, t)
         loss = ((pred - truth).square() * (1 + 4 * (truth.abs() < 0.03))).mean()
         opt.zero_grad(set_to_none=True)
@@ -96,7 +98,7 @@ def run(output: Path, steps: int = 2000, seed: int = 42):
         p.requires_grad_(False)
     xy, t = samples(8192, held, torch.Generator().manual_seed(seed + 2))
     with torch.no_grad():
-        ref = labels(xy, t)
+        ref = torch.cat([labels(a, b) for a, b in zip(xy.split(256), t.split(256), strict=True)])
         pred = field(model, xy, t)
         mae = (pred - ref).abs().mean().item()
         sign = ((pred < 0) == (ref < 0)).double().mean().item()
