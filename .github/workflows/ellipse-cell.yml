@@ -1,0 +1,82 @@
+name: ellipse-cell
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tensorcad/neural/implicit_links.py'
+      - 'tensorcad/neural/axisymmetric_field.py'
+      - 'tensorcad/suboff.py'
+      - 'tensorcad/neural/ellipse_lattice.py'
+      - 'tests/test_ellipse*.py'
+      - 'examples/geometry_core/*ellipse*.py'
+      - 'docs/experiments/ellipse-cell/**'
+      - '.github/workflows/ellipse-cell.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tensorcad/neural/implicit_links.py'
+      - 'tensorcad/neural/axisymmetric_field.py'
+      - 'tensorcad/suboff.py'
+      - 'tensorcad/neural/ellipse_lattice.py'
+      - 'tests/test_ellipse*.py'
+      - 'examples/geometry_core/*ellipse*.py'
+      - 'docs/experiments/ellipse-cell/**'
+      - '.github/workflows/ellipse-cell.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU runtime
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[test]'
+      - name: Read pinned public TensorLBM kernels
+        uses: actions/checkout@v4
+        with:
+          repository: cxs503/TensorLBM
+          ref: 8c19cd148794e40f286b9d997cc0e1bd5ed8ec94
+          path: _reference_lbm
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            src/tensorlbm/__init__.py
+            src/tensorlbm/_version.py
+            src/tensorlbm/d2q9.py
+            src/tensorlbm/d3q19.py
+            src/tensorlbm/_lattice3d_primitives.py
+            src/tensorlbm/interpolated_bc.py
+            src/tensorlbm/external_geometry.py
+            src/tensorlbm/_boundary_primitives.py
+            src/tensorlbm/section_links.py
+            src/tensorlbm/momentum_exchange.py
+      - name: Check geometry, gradient, matched comparisons and correction controls
+        env:
+          PYTHONPATH: _reference_lbm/src
+        run: |
+          python -m pytest -q tests/test_implicit_links.py tests/test_ellipse_lattice.py tests/test_ellipse_cell.py tests/test_ellipse_evidence.py
+          mkdir -p measured
+          python examples/geometry_core/suboff_ellipse_sections.py > measured/sections.json
+          python examples/geometry_core/run_ellipse_cell.py gradient > measured/gradient.json
+          python examples/geometry_core/run_ellipse_cell.py 2 > measured/study.json
+          python examples/geometry_core/run_ellipse_cell.py controls 2 > measured/controls.json
+          python examples/geometry_core/check_ellipse_cell.py measured
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ellipse-cell-cpu
+          path: measured/*.json
