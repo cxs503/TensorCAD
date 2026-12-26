@@ -1,0 +1,47 @@
+{
+ "code": "CAD-ELLIPTIC-CONE-VOLUME-LADDER",
+ "title": "Elliptic (non-circular) cone mesh volume vs (1/3)*pi*a*b*h: 3-rung resolution ladder",
+ "physics": "A right cone whose base is an ellipse (semi-axes a, b) at z=0 and apex at z=h: the mesh-integrated volume must converge to (1/3)*(base area)*(height) = (1/3)*pi*a*b*h. The elliptic base breaks the rotational symmetry of the existing circular-cone cases, so the integrator is exercised on a non-revolution solid.",
+ "params": {
+  "a_m": 1.2,
+  "b_m": 0.8,
+  "h_m": 2.0,
+  "grids": [
+   [24, 8],
+   [48, 16],
+   [96, 32]
+  ],
+  "grid_meaning": "[n_circumferential, n_axial] (apex fan + lateral bands + elliptic base cap fan)",
+  "monotonicity": "abs(volume rel_err) must decrease rung to rung"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 2.0106192982974673,
+   "source": "closed form (1/3)*pi*a*b*h (cone volume = 1/3 * base area * height, base area = pi*a*b); cross-checked against 400-node Gauss-Legendre quadrature of the scaled-ellipse area (rel diff < 1e-12)",
+   "locator": "computed in this proposal generator (m35352); a=1.2, b=0.8, h=2.0; re-verified in run.py by 1D Gauss-Legendre cross-section quadrature",
+   "quantity": "displacement_volume"
+  },
+  {
+   "unit": "m^2",
+   "value": 3.0159289474462017,
+   "source": "closed form pi*a*b (ellipse area)",
+   "locator": "computed in this proposal generator (m35352); re-verified in run.py against pi*a*b",
+   "quantity": "base_area"
+  },
+  {
+   "unit": "m^2",
+   "value": 7.036958565313983,
+   "source": "converged quadrature of |r_theta x r_u| over the lateral parametrisation r(theta,u)=((1-u)*a*cos(theta),(1-u)*b*sin(theta),h*u); reducing the u-integral analytically gives (1/2)*int_0^{2pi} sqrt(h^2*(a^2*sin^2+b^2*cos^2)+a^2*b^2) dtheta. Proposal value was 7.019322077681616 (0.25% low); corrected after independent 800-node Gauss-Legendre + 2D product quadrature (agree to 1e-15).",
+   "locator": "run.py::lateral_area_quadrature (verified 2026-12-26, mission m35375)",
+   "quantity": "lateral_area",
+   "proposal_value": 7.019322077681616
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "displacement_volume"
+ },
+ "suggested_command": "python benchmarks/CAD-ELLIPTIC-CONE-VOLUME-LADDER/run.py --out runs/case_cad_elliptic_cone_volume_ladder",
+ "compute_estimate": "~1 min CPU"
+}

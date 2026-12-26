@@ -1,0 +1,88 @@
+{
+  "mission_id": 35375,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "displacement_volume": 2.0106192982974678,
+    "base_area": 3.0159289474462017,
+    "lateral_area": 7.036958565313987,
+    "units": {
+      "displacement_volume": "m^3",
+      "base_area": "m^2",
+      "lateral_area": "m^2"
+    },
+    "source": "(1/3)*pi*a*b*h and pi*a*b closed forms; lateral_area by converged Gauss-Legendre quadrature of the elliptic-cone lateral metric"
+  },
+  "got": {
+    "24x8": {
+      "displacement_volume": 1.9877302663873595,
+      "tet_volume": 1.9877302663873593,
+      "base_area": 2.981595399581039,
+      "lateral_area": 7.00574600688957,
+      "total_area": 9.987341406470609
+    },
+    "48x16": {
+      "displacement_volume": 2.0048823124999924,
+      "tet_volume": 2.004882312499993,
+      "base_area": 3.0073234687499886,
+      "lateral_area": 7.029135999222364,
+      "total_area": 10.036459467972353
+    },
+    "96x32": {
+      "displacement_volume": 2.009184129949995,
+      "tet_volume": 2.0091841299499946,
+      "base_area": 3.0137761949249926,
+      "lateral_area": 7.035001706936894,
+      "total_area": 10.048777901861886
+    }
+  },
+  "rel_error": {
+    "24x8": {
+      "displacement_volume": -0.011384070534630806,
+      "base_area": -0.011384070534630917,
+      "lateral_area": -0.004435518290283446
+    },
+    "48x16": {
+      "displacement_volume": -0.0028533426503631488,
+      "base_area": -0.0028533426503631488,
+      "lateral_area": -0.001111640209192323
+    },
+    "96x32": {
+      "displacement_volume": -0.0007137941770915864,
+      "base_area": -0.0007137941770915864,
+      "lateral_area": -0.0002780829756108551
+    }
+  },
+  "abs_rel_error": {
+    "24x8": {
+      "displacement_volume": 0.011384070534630806,
+      "base_area": 0.011384070534630917,
+      "lateral_area": 0.004435518290283446
+    },
+    "48x16": {
+      "displacement_volume": 0.0028533426503631488,
+      "base_area": 0.0028533426503631488,
+      "lateral_area": 0.001111640209192323
+    },
+    "96x32": {
+      "displacement_volume": 0.0007137941770915864,
+      "base_area": 0.0007137941770915864,
+      "lateral_area": 0.0002780829756108551
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "displacement_volume"
+  },
+  "monotonicity": true,
+  "all_errors_negative": true,
+  "watertight_all_rungs": true,
+  "observed_order_volume": 2.023594822579883,
+  "repro_cmd": "python benchmarks/CAD-ELLIPTIC-CONE-VOLUME-LADDER/run.py --out runs/case_cad_elliptic_cone_volume_ladder",
+  "artifacts": [
+    "runs/case_cad_elliptic_cone_volume_ladder/results.json",
+    "/root/tp-agent/work/m35378/benchmarks/CAD-ELLIPTIC-CONE-VOLUME-LADDER/verdict.json",
+    "runs/case_cad_elliptic_cone_volume_ladder/convergence.png"
+  ],
+  "notes": "Verdict: PASS. Elliptic cone a=1.2, b=0.8, h=2.0; ladder (n_circ, n_axial)=[(24, 8), (48, 16), (96, 32)]. Monotonicity of |volume rel_err|: True; all volume errors negative (inscribed polyhedron): True; watertight/Euler-2 at every rung: True. Finest rung 96x32 (6144 faces) abs rel errors: Vol=0.000714, Base=0.000714, Lateral=0.000278; tolerance 0.02. Observed order of volume deficit: 2.024 (second order expected for an inscribed piecewise-linear body). Ref audit: displacement_volume and base_area match closed forms to 2.2e-16. Lateral-area ref corrected: proposal 7.019322077681616 -> verified 7.036958565313987 (800-node Gauss-Legendre 1-D reduced integral and 400x200 2-D product quadrature agree to 1e-15; relative shift +0.25%). Volume/base refs unchanged."
+}

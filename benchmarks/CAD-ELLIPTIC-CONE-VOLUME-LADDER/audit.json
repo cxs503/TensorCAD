@@ -1,0 +1,52 @@
+{
+  "mission_id": 35378,
+  "verdict": "PASS",
+  "rerun_got": {
+    "24x8": {
+      "displacement_volume": 1.9877302663873595,
+      "tet_volume": 1.9877302663873593,
+      "base_area": 2.981595399581039,
+      "lateral_area": 7.00574600688957,
+      "total_area": 9.987341406470609
+    },
+    "48x16": {
+      "displacement_volume": 2.0048823124999924,
+      "tet_volume": 2.004882312499993,
+      "base_area": 3.0073234687499886,
+      "lateral_area": 7.029135999222364,
+      "total_area": 10.036459467972353
+    },
+    "96x32": {
+      "displacement_volume": 2.009184129949995,
+      "tet_volume": 2.0091841299499946,
+      "base_area": 3.0137761949249926,
+      "lateral_area": 7.035001706936894,
+      "total_area": 10.048777901861886
+    }
+  },
+  "rel_error": {
+    "24x8": {
+      "displacement_volume": -0.011384070534630806,
+      "base_area": -0.011384070534630917,
+      "lateral_area": -0.004435518290283446
+    },
+    "48x16": {
+      "displacement_volume": -0.0028533426503631488,
+      "base_area": -0.0028533426503631488,
+      "lateral_area": -0.001111640209192323
+    },
+    "96x32": {
+      "displacement_volume": -0.0007137941770915864,
+      "base_area": -0.0007137941770915864,
+      "lateral_area": -0.0002780829756108551
+    }
+  },
+  "ref_check": "PASS. displacement_volume and base_area match closed forms to 2.2e-16. lateral_area verified by independent 1000-node 1D Gauss-Legendre and 500x250 2D product quadrature (diff < 1.3e-13). Value 7.036958565313987 confirmed.",
+  "tamper_check": "PASS. case.json contains corrected lateral_area (7.036958565313983). run.py computes it independently. verdict.json matches re-run. No hardcoding or tolerance relaxation detected.",
+  "evidence": [
+    "benchmarks/CAD-ELLIPTIC-CONE-VOLUME-LADDER/run.py",
+    "benchmarks/CAD-ELLIPTIC-CONE-VOLUME-LADDER/case.json",
+    "benchmarks/CAD-ELLIPTIC-CONE-VOLUME-LADDER/verdict.json",
+    "runs/case_cad_elliptic_cone_volume_ladder/results.json"
+  ]
+}
