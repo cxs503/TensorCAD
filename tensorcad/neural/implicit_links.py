@@ -91,6 +91,25 @@ def implicit_links_2d(
     this contract. Membership changes are nondifferentiable. A solver must
     independently check valid upstream fluid nodes for its boundary stencil.
     """
+    solid, mask, start, end = lattice_brackets_2d(nx, ny, directions, origin, field, spacing=spacing)
+    q = bracketed_links(start, end, field)
+    return solid, mask, origin.new_full(mask.shape, float("nan")).masked_scatter(mask, q)
+
+
+def lattice_brackets_2d(
+    nx: int,
+    ny: int,
+    directions: torch.Tensor,
+    origin: torch.Tensor,
+    field: Field,
+    *,
+    spacing: float = 1.0,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Return solid, link mask and active fluid/solid endpoints in mask order.
+
+    Shares the sign-change and no-wrap contract of implicit_links_2d.
+    A specialized field can solve for its roots in link-local coordinates.
+    """
     if nx <= 0 or ny <= 0 or not math.isfinite(spacing) or spacing <= 0:
         raise ValueError("invalid grid or spacing")
     if origin.shape != (2,) or origin.dtype not in (torch.float32, torch.float64):
@@ -119,5 +138,4 @@ def implicit_links_2d(
     direction, row, col = torch.where(mask)
     start = points[row, col]
     end = points[yy[direction, row, col], xx[direction, row, col]]
-    q = bracketed_links(start, end, field)
-    return solid, mask, origin.new_full(mask.shape, float("nan")).masked_scatter(mask, q)
+    return solid, mask, start, end

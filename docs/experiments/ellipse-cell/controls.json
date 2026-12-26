@@ -1,0 +1,789 @@
+{
+  "schema": "ellipse-cell-control-v1",
+  "torch": "2.16.0+cpu",
+  "controls": [
+    {
+      "original": {
+        "n": 60,
+        "phase": [
+          0.25,
+          0.22
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21,
+          0.21
+        ],
+        "rest_repair": false,
+        "failed_flux_checks": [],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 3102,
+        "links": 242,
+        "near_links": 121,
+        "steps": 21600,
+        "target": 6.666666666666667e-05,
+        "drag": 0.0007660070104032423,
+        "scaled_drive": 2.2230014568403676e-06,
+        "raw_force": 0.0002553982607799432,
+        "acceleration": 8.233338729038398e-08,
+        "relative_mass_drift": 3.0949217233455784e-07,
+        "relative_profile_change": 3.241551721055308e-10,
+        "relative_flux_error": 1.639554048082914e-10,
+        "relative_last_change": 3.336184274801632e-10,
+        "interior_cut_spread": 9.620179050752855e-06,
+        "mass_flux_spread": 4.828309418947185e-06,
+        "net_flux_error": 4.8389674045523634e-08,
+        "clear_cut_spread": 9.938338448099542e-06,
+        "relative_pair_error": 2.6082159398456104e-12,
+        "relative_budget_error": 8.315810879823513e-12,
+        "relative_unsteady_momentum": 5.624961361064966e-08,
+        "relative_transverse_force": 7.824647819536831e-12,
+        "peak_speed": 0.00015957819955925224
+      },
+      "repaired": {
+        "n": 60,
+        "phase": [
+          0.25,
+          0.22
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21,
+          0.21
+        ],
+        "rest_repair": true,
+        "failed_flux_checks": [],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 3102,
+        "links": 242,
+        "near_links": 121,
+        "steps": 21600,
+        "target": 6.666666666666667e-05,
+        "drag": 0.0007675631311411568,
+        "scaled_drive": 2.22751734519277e-06,
+        "raw_force": 0.0002559170156389845,
+        "acceleration": 8.250064241454703e-08,
+        "relative_mass_drift": -1.334043986389588e-12,
+        "relative_profile_change": 4.249294601084419e-10,
+        "relative_flux_error": 2.2422252943243848e-10,
+        "relative_last_change": 4.514091330549627e-10,
+        "interior_cut_spread": 4.945369058923302e-06,
+        "mass_flux_spread": 2.914335439641036e-12,
+        "net_flux_error": 4.767815964257238e-08,
+        "clear_cut_spread": 7.132688439169955e-05,
+        "relative_pair_error": 3.904393459996374e-12,
+        "relative_budget_error": 3.7815338567629816e-12,
+        "relative_unsteady_momentum": 8.936634688444861e-08,
+        "relative_transverse_force": 3.904393459996374e-12,
+        "peak_speed": 0.0001597396055912065
+      }
+    },
+    {
+      "original": {
+        "n": 60,
+        "phase": [
+          0.25,
+          0.22
+        ],
+        "t": 0.32,
+        "axes_over_period": [
+          0.28919683051055095,
+          0.15249129778547507
+        ],
+        "rest_repair": false,
+        "failed_flux_checks": [],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 3100,
+        "links": 264,
+        "near_links": 126,
+        "steps": 21600,
+        "target": 6.666666666666667e-05,
+        "drag": 0.0005609213231984863,
+        "scaled_drive": 1.6278299310632873e-06,
+        "raw_force": 0.0001868992348978693,
+        "acceleration": 6.028999744678842e-08,
+        "relative_mass_drift": 1.4196052224857425e-06,
+        "relative_profile_change": 1.7876447392685402e-10,
+        "relative_flux_error": 7.276312885551306e-11,
+        "relative_last_change": 1.8027469979049054e-10,
+        "interior_cut_spread": 2.305240743818082e-05,
+        "mass_flux_spread": 2.1649011749946823e-05,
+        "net_flux_error": 3.607389098547742e-08,
+        "clear_cut_spread": 2.5016788625598302e-05,
+        "relative_pair_error": 7.12826689888914e-12,
+        "relative_budget_error": 5.274557843273886e-12,
+        "relative_unsteady_momentum": 1.2038154023980813e-07,
+        "relative_transverse_force": 2.6136978629260183e-11,
+        "peak_speed": 0.00013688053231538313
+      },
+      "repaired": {
+        "n": 60,
+        "phase": [
+          0.25,
+          0.22
+        ],
+        "t": 0.32,
+        "axes_over_period": [
+          0.28919683051055095,
+          0.15249129778547507
+        ],
+        "rest_repair": true,
+        "failed_flux_checks": [],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 3100,
+        "links": 264,
+        "near_links": 126,
+        "steps": 21600,
+        "target": 6.666666666666667e-05,
+        "drag": 0.0005621667072616907,
+        "scaled_drive": 1.6314439808659455e-06,
+        "raw_force": 0.00018731393151072417,
+        "acceleration": 6.042385114318317e-08,
+        "relative_mass_drift": -1.3309353619206377e-12,
+        "relative_profile_change": 1.778513046470781e-10,
+        "relative_flux_error": 6.879452563168797e-11,
+        "relative_last_change": 1.6934329914904123e-10,
+        "interior_cut_spread": 2.3457733389612876e-06,
+        "mass_flux_spread": 2.0816681711721685e-12,
+        "net_flux_error": 3.581987773060291e-08,
+        "clear_cut_spread": 8.856235476703144e-05,
+        "relative_pair_error": 5.9270712843993325e-12,
+        "relative_budget_error": 7.445883301026661e-12,
+        "relative_unsteady_momentum": 3.755240484593754e-08,
+        "relative_transverse_force": 2.689408595296197e-11,
+        "peak_speed": 0.0001369938783170368
+      }
+    },
+    {
+      "original": {
+        "n": 60,
+        "phase": [
+          0.0,
+          0.0
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21,
+          0.21
+        ],
+        "rest_repair": false,
+        "failed_flux_checks": [],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 3100,
+        "links": 244,
+        "near_links": 120,
+        "steps": 21600,
+        "target": 6.666666666666667e-05,
+        "drag": 0.0007672627830792715,
+        "scaled_drive": 2.226645914740127e-06,
+        "raw_force": 0.0002556519384305789,
+        "acceleration": 8.24683672125973e-08,
+        "relative_mass_drift": 2.2236079644244455e-10,
+        "relative_profile_change": 4.626019619452526e-12,
+        "relative_flux_error": 1.6264767310758543e-13,
+        "relative_last_change": 4.264929474038018e-12,
+        "interior_cut_spread": 4.931847139946527e-06,
+        "mass_flux_spread": 8.916617444398867e-09,
+        "net_flux_error": 1.090426891003915e-07,
+        "clear_cut_spread": 4.987910808668637e-06,
+        "relative_pair_error": 3.4741704880180524e-12,
+        "relative_budget_error": 2.628104799102523e-12,
+        "relative_unsteady_momentum": 5.481318203556606e-11,
+        "relative_transverse_force": 3.4741704880180524e-12,
+        "peak_speed": 0.00015964936815308833
+      },
+      "repaired": {
+        "n": 60,
+        "phase": [
+          0.0,
+          0.0
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21,
+          0.21
+        ],
+        "rest_repair": true,
+        "failed_flux_checks": [],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 3100,
+        "links": 244,
+        "near_links": 120,
+        "steps": 21600,
+        "target": 6.666666666666667e-05,
+        "drag": 0.0007697929983724966,
+        "scaled_drive": 2.233988762643943e-06,
+        "raw_force": 0.00025649500604002506,
+        "acceleration": 8.274032454236827e-08,
+        "relative_mass_drift": -1.2788659020657178e-12,
+        "relative_profile_change": 7.311757807288571e-12,
+        "relative_flux_error": 9.43689570931383e-14,
+        "relative_last_change": 3.0704097305021133e-12,
+        "interior_cut_spread": 4.943705887369698e-06,
+        "mass_flux_spread": 2.914335439641036e-12,
+        "net_flux_error": 1.0930384930496473e-07,
+        "clear_cut_spread": 6.547482790967771e-05,
+        "relative_pair_error": 5.8433928456684225e-12,
+        "relative_budget_error": 3.7624450028424934e-12,
+        "relative_unsteady_momentum": 1.5604023117507158e-10,
+        "relative_transverse_force": 9.522566118867059e-12,
+        "peak_speed": 0.00015998996238282987
+      }
+    },
+    {
+      "original": {
+        "n": 60,
+        "phase": [
+          0.0,
+          0.0
+        ],
+        "t": 0.32,
+        "axes_over_period": [
+          0.28919683051055095,
+          0.15249129778547507
+        ],
+        "rest_repair": false,
+        "failed_flux_checks": [],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 3104,
+        "links": 260,
+        "near_links": 156,
+        "steps": 21600,
+        "target": 6.666666666666667e-05,
+        "drag": 0.0005610470704871235,
+        "scaled_drive": 1.6281946622040198e-06,
+        "raw_force": 0.0001871820830751103,
+        "acceleration": 6.030350600755629e-08,
+        "relative_mass_drift": 2.5798119196451808e-09,
+        "relative_profile_change": 5.194260142447546e-12,
+        "relative_flux_error": 2.986499936241671e-13,
+        "relative_last_change": 2.4057090954737737e-12,
+        "interior_cut_spread": 2.4332593376313752e-06,
+        "mass_flux_spread": 4.350769744476679e-08,
+        "net_flux_error": 7.04000497897539e-08,
+        "clear_cut_spread": 2.5011396211381326e-06,
+        "relative_pair_error": 4.151872361233213e-12,
+        "relative_budget_error": 2.8922065663682672e-12,
+        "relative_unsteady_momentum": 2.9209534169943836e-10,
+        "relative_transverse_force": 3.929450627595719e-12,
+        "peak_speed": 0.00013685834993422665
+      },
+      "repaired": {
+        "n": 60,
+        "phase": [
+          0.0,
+          0.0
+        ],
+        "t": 0.32,
+        "axes_over_period": [
+          0.28919683051055095,
+          0.15249129778547507
+        ],
+        "rest_repair": true,
+        "failed_flux_checks": [],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 3104,
+        "links": 260,
+        "near_links": 156,
+        "steps": 21600,
+        "target": 6.666666666666667e-05,
+        "drag": 0.0005615970849275469,
+        "scaled_drive": 1.6297908381261154e-06,
+        "raw_force": 0.00018736558385920588,
+        "acceleration": 6.036262363430057e-08,
+        "relative_mass_drift": -1.3199441539768486e-12,
+        "relative_profile_change": 8.78468033992802e-12,
+        "relative_flux_error": 8.921752225887758e-13,
+        "relative_last_change": 5.46440436031536e-12,
+        "interior_cut_spread": 2.3922306266444503e-06,
+        "mass_flux_spread": 2.4980018054066022e-12,
+        "net_flux_error": 6.953194109371452e-08,
+        "clear_cut_spread": 5.790372035673031e-05,
+        "relative_pair_error": 5.925437328231119e-13,
+        "relative_budget_error": 8.554271486644593e-12,
+        "relative_unsteady_momentum": 5.17605467612639e-10,
+        "relative_transverse_force": 7.703068526700455e-12,
+        "peak_speed": 0.00013689289814975992
+      }
+    },
+    {
+      "original": {
+        "n": 40,
+        "phase": [
+          0.25,
+          0.22
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21000000000000002,
+          0.21000000000000002
+        ],
+        "rest_repair": false,
+        "failed_flux_checks": [
+          "clear_cut_spread",
+          "mass_flux_spread"
+        ],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 1379,
+        "links": 162,
+        "near_links": 87,
+        "steps": 9600,
+        "target": 0.0001,
+        "drag": 0.0007658926666247851,
+        "scaled_drive": 2.2226717161314996e-06,
+        "raw_force": 0.0003831406057953346,
+        "acceleration": 2.7783396451643744e-07,
+        "relative_mass_drift": 2.0639944479983185e-05,
+        "relative_profile_change": 9.834529555990409e-11,
+        "relative_flux_error": 1.7394752305222028e-11,
+        "relative_last_change": 3.796198381686433e-11,
+        "interior_cut_spread": 0.0004330267623018887,
+        "mass_flux_spread": 0.00044320160597077773,
+        "net_flux_error": 1.809093652660465e-07,
+        "clear_cut_spread": 0.0004754668145425043,
+        "relative_pair_error": 4.3465362630535704e-13,
+        "relative_budget_error": 4.5276419406808025e-12,
+        "relative_unsteady_momentum": 8.829879030564041e-07,
+        "relative_transverse_force": 5.675127514126945e-10,
+        "peak_speed": 0.0002392317447162634
+      },
+      "repaired": {
+        "n": 40,
+        "phase": [
+          0.25,
+          0.22
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21000000000000002,
+          0.21000000000000002
+        ],
+        "rest_repair": true,
+        "failed_flux_checks": [
+          "clear_cut_spread"
+        ],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 1379,
+        "links": 162,
+        "near_links": 87,
+        "steps": 9600,
+        "target": 0.0001,
+        "drag": 0.0007692827918841104,
+        "scaled_drive": 2.232508118067493e-06,
+        "raw_force": 0.0003848285855062583,
+        "acceleration": 2.7906351475843664e-07,
+        "relative_mass_drift": -5.916378498227459e-13,
+        "relative_profile_change": 1.2431034808066684e-10,
+        "relative_flux_error": 2.0017543178596497e-11,
+        "relative_last_change": 4.288209327560355e-11,
+        "interior_cut_spread": 1.0988807759245746e-05,
+        "mass_flux_spread": 1.6653345369377348e-12,
+        "net_flux_error": 1.8424225745050649e-07,
+        "clear_cut_spread": 0.0001466401847151843,
+        "relative_pair_error": 1.4424903274332013e-12,
+        "relative_budget_error": 4.0020654494509034e-13,
+        "relative_unsteady_momentum": 3.496497382488069e-09,
+        "relative_transverse_force": 1.153992261946561e-11,
+        "peak_speed": 0.00023984215738808343
+      }
+    },
+    {
+      "original": {
+        "n": 40,
+        "phase": [
+          0.25,
+          0.22
+        ],
+        "t": 0.32,
+        "axes_over_period": [
+          0.289196830510551,
+          0.1524912977854751
+        ],
+        "rest_repair": false,
+        "failed_flux_checks": [
+          "clear_cut_spread",
+          "mass_flux_spread"
+        ],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 1378,
+        "links": 176,
+        "near_links": 88,
+        "steps": 9600,
+        "target": 0.0001,
+        "drag": 0.0005605282541068469,
+        "scaled_drive": 1.6266901715111116e-06,
+        "raw_force": 0.0002802003707778472,
+        "acceleration": 2.0333627143888895e-07,
+        "relative_mass_drift": 1.1372437179080208e-05,
+        "relative_profile_change": 4.979867971981189e-10,
+        "relative_flux_error": 2.0294033120649146e-10,
+        "relative_last_change": 4.886417876229232e-10,
+        "interior_cut_spread": 0.00016608692357173208,
+        "mass_flux_spread": 0.00017243762279184338,
+        "net_flux_error": 1.1346685879765062e-07,
+        "clear_cut_spread": 0.00018938192701707917,
+        "relative_pair_error": 9.410336168238976e-13,
+        "relative_budget_error": 4.739992518952609e-12,
+        "relative_unsteady_momentum": 7.047407814146294e-07,
+        "relative_transverse_force": 2.8726289355676874e-10,
+        "peak_speed": 0.00020514157802168398
+      },
+      "repaired": {
+        "n": 40,
+        "phase": [
+          0.25,
+          0.22
+        ],
+        "t": 0.32,
+        "axes_over_period": [
+          0.289196830510551,
+          0.1524912977854751
+        ],
+        "rest_repair": true,
+        "failed_flux_checks": [
+          "clear_cut_spread"
+        ],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 1378,
+        "links": 176,
+        "near_links": 88,
+        "steps": 9600,
+        "target": 0.0001,
+        "drag": 0.0005623855847836763,
+        "scaled_drive": 1.6320792008418363e-06,
+        "raw_force": 0.0002811256277738261,
+        "acceleration": 2.0400990010522954e-07,
+        "relative_mass_drift": -5.890843368661081e-13,
+        "relative_profile_change": 5.090952616068622e-10,
+        "relative_flux_error": 2.147226840776284e-10,
+        "relative_last_change": 5.173633873742367e-10,
+        "interior_cut_spread": 5.148360662077635e-06,
+        "mass_flux_spread": 2.4980018054066022e-12,
+        "net_flux_error": 1.1533587640499832e-07,
+        "clear_cut_spread": 0.0003163525993899949,
+        "relative_pair_error": 1.7771427138733282e-12,
+        "relative_budget_error": 5.331428141619985e-12,
+        "relative_unsteady_momentum": 5.18304412977287e-08,
+        "relative_transverse_force": 2.9421584929680656e-11,
+        "peak_speed": 0.00020540042545185054
+      }
+    },
+    {
+      "original": {
+        "n": 40,
+        "phase": [
+          0.0,
+          0.0
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21000000000000002,
+          0.21000000000000002
+        ],
+        "rest_repair": false,
+        "failed_flux_checks": [],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 1384,
+        "links": 156,
+        "near_links": 104,
+        "steps": 9600,
+        "target": 0.0001,
+        "drag": 0.0007596141234629941,
+        "scaled_drive": 2.204449010861005e-06,
+        "raw_force": 0.00038136967059934634,
+        "acceleration": 2.755561263576256e-07,
+        "relative_mass_drift": -2.268887433487521e-08,
+        "relative_profile_change": 2.397509816544352e-12,
+        "relative_flux_error": 6.661338147750939e-16,
+        "relative_last_change": 1.3590474232105798e-12,
+        "interior_cut_spread": 1.0472388038945245e-05,
+        "mass_flux_spread": 5.180153528350218e-07,
+        "net_flux_error": 3.462845599155884e-07,
+        "clear_cut_spread": 1.0505066922009447e-05,
+        "relative_pair_error": 8.733439837103759e-13,
+        "relative_budget_error": 3.2056727735410804e-12,
+        "relative_unsteady_momentum": 9.795371537296594e-10,
+        "relative_transverse_force": 2.91114661236792e-13,
+        "peak_speed": 0.00023792293775961397
+      },
+      "repaired": {
+        "n": 40,
+        "phase": [
+          0.0,
+          0.0
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21000000000000002,
+          0.21000000000000002
+        ],
+        "rest_repair": true,
+        "failed_flux_checks": [
+          "clear_cut_spread"
+        ],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 1384,
+        "links": 156,
+        "near_links": 104,
+        "steps": 9600,
+        "target": 0.0001,
+        "drag": 0.0007617248724378149,
+        "scaled_drive": 2.210574542451566e-06,
+        "raw_force": 0.00038242939580362956,
+        "acceleration": 2.763218178064457e-07,
+        "relative_mass_drift": -5.927480728473711e-13,
+        "relative_profile_change": 3.2591117304914263e-12,
+        "relative_flux_error": 6.077360836798107e-13,
+        "relative_last_change": 2.602076743635738e-12,
+        "interior_cut_spread": 1.0987577444838536e-05,
+        "mass_flux_spread": 2.4980018054066022e-12,
+        "net_flux_error": 3.589221553301769e-07,
+        "clear_cut_spread": 0.0002851199961523797,
+        "relative_pair_error": 4.3546195852393456e-13,
+        "relative_budget_error": 2.109268861600308e-12,
+        "relative_unsteady_momentum": 1.0739580552096536e-10,
+        "relative_transverse_force": 5.806159446985793e-13,
+        "peak_speed": 0.0002381800434442206
+      }
+    },
+    {
+      "original": {
+        "n": 40,
+        "phase": [
+          0.0,
+          0.0
+        ],
+        "t": 0.32,
+        "axes_over_period": [
+          0.289196830510551,
+          0.1524912977854751
+        ],
+        "rest_repair": false,
+        "failed_flux_checks": [],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 1376,
+        "links": 180,
+        "near_links": 88,
+        "steps": 9600,
+        "target": 0.0001,
+        "drag": 0.00056072192339373,
+        "scaled_drive": 1.6272510626416414e-06,
+        "raw_force": 0.00027988717992145223,
+        "acceleration": 2.0340638283020518e-07,
+        "relative_mass_drift": -1.1002377564572896e-08,
+        "relative_profile_change": 3.529891223069681e-12,
+        "relative_flux_error": 7.588374373312945e-13,
+        "relative_last_change": 3.0609737834697004e-12,
+        "interior_cut_spread": 4.79878700551618e-06,
+        "mass_flux_spread": 1.569597229966746e-07,
+        "net_flux_error": 2.2518396081139258e-07,
+        "clear_cut_spread": 5.165827234970529e-06,
+        "relative_pair_error": 2.776676364582727e-12,
+        "relative_budget_error": 1.5107474639889279e-12,
+        "relative_unsteady_momentum": 8.066740674177926e-10,
+        "relative_transverse_force": 6.743356885415194e-12,
+        "peak_speed": 0.0002049921764794363
+      },
+      "repaired": {
+        "n": 40,
+        "phase": [
+          0.0,
+          0.0
+        ],
+        "t": 0.32,
+        "axes_over_period": [
+          0.289196830510551,
+          0.1524912977854751
+        ],
+        "rest_repair": true,
+        "failed_flux_checks": [
+          "clear_cut_spread"
+        ],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 1376,
+        "links": 180,
+        "near_links": 88,
+        "steps": 9600,
+        "target": 0.0001,
+        "drag": 0.0005627519917611132,
+        "scaled_drive": 1.633142452035858e-06,
+        "raw_force": 0.0002809005018900579,
+        "acceleration": 2.0414280650448225e-07,
+        "relative_mass_drift": -5.91859894427671e-13,
+        "relative_profile_change": 4.7517870714608446e-12,
+        "relative_flux_error": 1.8389734179891093e-12,
+        "relative_last_change": 4.649058915617843e-12,
+        "interior_cut_spread": 4.930912946563611e-06,
+        "mass_flux_spread": 1.6653345369377348e-12,
+        "net_flux_error": 2.307254207689624e-07,
+        "clear_cut_spread": 0.00021565949581909064,
+        "relative_pair_error": 3.9523710963666724e-12,
+        "relative_budget_error": 5.73556977461023e-13,
+        "relative_unsteady_momentum": 4.991721183114345e-10,
+        "relative_transverse_force": 5.533319534913341e-12,
+        "peak_speed": 0.0002052428239474593
+      }
+    },
+    {
+      "original": {
+        "n": 20,
+        "phase": [
+          0.25,
+          0.22
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21000000000000002,
+          0.21000000000000002
+        ],
+        "rest_repair": false,
+        "failed_flux_checks": [
+          "clear_cut_spread",
+          "mass_flux_spread"
+        ],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 346,
+        "links": 78,
+        "near_links": 39,
+        "steps": 2400,
+        "target": 0.0002,
+        "drag": 0.0007466595991680185,
+        "scaled_drive": 2.166847081246438e-06,
+        "raw_force": 0.0007496755092891855,
+        "acceleration": 2.166847081246438e-06,
+        "relative_mass_drift": -7.47292751684947e-05,
+        "relative_profile_change": 1.7153080154587398e-09,
+        "relative_flux_error": 2.2965362944660228e-10,
+        "relative_last_change": 4.842177006580961e-10,
+        "interior_cut_spread": 0.0013259915444521948,
+        "mass_flux_spread": 0.001518288051255423,
+        "net_flux_error": 7.412241150872578e-05,
+        "clear_cut_spread": 0.0016269978872322788,
+        "relative_pair_error": 3.1469934632990564e-13,
+        "relative_budget_error": 8.069955664158426e-13,
+        "relative_unsteady_momentum": 3.232228661293073e-06,
+        "relative_transverse_force": 1.9306582756624655e-08,
+        "peak_speed": 0.0004710893051921237
+      },
+      "repaired": {
+        "n": 20,
+        "phase": [
+          0.25,
+          0.22
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21000000000000002,
+          0.21000000000000002
+        ],
+        "rest_repair": true,
+        "failed_flux_checks": [
+          "clear_cut_spread"
+        ],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 346,
+        "links": 78,
+        "near_links": 39,
+        "steps": 2400,
+        "target": 0.0002,
+        "drag": 0.000749426152054497,
+        "scaled_drive": 2.174882844073448e-06,
+        "raw_force": 0.000752509471333207,
+        "acceleration": 2.174882844073448e-06,
+        "relative_mass_drift": -1.496580637194711e-13,
+        "relative_profile_change": 1.7828571121154986e-09,
+        "relative_flux_error": 2.183956349099958e-10,
+        "relative_last_change": 4.792514607262582e-10,
+        "interior_cut_spread": 4.062497712065344e-05,
+        "mass_flux_spread": 9.575673587391975e-12,
+        "net_flux_error": 1.7656799524701228e-06,
+        "clear_cut_spread": 0.0014756648562751456,
+        "relative_pair_error": 4.4260825953121695e-13,
+        "relative_budget_error": 5.021125600476209e-13,
+        "relative_unsteady_momentum": 9.679990172034226e-09,
+        "relative_transverse_force": 1.305233315346745e-10,
+        "peak_speed": 0.0004719691433375215
+      }
+    },
+    {
+      "original": {
+        "n": 20,
+        "phase": [
+          0.0,
+          0.0
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21000000000000002,
+          0.21000000000000002
+        ],
+        "rest_repair": false,
+        "failed_flux_checks": [
+          "clear_cut_spread"
+        ],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 348,
+        "links": 76,
+        "near_links": 56,
+        "steps": 2400,
+        "target": 0.001,
+        "drag": 0.0037120541263261867,
+        "scaled_drive": 1.0772619065475672e-05,
+        "raw_force": 0.0037488666634028084,
+        "acceleration": 1.0772619065475672e-05,
+        "relative_mass_drift": -1.3297267494882803e-06,
+        "relative_profile_change": 4.147333518278451e-11,
+        "relative_flux_error": 1.9755752589389886e-11,
+        "relative_last_change": 4.229472674865953e-11,
+        "interior_cut_spread": 0.0001978497227157587,
+        "mass_flux_spread": 5.399778651993259e-06,
+        "net_flux_error": 1.4330131876238994e-05,
+        "clear_cut_spread": 0.00021066737083833345,
+        "relative_pair_error": 5.5527933054910504e-14,
+        "relative_budget_error": 2.8111016109048443e-14,
+        "relative_unsteady_momentum": 5.643510955560849e-08,
+        "relative_transverse_force": 2.5913035425624903e-14,
+        "peak_speed": 0.0023432599497280847
+      },
+      "repaired": {
+        "n": 20,
+        "phase": [
+          0.0,
+          0.0
+        ],
+        "t": 0.0,
+        "axes_over_period": [
+          0.21000000000000002,
+          0.21000000000000002
+        ],
+        "rest_repair": true,
+        "failed_flux_checks": [
+          "clear_cut_spread"
+        ],
+        "area_relative_error": 0.0,
+        "fluid_nodes": 348,
+        "links": 76,
+        "near_links": 56,
+        "steps": 2400,
+        "target": 0.001,
+        "drag": 0.003709779952641329,
+        "scaled_drive": 1.0766019892956323e-05,
+        "raw_force": 0.0037465749185988523,
+        "acceleration": 1.0766019892956323e-05,
+        "relative_mass_drift": -1.475486399726833e-13,
+        "relative_profile_change": 5.12198790325602e-11,
+        "relative_flux_error": 2.493139028558744e-11,
+        "relative_last_change": 5.272605269057706e-11,
+        "interior_cut_spread": 0.00020255619354123816,
+        "mass_flux_spread": 1.1934897514720433e-12,
+        "net_flux_error": 1.4586808278371777e-05,
+        "clear_cut_spread": 0.0002824722405987256,
+        "relative_pair_error": 6.297015216796365e-14,
+        "relative_budget_error": 1.270978438978384e-13,
+        "relative_unsteady_momentum": 1.1076440506028312e-09,
+        "relative_transverse_force": 5.556189897173264e-14,
+        "peak_speed": 0.00234175320333699
+      }
+    }
+  ]
+}
