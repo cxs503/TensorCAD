@@ -1,0 +1,90 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.geometry.voxel_torus_volume",
+    "name": "Torus occupancy-lattice (voxel) volume vs Pappus 2*pi^2*R*r^2: 3-rung uniform-spacing ladder",
+    "domain": "geometry",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Voxelized solid measurement of a torus (R=2.0 m, r=0.8 m): tensorcad.voxel_solid.solid_lattice casts one ray per column through a uniform-grid spatial index and fills the interior spans by ray-crossing parity (cell-centre occupancy), giving volume = occupied_cells * actual cell volume. This is a discretization regime distinct from the mesh divergence theorem (CAD-TORUS-VOLUME-LADDER) and from the SDF partial-fill grid (CAD-SUBOFF-VOXEL-VOLUME). The three-rung uniform-spacing ladder (0.0583 / 0.0292 / 0.0146 m, halving) must converge to the Pappus centroid-theorem closed form V = 2*pi^2*R*r^2 = 25.266187266788762 m^3. Reference: Pappus centroid theorem (V = (2*pi*R)*(pi*r^2)), evaluated in code by tensorcad/mesh_volume.py::analytic_torus_volume (rel 0.0 to the spec value) and independently re-derived by four routes (shell-method midpoint quadrature rel 2.3e-6; 3-D Monte Carlo rel 2.9e-4; in-repo published report docs/papers/m29739_torus_volume_ladder).",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "voxel_torus_volume",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/CAD-VOXEL-TORUS-VOLUME/run.py",
+      "--out",
+      "runs/case_cad_voxel_torus_volume"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "result.json"
+    },
+    "configuration": {
+      "case": "Torus, occupancy-lattice (voxel) volume, parity span fill",
+      "R_m": 2.0,
+      "r_m": 0.8,
+      "mesh": "tensorcad.mesh_volume.torus_mesh(R=2.0, r=0.8, nu=128, nv=64) adapted to tensorcad.geometry.Mesh (list-of-tuples vertices/faces)",
+      "spacing_m": [
+        0.0583,
+        0.0292,
+        0.0146
+      ],
+      "spacing_meaning": "nominal uniform cubic-cell spacing; the module rounds each axis to a whole number of cells and reports the actual spacing back (volume uses the actual cell volume)",
+      "volume_rule": "occupied_cells * spacing^3 (uniform cubic cells via the spacing= parameter)"
+    },
+    "primary_metric": "max_abs_rel_error"
+  },
+  "metrics": [
+    {
+      "name": "torus_volume",
+      "unit": "m^3",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Occupancy-lattice (voxel) volume of the torus: occupied_cells * actual cell volume (parity span fill, one ray per column)"
+    },
+    {
+      "name": "abs_rel_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "|V_voxel - V_ref| / |V_ref| against the Pappus closed form V = 2*pi^2*R*r^2, per rung"
+    },
+    {
+      "name": "max_abs_rel_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "ladder",
+      "better": "lower",
+      "description": "Max over the three rungs of |V_voxel - V_ref| / |V_ref|; the predeclared (single) acceptance quantity"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "max_rel_err_all_rungs",
+        "metric": "max_abs_rel_error",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Predeclared rel_tol = 0.02 (2%). Every rung's |V_voxel - V_ref|/|V_ref| must sit within 2% of the Pappus centroid-theorem closed form V = 2*pi^2*R*r^2 = 25.266187266788762 m^3 (R=2.0, r=0.8). Reference source: Pappus centroid theorem (V = (2*pi*R)*(pi*r^2)), evaluated in code by tensorcad/mesh_volume.py::analytic_torus_volume (rel 0.0 to the spec value) and independently re-derived by four routes (shell-method midpoint quadrature rel 2.3e-6; 3-D Monte Carlo rel 2.9e-4; in-repo published report). Observed max abs rel err 1.663e-3 (0.166%), so 2% is a wide but honest gate. No monotonicity gate: parity fill is first-order with sign-random straddling-cell contributions, so |rel_err| need not decrease rung to rung."
+      }
+    ],
+    "reference": {
+      "source": "Pappus centroid theorem: V = (2*pi*R)*(pi*r^2) = 2*pi^2*R*r^2; evaluated in code by tensorcad/mesh_volume.py::analytic_torus_volume(2.0, 0.8) (rel 0.0 to the spec value); independently re-derived by shell-method midpoint quadrature (rel 2.3e-6), 3-D Monte Carlo (rel 2.9e-4) and the in-repo published report docs/papers/m29739_torus_volume_ladder",
+      "torus_volume": 25.266187266788762,
+      "tolerance_pct": 2
+    }
+  },
+  "execution": {
+    "timeout_seconds": 300,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}

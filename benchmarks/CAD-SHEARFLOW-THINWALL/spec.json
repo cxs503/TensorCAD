@@ -1,0 +1,188 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorcad.cad_shearflow_thinwall",
+    "name": "Thin-walled section shear flow: V*Q/I distribution and shear centre vs textbook closed forms",
+    "domain": "naval_architecture",
+    "version": "1.0.0",
+    "owner": "TensorCAD",
+    "description": "Shear flow q = V*Q/I in thin-walled I / closed-box / channel sections must reproduce the textbook closed-form section properties (area, second moment, channel centroid) and the classical channel shear-centre offset e = 3*b^2/(6*b+h), with the integrated flow resultant equal to the applied shear force (conservation on the section graph). Reference: standard thin-walled beam theory (closed forms re-derived here and pinned by tests/test_shear_flow.py).",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "thin_walled_section_shear_flow",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/CAD-SHEARFLOW-THINWALL/run.py",
+      "--out",
+      "runs/case_cad_shearflow_thinwall"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "results.json"
+    },
+    "configuration": {
+      "case": "CAD-SHEARFLOW-THINWALL",
+      "i_section": {
+        "depth_m": 3.0,
+        "width_m": 2.0,
+        "t_web_m": 0.02,
+        "t_flange_m": 0.03
+      },
+      "box_section": {
+        "depth_m": 2.0,
+        "width_m": 3.0,
+        "t_web_m": 0.02,
+        "t_flange_m": 0.025
+      },
+      "channel": {
+        "depth_m": 3.0,
+        "width_m": 1.0,
+        "t_m": 0.02
+      },
+      "shear_forces_N": [
+        1000.0,
+        -2500000.0
+      ]
+    },
+    "primary_metric": "max_abs_rel_error"
+  },
+  "metrics": [
+    {
+      "name": "i_section_area_m2",
+      "unit": "m^2",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Thin-walled I-section area A = 2*w*t_f + d*t_w"
+    },
+    {
+      "name": "i_section_second_moment_horizontal_m4",
+      "unit": "m^4",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Thin-walled I-section second moment about the horizontal centroidal axis I = 2*(w*t_f)*(d/2)^2 + t_w*d^3/12"
+    },
+    {
+      "name": "box_section_area_m2",
+      "unit": "m^2",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Closed single-cell box area A = 2*(w*t_f + d*t_w)"
+    },
+    {
+      "name": "box_section_second_moment_horizontal_m4",
+      "unit": "m^4",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Closed single-cell box second moment I = 2*(w*t_f)*(d/2)^2 + 2*t_w*d^3/12"
+    },
+    {
+      "name": "channel_centroid_y_m",
+      "unit": "m",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Channel centroid offset from the web centreline c_y = b^2/(h+2b)"
+    },
+    {
+      "name": "channel_shear_centre_e_m",
+      "unit": "m",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Channel shear-centre offset behind the web centreline e = 3*b^2/(6*b+h)"
+    },
+    {
+      "name": "flow_vertical_resultant_N",
+      "unit": "N",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Integrated vertical shear-flow resultant on the I-section under V = +1e3 N (must equal V)"
+    },
+    {
+      "name": "flow_vertical_resultant_neg_N",
+      "unit": "N",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Integrated vertical shear-flow resultant on the box section under V = -2.5e6 N (must equal V)"
+    },
+    {
+      "name": "max_abs_rel_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Maximum absolute relative error over the eight gated quantities; the predeclared acceptance quantity"
+    },
+    {
+      "name": "flow_distribution_max_rel",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Maximum relative error of the I-section web shear flow against the textbook q = V*Q(z)/I over 9 stations"
+    },
+    {
+      "name": "max_equilibrium_residual",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Maximum absolute section-graph equilibrium / transverse residual over the I-section and the box (must vanish: flow resultant = applied shear)"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "max_rel_err_section_properties_and_shear_centre",
+        "metric": "max_abs_rel_error",
+        "comparator": "<=",
+        "threshold": 1e-09,
+        "unit": "dimensionless",
+        "rationale": "Predeclared rel_tol = 1e-9 (from the case specification). The thin-walled module integrates the section properties in closed form along the wall centre-lines and solves the section-graph flow system algebraically, so residuals are expected at round-off (~1e-16), not percent; 1e-9 is a deliberately loose ceiling. References are the textbook closed forms: I-section A = 2*w*t_f + d*t_w = 0.18 m^2, I = 2*(w*t_f)*(d/2)^2 + t_w*d^3/12 = 0.315 m^4; box A = 2*(w*t_f + d*t_w) = 0.23 m^2, I = 2*(w*t_f)*(d/2)^2 + 2*t_w*d^3/12 = 0.1766666666666667 m^4; channel centroid c_y = b^2/(h+2b) = 0.2 m; channel shear centre e = 3*b^2/(6*b+h) = 0.3333333333333333 m; resultants = applied shear (1000 N on the I-section, -2500000 N on the box). Locators: tests/test_shear_flow.py (A7 closed forms, TestEquilibrium::test_resultant_equals_applied_shear) and docs/shear_flow.md; independently re-derived in exact rational arithmetic in docs/m32738/independent_recompute.py (max rel 1.89e-16)."
+      },
+      {
+        "criterion_id": "flow_distribution_matches_textbook",
+        "metric": "flow_distribution_max_rel",
+        "comparator": "<=",
+        "threshold": 1e-09,
+        "unit": "dimensionless",
+        "rationale": "The I-section web shear flow |q(z)| must match the textbook q = V*Q(z)/I at all 9 stations along the web (both at round-off, 1.99e-16). This is the distribution the case title names; a section-property-only match with a wrong flow profile would be a defect."
+      },
+      {
+        "criterion_id": "flow_resultant_conserves_applied_shear",
+        "metric": "max_equilibrium_residual",
+        "comparator": "<=",
+        "threshold": 1e-09,
+        "unit": "dimensionless",
+        "rationale": "The integrated vertical flow resultant must equal the applied shear force on both the open I-section and the closed box (equilibrium + transverse + no-twist residuals of the solved section graph within 1e-9; measured 0.0 and 1.9e-16). Conservation on the section graph is the physics invariant that makes q = V*Q/I meaningful."
+      }
+    ],
+    "reference": {
+      "source": "Textbook thin-walled beam theory closed forms (I/box A and I, channel centroid c_y = b^2/(h+2b), channel shear centre e = 3*b^2/(6*b+h)); encoded in tests/test_shear_flow.py and docs/shear_flow.md; independently re-derived in exact rational arithmetic by docs/m32738/independent_recompute.py (agreement 1.89e-16).",
+      "rel_tol": 1e-09,
+      "i_section_area_m2": 0.18,
+      "i_section_second_moment_horizontal_m4": 0.315,
+      "box_section_area_m2": 0.23,
+      "box_section_second_moment_horizontal_m4": 0.1766666666666667,
+      "channel_centroid_y_m": 0.2,
+      "channel_shear_centre_e_m": 0.3333333333333333,
+      "flow_vertical_resultant_N": 1000.0,
+      "flow_vertical_resultant_neg_N": -2500000.0
+    }
+  },
+  "execution": {
+    "timeout_seconds": 300,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}

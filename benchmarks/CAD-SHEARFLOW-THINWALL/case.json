@@ -1,0 +1,92 @@
+{
+  "code": "CAD-SHEARFLOW-THINWALL",
+  "title": "Thin-walled section shear flow: V*Q/I distribution and shear centre vs the textbook closed forms",
+  "physics": "The shear flow q = V*Q/I in thin-walled I/box/channel sections must reproduce the textbook closed-form section properties (I-section A=2*w*t_f+d*t_w, I=2*(w*t_f)*(d/2)^2+t_w*d^3/12; box A=2*(w*t_f+d*t_w); channel centroid c_y=b^2/(h+2b)) and the classical channel shear-centre e=3*b^2/(6*b+h), with the flow resultant exactly equal to the applied shear force (conservation on the section graph).",
+  "params": {
+    "channel": {
+      "t_m": 0.02,
+      "depth_m": 3.0,
+      "width_m": 1.0
+    },
+    "i_section": {
+      "depth_m": 3.0,
+      "t_web_m": 0.02,
+      "width_m": 2.0,
+      "t_flange_m": 0.03
+    },
+    "box_section": {
+      "depth_m": 2.0,
+      "t_web_m": 0.02,
+      "width_m": 3.0,
+      "t_flange_m": 0.025
+    },
+    "shear_forces_N": [
+      1000.0,
+      -2500000.0
+    ]
+  },
+  "ref": [
+    {
+      "unit": "m^2",
+      "value": 0.18,
+      "source": "textbook thin-walled I-section A = 2*w*t_f + d*t_w = 2*2*0.03 + 3*0.02",
+      "locator": "tests/test_shear_flow.py::_i_section_closed_form (A7)",
+      "quantity": "i_section_area_m2"
+    },
+    {
+      "unit": "m^4",
+      "value": 0.315,
+      "source": "textbook I = 2*(w*t_f)*(d/2)^2 + t_w*d^3/12 = 2*(2*0.03)*1.5^2 + 0.02*27/12",
+      "locator": "tests/test_shear_flow.py::_i_section_closed_form (A7)",
+      "quantity": "i_section_second_moment_horizontal_m4"
+    },
+    {
+      "unit": "m^2",
+      "value": 0.23,
+      "source": "textbook closed box A = 2*(w*t_f + d*t_w) = 2*(3*0.025 + 2*0.02)",
+      "locator": "tests/test_shear_flow.py::_box_closed_form (A7)",
+      "quantity": "box_section_area_m2"
+    },
+    {
+      "unit": "m^4",
+      "value": 0.1766666666666667,
+      "source": "textbook closed box I = 2*(w*t_f)*(d/2)^2 + 2*t_w*d^3/12 = 2*(3*0.025)*1 + 2*0.02*8/12",
+      "locator": "tests/test_shear_flow.py::_box_closed_form (A7)",
+      "quantity": "box_section_second_moment_horizontal_m4"
+    },
+    {
+      "unit": "m",
+      "value": 0.2,
+      "source": "channel centroid c_y = b^2/(h+2b) = 1/(3+2) (A = t*(h+2b), S_y = t*b^2)",
+      "locator": "tests/test_shear_flow.py::test_channel_centroid_is_off_the_web",
+      "quantity": "channel_centroid_y_m"
+    },
+    {
+      "unit": "m",
+      "value": 0.3333333333333333,
+      "source": "classical thin-walled channel shear centre e = 3*b^2/(6*b+h) = 3*1/(6+3) behind the web centreline",
+      "locator": "tests/test_shear_flow.py::A4 (module docstring anchor)",
+      "quantity": "channel_shear_centre_e_m"
+    },
+    {
+      "unit": "N",
+      "value": 1000.0,
+      "source": "shear-flow resultant must equal the applied shear force (V=1e3 on the I-section)",
+      "locator": "tests/test_shear_flow.py::TestEquilibrium::test_resultant_equals_applied_shear",
+      "quantity": "flow_vertical_resultant_N"
+    },
+    {
+      "unit": "N",
+      "value": -2500000.0,
+      "source": "shear-flow resultant must equal the applied shear force (V=-2.5e6 on the box section)",
+      "locator": "tests/test_shear_flow.py::TestEquilibrium::test_resultant_equals_applied_shear",
+      "quantity": "flow_vertical_resultant_neg_N"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "quantity": "max_abs_rel_error_over_section_properties_and_shear_centre"
+  },
+  "suggested_command": "python benchmarks/CAD-SHEARFLOW-THINWALL/run.py --out runs/case_cad_shearflow_thinwall",
+  "compute_estimate": "~1 min CPU"
+}

@@ -1,0 +1,51 @@
+{
+  "mission_id": "m32597",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "union_volume": 7.068583470577034,
+    "source": "closed form: V_union = 2*(4/3)*pi*R^3 - pi*(4R+d)*(2R-d)^2/12 = 9*pi/4 for R=1, d=1"
+  },
+  "got": {
+    "union_volume": 7.068079728675898,
+    "resolution": 192
+  },
+  "rel_error": {
+    "union_volume": 7.126490098506438e-05
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "union_volume"
+  },
+  "monotonicity": true,
+  "rungs": [
+    {
+      "resolution": 48,
+      "volume": 7.060369734817743,
+      "rel_error": 0.0011620059087482052,
+      "faces": 72288,
+      "vertices": 36146
+    },
+    {
+      "resolution": 96,
+      "volume": 7.06655459289365,
+      "rel_error": 0.00028702747754611504,
+      "faces": 292104,
+      "vertices": 146054
+    },
+    {
+      "resolution": 192,
+      "volume": 7.068079728675898,
+      "rel_error": 7.126490098506438e-05,
+      "faces": 1174576,
+      "vertices": 587290
+    }
+  ],
+  "repro_cmd": "python benchmarks/CAD-CSG-SPHERE-UNION/run.py",
+  "artifacts": [
+    "benchmarks/CAD-CSG-SPHERE-UNION/case.json",
+    "benchmarks/CAD-CSG-SPHERE-UNION/run.py",
+    "benchmarks/CAD-CSG-SPHERE-UNION/verdict.json"
+  ],
+  "notes": "Finest rung 192^3 rel_err=7.126490e-05 <= 0.02 PASS"
+}

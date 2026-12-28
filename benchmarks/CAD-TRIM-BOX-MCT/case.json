@@ -1,0 +1,65 @@
+{
+  "code": "CAD-TRIM-BOX-MCT",
+  "title": "Box barge trim and the centimetre constants: TPC/MCT and the wall-sided trim angle vs the analytic closed forms",
+  "physics": "A weight shift on a wall-sided box barge (L=20, B=4, T=5) must produce the analytic trim angle (atan of the box trim tangent, 2.0115 deg for w=24000 N at s=4 m, 7.9970 deg for w=48000 N at s=8 m) and the drawing-office centimetre constants TPC = rho*A_w/1e5 = 0.82 t/cm and MCT = 1.025*B*L^3/12/(100*L) = 1.3667 t*m/cm — the two routes (w*d/MCT centimetres and atan(w*d/(rho*I_L))) must agree.",
+  "params": {
+    "box": {
+      "B_m": 4.0,
+      "L_m": 20.0,
+      "T_m": 5.0
+    },
+    "weight_shift_pairs": [
+      [
+        24000.0,
+        4.0
+      ],
+      [
+        48000.0,
+        8.0
+      ]
+    ]
+  },
+  "ref": [
+    {
+      "unit": "t/cm",
+      "value": 0.82,
+      "source": "drawing-office TPC = rho*A_w/1e5 = 1025*20*4/1e5 (tonnes per centimetre immersion)",
+      "locator": "tests/test_trim.py::test_the_centimetre_constants_have_the_units_the_drawing_office_uses",
+      "quantity": "tpc_t_per_cm"
+    },
+    {
+      "unit": "t*m/cm",
+      "value": 1.3666666666666665,
+      "source": "drawing-office MCT = 1.025*B*L^3/12/(100*L) = 1.025*4*8000/12/2000 (moment to change trim one centimetre)",
+      "locator": "tests/test_trim.py::test_the_centimetre_constants_have_the_units_the_drawing_office_uses",
+      "quantity": "mct_t_m_per_cm"
+    },
+    {
+      "unit": "deg",
+      "value": 2.0115127435471747,
+      "source": "wall-sided closed form trim = atan(box_trim_tangent(20,4,24000,4)) (no linearisation in the solve)",
+      "locator": "tests/test_trim.py::test_box_trim_matches_the_wallsided_closed_form_at_finite_angle",
+      "quantity": "trim_angle_deg_w24000_s4"
+    },
+    {
+      "unit": "deg",
+      "value": 7.997020444046825,
+      "source": "wall-sided closed form trim = atan(box_trim_tangent(20,4,48000,8)) (8 degrees of trim, agreement to round-off)",
+      "locator": "tests/test_trim.py::test_box_trim_matches_the_wallsided_closed_form_at_finite_angle",
+      "quantity": "trim_angle_deg_w48000_s8"
+    },
+    {
+      "unit": "cm",
+      "value": 280.97560975609747,
+      "source": "w*d/MCT centimetres = 48000/1000*8/1.3667 (the two centimetre routes agree)",
+      "locator": "tests/test_trim.py::test_the_two_centimetre_routes_agree",
+      "quantity": "small_angle_trim_change_cm"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-08,
+    "quantity": "max_abs_rel_error_over_trim_closed_forms"
+  },
+  "suggested_command": "python benchmarks/CAD-TRIM-BOX-MCT/run.py --out runs/case_cad_trim_box_mct",
+  "compute_estimate": "~1 min CPU"
+}

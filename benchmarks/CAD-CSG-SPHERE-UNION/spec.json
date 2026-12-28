@@ -1,0 +1,93 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.geometry.cad_csg_sphere_union",
+    "name": "CSG boolean union of two overlapping equal spheres: mesh volume vs 2*V_sphere - V_lens closed form",
+    "domain": "geometry",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Boolean union (the third CSG operator) of two equal spheres of radius R=1.0 m with centre distance d=1.0 m is composed as tensorcad.csg.union(SphereField, SphereField) = min(a,b) signed-distance field, extracted to a watertight triangle mesh at resolutions 48/96/192 cells per axis, and its volume measured by the divergence theorem must converge to the analytic union volume V_union = 2*V_sphere - V_lens = 9*pi/4 = 7.0685834705770345 m^3. The existing CSG cases cover intersection (spherical lens) and difference (napkin ring) only. Reference: closed-form inclusion-exclusion evaluated in run.py from the case parameters; independently re-verified in mission m32600 by Monte-Carlo integration of the analytic union indicator, an independent divergence-theorem mesh volume, and point-in-mesh DDA Monte-Carlo.",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "cad_csg_sphere_union",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/CAD-CSG-SPHERE-UNION/run.py",
+      "--out",
+      "runs/case_cad_csg_sphere_union"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "result.json"
+    },
+    "configuration": {
+      "case": "CSG union of two overlapping equal spheres",
+      "R_m": 1.0,
+      "d_m": 1.0,
+      "rungs": [48, 96, 192],
+      "construction": "tensorcad.csg.union(SphereField(R, (0,0,0)), SphereField(R, (d,0,0))) -> to_mesh(resolution) -> divergence-theorem volume"
+    },
+    "primary_metric": "union_volume_rel_error"
+  },
+  "metrics": [
+    {
+      "name": "union_volume",
+      "unit": "m^3",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Divergence-theorem volume of the extracted CSG union mesh at the finest rung (192^3)"
+    },
+    {
+      "name": "union_volume_rel_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "abs(volume - ref_volume) / ref_volume at the finest rung (192^3); the predeclared acceptance quantity"
+    },
+    {
+      "name": "union_volume_faces",
+      "unit": "triangles",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "description": "Extracted mesh triangle count at the finest rung (192^3)"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "rel_err_192",
+        "metric": "union_volume_rel_error",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Predeclared rel_tol = 0.02 (2%). Finest-rung (192^3) mesh volume must sit within 2% of the closed-form union volume 9*pi/4 = 7.0685834705770345 m^3 (inclusion-exclusion V_union = 2*V_sphere - V_lens with V_sphere = (4/3)*pi*R^3 and V_lens = pi*(4R+d)*(2R-d)^2/12 for R=1, d=1). Reference source: closed form evaluated in run.py from case.json parameters; independently re-verified in mission m32600 by Monte-Carlo integration of the analytic union indicator, an independent divergence-theorem mesh volume and point-in-mesh DDA Monte-Carlo; the observed finest-rung error is ~7e-5, so 2% is a wide but honest gate."
+      },
+      {
+        "criterion_id": "monotonic_ladder",
+        "metric": "monotonicity",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "abs(rel_err) must decrease rung-to-rung (48 -> 96 -> 192 cells per axis). A mesh-integrated quantity that does not converge monotonically toward the closed form on a uniform refinement ladder is a discretisation defect, not a tolerance matter."
+      }
+    ],
+    "reference": {
+      "source": "closed form: V_union = 2*(4/3)*pi*R^3 - pi*(4R+d)*(2R-d)^2/12 = 9*pi/4 for R=1, d=1; independently re-derived in mission m32600 (Monte-Carlo analytic union integration 7.069884, rel 1.84e-04; independent divergence-theorem mesh volume 7.068080, rel 7.13e-05; point-in-mesh DDA Monte-Carlo 7.063088, rel 7.77e-04)",
+      "union_volume": 7.0685834705770345,
+      "R_m": 1.0,
+      "d_m": 1.0,
+      "tolerance_pct": 2
+    }
+  },
+  "execution": {
+    "timeout_seconds": 900,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "mission_id": "m32738",
+  "role": "independent re-review R1 of m32719 (BENCH-CAD-SHEARFLOW-THINWALL)",
+  "verdict": "PASS",
+  "repro_cmd": "python benchmarks/CAD-SHEARFLOW-THINWALL/run.py --out runs/case_cad_shearflow_thinwall",
+  "rerun": {
+    "deterministic": true,
+    "note": "re-run with the exact repro_cmd from m32719 verdict.json, configuration untouched; got/rel_error identical to m32719 at the bit level (max_abs_rel_error 1.862645149230957e-16); wall ~0.01 s on local CPU (python 3.11.6, commit becde630)"
+  },
+  "rerun_got": {
+    "box_section_area_m2": 0.23000000000000004,
+    "box_section_second_moment_horizontal_m4": 0.1766666666666667,
+    "channel_centroid_y_m": 0.19999999999999998,
+    "channel_shear_centre_e_m": 0.33333333333333326,
+    "flow_vertical_resultant_N": 1000.0,
+    "flow_vertical_resultant_neg_N": -2500000.0000000005,
+    "i_section_area_m2": 0.18,
+    "i_section_second_moment_horizontal_m4": 0.31499999999999995
+  },
+  "rel_error": {
+    "box_section_area_m2": 1.206764157201257e-16,
+    "box_section_second_moment_horizontal_m4": 0.0,
+    "channel_centroid_y_m": 1.3877787807814457e-16,
+    "channel_shear_centre_e_m": 1.6653345369377348e-16,
+    "flow_vertical_resultant_N": 0.0,
+    "flow_vertical_resultant_neg_N": 1.862645149230957e-16,
+    "i_section_area_m2": 0.0,
+    "i_section_second_moment_horizontal_m4": 1.7622587692462801e-16
+  },
+  "max_abs_rel_error": 1.862645149230957e-16,
+  "rel_tol": 1e-09,
+  "independent_recompute": {
+    "script": "docs/m32738/independent_recompute.py",
+    "output": "docs/m32738/independent_recompute.json",
+    "method": "exact rational (fractions.Fraction) first-principles closed forms for all refs; exact rational thin-wall line integrals for section properties; first-principles flange moment balance for the channel shear centre; my own Simpson quadrature (200 panels) over the module q(s) fields for the flow resultants; my own Q(z) at 25 stations (k/24) for the web distribution",
+    "ref_exact_fractions": {
+      "i_section_area_m2": "9/50",
+      "i_section_second_moment_horizontal_m4": "63/200",
+      "box_section_area_m2": "23/100",
+      "box_section_second_moment_horizontal_m4": "53/300",
+      "channel_centroid_y_m": "1/5",
+      "channel_shear_centre_e_m": "1/3",
+      "flow_vertical_resultant_N": "1000",
+      "flow_vertical_resultant_neg_N": "-2500000"
+    },
+    "ref_declared_vs_mine_max_rel": 1.8867924528301887e-16,
+    "got_module_vs_mine_max_rel": 3.725290298461912e-16,
+    "flow_distribution_max_rel_25_stations": 1.9895196601282806e-16,
+    "my_quadrature_vs_module_resultant_rel": {
+      "i_section": 0.0,
+      "box": 3.725290298461914e-16
+    }
+  },
+  "ref_check": "PASS. All 8 declared refs re-derived independently with exact rational arithmetic from first principles (no reuse of run.py closed forms): I-section A=9/50, I=63/200; box A=23/100, I=53/300; channel centroid 1/5; channel shear centre 1/3 (derived from flange-force moment balance e = t h^2 b^2/(4I), which reduces to 3b^2/(6b+h) for uniform thickness); resultants = applied shear by conservation. Declared values agree with my exact refs to <=1.89e-16 (16-digit rounding of 53/300 etc.). Secondary in-repo sources agree: docs/shear_flow.md cites e=3b^2/(6b+h) and the closed forms; tests/test_shear_flow.py (last modified m16548, predates this case) encodes the same anchors. KB/ledger API endpoints returned 404 on this API surface (noted, not blocking).",
+  "tamper_check": "PASS. (1) m32719 commits (5a0fdd21, b8dba7c2, becde630) add only benchmarks/CAD-SHEARFLOW-THINWALL/{case.json,run.py,verdict.json} and post_report_m32719.py; they do not touch tests/, tensorcad/, or any reference value. (2) grep of tensorcad/shear_flow.py for the 8 ref magnitudes (0.18/0.315/0.23/0.1766/0.3333/1000/2500000) finds no hardcoded results; the module computes properties by closed-form line integration and the flow by solving the section-graph system (shear centre via torque of the solved flow). (3) case.json refs are bit-identical to the task spec and rel_tol 1e-9 equals the spec tolerance; no tolerance relaxation. (4) run.py reads no artifact for got (all values come from live tensorcad.shear_flow calls); its 'independent closed forms' are a same-author cross-check, so this audit re-derived everything from scratch instead. (5) tests/test_shear_flow.py: 50/50 pass on the merged tree.",
+  "evidence": [
+    "runs/case_cad_shearflow_thinwall/results.json (re-run, verdict PASS, max_abs_rel_error 1.86e-16)",
+    "runs/case_cad_shearflow_thinwall/shear_flow.png (web q(z) vs textbook; 8-quantity error bars)",
+    "docs/m32738/independent_recompute.py (this audit's independent re-computation)",
+    "docs/m32738/independent_recompute.json (exact-rational refs, my quadrature, 25-station distribution)",
+    "benchmarks/CAD-SHEARFLOW-THINWALL/verdict.json (m32719, reproduced bit-for-bit)",
+    "git: m32719 commit stat (3 benchmark files + report helper only); tests/test_shear_flow.py 50/50 pass"
+  ],
+  "residuals": {
+    "i_equilibrium": 0.0,
+    "i_transverse": 0.0,
+    "i_free_edge": 0.0,
+    "i_node_continuity": 5.684341886080802e-14,
+    "box_equilibrium": 1.862645149230957e-16,
+    "box_transverse": 0.0,
+    "box_no_twist": -2.5527645843197593e-16
+  },
+  "notes": "All 8 gated quantities at round-off (<=1.86e-16) vs the 1e-9 gate; flow distribution at 1.99e-16 over 25 stations; equilibrium/no-twist residuals at round-off. The m32719 PASS verdict is confirmed by fully independent re-computation. No configuration was changed."
+}

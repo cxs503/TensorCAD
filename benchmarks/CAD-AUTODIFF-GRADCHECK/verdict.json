@@ -1,0 +1,52 @@
+{
+  "mission_id": "m32767",
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "poly_value": 5.867,
+    "poly_grad_dp0": 3.67,
+    "poly_grad_dp1": -1.2,
+    "rational_value": 6.725,
+    "rational_grad_dp0": 6.5,
+    "rational_grad_dp1": -16.8125
+  },
+  "got": {
+    "poly": {
+      "value": 5.867,
+      "gradient": [
+        3.6700000000000004,
+        -1.2000000000000002
+      ]
+    },
+    "rational": {
+      "value": 6.725000000000001,
+      "gradient": [
+        6.5,
+        -16.812500000000004
+      ]
+    }
+  },
+  "rel_error": {
+    "poly": {
+      "value_rel_error": 1.5138544736664823e-16,
+      "grad_dp0_rel_error": 1.210052342915702e-16,
+      "grad_dp1_rel_error": 1.8503717077085943e-16
+    },
+    "rational": {
+      "value_rel_error": 0.0,
+      "grad_dp0_rel_error": 0.0,
+      "grad_dp1_rel_error": 2.1131382476136808e-16
+    }
+  },
+  "tolerance": {
+    "rel_tol": 1e-12,
+    "quantity": "max_abs_rel_error_over_gradient_components"
+  },
+  "repro_cmd": "python benchmarks/CAD-AUTODIFF-GRADCHECK/run.py --out runs/case_cad_autodiff_gradcheck",
+  "artifacts": [
+    "runs/case_cad_autodiff_gradcheck/result.json",
+    "runs/case_cad_autodiff_gradcheck/results.json",
+    "benchmarks/CAD-AUTODIFF-GRADCHECK/verdict.json"
+  ],
+  "notes": "Forward-mode AD gradient matches complex-step oracle (h=1e-30) to 2.113e-16 relative error. All components within 1e-12 tolerance \u2192 PASS."
+}
