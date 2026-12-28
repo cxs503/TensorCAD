@@ -1,0 +1,41 @@
+{
+  "R_m": 2.0,
+  "r_m": 0.8,
+  "ref": {
+    "spec_value": 25.266187266788762,
+    "closed_form_2pi2Rr2": 25.266187266788762,
+    "closed_form_vs_spec_rel": 0.0,
+    "quadrature_N4000": 25.266246350125293,
+    "quadrature_vs_closed_form_rel": 2.338434996422308e-06,
+    "quadrature_vs_spec_rel": 2.338434996422308e-06
+  },
+  "voxel_direct_analytic_surface": {
+    "rung1_spacing_0.0583": {
+      "shape": [
+        96,
+        96,
+        27
+      ],
+      "solid_cells": 125460,
+      "cells": 248832,
+      "volume_m3": 25.298518518518517,
+      "rel_error_vs_spec": 0.0012796252710535563,
+      "abs_rel_error": 0.0012796252710535563,
+      "seconds": 0.0030344687402248383
+    },
+    "rung3_spacing_0.0146": {
+      "shape": [
+        384,
+        384,
+        110
+      ],
+      "solid_cells": 8169448,
+      "cells": 16220160,
+      "volume_m3": 25.271651010101007,
+      "rel_error_vs_spec": 0.00021624724199785603,
+      "abs_rel_error": 0.00021624724199785603,
+      "seconds": 0.11427505873143673
+    }
+  },
+  "seconds_total": 0.43152716010808945
+}

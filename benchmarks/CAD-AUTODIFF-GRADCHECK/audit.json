@@ -1,0 +1,47 @@
+{
+  "mission_id": "m32771",
+  "role": "R2 independent review of m32767 (PASS claim) — does not trust the prior report",
+  "verdict": "PASS",
+  "rerun_got": {
+    "poly": {
+      "value": 5.867,
+      "gradient": [3.6700000000000004, -1.2000000000000002]
+    },
+    "rational": {
+      "value": 6.725000000000001,
+      "gradient": [6.5, -16.812500000000004]
+    }
+  },
+  "rel_error": {
+    "ad_vs_complex_step_oracle": {
+      "poly_value": 1.5138544736664823e-16,
+      "poly_grad_dp0": 0.0,
+      "poly_grad_dp1": 0.0,
+      "rational_value": 0.0,
+      "rational_grad_dp0": 0.0,
+      "rational_grad_dp1": 0.0,
+      "max": 1.5138544736664823e-16
+    },
+    "ad_vs_case_ref": {
+      "poly_value": 0.0,
+      "poly_grad_dp0": 1.210052342915702e-16,
+      "poly_grad_dp1": 1.8503717077085943e-16,
+      "rational_value": 2.641422809517101e-16,
+      "rational_grad_dp0": 0.0,
+      "rational_grad_dp1": 2.1131382476136808e-16,
+      "max": 2.641422809517101e-16
+    },
+    "tolerance": 1e-12,
+    "margin_orders_of_magnitude": 4
+  },
+  "ref_check": "All 6 reference values re-derived independently from closed-form derivatives (pure Python arithmetic, no tensorcad): poly_value 1.3^3-2*1.3*0.7+0.7^2+5 = 2.197-1.82+0.49+5 = 5.867; poly_grad_dp0 3*1.3^2-2*0.7 = 5.07-1.4 = 3.67; poly_grad_dp1 -2*1.3+2*0.7 = -2.6+1.4 = -1.2; rational_value (1.3^2+1)/(0.7-0.3) = 2.69/0.4 = 6.725; rational_grad_dp0 2*1.3/0.4 = 2.6/0.4 = 6.5; rational_grad_dp1 -2.69/0.16 = -16.8125. Cross-checked against the complex-step oracle Im f(x+ih)/h (h=1e-30) on Python complex (independent of Dual): max cross-route rel err 1.514e-16. Independent in-repo source: docs/autodiff_verification.md (complex-step oracle methodology, h=1e-30, kernel verified to <=1e-12 rel) and tests/test_autodiff_gradcheck.py (23-test gradcheck suite, same oracle). All sources agree -> ref_check PASS.",
+  "tamper_check": "Baseline = origin/main (b9268d8d, the branch's true parent; local 'main' is stale at 9f12643d so git diff main...HEAD would be a false 2929-file diff). git diff origin/main...HEAD shows ONLY 12 new files added by the m32755/m32757/m32767 chain (benchmark case + docs + 1 new test); zero modifications to existing files. R1->R2 diff (815c33d2..3d093cbc) changes only MISSION_ID (m32757->m32767), round (1->2), and repro_cmd/artifacts paths — ref values and rel_tol=1e-12 are UNCHANGED and match the task spec exactly. run.py contains no hardcoded got/ref values (grep for 5.867/3.67/6.725/16.8125 in run.py: empty); got is computed at runtime from tensorcad.autodiff.gradient and the complex-step oracle. Committed verdict.json is byte-identical to the run-dir copy (test_committed_verdict_matches_run_dir_copy passes). No tolerance loosening, no ref editing, no test-rigging -> tamper_check PASS.",
+  "evidence": [
+    "rerun: python benchmarks/CAD-AUTODIFF-GRADCHECK/run.py --out runs/case_cad_autodiff_gradcheck -> exit 0, 'Verdict: PASS, Max relative error: 2.113e-16'",
+    "independent: python runs/case_cad_autodiff_gradcheck/independent_recompute.py -> n1_closed_form + n2_complex_step + n3_ad, max ad_vs_oracle 1.514e-16, max ad_vs_ref 2.641e-16",
+    "pytest: tests/test_autodiff_gradcheck.py + tests/test_autodiff_gradcheck_benchmark.py -> 27 passed in 1.99s",
+    "artifacts: runs/case_cad_autodiff_gradcheck/result.json, results.json, verdict.json, independent_recompute.json",
+    "git: HEAD=36451e7a (m32767 chain fast-forwarded from origin/main b9268d8d)"
+  ],
+  "notes": "Minor methodological observation (non-blocking): run.py's max_rel_error mixes two reference bases — value_rel_error is vs the complex-step oracle, grad rel errors are vs the case.json closed-form ref. Both bases agree to ~1e-16 (4 orders under the 1e-12 gate), so the PASS verdict is robust to either choice. The committed verdict.json's repro_cmd/artifacts paths are run-specific (rewritten by each run); this is by design and does not affect the computation."
+}

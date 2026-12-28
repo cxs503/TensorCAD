@@ -1,0 +1,36 @@
+{
+  "mission_id": "m32747",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "tpc_t_per_cm": 0.82,
+    "mct_t_m_per_cm": 1.3666666666666665,
+    "trim_angle_deg_w24000_s4": 2.0115127435471747,
+    "trim_angle_deg_w48000_s8": 7.997020444046825,
+    "small_angle_trim_change_cm": 280.97560975609747
+  },
+  "got": {
+    "tpc_t_per_cm": 0.82,
+    "mct_t_m_per_cm": 1.3666666666666671,
+    "trim_angle_deg_w24000_s4": 2.011512743547181,
+    "trim_angle_deg_w48000_s8": 7.997020444046782,
+    "small_angle_trim_change_cm": 280.9756097560974
+  },
+  "rel_error": {
+    "tpc_t_per_cm": 0.0,
+    "mct_t_m_per_cm": 4.874149864208005e-16,
+    "trim_angle_deg_w24000_s4": 3.090832488059287e-15,
+    "trim_angle_deg_w48000_s8": 5.442119708185069e-15,
+    "small_angle_trim_change_cm": 2.0230730670947304e-16
+  },
+  "tolerance": {
+    "rel_tol": 1e-08,
+    "quantity": "max_abs_rel_error_over_trim_closed_forms"
+  },
+  "repro_cmd": "python benchmarks/CAD-TRIM-BOX-MCT/run.py --out runs/case_cad_trim_box_mct",
+  "artifacts": [
+    "runs/case_cad_trim_box_mct/results.json",
+    "benchmarks/CAD-TRIM-BOX-MCT/verdict.json"
+  ],
+  "notes": "Verdict: PASS. Max abs rel error over the five closed-form quantities = 5.442e-15 (bar 1.0e-08). All quantities from the mesh route (section areas by Simpson + waterplane moments + conservation trim solve); the box is exact at every station rung, so the residual is the solve's own tolerance. Two centimetre routes agree to rel 2.02e-16. Reference values independently re-derived from the closed forms before the run (max deviation 4e-16, machine precision)."
+}

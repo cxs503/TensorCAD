@@ -1,0 +1,48 @@
+{
+  "artifacts": [
+    "benchmarks/CAD-SHEARFLOW-THINWALL/case.json",
+    "benchmarks/CAD-SHEARFLOW-THINWALL/run.py",
+    "runs/case_cad_shearflow_thinwall/results.json",
+    "runs/case_cad_shearflow_thinwall/shear_flow.png"
+  ],
+  "got": {
+    "box_section_area_m2": 0.23000000000000004,
+    "box_section_second_moment_horizontal_m4": 0.1766666666666667,
+    "channel_centroid_y_m": 0.19999999999999998,
+    "channel_shear_centre_e_m": 0.33333333333333326,
+    "flow_vertical_resultant_N": 1000.0,
+    "flow_vertical_resultant_neg_N": -2500000.0000000005,
+    "i_section_area_m2": 0.18,
+    "i_section_second_moment_horizontal_m4": 0.31499999999999995
+  },
+  "mission_id": "m32719",
+  "notes": "ref verified 2 ways (declared vs independent closed form in run.py, max 1.21e-16); all 8 gated quantities at round-off: max_abs_rel_error = 1.863e-16 <= 1e-09; I-section web flow matches textbook V Q(z)/I at every station (max 1.990e-16); flow resultants equal the applied shear (V=+1e3 on I, V=-2.5e6 on box) with equilibrium residual 0.0e+00 / 1.9e-16; channel shear centre e = 0.333333333 m behind the web (module y = -e, flanges project towards +y); wall 1.6 s on loongarch64.",
+  "ref": {
+    "box_section_area_m2": 0.23,
+    "box_section_second_moment_horizontal_m4": 0.1766666666666667,
+    "channel_centroid_y_m": 0.2,
+    "channel_shear_centre_e_m": 0.3333333333333333,
+    "flow_vertical_resultant_N": 1000.0,
+    "flow_vertical_resultant_neg_N": -2500000.0,
+    "i_section_area_m2": 0.18,
+    "i_section_second_moment_horizontal_m4": 0.315
+  },
+  "rel_error": {
+    "box_section_area_m2": 1.206764157201257e-16,
+    "box_section_second_moment_horizontal_m4": 0.0,
+    "channel_centroid_y_m": 1.3877787807814457e-16,
+    "channel_shear_centre_e_m": 1.6653345369377348e-16,
+    "flow_vertical_resultant_N": 0.0,
+    "flow_vertical_resultant_neg_N": 1.862645149230957e-16,
+    "i_section_area_m2": 0.0,
+    "i_section_second_moment_horizontal_m4": 1.7622587692462801e-16
+  },
+  "repro_cmd": "python benchmarks/CAD-SHEARFLOW-THINWALL/run.py --out runs/case_cad_shearflow_thinwall",
+  "round": 1,
+  "tolerance": {
+    "flow_distribution_gate": 1e-09,
+    "quantity": "max_abs_rel_error_over_section_properties_and_shear_centre",
+    "rel_tol": 1e-09
+  },
+  "verdict": "PASS"
+}

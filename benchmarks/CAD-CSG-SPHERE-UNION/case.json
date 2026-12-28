@@ -1,0 +1,32 @@
+{
+ "code": "CAD-CSG-SPHERE-UNION",
+ "title": "CSG boolean union of two overlapping equal spheres: mesh volume vs 2*V_sphere - V_lens closed form",
+ "physics": "Boolean union (the third CSG operator): by inclusion-exclusion V_union = 2*V_sphere - V_lens; the existing CSG cases cover intersection (spherical lens) and difference (napkin ring) only.",
+ "params": {
+  "R_m": 1.0,
+  "d_m": 1.0,
+  "gate": "rel_err < rel_tol at the finest rung (192)",
+  "rungs": [
+   48,
+   96,
+   192
+  ],
+  "monotonicity": "abs(rel_err) must decrease rung to rung",
+  "construction": "tensorcad.csg.union(SphereField(R, (0,0,0)), SphereField(R, (d,0,0))) -> to_mesh(resolution) -> divergence-theorem volume"
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 7.0685834705770345,
+   "source": "closed form: V_union = 2*(4/3)*pi*R^3 - pi*(4R+d)*(2R-d)^2/12 = 9*pi/4 for R=1, d=1",
+   "locator": "verified in this session: 2*Vs - V_lens = 7.0685834705770345, diff vs 9*pi/4 = -8.9e-16",
+   "quantity": "union_volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "union_volume"
+ },
+ "suggested_command": "python benchmarks/CAD-CSG-SPHERE-UNION/run.py --out runs/case_cad_csg_sphere_union",
+ "compute_estimate": "~2 min CPU"
+}

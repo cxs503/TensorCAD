@@ -1,0 +1,31 @@
+{
+  "code": "CAD-VOXEL-TORUS-VOLUME",
+  "title": "Torus occupancy-lattice (voxel) volume vs Pappus 2*pi^2*R*r^2: 3-rung uniform-spacing ladder",
+  "physics": "Voxelized solid measurement (ray-cast occupancy lattice, cell-centre parity fill) - a discretization regime distinct from the mesh divergence theorem; the existing voxel case is SUBOFF only.",
+  "params": {
+    "R_m": 2.0,
+    "r_m": 0.8,
+    "mesh": "tensorcad.mesh_volume.torus_mesh(R=2.0, r=0.8, nu=128, nv=64) adapted to tensorcad.geometry.Mesh (list-of-tuples vertices/faces)",
+    "spacing_m": [
+      0.0583,
+      0.0292,
+      0.0146
+    ],
+    "volume_rule": "occupied_cells * spacing^3 (uniform cubic cells via the spacing= parameter)"
+  },
+  "ref": [
+    {
+      "unit": "m^3",
+      "value": 25.266187266788762,
+      "source": "Pappus centroid theorem: V = (2*pi*R)*(pi*r^2) = 2*pi^2*R*r^2",
+      "locator": "R=2.0, r=0.8; matches tensorcad.mesh_volume.analytic_torus_volume(2.0, 0.8) to 1e-15",
+      "quantity": "torus_volume"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "torus_volume"
+  },
+  "suggested_command": "python benchmarks/CAD-VOXEL-TORUS-VOLUME/run.py --out runs/case_cad_voxel_torus_volume",
+  "compute_estimate": "~1 min CPU"
+}

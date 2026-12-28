@@ -1,0 +1,62 @@
+{
+  "mission_id": "m32600",
+  "round": 1,
+  "case_code": "CAD-CSG-SPHERE-UNION",
+  "verdict": "PASS",
+  "rerun_got": {
+    "union_volume": 7.068079728675898,
+    "resolution": 192,
+    "faces": 1174576,
+    "vertices": 587290,
+    "rungs": [
+      {"resolution": 48, "volume": 7.060369734817743, "rel_error": 0.0011620059087482052},
+      {"resolution": 96, "volume": 7.06655459289365, "rel_error": 0.00028702747754611504},
+      {"resolution": 192, "volume": 7.068079728675898, "rel_error": 7.126490098506438e-05}
+    ],
+    "deterministic": true,
+    "note": "rerun via repro_cmd 'python benchmarks/CAD-CSG-SPHERE-UNION/run.py'; regenerated verdict.json is byte-identical to the m32597 original (diff empty) -> reported values genuine and reproducible"
+  },
+  "rel_error": {
+    "union_volume": 7.126490098506438e-05,
+    "tolerance": 0.02,
+    "margin": "rel_err is 280x smaller than rel_tol"
+  },
+  "ref_check": "Reference 7.0685834705770345 m^3 = 9*pi/4 exactly (bit-identical to case.json). Source is the closed-form inclusion-exclusion V_union = 2*(4/3)*pi*R^3 - pi*(4R+d)*(2R-d)^2/12 for R=1,d=1, which reduces to 9*pi/4. Independently confirmed by (A) my own Monte-Carlo integration of the analytic union indicator over the bounding box: 7.069884 (rel 1.84e-04 vs closed form, well within MC std ~0.0085 at n=2e6). Lens formula sanity: d=0 -> V_sphere, d=2R -> 0. Reference is a legitimate closed form, not fitted to got.",
+  "tamper_check": "No tampering. (1) All three benchmark files (case.json, run.py, verdict.json) were created in a single commit 61ea0ccd with no subsequent edits (git log --follow shows one commit). (2) Rerun is deterministic: regenerated verdict.json byte-identical to the m32597 original. (3) ref in case.json equals 9*pi/4 exactly and is computed from the closed form in run.py (asserted against 9*pi/4 to 1e-14), not hardcoded to match got. (4) rel_tol=0.02 in case.json matches the spec tolerance; not loosened. (5) No hardcoded 'got' value anywhere in run.py; volume is computed from the extracted mesh via the divergence theorem. (6) CSG union is a real min(a,b) signed-distance composition (tensorcad/csg.py), not a mock.",
+  "independent_verification": {
+    "A_reference_mc_analytic_union": {
+      "value": 7.069884,
+      "std_err_approx": 0.0085,
+      "closed_form_9pi4": 7.0685834705770345,
+      "rel_vs_closed": 1.84e-04,
+      "conclusion": "reference confirmed by independent Monte-Carlo integration"
+    },
+    "B_mesh_divergence_mine_192": {
+      "value": 7.068080,
+      "rel_vs_ref": 7.13e-05,
+      "benchmark_got_192": 7.068079728675898,
+      "conclusion": "my own divergence-theorem code reproduces the benchmark got to 7 decimals; mesh-volume arithmetic correct"
+    },
+    "C_mesh_pointin_DDA_96": {
+      "value": 7.063088,
+      "std_err_approx": 0.12,
+      "rel_vs_ref": 7.77e-04,
+      "rel_vs_96_divergence": 4.91e-04,
+      "sanity": {"origin_inside": true, "outside_point_inside": false, "overlap_point_inside": true},
+      "conclusion": "Monte-Carlo point-in-mesh (vectorized Moller-Trumbore + DDA grid traversal) confirms the extracted mesh represents the union solid, not a single sphere or the un-subtracted sum"
+    }
+  },
+  "checks_not_run": [
+    "three-start knowledge_base / negative_knowledge_ledger / oss_solutions lookups (keywords=TensorCAD): ship API (:8002) returned 404 for all endpoints incl. health; could not be completed via API this session"
+  ],
+  "evidence": [
+    "benchmarks/CAD-CSG-SPHERE-UNION/case.json",
+    "benchmarks/CAD-CSG-SPHERE-UNION/run.py",
+    "benchmarks/CAD-CSG-SPHERE-UNION/verdict.json",
+    "work_m32600/verify_AB.json",
+    "work_m32600/verify_C.json",
+    "work_m32600/independent_verify.py",
+    "work_m32600/verify_C_dda.py"
+  ],
+  "notes": "Independent re-verification R1 of m32597 (reported PASS). Rerun reproduces reported values exactly; reference, mesh arithmetic, and mesh representativeness each confirmed by an independent method; no tampering. Verdict: PASS."
+}

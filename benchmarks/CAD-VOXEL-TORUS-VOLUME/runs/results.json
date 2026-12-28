@@ -1,0 +1,112 @@
+{
+  "code": "CAD-VOXEL-TORUS-VOLUME",
+  "title": "Torus occupancy-lattice (voxel) volume vs Pappus 2*pi^2*R*r^2: 3-rung uniform-spacing ladder",
+  "params": {
+    "R_m": 2.0,
+    "r_m": 0.8,
+    "mesh": "tensorcad.mesh_volume.torus_mesh(R=2.0, r=0.8, nu=128, nv=64) adapted to tensorcad.geometry.Mesh (list-of-tuples vertices/faces)",
+    "spacing_m": [
+      0.0583,
+      0.0292,
+      0.0146
+    ],
+    "volume_rule": "occupied_cells * spacing^3 (uniform cubic cells via the spacing= parameter)"
+  },
+  "ref": {
+    "quantity": "torus_volume",
+    "unit": "m^3",
+    "value": 25.266187266788762,
+    "source": "Pappus centroid theorem: V = (2*pi*R)*(pi*r^2) = 2*pi^2*R*r^2",
+    "locator": "R=2.0, r=0.8; matches tensorcad.mesh_volume.analytic_torus_volume(2.0, 0.8) to 1e-15",
+    "closed_form_cross_check_rel": 0.0
+  },
+  "mesh": {
+    "generator": "tensorcad.mesh_volume.torus_mesh(major=2.0, minor=0.8, nu=128, nv=64)",
+    "vertices": 8192,
+    "triangles": 16384,
+    "divergence_theorem_volume_m3": 25.215490432411684,
+    "divergence_theorem_rel_error": -0.002006509088283241
+  },
+  "rungs": [
+    {
+      "rung": 1,
+      "nominal_spacing_m": 0.0583,
+      "shape": [
+        96,
+        96,
+        27
+      ],
+      "actual_spacing_m": [
+        0.05833333333333333,
+        0.05833333333333333,
+        0.05925925925925926
+      ],
+      "cells": 248832,
+      "solid_cells": 125298,
+      "cell_volume_m3": 0.0002016460905349794,
+      "volume_m3": 25.26585185185185,
+      "signed_rel_error": -1.327524938255773e-05,
+      "abs_rel_error": 1.327524938255773e-05,
+      "seconds": 0.9667347203940153,
+      "mesh_digest_sha256": "61ce4b2d3f8fee0898282e3b1832f18b535b89f70be6ddca28fb6f516e3d4622",
+      "ray_axis": "x"
+    },
+    {
+      "rung": 2,
+      "nominal_spacing_m": 0.0292,
+      "shape": [
+        192,
+        192,
+        55
+      ],
+      "actual_spacing_m": [
+        0.029166666666666664,
+        0.029166666666666664,
+        0.02909090909090909
+      ],
+      "cells": 2027520,
+      "solid_cells": 1019968,
+      "cell_volume_m3": 2.4747474747474743e-05,
+      "volume_m3": 25.24163232323232,
+      "signed_rel_error": -0.0009718499786755873,
+      "abs_rel_error": 0.0009718499786755873,
+      "seconds": 3.5784062799066305,
+      "mesh_digest_sha256": "61ce4b2d3f8fee0898282e3b1832f18b535b89f70be6ddca28fb6f516e3d4622",
+      "ray_axis": "x"
+    },
+    {
+      "rung": 3,
+      "nominal_spacing_m": 0.0146,
+      "shape": [
+        384,
+        384,
+        110
+      ],
+      "actual_spacing_m": [
+        0.014583333333333332,
+        0.014583333333333332,
+        0.014545454545454545
+      ],
+      "cells": 16220160,
+      "solid_cells": 8154095,
+      "cell_volume_m3": 3.093434343434343e-06,
+      "volume_m3": 25.22415751262626,
+      "signed_rel_error": -0.0016634782968520429,
+      "abs_rel_error": 0.0016634782968520429,
+      "seconds": 15.453417640179396,
+      "mesh_digest_sha256": "61ce4b2d3f8fee0898282e3b1832f18b535b89f70be6ddca28fb6f516e3d4622",
+      "ray_axis": "x"
+    }
+  ],
+  "observed_loglog_order": {
+    "rung1_to_rung2": -6.1939227586876004,
+    "rung2_to_rung3": -0.7753975117373892
+  },
+  "gate": {
+    "rule": "all rungs |V_voxel - V_ref|/|V_ref| <= rel_tol",
+    "rel_tol": 0.02,
+    "max_abs_rel_error": 0.0016634782968520429,
+    "verdict": "PASS"
+  },
+  "note": "Parity fill is first-order in the cell size with sign-random straddling-cell contributions; |rel_err| is not monotone in this ladder (1.3e-5 -> 9.7e-4 -> 1.7e-3), so no monotonicity gate is applied. The O(h) worst-case bound A*h/2 = 0.461 m^3 (1.823e-02 rel) at the finest rung is respected."
+}

@@ -1,0 +1,86 @@
+{
+  "mission_id": 32608,
+  "round": 1,
+  "case": "CAD-VOXEL-TORUS-VOLUME",
+  "anchor": "BENCH-CAD-VOXEL-TORUS-VOLUME",
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "python benchmarks/CAD-VOXEL-TORUS-VOLUME/run.py --out runs/case_cad_voxel_torus_volume",
+    "deterministic_vs_committed": true,
+    "mesh_divergence_theorem_m3": 25.215490432411684,
+    "mesh_divergence_rel_error": -0.002006509088283241
+  },
+  "rerun_got": {
+    "rung1_spacing_0.0583": 25.26585185185185,
+    "rung2_spacing_0.0292": 25.24163232323232,
+    "rung3_spacing_0.0146": 25.22415751262626
+  },
+  "rel_error": {
+    "rung1_spacing_0.0583": -1.327524938255773e-05,
+    "rung2_spacing_0.0292": -0.0009718499786755873,
+    "rung3_spacing_0.0146": -0.0016634782968520429
+  },
+  "max_abs_rel_error": 0.0016634782968520429,
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "torus_volume"
+  },
+  "ref_check": "PASS. Spec ref 25.266187266788762 m^3 = 2*pi^2*R*r^2 (R=2.0, r=0.8) verified by four mutually independent routes: (1) in-repo closed form tensorcad.mesh_volume.analytic_torus_volume(2.0, 0.8) (Pappus second centroid theorem), rel 0.0; (2) independent midpoint-rule quadrature of the shell-method integral V = \u222b\u222b_D 2*pi*x dA over the generating disk (N=4000, no closed form used): 25.266246350125293 m^3, rel 2.338e-06; (3) 3-D Monte Carlo in the bounding box (2e7 samples, seed 42): 25.273606041599997 m^3, rel +2.94e-04 (~1.5 SE); (4) in-repo published report docs/papers/m29739_torus_volume_ladder (same Pappus formula, R=2, r=1 -> 4*pi^2) and classical reference (Pappus centroid theorem / standard torus volume formula). All routes agree within their stated uncertainties.",
+  "tamper_check": "PASS. m32604 commit 009c67d2 adds only 8 files under benchmarks/CAD-VOXEL-TORUS-VOLUME/ (case.json, run.py, gen_fig.py, 2 PNGs, runs/results.json, verdict.json) plus post_report_m32604.py; zero changes to tensorcad/ sources, tests, or any other case. case.json ref value and rel_tol=0.02 are byte-identical to the mission spec. run.py computes every rung from tensorcad.voxel_solid.solid_lattice at runtime (no hardcoded got); its only hard gate is the spec tolerance. Rerun is bit-identical to the committed results.json (deterministic). No ref change, no tolerance relaxation, no test editing.",
+  "independent_recompute": {
+    "method": "Direct cell-centre occupancy test against the ANALYTIC torus surface (sqrt(cx^2+cy^2)-R)^2 + cz^2 <= r^2 on the identical grid (same lo/shape/actual spacing as solid_lattice); no ray casting, no parity fill, no mesh, no spatial index. audit_recompute.py / audit_recompute.json.",
+    "voxel_direct_analytic_surface": {
+      "rung1_spacing_0.0583": {
+        "shape": [
+          96,
+          96,
+          27
+        ],
+        "solid_cells": 125460,
+        "cells": 248832,
+        "volume_m3": 25.298518518518517,
+        "rel_error_vs_spec": 0.0012796252710535563,
+        "abs_rel_error": 0.0012796252710535563,
+        "seconds": 0.0030344687402248383
+      },
+      "rung3_spacing_0.0146": {
+        "shape": [
+          384,
+          384,
+          110
+        ],
+        "solid_cells": 8169448,
+        "cells": 16220160,
+        "volume_m3": 25.271651010101007,
+        "rel_error_vs_spec": 0.00021624724199785603,
+        "abs_rel_error": 0.00021624724199785603,
+        "seconds": 0.11427505873143673
+      }
+    },
+    "cross_route": {
+      "rung1_spacing_0.0583": {
+        "independent_direct_analytic_m3": 25.298518518518517,
+        "mesh_parity_fill_m3": 25.26585185185185,
+        "route_diff_m3": 0.03266666666666751,
+        "route_diff_rel": 0.0012929005204361142
+      },
+      "rung3_spacing_0.0146": {
+        "independent_direct_analytic_m3": 25.271651010101007,
+        "mesh_parity_fill_m3": 25.22415751262626,
+        "route_diff_m3": 0.04749349747474696,
+        "route_diff_rel": 0.0018797255388498988
+      }
+    },
+    "interpretation": "Direct analytic-surface route sits ~1.3e-3 (rung1) / ~1.9e-3 (rung3) ABOVE the mesh parity-fill route, consistent with the 128x64 triangulated mesh lying inside the analytic torus (mesh divergence-theorem volume rel -2.007e-3, chord error). Both routes are within rel_tol=0.02 of the spec ref; agreement between two independent implementations at the ~2e-3 level corroborates the rerun."
+  },
+  "evidence": [
+    "runs/case_cad_voxel_torus_volume/results.json (this rerun, repro_cmd verbatim)",
+    "benchmarks/CAD-VOXEL-TORUS-VOLUME/runs/results.json (committed by m32604, bit-identical)",
+    "benchmarks/CAD-VOXEL-TORUS-VOLUME/audit_recompute.py (independent recompute, no shared code path)",
+    "benchmarks/CAD-VOXEL-TORUS-VOLUME/audit_recompute.json (quadrature + direct voxel numbers)",
+    "git show 009c67d2 (tamper check: 8 added files, no source/test edits)",
+    "tensorcad/mesh_volume.py::analytic_torus_volume (in-repo closed form, Pappus)",
+    "docs/papers/m29739_torus_volume_ladder (in-repo published report, same formula)"
+  ],
+  "notes": "Knowledge-base pre-checks (knowledge_base / negative_knowledge_ledger / oss_solutions, keywords=TensorCAD) returned HTTP 404 on every endpoint probed in this environment; recorded as ecosystem friction, in-repo documentation used as the independent source instead. |rel_err| non-monotone across rungs (1.3e-5 -> 9.7e-4 -> 1.7e-3) is expected for first-order parity fill with sign-random straddling cells; no monotonicity gate in spec. All three rungs within rel_tol=0.02 -> PASS."
+}

@@ -1,0 +1,110 @@
+{
+  "mission_id": "m32754",
+  "round": 1,
+  "reviewing": "m32747",
+  "verdict": "PASS",
+  "rerun_got": {
+    "tpc_t_per_cm": 0.82,
+    "mct_t_m_per_cm": 1.3666666666666671,
+    "trim_angle_deg_w24000_s4": 2.011512743547181,
+    "trim_angle_deg_w48000_s8": 7.997020444046782,
+    "small_angle_trim_change_cm": 280.9756097560974
+  },
+  "rel_error": {
+    "tpc_t_per_cm": 0.0,
+    "mct_t_m_per_cm": 4.874149864208005e-16,
+    "trim_angle_deg_w24000_s4": 3.090832488059287e-15,
+    "trim_angle_deg_w48000_s8": 5.442119708185069e-15,
+    "small_angle_trim_change_cm": 2.0230730670947304e-16
+  },
+  "max_abs_rel_error": 5.442119708185069e-15,
+  "tolerance": {
+    "rel_tol": 1e-08,
+    "quantity": "max_abs_rel_error_over_trim_closed_forms"
+  },
+  "ref_check": "All five case.json refs match the task-brief spec exactly (max rel dev 0.0) and match my independent first-principles re-derivation from the textbook closed forms TPC=rho*Aw/1e5, MCT=rho_t*I_L/(100*L), tan(theta)=w*s/(rho*I_L) (max rel dev 4.0e-16, machine precision; no tensorcad code used). Locators tests/test_trim.py::{test_the_centimetre_constants_have_the_units_the_drawing_office_uses, test_box_trim_matches_the_wallsided_closed_form_at_finite_angle, test_the_two_centimetre_routes_agree} exist and all 4 test instances pass (pytest, 0.71 s). The closed forms are standard naval-architecture formulas; for a box the waterplane is shape-invariant under trim, so tan(theta)=w*s/(rho*I_L) is exact at any angle, not a small-angle limit.",
+  "tamper_check": "git show b5b27773 (the only m32747 commit): 5 files added, all under benchmarks/CAD-TRIM-BOX-MCT/ (case.json, run.py, gen_fig.py, post_report.py, verdict.json); zero changes to tests/, tensorcad/, or any pre-existing file. No ref edits, no tolerance relaxation (rel_tol=1e-8 as specified), no test edits, no hardcoded got values (run.py computes all five quantities from hydrostatic_particulars/equilibrium_trim/small_angle_trim on the mesh). Rerun of the committed repro_cmd is deterministic: got/rel_error identical to the m32747 verdict.json to the printed digit.",
+  "independent_verification": {
+    "mesh_route_particulars_vs_closed": {
+      "displacement_volume_m3": [
+        400.0,
+        400.0
+      ],
+      "waterplane_area_m2": [
+        80.0,
+        80.0
+      ],
+      "longitudinal_second_moment_m4": [
+        2666.666666667,
+        2666.6666666666665
+      ],
+      "note": "mesh (Simpson) route reproduces the box closed forms exactly; residual is the solve's own tolerance"
+    },
+    "solver_residuals_m": {
+      "w24000_s4": 0.0,
+      "w48000_s8": -0.0
+    },
+    "convergence_station_ladder": [
+      {
+        "station_count": 21,
+        "trim_angle_deg_w24000_s4": 2.0115127435471836,
+        "rel_err_w24000_s4": 4.415474982941839e-15,
+        "trim_angle_deg_w48000_s8": 7.997020444046815,
+        "rel_err_w48000_s8": 1.2217003426537908e-15
+      },
+      {
+        "station_count": 41,
+        "trim_angle_deg_w24000_s4": 2.011512743547181,
+        "rel_err_w24000_s4": 3.090832488059287e-15,
+        "trim_angle_deg_w48000_s8": 7.997020444046782,
+        "rel_err_w48000_s8": 5.442119708185069e-15
+      },
+      {
+        "station_count": 81,
+        "trim_angle_deg_w24000_s4": 2.0115127435471924,
+        "rel_err_w24000_s4": 8.830949965883678e-15,
+        "trim_angle_deg_w48000_s8": 7.997020444046825,
+        "rel_err_w48000_s8": 0.0
+      }
+    ],
+    "sensitivity_lcb_tolerance": [
+      {
+        "lcb_tolerance": 1e-09,
+        "trim_angle_deg_w24000_s4": 2.011512743547181,
+        "residual_m_w24000_s4": 2.163602630389505e-12,
+        "trim_angle_deg_w48000_s8": 7.997020444046782,
+        "residual_m_w48000_s8": -5.329070518200751e-15
+      },
+      {
+        "lcb_tolerance": 1e-10,
+        "trim_angle_deg_w24000_s4": 2.011512743547181,
+        "residual_m_w24000_s4": 2.163602630389505e-12,
+        "trim_angle_deg_w48000_s8": 7.997020444046782,
+        "residual_m_w48000_s8": -5.329070518200751e-15
+      },
+      {
+        "lcb_tolerance": 1e-11,
+        "trim_angle_deg_w24000_s4": 2.011512743547181,
+        "residual_m_w24000_s4": 2.163602630389505e-12,
+        "trim_angle_deg_w48000_s8": 7.997020444046782,
+        "residual_m_w48000_s8": -5.329070518200751e-15
+      }
+    ],
+    "two_centimetre_routes_cm": {
+      "small_angle_route": 280.9756097560974,
+      "loading_route_w_d_over_mct": 280.97560975609747,
+      "rel_diff": 2.0230730670947304e-16
+    },
+    "note": "rel error flat at ~1e-15 across station counts 21/41/81 (no discretisation trend: the box section area is linear in x, Simpson exact at every rung); angle stable to 15 digits across lcb_tolerance 1e-9..1e-11 (residual 2.2e-12 m, machine floor); the two centimetre routes agree to rel 2.0e-16."
+  },
+  "evidence": [
+    "runs/case_cad_trim_box_mct/results.json (rerun of committed repro_cmd, deterministic)",
+    "benchmarks/CAD-TRIM-BOX-MCT/verdict.json (regenerated by the rerun, identical content)",
+    "runs/case_cad_trim_box_mct/trim_box_mct.png (4-panel figure, all numbers injected from results.json)",
+    "git commit b5b277734fc6e5fe5518f9b78e63e1a6e2fcac7f (HEAD after fast-forward merge of agent/m32747)",
+    "pytest tests/test_trim.py (3 referenced test functions, 4 instances): 4 passed"
+  ],
+  "checks_not_run": [
+    "No external literature re-derivation beyond the standard closed forms (the closed forms themselves are the textbook reference; no experimental datum exists for a 20x4x5 m box barge weight shift)."
+  ]
+}
