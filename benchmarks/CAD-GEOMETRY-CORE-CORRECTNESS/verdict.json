@@ -1,0 +1,90 @@
+{
+  "mission_id": "m35819",
+  "round": 1,
+  "verdict": "PASS",
+  "tolerance": {
+    "rel_tol": 0.001,
+    "description": "Relative error < 0.1% against closed-form solution"
+  },
+  "cases": {
+    "loft-sphere": {
+      "description": "NURBS loft of circular sections -> sphere surface area",
+      "reference": 12.566370614359172,
+      "got": 12.566377432540005,
+      "rel_error": 5.425735911829401e-07,
+      "passed": true,
+      "convergence": [
+        {
+          "n_stations": 16,
+          "area": 12.567026423495658,
+          "rel_error": 5.218763289827806e-05
+        },
+        {
+          "n_stations": 32,
+          "area": 12.56643311031292,
+          "rel_error": 4.973269981053721e-06
+        },
+        {
+          "n_stations": 64,
+          "area": 12.566377432540005,
+          "rel_error": 5.425735911829401e-07
+        }
+      ]
+    },
+    "csg-sphere-shell": {
+      "description": "CSG difference of concentric spheres -> shell volume",
+      "reference": 3.2840115205525304,
+      "got": 3.283180919258714,
+      "rel_error": 0.0002529227710129581,
+      "passed": true,
+      "convergence": [
+        {
+          "resolution": 16,
+          "volume": 3.2701303919350213,
+          "rel_error": 0.004226881827495428
+        },
+        {
+          "resolution": 32,
+          "volume": 3.2806269660562406,
+          "rel_error": 0.0010306159022610189
+        },
+        {
+          "resolution": 64,
+          "volume": 3.283180919258714,
+          "rel_error": 0.0002529227710129581
+        }
+      ]
+    },
+    "sphere-sphere-intersect-circle": {
+      "description": "CSG intersection of two spheres -> lens volume",
+      "reference": 0.2617993877991494,
+      "got": 0.2615466794195762,
+      "rel_error": 0.0009652749064756126,
+      "passed": true,
+      "convergence": [
+        {
+          "resolution": 16,
+          "volume": 0.25761308756778306,
+          "rel_error": 0.015990489002128783
+        },
+        {
+          "resolution": 32,
+          "volume": 0.2607753151287522,
+          "rel_error": 0.0039116694618968545
+        },
+        {
+          "resolution": 64,
+          "volume": 0.2615466794195762,
+          "rel_error": 0.0009652749064756126
+        }
+      ]
+    }
+  },
+  "repro_cmd": "python benchmarks/CAD-GEOMETRY-CORE-CORRECTNESS/run.py",
+  "artifacts": [
+    "benchmarks/CAD-GEOMETRY-CORE-CORRECTNESS/run.py",
+    "benchmarks/CAD-GEOMETRY-CORE-CORRECTNESS/verdict.json",
+    "benchmarks/CAD-GEOMETRY-CORE-CORRECTNESS/convergence.png"
+  ],
+  "notes": "Finest rung: loft n=64 rel_err=5.425736e-07, shell res=64 rel_err=2.529228e-04, lens res=64 rel_err=9.652749e-04. ALL PASS"
+}
