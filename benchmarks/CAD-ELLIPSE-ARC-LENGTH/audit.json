@@ -1,0 +1,51 @@
+{
+  "mission_id": 35766,
+  "verdict": "PASS",
+  "rerun_got": {
+    "perimeter_nurbs_arc_length_m": {
+      "8": 5.10539975310861,
+      "16": 5.10539977267963,
+      "24": 5.10539977267963,
+      "32": 5.10539977267963
+    },
+    "perimeter_ellipse_perimeter_m": {
+      "8": 5.10539977466959,
+      "16": 5.10539977267963,
+      "24": 5.10539977267963,
+      "32": 5.10539977267963
+    },
+    "perimeter_dg_handoff_circumference_m": {
+      "8": 5.10539975310861,
+      "16": 5.10539977267963,
+      "24": 5.10539977267963,
+      "32": 5.10539977267963
+    }
+  },
+  "rel_error": {
+    "perimeter_nurbs_arc_length": {
+      "8": 3.833e-09,
+      "16": 3.479e-16,
+      "24": 1.740e-16,
+      "32": 0.0
+    },
+    "perimeter_ellipse_perimeter": {
+      "8": 3.898e-10,
+      "16": 0.0,
+      "24": 0.0,
+      "32": 1.740e-16
+    },
+    "perimeter_dg_handoff_circumference": {
+      "8": 3.833e-09,
+      "16": 5.219e-16,
+      "24": 3.479e-16,
+      "32": 3.479e-16
+    }
+  },
+  "ref_check": "Reference 5.105399772679625 m confirmed by scipy.special.ellipe(m=0.64) and mpmath (50 digits). Declared value matches independent computation to 16 significant figures (rel diff < 1e-16).",
+  "tamper_check": "git diff main...HEAD shows only additions (new benchmark files, run.py formatting). No modifications to case.json tolerances or reference values. No evidence of tampering.",
+  "evidence": [
+    "benchmarks/CAD-ELLIPSE-ARC-LENGTH/verdict.json",
+    "runs/case_cad_ellipse_arc_length/results.json",
+    "runs/case_cad_ellipse_arc_length/figures/cad_ellipse_arc_length.png"
+  ]
+}

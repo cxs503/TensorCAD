@@ -1,0 +1,33 @@
+{
+  "code": "CAD-ELLIPSE-ARC-LENGTH",
+  "title": "Rational-quadratic NURBS ellipse perimeter vs the complete elliptic integral of the second kind",
+  "physics": "The perimeter of an ellipse with semi-axes a, b is 4*a*E(e) with e=sqrt(1-(b/a)^2); an exact rational-quadratic NURBS ellipse (affine image of the exact rational circle) must integrate its arc length to that value.",
+  "params": {
+    "a_m": 1.0,
+    "b_m": 0.6,
+    "cross_check": "tensorcad.dg_handoff.ellipse_perimeter(a, b, order) is the documented independent-parametrisation reference quadrature and must agree with the NURBS arc_length; smoke test at order=24 already reaches rel_err ~1e-16",
+    "construction": "affine scaling of circle_curve(1.0, arcs=4) control points by (a, b) - exact by NURBS affine invariance (Piegl & Tiller 4.2.2), the same construction as tensorcad.dg_handoff.ellipse_contract",
+    "eccentricity": 0.8,
+    "order_ladder": [
+      8,
+      16,
+      24,
+      32
+    ]
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 5.105399772679625,
+      "source": "complete elliptic integral of the second kind, perimeter=4*a*E(e), e=sqrt(1-(b/a)^2); DLMF 19.2.1 / Abramowitz & Stegun 17.3.1; value computed with mpmath at 50 digits (independent of the NURBS quadrature)",
+      "locator": "4*1.0*E(0.8)=4*1.27634994316990635346660893363=5.105399772679625",
+      "quantity": "perimeter"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.0001,
+    "quantity": "perimeter"
+  },
+  "suggested_command": "python benchmarks/CAD-ELLIPSE-ARC-LENGTH/run.py --out runs/case_cad_ellipse_arc_length",
+  "compute_estimate": "~1 min CPU"
+}

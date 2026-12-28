@@ -1,0 +1,88 @@
+{
+  "mission_id": 35754,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "perimeter_m": 5.105399772679625,
+    "source": "complete elliptic integral of the second kind, perimeter=4*a*E(e), e=sqrt(1-(b/a)^2); DLMF 19.2.1 / Abramowitz & Stegun 17.3.1; mpmath 50 digits",
+    "independent_verification": {
+      "declared_ref_m": 5.105399772679625,
+      "eccentricity": 0.8,
+      "routes": {
+        "mpmath50_ellipe": {
+          "value_m": 5.105399772679625,
+          "rel_diff_vs_declared": 0.0,
+          "description": "mpmath 1.3.0 ellipe(m=0.64) at 50 dps"
+        },
+        "scipy_ellipe": {
+          "value_m": 5.105399772679626,
+          "rel_diff_vs_declared": 1.7396843719330425e-16,
+          "description": "scipy 1.16.0 special.ellipe(m=0.64)"
+        },
+        "definition_quad": {
+          "value_m": 5.105399772679625,
+          "rel_diff_vs_declared": 0.0,
+          "description": "direct quadrature of int_0^{pi/2} sqrt(1-0.64 sin^2 th) dth"
+        },
+        "repo_ellipse_perimeter_o48": {
+          "value_m": 5.105399772679621,
+          "rel_diff_vs_declared": 8.698421859665213e-16,
+          "description": "tensorcad.dg_handoff.ellipse_perimeter(1.0, 0.6, order=48)"
+        }
+      },
+      "worst_rel_diff_vs_declared": 8.698421859665213e-16,
+      "verdict": "declared ref confirmed: every independent route agrees with 5.105399772679625 to 8.70e-16 rel (the declared value is the 50-digit mpmath value truncated at 16 significant figures, 1.4e-16 rel below full precision -- negligible vs the 1e-4 bar)"
+    }
+  },
+  "got": {
+    "perimeter_nurbs_arc_length_m": {
+      "8": 5.1053997531086095,
+      "16": 5.105399772679627,
+      "24": 5.105399772679626,
+      "32": 5.105399772679625
+    },
+    "perimeter_ellipse_perimeter_m": {
+      "8": 5.105399774669591,
+      "16": 5.105399772679625,
+      "24": 5.105399772679625,
+      "32": 5.105399772679626
+    },
+    "perimeter_dg_handoff_circumference_m": {
+      "8": 5.10539975310861,
+      "16": 5.105399772679628,
+      "24": 5.105399772679627,
+      "32": 5.105399772679627
+    }
+  },
+  "rel_error": {
+    "perimeter_nurbs_arc_length": {
+      "8": 3.833395383396645e-09,
+      "16": 3.479368743866085e-16,
+      "24": 1.7396843719330425e-16,
+      "32": 0.0
+    },
+    "perimeter_ellipse_perimeter": {
+      "8": 3.8977663146847255e-10,
+      "16": 0.0,
+      "24": 0.0,
+      "32": 1.7396843719330425e-16
+    },
+    "perimeter_dg_handoff_circumference": {
+      "8": 3.833395209428208e-09,
+      "16": 5.219053115799128e-16,
+      "24": 3.479368743866085e-16,
+      "32": 3.479368743866085e-16
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.0001,
+    "quantity": "perimeter (max rel_error over order ladder [8, 16, 24, 32] for the measured NURBS arc_length route and the documented ellipse_perimeter cross-check, both vs the external 4aE(e) reference)",
+    "all_rungs_within_bar": true
+  },
+  "repro_cmd": "python benchmarks/CAD-ELLIPSE-ARC-LENGTH/run.py --out runs/case_cad_ellipse_arc_length",
+  "artifacts": [
+    "runs/case_cad_ellipse_arc_length/results.json",
+    "runs/case_cad_ellipse_arc_length/figures/cad_ellipse_arc_length.png"
+  ],
+  "notes": "Reference re-derived in-run by four independent routes (mpmath 50-digit ellipe, scipy.special.ellipe, direct definition quadrature, in-repo ellipse_perimeter order 48): all agree with the declared 5.105399772679625 m to 8.70e-16 rel -- the declared value is the 50-digit value truncated at 16 significant figures (1.4e-16 rel), negligible vs the 1e-4 bar, so the design value stands unchanged. Construction: affine scaling of circle_curve(1.0, arcs=4) control points by (a, b) with weights untouched -- exact by NURBS affine invariance (Piegl & Tiller 4.2.2), same construction as tensorcad.dg_handoff.ellipse_contract; geometry sanity: max residual |x^2/a^2+y^2/b^2-1| = 6.66e-16, closure gap 0.00e+00 m. Convergence is superexponential (Gauss-Legendre on an analytic integrand): order 8 already at 3.8e-9, round-off saturation (<=3.5e-16) from order 16, route A and B agree to <=3.5e-16 rel at every rung. Worst rung 3.83e-09 rel at order 8 -- all rungs inside the 1e-4 bar."
+}
