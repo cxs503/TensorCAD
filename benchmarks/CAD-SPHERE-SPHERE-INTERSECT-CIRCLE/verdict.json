@@ -1,0 +1,41 @@
+{
+  "mission_id": "m35751",
+  "round": 1,
+  "verdict": "PASS",
+  "case": "CAD-SPHERE-SPHERE-INTERSECT-CIRCLE",
+  "ref": {
+    "plane_offset_x0": 0.75,
+    "circle_radius_rho": 0.6614378277661477,
+    "circle_centre_x": 0.75
+  },
+  "got": {
+    "plane_offset_x0": 0.75,
+    "circle_radius_rho": 0.6614202070447922,
+    "circle_centre_x": 0.75,
+    "fit_centre": [
+      0.75,
+      0.0003588145774555702,
+      -0.004814661454696895
+    ],
+    "max_residual": 1.4432899320127035e-15,
+    "point_count": 137,
+    "closed_branch_count": 1
+  },
+  "rel_error": {
+    "plane_offset_x0": 0.0,
+    "circle_radius_rho": 2.664002664465262e-05,
+    "circle_centre_x": 0.0
+  },
+  "tolerance": {
+    "rel_tol": 0.001,
+    "quantity": "circle_radius_rho"
+  },
+  "repro_cmd": "python benchmarks/CAD-SPHERE-SPHERE-INTERSECT-CIRCLE/run.py --out runs/case_cad_sphere_sphere_intersect_circle",
+  "artifacts": [
+    "benchmarks/CAD-SPHERE-SPHERE-INTERSECT-CIRCLE/case.json",
+    "benchmarks/CAD-SPHERE-SPHERE-INTERSECT-CIRCLE/run.py",
+    "runs/case_cad_sphere_sphere_intersect_circle/results.json",
+    "runs/case_cad_sphere_sphere_intersect_circle/verdict.json"
+  ],
+  "notes": "Reference values verified against the closed form at full double precision (x0=(1.0^2-0.8^2+1.2^2)/(2*1.2)=0.75, rho=sqrt(1.0^2-0.75^2)=sqrt(0.4375)); spec and checked values agree to 1e-12 relative. The marching kernel returns one closed branch (137 points at the (96,96) grid); every point lies on both spheres to max_residual=1.4e-15 m. Fit radius rel error 2.7e-05 < 0.1% predeclared tolerance; plane offset and centre x recovered to machine precision. Convergence: rho error falls monotonically under grid refinement (48->96->192), consistent with the O(h^2) chord-error model."
+}

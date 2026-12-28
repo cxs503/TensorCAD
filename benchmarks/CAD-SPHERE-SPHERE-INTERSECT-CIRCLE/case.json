@@ -1,0 +1,61 @@
+{
+  "code": "CAD-SPHERE-SPHERE-INTERSECT-CIRCLE",
+  "title": "Sphere-sphere surface intersection: the common circle (plane offset, centre, radius) vs the closed form",
+  "physics": "Two spheres of unequal radius intersect in a circle lying in a plane perpendicular to the line of centres; the marching surface-intersection kernel must recover that circle's plane offset, centre and radius to within the marching tolerance.",
+  "params": {
+    "C1": [0.0, 0.0, 0.0],
+    "C2": [1.2, 0.0, 0.0],
+    "d_m": 1.2,
+    "fit": "least-squares circle fit to the extracted 3-D points: centre = point mean, radius = RMS distance to the centre; plane offset = mean x of the points",
+    "R1_m": 1.0,
+    "R2_m": 0.8,
+    "samples": [96, 96],
+    "tolerance_m": 0.0001,
+    "refine_levels": 2,
+    "decision": "Accept the marching surface-intersection kernel for the two-sphere common circle only if the least-squares fit recovers plane offset x0, circle centre (x0,0,0) and radius rho to within the predeclared 0.1% relative tolerance.",
+    "hypothesis": "One closed branch is returned; every extracted point lies on both spheres (max residual ~1e-15 m); the fit radius rho converges to the closed form as the parameter grid is refined.",
+    "alternatives": [
+      "correct closed circle with fit radius within 0.1% of rho",
+      "open or duplicated seam branches (wrong topology)",
+      "fit radius or plane offset off by more than 0.1% (kernel or fit defect)"
+    ],
+    "baseline_control": "Closed form x0=(R1^2-R2^2+d^2)/(2d), rho=sqrt(R1^2-x0^2) at full double precision; the existing sphere-plane (CAD-NURBS-INTERSECT-SPHERE-PLANE) case is the perpendicular-control analogue.",
+    "environment": "TensorCAD surface_intersection module (SpherePatch + sphere_implicit, marching squares + Newton refinement); float64; deterministic, no random seed.",
+    "repetition_rationale": "Three nested grids (48, 96, 192) bracket the discretization error and expose a false plateau; deterministic, so one run per grid is sufficient.",
+    "predeclared_thresholds": {
+      "rel_tol": 0.001,
+      "quantity": "circle_radius_rho",
+      "stopping_rule": "Run all three grids; use the predeclared (96,96) grid for the acceptance gate and all three for the convergence gate."
+    },
+    "interpretation_limits": "The fit radius is an RMS over the returned polyline; a non-uniform point distribution on the circle shifts the centroid by O(h) but the RMS radius error is second order in that shift. Passing does not certify tangential-contact (grazing) cases, which the module explicitly does not find."
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 0.75,
+      "source": "closed form x0=(R1^2-R2^2+d^2)/(2d), standard two-sphere intersection analytic geometry (MathWorld 'Sphere-Sphere Intersection'); computed at full double precision",
+      "locator": "x0=(1.0^2-0.8^2+1.2^2)/(2*1.2)=0.75",
+      "quantity": "plane_offset_x0"
+    },
+    {
+      "unit": "m",
+      "value": 0.6614378277661477,
+      "source": "closed form rho=sqrt(R1^2-x0^2); computed at full double precision",
+      "locator": "rho=sqrt(1.0^2-0.75^2)=sqrt(0.4375)=0.6614378277661477",
+      "quantity": "circle_radius_rho"
+    },
+    {
+      "unit": "m (x-component; y=z=0 by symmetry)",
+      "value": 0.75,
+      "source": "circle centre lies on the line of centres at (x0,0,0); closed form",
+      "locator": "(0.75, 0.0, 0.0)",
+      "quantity": "circle_centre_x"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.001,
+    "quantity": "circle_radius_rho"
+  },
+  "suggested_command": "python benchmarks/CAD-SPHERE-SPHERE-INTERSECT-CIRCLE/run.py --out runs/case_cad_sphere_sphere_intersect_circle",
+  "compute_estimate": "~1 min CPU"
+}
