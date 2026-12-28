@@ -1,0 +1,30 @@
+{
+ "code": "CAD-CSG-SPHERE-SHELL",
+ "title": "CSG difference of two concentric spheres: spherical-shell volume vs the closed form",
+ "physics": "The boolean difference of a sphere of radius Ro with a concentric sphere of radius ri<Ro is a spherical shell; the CSG field + divergence-theorem mesh volume must converge to (4/3)*pi*(Ro^3-ri^3).",
+ "params": {
+  "Ro_m": 1.0,
+  "note": "nested-operand regime: the inner sphere boundary does not intersect the outer, so the result has two boundary components (a void) - a distinct CSG regime from the intersecting-boundary cases; smoke test at res=96 gives volume rel_err ~1e-4, so the 2 % gate is a loose predeclared bound",
+  "ri_m": 0.5,
+  "grid_ladder": [
+   48,
+   96,
+   192
+  ]
+ },
+ "ref": [
+  {
+   "unit": "m^3",
+   "value": 3.665191429188092,
+   "source": "closed form (4/3)*pi*(Ro^3-ri^3) = 7*pi/6 for Ro=1.0, ri=0.5; computed at full double precision",
+   "locator": "(4/3)*pi*(1.0^3-0.5^3)=7*pi/6=3.665191429188092",
+   "quantity": "shell_volume"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.02,
+  "quantity": "shell_volume"
+ },
+ "suggested_command": "python benchmarks/CAD-CSG-SPHERE-SHELL/run.py --out runs/case_cad_csg_sphere_shell",
+ "compute_estimate": "~3 min CPU"
+}

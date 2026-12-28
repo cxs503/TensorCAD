@@ -1,0 +1,41 @@
+{
+  "mission_id": "m35757",
+  "anchor": "BENCH-CAD-CSG-SPHERE-SHELL",
+  "audited_mission": "m35755",
+  "round": 2,
+  "verdict": "PASS",
+  "rerun_got": {
+    "shell_volume": 3.6650770412680225,
+    "resolution": 192,
+    "faces": 1292072,
+    "vertices": 646040,
+    "run_seconds": 45.0,
+    "repro_cmd": "python benchmarks/CAD-CSG-SPHERE-SHELL/run.py",
+    "determinism": "rerun verdict.json byte-identical to m35755 original (diff clean)"
+  },
+  "rel_error": {
+    "shell_volume": 3.1209262129778216e-05,
+    "tolerance": 0.02,
+    "within_tolerance": true,
+    "margin": "641x inside the 2% gate"
+  },
+  "ref_check": "PASS. Spec ref 3.665191429188092 m^3 verified against three independent sources: (1) closed form 7*pi/6 = 3.665191429188092 (exact double match, rel 0); (2) independent Simpson numerical integration of 4*pi*r^2 over [0.5,1.0], 10000 panels -> 3.665191429188076, rel 4.36e-15; (3) independent Monte Carlo (1e6 uniform points in [-1,1]^3, seed 42) -> 3.662096, rel 8.45e-04 (consistent within MC noise). Sphere volume V=(4/3)*pi*r^3 is standard textbook closed form; shell = difference of two concentric spheres. All sources agree with the spec ref.",
+  "tamper_check": "PASS. git diff main...HEAD touches only 5 new files under benchmarks/CAD-CSG-SPHERE-SHELL/ (case.json, run.py, make_plot.py, verdict.json, convergence.png): 272 insertions, 0 deletions. No changes to tensorcad/ source (csg.py, geometry_field.py untouched), no ref modification, no tolerance loosening (rel_tol=0.02 as specified), no hardcoded got values (run.py computes volume from the mesh via the divergence theorem and the ref from the analytic formula with a cross-check assert). Rerun reproduces the reported numbers exactly.",
+  "convergence": {
+    "rungs": [
+      {"resolution": 48, "volume": 3.6633298201158895, "rel_error": 0.000507915918764091},
+      {"resolution": 96, "volume": 3.664731261947152, "rel_error": 0.00012555067036201272},
+      {"resolution": 192, "volume": 3.6650770412680225, "rel_error": 3.1209262129778216e-05}
+    ],
+    "monotonic": true,
+    "observed_order": "rel_err ratio 48->96 = 4.05, 96->192 = 4.02, consistent with ~O(h^2) convergence of the divergence-theorem volume on a refined sampling grid"
+  },
+  "evidence": [
+    "benchmarks/CAD-CSG-SPHERE-SHELL/verdict.json (rerun output, byte-identical to m35755 original)",
+    "benchmarks/CAD-CSG-SPHERE-SHELL/case.json (spec, unchanged)",
+    "benchmarks/CAD-CSG-SPHERE-SHELL/run.py (method: CSG difference field -> to_mesh at res 48/96/192 -> divergence-theorem volume)",
+    "git diff main...HEAD --stat (5 new benchmark files only, 272 insertions, 0 deletions)",
+    "independent ref recomputation: closed form / Simpson / Monte Carlo (this audit, 2026-12-28)"
+  ],
+  "notes": "Independent re-audit of m35755 (round 1 PASS). All checks pass: rerun reproduces, ref independently confirmed, no tamper evidence, convergence monotonic with ~2nd-order rate. Minor observation (non-blocking): case.json suggested_command includes '--out runs/...' but run.py defines no such argument; the working repro_cmd in verdict.json (no --out) is what was rerun and works."
+}
