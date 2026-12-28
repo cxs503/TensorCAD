@@ -1,0 +1,77 @@
+{
+  "mission_id": 35761,
+  "auditor": "independent-review R1 (worktree m35761, branch agent/m35761)",
+  "case": "CAD-SPHERE-SPHERE-INTERSECT-CIRCLE",
+  "reviewed_commit": "de534ad4",
+  "verdict": "PASS",
+  "repro": {
+    "command": "python benchmarks/CAD-SPHERE-SPHERE-INTERSECT-CIRCLE/run.py --out /tmp/audit_m35761_runs",
+    "exit_code": 0,
+    "wall_s": 0.988,
+    "config_changed": false,
+    "out_dir": "/tmp/audit_m35761_runs"
+  },
+  "rerun_got": {
+    "plane_offset_x0": 0.75,
+    "circle_radius_rho": 0.6614202070447922,
+    "circle_centre_x": 0.75,
+    "fit_centre": [0.75, 0.000358814577455612, -0.004814661454696883],
+    "max_residual_m": 1.4432899320127035e-15,
+    "point_count": 137,
+    "closed_branch_count": 1,
+    "convergence_pairwise_order_rho": [1.9790717973756144, 1.946874791671246],
+    "rel_error_by_grid_rho": [0.00010502546896576629, 2.664002664465262e-05, 6.909823350295729e-06]
+  },
+  "ref": {
+    "plane_offset_x0": 0.75,
+    "circle_radius_rho": 0.6614378277661477,
+    "circle_centre_x": 0.75
+  },
+  "rel_error": {
+    "plane_offset_x0": 0.0,
+    "circle_radius_rho": 2.664002664465262e-05,
+    "circle_centre_x": 0.0,
+    "tolerance_rel_tol": 0.001,
+    "within_tolerance": true
+  },
+  "ref_check": "Spec values independently re-derived from analytic geometry: x0=(R1^2-R2^2+d^2)/(2d)=(1.0-0.64+1.44)/2.4=0.75, rho=sqrt(1.0^2-0.75^2)=sqrt(0.4375)=0.6614378277661477. Formula matches the standard sphere-sphere intersection closed form (MathWorld 'Sphere-Sphere Intersection'; d1=(r1^2-r2^2+d^2)/(2d)). Point validation: sample points (x0, rho cos t, rho sin t) lie on both spheres to 0.0 m. run.py also recomputes the closed form from case.json geometry and asserts spec agreement within 1e-12 relative (signed_diff all 0.0).",
+  "tamper_check": "git diff main...HEAD touches only new files (benchmarks/CAD-SPHERE-SPHERE-INTERSECT-CIRCLE/{case.json,run.py,verdict.json}, post_report_m35751.py, tools/gen_fig_m35751.py); no modification to tensorcad/surface_intersection.py, existing benchmarks, ref values, or tolerances. case.json tolerance.rel_tol=0.001 and ref values identical to the task specification. Kernel source contains no literals from the case (0.75/0.6614/0.8/1.2/0.4375 absent); it implements genuine marching squares (sign changes on grid edges, asymptotic decider for saddles), bisection root location on edges and Newton refinement, with SpherePatch/sphere_implicit as callables. run.py computes got from returned curve points; an independent script invoking surface_surface_intersection directly reproduced the same 137 points, centroid (0.75, 3.588145774556e-04, -4.81466145469688e-03), RMS radius 0.6614202070447922 and max residual 1.443e-15 m, so got is not hardcoded.",
+  "independent_recompute": {
+    "tool": "standalone python script calling tensorcad.surface_intersection directly (not run.py)",
+    "point_count": 137,
+    "fit_radius_rms": 0.6614202070447922,
+    "fit_plane_offset_x": 0.75,
+    "max_two_sphere_residual_m": 1.4432899320127035e-15,
+    "matches_run_py": true
+  },
+  "supporting_tests": {
+    "pytest tests/test_surface_intersection.py": "35 passed"
+  },
+  "severity_findings": [
+    {
+      "severity": "info",
+      "finding": "Circle radius error 2.66e-5 is discretization (chord/polyline RMS) error, not a kernel defect: converges monotonically at measured order ~1.98/1.95 (expected O(h^2)) across 48/96/192 grids, and each extracted point lies on both spheres to 1.44e-15 m.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "finding": "Fit centre y/z deviate by ~3.6e-4 / ~4.8e-3 m because the marching point set is slightly non-uniform in arc length; this is explicitly declared in case.json interpretation_limits and does not affect the acceptance quantity (circle_radius_rho).",
+      "blocking": false
+    }
+  ],
+  "checks_not_run": [
+    "knowledge_base/negative_knowledge_ledger/oss_solutions query (keywords='TensorCAD') not executed in this worktree (no DB credentials checked); no bearing on numeric verdict",
+    "Grazing/tangential-contact sphere configurations are out of scope of the benchmark and were not tested"
+  ],
+  "independence_limitations": "Auditor shares the same repository object store and kernel with the previous round; independence is limited to re-running from the clean spec, re-deriving the closed form independently, reading kernel source, and recomputing the fit with a separate script. Model/agent is same family as the original reviewer.",
+  "evidence": [
+    "benchmarks/CAD-SPHERE-SPHERE-INTERSECT-CIRCLE/case.json",
+    "benchmarks/CAD-SPHERE-SPHERE-INTERSECT-CIRCLE/run.py",
+    "benchmarks/CAD-SPHERE-SPHERE-INTERSECT-CIRCLE/verdict.json",
+    "benchmarks/CAD-SPHERE-SPHERE-INTERSECT-CIRCLE/audit.json",
+    "tensorcad/surface_intersection.py",
+    "tests/test_surface_intersection.py",
+    "git diff main...de534ad4"
+  ],
+  "disposition": "approve"
+}
