@@ -1,0 +1,36 @@
+{
+  "code": "CAD-MIDSURFACE-SPHERE",
+  "title": "Mid-surface of a spherical shell: ray-cast wall pairing recovers the analytic mid-radius sphere",
+  "physics": "The mid-surface of a thin spherical shell (outer radius R, thickness t) is the concentric sphere of radius R-t/2; the ray-cast mid-surface extractor must pair each outer face with its antiparallel inner partner and displace it by -n*t/2 to recover that sphere's radius.",
+  "params": {
+    "R_m": 1.0,
+    "rings": 64,
+    "segments": 128,
+    "thickness_m": 0.1,
+    "primary_metric": "mid_radius = mean distance of mid-surface vertices from the origin (gates the verdict)",
+    "diagnostic_metric": "mid_area = mesh area of the mid-surface (reported, not gating): a design-time smoke test at rings=32/segments=64 found the vertex radii exact at 0.950 but the mesh area ~10 % high, i.e. the extracted mid-surface triangles do not tile the mid-sphere cleanly; the diagnostic is meant to surface that mesh-quality limitation honestly",
+    "convergence_ladder": [[16, 32], [32, 64], [64, 128]]
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 0.95,
+      "source": "closed form R-t/2 for a shell of outer radius R and thickness t; the index-averaged midpoint of two co-radial vertices at R and R-t is exactly R-t/2",
+      "locator": "1.0-0.1/2=0.95",
+      "quantity": "mid_radius"
+    },
+    {
+      "unit": "m^2",
+      "value": 11.341149479459153,
+      "source": "closed form 4*pi*(R-t/2)^2; computed at full double precision (diagnostic reference)",
+      "locator": "4*pi*0.95^2=11.341149479459153",
+      "quantity": "mid_area"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.001,
+    "quantity": "mid_radius"
+  },
+  "suggested_command": "python benchmarks/CAD-MIDSURFACE-SPHERE/run.py --out runs/case_cad_midsurface_sphere",
+  "compute_estimate": "~3 min CPU"
+}

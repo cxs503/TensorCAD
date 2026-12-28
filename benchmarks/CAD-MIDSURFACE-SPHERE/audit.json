@@ -1,0 +1,60 @@
+{
+  "mission_id": "m35772",
+  "round": "R1-independent-review",
+  "benchmark_code": "CAD-MIDSURFACE-SPHERE",
+  "reviewed_mission": "m35753",
+  "verdict": "PASS",
+  "rerun_got": {
+    "mid_radius": 0.9500464714252436,
+    "mid_area": 12.560063371700007,
+    "source_faces": 32768,
+    "paired_faces": 32509,
+    "unpaired_faces": 259,
+    "paired_fraction": 0.992095947265625,
+    "mean_thickness": 0.09994775078176597,
+    "min_thickness": 0.03124059233458916,
+    "max_thickness": 0.10011298101469174,
+    "mid_vertex_count": 32514,
+    "mid_face_count": 16129,
+    "wall_time_s": 82.21
+  },
+  "rel_error": {
+    "mid_radius": 4.8917289730116295e-05,
+    "mid_area": 0.10747710313214061
+  },
+  "tolerance": {
+    "rel_tol": 0.001,
+    "quantity": "mid_radius",
+    "gate": "PASS (|rel_err| = 4.8917e-05 <= 1e-3)"
+  },
+  "ref_check": "Independent re-derivation of both spec references: (1) mid_radius = R - t/2 = 1.0 - 0.1/2 = 0.95 exactly (closed form, trivially verifiable); (2) mid_area = 4*pi*(R-t/2)^2 = 4*pi*0.95^2 = 11.341149479459153 exactly (computed at full double precision in an independent python3 -c check; matches the spec value to 0 ulp). Repo-internal independent source: examples/midsurface/run_example.py line 462 states the sphere mid-surface reference is the exact offset surface '4 pi (R - t/2)^2', and docs/midsurface.md documents the same closed-form physics (mid-surface of a sphere = R - t/2, translated-facet area surplus = t/R). The run.py additionally cross-checks the closed form against the index-averaged midpoint route (mid_surface_between on two co-radial lat-long spheres), which agrees to <1e-12 (ref mid_radius_via_index_midpoint = 0.9499999999998753). No reference-source mismatch found.",
+  "tamper_check": "git diff main...HEAD (after merge of agent/m35753) shows exactly 3 new files: benchmarks/CAD-MIDSURFACE-SPHERE/{case.json, run.py, verdict.json} -- no modification to any pre-existing ref/tolerance/test file, no relaxation of the acceptance gate. run.py contains no hardcoded 'got' values: the only literal '0.95' is in the docstring (R - t/2 = 0.95); all got metrics (mid_radius, mid_area, paired/unpaired counts, thickness stats) are computed live from tensorcad.midsurface.extract_midsurface on a freshly built sphere_skin mesh. The spec's tolerance (rel_tol=0.001 on mid_radius) is read from case.json and applied verbatim. The mid_area is explicitly declared 'diagnostic, not gating' in both case.json and run.py, and its +10.75% surplus is honestly reported (translated triangles keep the outer sphere's size -- a documented mesh-quality limitation, not a hidden failure).",
+  "reproduction": {
+    "method": "Independent rerun on the cluster (job cj16474, node a100) via run_compute: 'python benchmarks/CAD-MIDSURFACE-SPHERE/run.py --out runs/case_cad_midsurface_sphere' (stage_dir = this worktree, config unchanged from the committed case.json).",
+    "bitwise_match_with_m35753": {
+      "mid_radius": "identical (0.9500464714252436)",
+      "mid_area": "identical (12.560063371700007)",
+      "rel_error_mid_radius": "identical (4.8917289730116295e-05)",
+      "paired_faces": "identical (32509)",
+      "unpaired_faces": "identical (259)",
+      "convergence_ladder": "identical on all 3 rungs",
+      "observed_orders": "identical ([2.0005916685213827, 2.0020682567230534])",
+      "mean_thickness": "differs at 5.9e-15 absolute (0.0999477507817719 vs 0.09994775078176597) -- floating-point summation noise, 8 orders below the 1e-3 gate, non-material"
+    }
+  },
+  "independent_checks": {
+    "rel_error_recomputed": "(0.9500464714252436 - 0.95) / 0.95 = 4.89172897301163e-05 (matches reported value)",
+    "convergence_order_recomputed": "log(7.841210e-04 / 1.959499e-04)/log(2) = 2.0006; log(1.959499e-04 / 4.891729e-05)/log(2) = 2.0021 (matches reported [2.00, 2.00], O(h^2))",
+    "mid_area_diagnostic_physics": "got mid_area 12.5600633717 ~= outer-sphere area 4*pi*1^2 = 12.5663706144 minus the 259 unpaired faces' area -- consistent with the documented 'translated triangles keep the outer sphere's size' limitation; the +10.75% surplus vs the true mid-sphere area 11.3411494795 is the expected t/R = 10% translation surplus plus faceting residual",
+    "gate_verdict": "PASS -- the gating metric (mid_radius) has |rel_err| = 4.8917e-05, 20x below the 1e-3 tolerance"
+  },
+  "evidence": [
+    "runs/case_cad_midsurface_sphere/results.json (independent rerun, job cj16474)",
+    "runs/case_cad_midsurface_sphere/convergence.png (independent rerun figure)",
+    "benchmarks/CAD-MIDSURFACE-SPHERE/verdict.json (committed m35753 artifact, bit-identical to the rerun for all gating metrics)",
+    "examples/midsurface/run_example.py (line 462: sphere mid-surface reference = 4 pi (R - t/2)^2)",
+    "docs/midsurface.md (documents the R - t/2 mid-radius physics and the translated-facet area surplus)",
+    "git diff main...HEAD (tamper check: only the 3 benchmark files added)"
+  ],
+  "notes": "Independent review R1 of m35753 (CAD-MIDSURFACE-SPHERE). The previous round's PASS claim is confirmed: the ray-cast wall-pairing mid-surface extractor recovers the analytic mid-radius sphere (R - t/2 = 0.95) to 4.89e-05 relative error on the 64x128 grid, 20x inside the 1e-3 gate, with clean O(h^2) convergence on the (16,32)->(32,64)->(64,128) ladder. The mid_area diagnostic (+10.75% surplus) is a documented, non-gating mesh-quality limitation (translated triangles keep the outer sphere's size) and is reported honestly. No tampering, no reference mismatch, no hardcoded results found."
+}
