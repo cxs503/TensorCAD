@@ -1,0 +1,41 @@
+{
+  "code": "CAD-LOFT-SPHERE-EXACT",
+  "title": "NURBS loft through the exact rational circles of a sphere: radial deviation + area vs the analytic sphere",
+  "physics": "Skin a NURBS surface through the exact rational circles r(x)=sqrt(R^2-x^2) that section a sphere; because the section radius varies non-linearly (a quarter-circle envelope) the loft is an approximation, so the case measures the loft kernel's interpolation error on a curved section envelope.",
+  "params": {
+    "R_m": 1.0,
+    "x_range": [-1.0, 1.0],
+    "degree_u": 3,
+    "area_order": 24,
+    "section_arcs": 4,
+    "station_ladder": [5, 10, 20, 40],
+    "radial_samples_u": 20001,
+    "radial_samples_v": 7,
+    "radial_deviation_gate_m": 0.02,
+    "radial_deviation_gate_rationale": "The reference for max_radial_deviation is 0, so a relative error is undefined; the predeclared absolute gate is rel_tol * R = 0.02 * 1.0 m = 0.02 m (equivalently max_radial_deviation / R <= rel_tol), fixed before running.",
+    "station_convention": "uniform x stations over x_range, endpoints included; the pole sections (x = +/-R) are built by scaling the exact rational unit circle control points by r(x) = 0, i.e. degenerate exact rings at the poles",
+    "acceptance_rung": 40
+  },
+  "ref": [
+    {
+      "unit": "m^2",
+      "value": 12.566370614359172,
+      "source": "closed form 4*pi*R^2 for a sphere of radius R=1.0; computed at full double precision",
+      "locator": "4*pi*1.0^2=12.566370614359172",
+      "quantity": "surface_area"
+    },
+    {
+      "unit": "m",
+      "value": 0.0,
+      "source": "the exact sphere has every surface point at radius R=1.0, so the analytic radial deviation is 0; the measured deviation is the loft error",
+      "locator": "R=1.0",
+      "quantity": "max_radial_deviation"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "surface_area"
+  },
+  "suggested_command": "python benchmarks/CAD-LOFT-SPHERE-EXACT/run.py --out runs/case_cad_loft_sphere_exact",
+  "compute_estimate": "~2 min CPU"
+}

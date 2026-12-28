@@ -44,6 +44,7 @@ python benchmarks/<CODE>/run.py --out runs/case_<code>
 Writes `result.json` (TensorBench benchmark-result schema v1.0.0) and
 `results.json` into the output directory, and the committed `verdict.json` into
 the case directory. Exits non-zero when a gate breaks.
+| CAD-LOFT-SPHERE-EXACT | NURBS loft through the exact rational circles r(x)=sqrt(R^2-x^2) of a sphere (R=1, degree_u=3, arcs=4, poles as degenerate exact rings) on the station ladder [5,10,20,40]; surface area vs 4*pi*R^2 and max radial deviation | |P|-R | vs 0 | closed form 4*pi*R^2 (re-derived by composite Simpson on the surface-of-revolution integral, rel diff 1e-14); radial reference 0; independent area route by Pappus polyline revolution, `tensorcad/loft.py::loft_sections` | rel_tol 0.02 on surface_area (acceptance rung n=40) + abs_tol 0.02 m on max_radial_deviation | PASS (m35752) |
 
 ## Adding a case
 

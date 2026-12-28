@@ -1,0 +1,33 @@
+{
+  "mission_id": "35756",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "surface_area": 12.566370614359172,
+    "max_radial_deviation": 0.0
+  },
+  "got": {
+    "surface_area": 12.566361668192293,
+    "max_radial_deviation": 1.4056929449113298e-05
+  },
+  "rel_error": {
+    "surface_area": 7.119133402826229e-07,
+    "max_radial_deviation_abs": 1.4056929449113298e-05,
+    "max_radial_deviation_over_R": 1.4056929449113298e-05
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "surface_area",
+    "radial_deviation_gate_m": 0.02
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m35752 && python benchmarks/CAD-LOFT-SPHERE-EXACT/run.py --out runs/case_cad_loft_sphere_exact",
+  "artifacts": [
+    "benchmarks/CAD-LOFT-SPHERE-EXACT/case.json",
+    "benchmarks/CAD-LOFT-SPHERE-EXACT/run.py",
+    "benchmarks/CAD-LOFT-SPHERE-EXACT/README.md",
+    "benchmarks/CAD-LOFT-SPHERE-EXACT/verdict.json",
+    "runs/case_cad_loft_sphere_exact/results.json",
+    "runs/case_cad_loft_sphere_exact/result.json"
+  ],
+  "notes": "Acceptance rung = 40 uniform stations over x in [-1.0, 1.0] (poles included as degenerate exact rings of r(x)=0, built by scaling the exact rational unit circle, arcs=4; degree_u=3; area order=24). surface_area got 12.566361668192 m^2 vs closed form 4*pi*R^2 = 12.566370614359172 m^2, rel_error 7.119e-07 <= 0.02. max_radial_deviation got 1.406e-05 m vs analytic 0; since the reference is 0 the relative error is undefined, so the predeclared absolute gate rel_tol*R = 0.02 m is used (equivalently max_radial_deviation/R = 1.406e-05). Independent area route (surface-of-revolution polyline on the v=0 profile, no surface Jacobian): rel_error 7.152e-07. Station ladder area rel errors: n=5: 1.338e-02, n=10: 1.342e-04, n=20: 1.316e-06, n=40: 7.119e-07; max radial deviations: n=5: 2.875e-02, n=10: 8.657e-04, n=20: 1.338e-05, n=40: 1.406e-05. The radial deviation is non-monotone between 20 and 40 stations (1.34e-5 -> 1.41e-5) because the chord-mean loft parameterisation clusters spans differently near the degenerate pole rings, where r(x)=sqrt(R^2-x^2) has an infinite slope; by 80/160 stations it drops to 4.86e-6 / 1.37e-6. Reference values cross-checked against 4*pi*R^2 and the surface-of-revolution integral (rel diff 0.00e+00)."
+}

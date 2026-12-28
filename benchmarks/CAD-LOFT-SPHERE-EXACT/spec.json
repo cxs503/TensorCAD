@@ -1,0 +1,28 @@
+{
+  "benchmark": "CAD-LOFT-SPHERE-EXACT",
+  "workload": {
+    "kind": "nurbs_loft",
+    "description": "Loft `circle_curve(1.0, arcs=4)` control points scaled by the sphere section radius r(x)=sqrt(R^2-x^2) at uniform x stations over [-R, R], x poles included as degenerate rings, degree_u=3; evaluate the surface area by Gauss-Legendre (order 24) and the max radial deviation | |P|-R | over a 20001-point u scan.",
+    "station_ladder": [5, 10, 20, 40],
+    "acceptance_rung": 40
+  },
+  "metrics": {
+    "surface_area": {
+      "unit": "m^2",
+      "reference": 12.566370614359172,
+      "reference_source": "closed form 4*pi*R^2, R=1.0"
+    },
+    "max_radial_deviation": {
+      "unit": "m",
+      "reference": 0.0,
+      "reference_source": "exact sphere has every point at radius R=1.0"
+    }
+  },
+  "acceptance": {
+    "criteria": {
+      "surface_area": {"rel_tol": 0.02},
+      "max_radial_deviation": {"abs_tol": 0.02}
+    },
+    "rationale": "The predeclared gate from the design brief is rel_tol 0.02 on the surface area vs the closed form 4*pi*R^2. Because max_radial_deviation has a zero reference, its gate is the predeclared abs_tol = rel_tol * R = 0.02 m (equivalently max_radial_deviation / R <= rel_tol). The area gate is deliberately loose: the loft through the exact rational circles is already at 1e-6 relative error with 20 stations."
+  }
+}
