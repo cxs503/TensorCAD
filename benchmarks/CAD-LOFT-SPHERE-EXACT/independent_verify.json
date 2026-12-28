@@ -1,0 +1,25 @@
+{
+  "reference_rederivation": {
+    "closed_form": 12.566370614359172,
+    "declared": 12.566370614359172,
+    "revolution_simpson": 12.566370614359048,
+    "revolution_vs_closed_rel_diff": 9.895059008997608e-15
+  },
+  "area_routes": {
+    "gauss_order_24": 12.566361668192293,
+    "polyline_revolution": 12.566361657947294,
+    "polyline_rel_error_vs_closed": 7.127286114400484e-07,
+    "gauss_vs_polyline_rel_diff": 8.152717384930798e-10
+  },
+  "radial_deviation": {
+    "independent_max_deviation": 1.4056932888473206e-05,
+    "fixed_u_circle_radius_spread": 5.551115123125783e-16
+  },
+  "mutation_check": {
+    "tightened_rel_tol": 1e-08,
+    "area_rel_error": 7.119133402826229e-07,
+    "would_pass_at_tightened_tol": false
+  },
+  "declared_rel_tol": 0.02,
+  "pass_consistent_with_runner": true
+}

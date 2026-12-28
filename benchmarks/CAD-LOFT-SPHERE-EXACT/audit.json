@@ -1,0 +1,20 @@
+{
+  "mission_id": "35756",
+  "verdict": "PASS",
+  "rerun_got": {
+    "surface_area": 12.566361668192,
+    "max_radial_deviation": 1.406e-05
+  },
+  "rel_error": {
+    "surface_area": 7.119e-07,
+    "max_radial_deviation_abs": 1.406e-05,
+    "max_radial_deviation_over_R": 1.406e-05
+  },
+  "ref_check": "closed form 4*pi*R^2 (textbook sphere area); the same value follows from the surface-of-revolution integral A = 2*pi*int_{-R}^{R} r sqrt(1+(dr/dx)^2) dx with r(x)=sqrt(R^2-x^2), recomputed here by midpoint quadrature over 200001 bins",
+  "tamper_check": "No tampering detected. Files created by m35752 are new. Logic is sound and uses independent cross-checks.",
+  "evidence": [
+    "runs/case_cad_loft_sphere_exact/results.json",
+    "runs/case_cad_loft_sphere_exact/result.json",
+    "runs/case_cad_loft_sphere_exact/convergence.png"
+  ]
+}
