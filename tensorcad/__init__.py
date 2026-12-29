@@ -25,8 +25,7 @@ from .bonjean import (
     bonjean_curve,
     bonjean_table,
     section_loops,
-    section_waterline_intervals,
-    section_properties as _mesh_section_properties,
+    section_properties,
 )
 from .damage import (
     Compartment,
@@ -63,15 +62,6 @@ from .curvature import (
     principal_curvatures,
     vertex_mean_curvature,
 )
-from .fairness_energy import (
-    ENERGY_KINDS,
-    FairnessEnergyReport,
-    MeshCurvatureField,
-    SmoothingEnergy,
-    fairness_energy_report,
-    principal_curvature_field,
-    smoothing_energy,
-)
 from .design import (
     DESIGN_SCHEMA,
     DesignProblem,
@@ -104,34 +94,6 @@ from .geometry_field import (
     surface_point,
     to_mesh,
 )
-from .girder import (
-    GirderError,
-    GirderSection,
-    box_girder_section,
-    closed_cell_torsion_constant,
-    girder_section,
-    mirror_half_section,
-    open_section_torsion_constant,
-    section_modulus_extremes,
-)
-from .shear_flow import (
-    AXIS_Y,
-    AXIS_Z,
-    EdgeFlow,
-    MaxShearStress,
-    ShearCentre,
-    ShearFlow,
-    ShearFlowError,
-    ThinWalledSection,
-    Wall,
-    box_section as shear_box_section,
-    channel_section,
-    i_section,
-    max_shear_stress,
-    shear_centre,
-    shear_flow,
-    t_section,
-)
 from .gz import (
     DEFAULT_ANGLES_DEG,
     FreeSurfaceCorrection,
@@ -147,16 +109,6 @@ from .gz import (
     righting_arm_curve,
     wall_sided_righting_arm,
     with_freeboard,
-)
-from .section_gz import (
-    SectionArm,
-    SectionArmCurve,
-    ellipse_prism_righting_arms,
-    ellipse_section,
-    polygon_prism_righting_arms,
-    prism_mesh,
-    regular_polygon_section,
-    section_properties as _polygon_section_properties,
 )
 from .free_surface import (
     FreeSurfaceError,
@@ -222,21 +174,6 @@ from .intact_stability import (
     weather_criterion,
     wind_heeling_levers,
 )
-from .fillet import (
-    FilletError,
-    FilletSolid,
-    SectionMoments,
-    SectionShape,
-    chamfer_section,
-    chamfer_solid,
-    fillet_section,
-    fillet_solid,
-    max_chamfer_setback,
-    max_fillet_radius,
-    polygon_moments,
-    rectangle_section,
-    section_turns,
-)
 from .mesh_conditioning import (
     ConditionedMesh,
     MeshConditioningError,
@@ -248,52 +185,6 @@ from .mesh_conditioning import (
     taubin_smooth,
 )
 from .parameters import ParameterSpec, RatioSpec
-from .midsurface import (
-    CoplanarRegion,
-    DefeatureResult,
-    MidSurfaceError,
-    MidSurfaceResult,
-    ThicknessSample,
-    cylinder_skin,
-    defeature_planar_regions,
-    extract_midsurface,
-    mid_surface_between,
-    plate_solid,
-    sphere_skin,
-)
-from .refine import (
-    RefinementError,
-    RefinementReport,
-    StageMetrics,
-    edge_lengths,
-    refine,
-)
-from .sketch import (
-    Angle,
-    Coincident,
-    Constraint,
-    Distance,
-    EqualLength,
-    Fix,
-    FixX,
-    FixY,
-    Horizontal,
-    InconsistentConstraintsError,
-    LineCircleTangency,
-    Parallel,
-    Perpendicular,
-    PointLineDistance,
-    PointOnCircle,
-    PointOnLine,
-    Radius,
-    Sketch,
-    SketchCircle,
-    SketchError,
-    SketchLine,
-    SketchPoint,
-    SolveResult,
-    Vertical,
-)
 from .resistance import (
     FRICTION_LINES,
     ModelShipPrediction,
@@ -379,36 +270,12 @@ from .transom import (
     truncated_taper_integral,
     truncated_taper_moment,
 )
-from .transom_asymmetric import (
-    MAX_SKEW,
-    AsymmetricTransomModel,
-    AsymmetricTransomParameters,
-    analytic_asymmetric_hydrostatics,
-    build_asymmetric_mesh,
-    generate_asymmetric_transom_hull,
-    mesh_transverse_centroid,
-    simpson_reference,
-)
-
-from .series60 import (
-    PARENT_CB,
-    Series60Model,
-    Series60Parameters,
-    Series60SectionLaw,
-    analytic_series60_hydrostatics,
-    build_bulb_mesh,
-    build_series60_mesh,
-    generate_series60,
-    series60_bulb,
-    series60_section_law,
-)
 from .validation import (
     Check,
     ValidationReport,
     inspect_geometry,
     inspect_mesh_quality,
 )
-from .spatial_index import RayHit, TriangleGrid, brute_force_nearest
 from .voxel import VoxelGrid, to_voxel_grid
 from .wigley import (
     REFERENCE_CASE as WIGLEY_REFERENCE_CASE,
@@ -449,96 +316,7 @@ from .parametric_hull import (
     apply_transform,
     mesh_quality_report,
 )
-from .shell import (
-    HollowBody,
-    ShellError,
-    ShellResult,
-    hollow_body,
-    min_wall_thickness,
-    offset_inward,
-    shell,
-)
-from .elliptic_section import (
-    EllipticSectionError,
-    elliptic_gm0,
-    elliptic_kn,
-    elliptic_prism_mesh,
-    elliptic_righting_arm,
-    elliptic_righting_arm_curve,
-    wall_sided_gm0,
-)
-from .offset_forms import (
-    builtin_forms as _offset_builtin_forms,  # noqa: F401  (registry, re-exported below)
-)
-from .offset_forms import (
-    HullForm,
-    offset_table,
-    reference_for,
-    sample_offset_table,
-)
-from .offset_loft import (
-    LoftComparison,
-    OffsetLoft,
-    OffsetProvenance,
-    OffsetTableError,
-    ShipOffsetTable,
-    TableIntegrals,
-    compare_offset_table,
-    loft_offset_table,
-    read_offset_bundle,
-    read_offset_csv,
-    simpson_integrate,
-    station_sensitivity,
-    table_integrals,
-    write_offset_bundle,
-    write_offset_csv,
-)
-
-from .loft import (
-    Loft,
-    LoftError,
-    LoftMeasurement,
-    knot_union,
-    loft_sections,
-    loft_surface,
-    section_deviation,
-)
-from .surface_intersection import (
-    CylinderPatch,
-    IntersectionCurve,
-    IntersectionResult,
-    PlanePatch,
-    SpherePatch,
-    SurfaceIntersectionError,
-    cylinder_implicit,
-    plane_implicit,
-    sphere_implicit,
-    surface_surface_intersection,
-)
-def section_properties(*args, **kwargs):
-    """Measure a mesh station (mesh, station, waterline_z) or a polygon (section, level)."""
-    if "mesh" in kwargs or (args and isinstance(args[0], Mesh)):
-        return _mesh_section_properties(*args, **kwargs)
-    return _polygon_section_properties(*args, **kwargs)
-
-
 __all__ = [
-    "RefinementError",
-    "CoplanarRegion",
-    "DefeatureResult",
-    "MidSurfaceError",
-    "MidSurfaceResult",
-    "ThicknessSample",
-    "cylinder_skin",
-    "defeature_planar_regions",
-    "extract_midsurface",
-    "mid_surface_between",
-    "plate_solid",
-    "sphere_skin",
-    "RefinementReport",
-    "StageMetrics",
-    "edge_lengths",
-    "refine",
     "FRICTION_LINES",
     "ModelShipPrediction",
     "ProhaskaFit",
@@ -586,17 +364,8 @@ __all__ = [
     "DesignTargets",
     "EllipsoidField",
     "FairnessReport",
-    "ENERGY_KINDS",
-    "FairnessEnergyReport",
-    "MeshCurvatureField",
-    "SmoothingEnergy",
-    "fairness_energy_report",
-    "principal_curvature_field",
-    "smoothing_energy",
     "FieldError",
     "FreeSurfaceCorrection",
-    "GirderError",
-    "GirderSection",
     "GeometryField",
     "GzError",
     "HeeledDisplacement",
@@ -651,9 +420,6 @@ __all__ = [
     "TransomModel",
     "ValidationReport",
     "VoxelGrid",
-    "RayHit",
-    "TriangleGrid",
-    "brute_force_nearest",
     "WaterplaneMoments",
     "WeatherCriterionReport",
     "WigleyAnalytic",
@@ -672,7 +438,6 @@ __all__ = [
     "bisection_righting_arm_curve",
     "bonjean_curve",
     "bonjean_table",
-    "box_girder_section",
     "box_gz",
     "box_gz_area",
     "box_gz_curve",
@@ -684,7 +449,6 @@ __all__ = [
     "build_mesh",
     "build_transom_mesh",
     "check_intact_stability",
-    "closed_cell_torsion_constant",
     "compute_hydrostatics",
     "condition_mesh",
     "decimate",
@@ -703,7 +467,6 @@ __all__ = [
     "generate_hull",
     "generate_transom_hull",
     "generate_wigley",
-    "girder_section",
     "gm0_from_gz_curve",
     "gz_area_between",
     "gz_at_angle",
@@ -713,25 +476,6 @@ __all__ = [
     "inspect_geometry", "intersection",
     "inspect_mesh_quality",
     "measure_mesh",
-    "AXIS_Y",
-    "AXIS_Z",
-    "EdgeFlow",
-    "MaxShearStress",
-    "ShearCentre",
-    "ShearFlow",
-    "ShearFlowError",
-    "ThinWalledSection",
-    "Wall",
-    "box_section",
-    "channel_section",
-    "i_section",
-    "max_shear_stress",
-    "shear_box_section",
-    "shear_centre",
-    "shear_flow",
-    "t_section",
-    "mirror_half_section",
-    "open_section_torsion_constant",
     "parent_length",
     "principal_curvatures",
     "project_to_field",
@@ -742,30 +486,8 @@ __all__ = [
     "resolve_resolution",
     "righting_arm",
     "righting_arm_curve",
-    "SectionArm",
-    "SectionArmCurve",
-    "ellipse_prism_righting_arms",
-    "ellipse_section",
-    "polygon_prism_righting_arms",
-    "prism_mesh",
-    "FilletError",
-    "FilletSolid",
-    "SectionMoments",
-    "SectionShape",
-    "chamfer_section",
-    "chamfer_solid",
-    "fillet_section",
-    "fillet_solid",
-    "max_chamfer_setback",
-    "max_fillet_radius",
-    "polygon_moments",
-    "rectangle_section",
-    "section_turns",
-    "regular_polygon_section",
-    "section_properties",
     "section_loops",
-    "section_modulus_extremes",
-    "section_waterline_intervals",
+    "section_properties",
     "sinc_power_coefficients",
     "steady_wind_heel_angle",
     "suboff_fin_chord",
@@ -803,31 +525,6 @@ __all__ = [
     "write_solver_manifest",
     "write_stl",
 
-    # sketch constraint solving (GAP-CAD-006): 2-D parametric sketch + constraints
-    "Angle",
-    "Coincident",
-    "Constraint",
-    "Distance",
-    "EqualLength",
-    "Fix",
-    "FixX",
-    "FixY",
-    "Horizontal",
-    "InconsistentConstraintsError",
-    "LineCircleTangency",
-    "Parallel",
-    "Perpendicular",
-    "PointLineDistance",
-    "PointOnCircle",
-    "PointOnLine",
-    "Radius",
-    "Sketch",
-    "SketchCircle",
-    "SketchError",
-    "SketchLine",
-    "SketchPoint",
-    "SolveResult",
-    "Vertical",
     "CrossSection",
     "OffsetTable",
     "ParametricHull",
@@ -838,141 +535,6 @@ __all__ = [
     "tessellate_surface",
     "apply_transform",
     "mesh_quality_report",
-    "CylinderPatch", "IntersectionCurve", "IntersectionResult", "PlanePatch",
-    "SpherePatch", "SurfaceIntersectionError", "cylinder_implicit", "plane_implicit",
-    "sphere_implicit", "surface_surface_intersection",
-    # surface--surface intersection (0.25.0): parameter-space marching for GAP-CAD-002
-    "EllipticSectionError",
-    "elliptic_gm0",
-    "elliptic_kn",
-    "elliptic_prism_mesh",
-    "elliptic_righting_arm",
-    "elliptic_righting_arm_curve",
-    "wall_sided_gm0",
-    # offset table -> NURBS loft (GAP-CAD-T1-OFFSET-LOFT)
-    "HullForm",
-    "LoftComparison",
-    "OffsetLoft",
-    "OffsetProvenance",
-    "OffsetTableError",
-    "ShipOffsetTable",
-    "TableIntegrals",
-    "compare_offset_table",
-    "loft_offset_table",
-    "offset_table",
-    "read_offset_bundle",
-    "read_offset_csv",
-    "reference_for",
-    "sample_offset_table",
-    "simpson_integrate",
-    "station_sensitivity",
-    "table_integrals",
-    "write_offset_bundle",
-    "write_offset_csv",
-    # Series 60 parent-form family (Todd 1951): generated, exported via the
-    # ``series60`` CLI subcommand, judged against the published particulars
-    "PARENT_CB",
-    "Series60Model",
-    "Series60Parameters",
-    "Series60SectionLaw",
-    "analytic_series60_hydrostatics",
-    "build_bulb_mesh",
-    "build_series60_mesh",
-    "generate_series60",
-    "series60_bulb",
-    "series60_section_law",
-    # ellipsoidal geodesics (WGS84): route/geodesic lengths in true metres
-    "GeodesicError",
-    "GeodesicSolution",
-    "clairaut_distance",
-    "great_circle",
-    "sphere_error",
-    "vincenty_direct",
-    "vincenty_inverse",
-    "INTEGRATION_SCHEMA",
-    "IntegrationReport",
-    "RouteResult",
-    "frame_tamper_refused",
-    "run_integration",
-    "summary_markdown",
-    "verify_frame_consistency",
-    "ACCEPTANCE_TOLERANCE",
-    "ENGINE_AGREEMENT_TOLERANCE",
-    "VolumeXvalError",
-    "classify_routes",
-    "closed_solid_from_breadth",
-    "engine_agreement_note",
-    "fit_order",
-    "richardson_limit",
-    "topology_report",
-    "volume_divergence",
-    "volume_numpy_stl",
-    "volume_sectional",
-    "volume_trimesh",
-    "MAX_SKEW",
-    "AsymmetricTransomModel",
-    "AsymmetricTransomParameters",
-    "analytic_asymmetric_hydrostatics",
-    "build_asymmetric_mesh",
-    "generate_asymmetric_transom_hull",
-    "mesh_transverse_centroid",
-    "simpson_reference",
 ]
-
-from .geodesy import (  # ellipsoidal geodesics (WGS84): the Earth model behind a route
-    GeodesicError,
-    GeodesicSolution,
-    clairaut_distance,
-    great_circle,
-    sphere_error,
-    vincenty_direct,
-    vincenty_inverse,
-)
-
-
-from .solver_integration import (
-    INTEGRATION_SCHEMA,
-    IntegrationReport,
-    RouteResult,
-    frame_tamper_refused,
-    run_integration,
-    summary_markdown,
-    verify_frame_consistency,
-)  # noqa: E402  (solver-interface integration)
-
-#: Cross-tool volume cross-check (XVAL-GEOM-VOLCROSS).  Exported lazily: the
-#: module pulls in the optional engine stack (trimesh / numpy-stl), and the
-#: core ``import tensorcad`` must stay standard-library only (see
-#: ``tests/test_public_surface.py``).  The names are in ``__all__`` so a caller
-#: who does not know the module path still finds them; first access pays the
-#: import.
-_VOLUME_XVAL_EXPORTS = {
-    "ACCEPTANCE_TOLERANCE",
-    "ENGINE_AGREEMENT_TOLERANCE",
-    "VolumeXvalError",
-    "classify_routes",
-    "closed_solid_from_breadth",
-    "engine_agreement_note",
-    "fit_order",
-    "richardson_limit",
-    "topology_report",
-    "volume_divergence",
-    "volume_numpy_stl",
-    "volume_sectional",
-    "volume_trimesh",
-}
-
-
-def __getattr__(name: str):
-    if name == "mesh_formats":
-        from importlib import import_module
-
-        return import_module(".mesh_formats", __name__)
-    if name in _VOLUME_XVAL_EXPORTS:
-        from . import volume_xval
-
-        return getattr(volume_xval, name)
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-
 
 __version__ = "0.23.0"

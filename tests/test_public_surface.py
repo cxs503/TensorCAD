@@ -9,111 +9,7 @@ import pytest
 
 import tensorcad
 
-#: Thin-walled shear flow module (0.24.0): section model, flow field, shear centre.
-SHEAR_FLOW_API = {
-    "AXIS_Y",
-    "AXIS_Z",
-    "EdgeFlow",
-    "MaxShearStress",
-    "ShearCentre",
-    "ShearFlow",
-    "ShearFlowError",
-    "ThinWalledSection",
-    "Wall",
-    "box_section",
-    "channel_section",
-    "i_section",
-    "max_shear_stress",
-    "shear_box_section",
-    "shear_centre",
-    "shear_flow",
-    "t_section",
-}
-
-ELLIPTIC_SECTION_API = {
-    "EllipticSectionError",
-    "elliptic_gm0",
-    "elliptic_kn",
-    "elliptic_prism_mesh",
-    "elliptic_righting_arm",
-    "elliptic_righting_arm_curve",
-    "wall_sided_gm0",
-}
-
-MID_SURFACE_API = {
-    "CoplanarRegion",
-    "DefeatureResult",
-    "MidSurfaceError",
-    "MidSurfaceResult",
-    "ThicknessSample",
-    "cylinder_skin",
-    "defeature_planar_regions",
-    "extract_midsurface",
-    "mid_surface_between",
-    "plate_solid",
-    "sphere_skin",
-}
-
-ASYMMETRIC_TRANSOM_API = {
-    "MAX_SKEW",
-    "AsymmetricTransomModel",
-    "AsymmetricTransomParameters",
-    "analytic_asymmetric_hydrostatics",
-    "build_asymmetric_mesh",
-    "generate_asymmetric_transom_hull",
-    "mesh_transverse_centroid",
-    "simpson_reference",
-}
-
-SERIES60_API = {
-    "PARENT_CB",
-    "Series60Model",
-    "Series60Parameters",
-    "Series60SectionLaw",
-    "analytic_series60_hydrostatics",
-    "build_bulb_mesh",
-    "build_series60_mesh",
-    "generate_series60",
-    "series60_bulb",
-    "series60_section_law",
-}
-
-RAYCAST_API = {
-    "RayHit",
-    "TriangleGrid",
-    "brute_force_nearest",
-}
-
-SOLVER_INTEGRATION_API = {
-    "INTEGRATION_SCHEMA",
-    "IntegrationReport",
-    "RouteResult",
-    "frame_tamper_refused",
-    "run_integration",
-    "summary_markdown",
-    "verify_frame_consistency",
-}
-
 EXPECTED_API = {
-    "RefinementError",
-    "RefinementReport",
-    "StageMetrics",
-    "edge_lengths",
-    "refine",
-    "SectionArm",
-    "SectionArmCurve",
-    "ellipse_prism_righting_arms",
-    "ellipse_section",
-    "polygon_prism_righting_arms",
-    "prism_mesh",
-    "regular_polygon_section",
-
-    # fillet/chamfer of sections with exact arc moments (GAP-CAD-012)
-    "FilletError", "FilletSolid", "SectionMoments", "SectionShape",
-    "chamfer_section", "chamfer_solid", "fillet_section", "fillet_solid",
-    "max_chamfer_setback", "max_fillet_radius", "polygon_moments", "rectangle_section",
-    "section_turns",
-
     # NURBS hull surface -> body mesh -> consistency loop (IN383-CAD01)
     "HULL_NURBS_SCHEMA", "HullBodyMesh", "HullForm", "HullHydrostatics", "HullNurbsError",
     "HullNurbsParameters", "HullNurbsSurface", "build_body_mesh", "build_nurbs_hull",
@@ -168,38 +64,6 @@ EXPECTED_API = {
     "read_metadata", "read_obj", "read_stl", "resolve_resolution",
     "suboff_fin_chord", "suboff_radius_fraction", "suboff_reference_geometry",
     "suboff_sail_half_width", "surface_point",
-    # exported by the girder merge but never added to this pinned list: the contract test
-    # had been red at HEAD for exactly these two names.
-    "GirderError", "GirderSection",
-    # surface--surface intersection (0.25.0): parameter-space marching for GAP-CAD-002
-    # sketch constraint solving (GAP-CAD-006)
-    "Angle",
-    "Coincident",
-    "Constraint",
-    "Distance",
-    "EqualLength",
-    "Fix",
-    "FixX",
-    "FixY",
-    "Horizontal",
-    "InconsistentConstraintsError",
-    "LineCircleTangency",
-    "Parallel",
-    "Perpendicular",
-    "PointLineDistance",
-    "PointOnCircle",
-    "PointOnLine",
-    "Radius",
-    "Sketch",
-    "SketchCircle",
-    "SketchError",
-    "SketchLine",
-    "SketchPoint",
-    "SolveResult",
-    "Vertical",
-    "CylinderPatch", "IntersectionCurve", "IntersectionResult", "PlanePatch", "SpherePatch",
-    "SurfaceIntersectionError", "cylinder_implicit", "plane_implicit", "sphere_implicit",
-    "surface_surface_intersection",
     "difference", "intersection", "union",
     "tanh_sinh_quadrature", "taper_integral", "taubin_smooth", "to_mesh", "to_voxel_grid", "validate_hull",
     "write_design_json", "write_metadata",
@@ -209,10 +73,7 @@ EXPECTED_API = {
     # intact-stability criteria (0.23.0): IS Code 2008 part A on a measured GZ curve
     "Criterion", "IS_CODE_2008_GENERAL", "IntactStabilityError", "IntactStabilityReport",
     "WeatherCriterionReport", "WindHeelingLevers",
-    "general_criteria", "girder_section", "mirror_half_section", "box_girder_section",
-    "section_modulus_extremes", "closed_cell_torsion_constant",
-    "open_section_torsion_constant",
-    "gz_area_between", "gz_at_angle",
+    "general_criteria", "gz_area_between", "gz_at_angle",
     "steady_wind_heel_angle", "weather_criterion", "wind_heeling_levers",
     # statutory rule check (0.23.0+): IS Code 2008 s. 2.2 with per-rule error bars
     "INTACT_STABILITY_CRITERIA", "CriterionCheck", "IntactStabilityAssessment", "StatutoryError",
@@ -233,72 +94,9 @@ EXPECTED_API = {
     "wigley_cross_sections",
 }
 
-#: Exported by merges after this pinned list was last refreshed (offset-loft table ->
-#: NURBS, fairness energy, offset-table errors). Kept as its own set so the older
-#: pins stay auditable; the declared-API comparison was red at HEAD for exactly these.
-LATE_MERGED_API = {
-    "ENERGY_KINDS",
-    "FairnessEnergyReport",
-    "LoftComparison",
-    "MeshCurvatureField",
-    "OffsetLoft",
-    "OffsetProvenance",
-    "OffsetTableError",
-    "ShipOffsetTable",
-    "SmoothingEnergy",
-    "TableIntegrals",
-    "compare_offset_table",
-    "fairness_energy_report",
-    "loft_offset_table",
-    "offset_table",
-    "principal_curvature_field",
-    "read_offset_bundle",
-    "read_offset_csv",
-    "reference_for",
-    "sample_offset_table",
-    "simpson_integrate",
-    "smoothing_energy",
-    "station_sensitivity",
-    "table_integrals",
-    "write_offset_bundle",
-    "write_offset_csv",
-}
-
-#: Ellipsoidal geodesy (WGS84): route lengths in true metres, two independent routes.
-GEODESY_API = {
-    "GeodesicError",
-    "GeodesicSolution",
-    "clairaut_distance",
-    "great_circle",
-    "sphere_error",
-    "vincenty_direct",
-    "vincenty_inverse",
-}
-
-#: Cross-tool displacement-volume cross-check (XVAL-GEOM-VOLCROSS), m22953.
-VOLUME_XVAL_API = {
-    "ACCEPTANCE_TOLERANCE",
-    "ENGINE_AGREEMENT_TOLERANCE",
-    "VolumeXvalError",
-    "classify_routes",
-    "closed_solid_from_breadth",
-    "engine_agreement_note",
-    "fit_order",
-    "richardson_limit",
-    "topology_report",
-    "volume_divergence",
-    "volume_numpy_stl",
-    "volume_sectional",
-    "volume_trimesh",
-}
-
 
 def test_declared_api_is_importable() -> None:
-    assert set(tensorcad.__all__) == (
-        EXPECTED_API | SHEAR_FLOW_API | MID_SURFACE_API | ELLIPTIC_SECTION_API
-        | GEODESY_API | LATE_MERGED_API | VOLUME_XVAL_API
-        | ASYMMETRIC_TRANSOM_API | SERIES60_API | RAYCAST_API | SOLVER_INTEGRATION_API
-    )
+    assert set(tensorcad.__all__) == EXPECTED_API
     for name in tensorcad.__all__:
         assert getattr(tensorcad, name) is not None
     assert tensorcad.__version__ == "0.23.0"

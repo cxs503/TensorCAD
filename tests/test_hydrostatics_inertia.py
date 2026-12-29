@@ -252,6 +252,15 @@ def test_open_surface_inertia_is_not_claimed() -> None:
     assert math.isnan(hydro.longitudinal_waterplane_inertia)
 
 
+# ------------------------------------------------- asymmetric waterplane (0.21 route)
+#
+# ``tensorcad.hull.analytic_hydrostatics`` grew independent fore/aft exponents (main) at
+# the same time as the waterplane second moments (agent/m2925). The two closed forms are
+# derived about midship and assume a fore/aft-symmetric waterplane, which is the centre
+# of flotation only in that case, so the merge withholds them where the assumption fails
+# instead of reporting symmetric numbers for an asymmetric body.
+
+
 def test_symmetric_analytic_hull_reports_the_inertias_and_says_how() -> None:
     hydro = analytic_hydrostatics(10.0, 2.0, 0.8)
     assert math.isfinite(hydro.transverse_waterplane_inertia)
@@ -262,19 +271,22 @@ def test_symmetric_analytic_hull_reports_the_inertias_and_says_how() -> None:
     assert hydro.longitudinal_waterplane_inertia > hydro.transverse_waterplane_inertia
 
 
-def test_split_taper_moments_are_centroidal_and_reflect_with_the_hull() -> None:
-    length, beam, draft = 10., 2., .8
-    result = analytic_hydrostatics(length, beam, draft, fore_exponent=2., aft_exponent=1.)
-    mirror = analytic_hydrostatics(length, beam, draft, fore_exponent=1., aft_exponent=2.)
-    area = length * beam * (1/math.pi + 1/4)
-    centre = length * (3/16 + 3/(4*math.pi**2)) / (1/math.pi + 1/4)
-    midpoint = beam*length**3/2 * (1/(2*math.pi) - 4/math.pi**3 + 1/24 - 1/(4*math.pi**2))
-    transverse = length*beam**3/24 * (4/(3*math.pi) + 5/16)
-    assert result.longitudinal_centre_flotation == pytest.approx(centre)
-    assert mirror.longitudinal_centre_flotation == pytest.approx(length-centre)
-    for h in (result, mirror):
-        assert h.transverse_waterplane_inertia == pytest.approx(transverse, rel=1e-12)
-        assert h.longitudinal_waterplane_inertia == pytest.approx(midpoint-area*(centre-length/2)**2, rel=1e-12)
+def test_asymmetric_analytic_hull_withholds_the_inertias_it_cannot_derive() -> None:
+    symmetric = analytic_hydrostatics(10.0, 2.0, 0.8)
+    asymmetric = analytic_hydrostatics(10.0, 2.0, 0.8, fore_exponent=0.5, aft_exponent=0.9)
+    # main's route is alive: the centre of flotation leaves midship for a split taper.
+    assert symmetric.longitudinal_centre_flotation == pytest.approx(5.0, abs=1e-12)
+    assert asymmetric.longitudinal_centre_flotation != pytest.approx(5.0, abs=1e-6)
+    # m2925's numbers are not silently reused where they would be wrong.
+    assert math.isnan(asymmetric.transverse_waterplane_inertia)
+    assert math.isnan(asymmetric.longitudinal_waterplane_inertia)
+    assert "withheld" in asymmetric.basis
+    # Everything both routes do agree on survives: the datum and the closed-form volume.
+    assert asymmetric.keel_z == pytest.approx(-0.8, abs=1e-12)
+    assert asymmetric.displacement_volume > 0.0
+    assert asymmetric.block_coefficient == pytest.approx(
+        asymmetric.displacement_volume / (10.0 * 2.0 * 0.8), rel=1e-12
+    )
 
 
 def test_the_mesh_record_and_the_symmetric_reference_agree_closely() -> None:
@@ -288,26 +300,3 @@ def test_the_mesh_record_and_the_symmetric_reference_agree_closely() -> None:
         reference.longitudinal_waterplane_inertia, rel=1e-2
     )
     assert mesh.keel_z == pytest.approx(reference.keel_z, abs=1e-9)
-
-
-@pytest.mark.parametrize("exponent", [1.0, 2.0])
-def test_equal_nondefault_tapers_use_the_requested_waterplane(exponent: float) -> None:
-    length, beam = 10., 2.
-    answer = analytic_hydrostatics(length, beam, .8, fore_exponent=exponent, aft_exponent=exponent)
-    transverse = 4/(3*math.pi) if exponent == 1. else 5/16
-    longitudinal = 1/(2*math.pi)-4/math.pi**3 if exponent == 1. else 1/24-1/(4*math.pi**2)
-    assert answer.transverse_waterplane_inertia == pytest.approx(length*beam**3*transverse/12, rel=1e-12)
-    assert answer.longitudinal_waterplane_inertia == pytest.approx(beam*length**3*longitudinal, rel=1e-12)
-
-
-def test_split_taper_surface_preserves_centres_volume_and_area_scaling():
-    from tensorcad.hydrostatics_analytic import analytic_hydrostatics as surface_reference
-
-    p = HullParameters(10., 2., .8, fore_exponent=2., aft_exponent=1.)
-    small = surface_reference(p)
-    large = surface_reference(20., 4., 1.6, fore_exponent=2., aft_exponent=1.)
-    area_factor = 1/math.pi + .25
-    exact_centre = 10 * (3/16 + 3/(4*math.pi**2)) / area_factor
-    assert small.longitudinal_centre_flotation == pytest.approx(exact_centre, rel=1e-11)
-    assert small.displacement_volume == pytest.approx(2*10*2*.8*area_factor/3)
-    assert large.wetted_surface_area == pytest.approx(4*small.wetted_surface_area, rel=1e-12)

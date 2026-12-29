@@ -26,10 +26,10 @@
     "wetted_surface_area_m2": 14.879063104957783
   },
   "artifacts": {
-    "mesh": "/srv/tensor/agent/work/m6536/docs/wigley/wigley.obj",
-    "metadata": "/srv/tensor/agent/work/m6536/docs/wigley/wigley.json",
-    "offsets": "/srv/tensor/agent/work/m6536/docs/wigley/wigley_offsets.csv",
-    "stl": "/srv/tensor/agent/work/m6536/docs/wigley/wigley.stl"
+    "mesh": "/root/tp-agent/work/m6536/docs/wigley/wigley.obj",
+    "metadata": "/root/tp-agent/work/m6536/docs/wigley/wigley.json",
+    "offsets": "/root/tp-agent/work/m6536/docs/wigley/wigley_offsets.csv",
+    "stl": "/root/tp-agent/work/m6536/docs/wigley/wigley.stl"
   },
   "case": {
     "beam": 1.0,
@@ -353,7 +353,7 @@
   },
   "failed_claims": [],
   "figures": {
-    "plot.png": "/srv/tensor/agent/work/m6536/docs/wigley/plot.png"
+    "plot.png": "/root/tp-agent/work/m6536/docs/wigley/plot.png"
   },
   "mesh_hydrostatics": {
     "basis": "closed surface integrals",

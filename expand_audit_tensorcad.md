@@ -4,7 +4,7 @@
 **上游 HEAD**: `54c59449c17778a3b24198deee3240a208eb6755`（origin/main 当前快照；上游活跃推送中）
 **版本**: 0.4.0
 **审计人**: tensor-expand 班次（m241）
-**工作区**: `/srv/tensor/shared/tensor_eco/agent_work/m241/TensorCAD`（分支 agent/m241）
+**工作区**: `/nfs/wangxi/tensor_eco/agent_work/m241/TensorCAD`（分支 agent/m241）
 
 ---
 
@@ -18,7 +18,7 @@
 
 **验证命令**:
 ```bash
-/srv/tensor/shared/hermes-agent/.venv/bin/python -m pytest tests/
+/nfs/wangxi/hermes-agent/.venv/bin/python -m pytest tests/
 # 结果: 262 passed in 23.43s
 ```
 
@@ -57,7 +57,7 @@ import tensorcad  # 成功
 
 **验证命令**:
 ```bash
-/srv/tensor/shared/hermes-agent/.venv/bin/python examples/parametric_hull/run_example.py \
+/nfs/wangxi/hermes-agent/.venv/bin/python examples/parametric_hull/run_example.py \
   --output /tmp/tcad_audit/hull-demo
 ```
 

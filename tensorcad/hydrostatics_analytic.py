@@ -56,7 +56,7 @@ import math
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Any, overload
+from typing import Any
 
 #: Longitudinal taper exponent used by :mod:`tensorcad.hull`.
 BREADTH_EXPONENT = 0.7
@@ -179,7 +179,6 @@ class AnalyticHydrostatics:
     midship_coefficient: float
     waterplane_coefficient: float
     quadrature: dict[str, Any]
-    aft_breadth_exponent: float | None = None
 
     def as_dict(self) -> dict[str, Any]:
         """JSON-ready payload; key names follow the mesh hydrostatics ones."""
@@ -192,8 +191,6 @@ class AnalyticHydrostatics:
                 "draft_m": self.draft,
                 "water_density_kg_per_m3": self.water_density,
                 "breadth_exponent": self.breadth_exponent,
-                **({"aft_breadth_exponent": self.aft_breadth_exponent}
-                   if self.aft_breadth_exponent not in (None, self.breadth_exponent) else {}),
             },
             "taper_integral": self.taper_integral,
             "displacement_volume_m3": self.displacement_volume,
@@ -263,58 +260,6 @@ class AnalyticHydrostatics:
         """True when every comparable quantity is within ``tolerance`` (relative)."""
         worst: float = self.compare(measured)["worst_relative_error"]
         return worst <= tolerance
-
-
-def _waterplane_exponent(length: float, beam: float, taper: float | None, breadth_exponent: float | None) -> float:
-    if not all(math.isfinite(x) and x > 0.0 for x in (length, beam)):
-        raise ValueError("length and beam must be positive and finite")
-    if taper is not None and breadth_exponent is not None:
-        raise ValueError("supply only one taper exponent")
-    if taper is None:
-        taper = BREADTH_EXPONENT if breadth_exponent is None else breadth_exponent
-    if not math.isfinite(taper) or taper <= -1.0:
-        raise ValueError("taper must be finite and greater than -1")
-    return taper
-
-
-@overload
-def waterplane_inertia_longitudinal(length: float, beam: float, taper: float, *,
-                                    quadrature_levels: int = 8) -> float: ...
-
-
-@overload
-def waterplane_inertia_longitudinal(length: float, beam: float, *, breadth_exponent: float | None = None,
-                                    quadrature_levels: int = 8) -> tuple[float, float]: ...
-
-
-def waterplane_inertia_longitudinal(length: float, beam: float, taper: float | None = None, *,
-                                    breadth_exponent: float | None = None,
-                                    quadrature_levels: int = 8) -> float | tuple[float, float]:
-    """Integrate full breadth times squared distance from midship, in m⁴.
-
-    The explicit taper API returns the moment. The original breadth_exponent
-    API returns the moment and absolute change on quadrature refinement.
-    """
-    exponent = _waterplane_exponent(length, beam, taper, breadth_exponent)
-    if quadrature_levels < 2:
-        raise ValueError("quadrature_levels must be at least two")
-
-    def section(u: float) -> float:
-        return float((u - 0.5)**2 * math.sin(math.pi * u)**exponent)
-
-    scale = beam * length**3
-    moment = scale * tanh_sinh_quadrature(section, 0., 1., levels=quadrature_levels)
-    if taper is not None:
-        return moment
-    coarse = scale * tanh_sinh_quadrature(section, 0., 1., levels=quadrature_levels - 1)
-    return moment, abs(moment - coarse)
-
-
-def waterplane_inertia_transverse(length: float, beam: float, taper: float | None = None, *,
-                                  breadth_exponent: float | None = None) -> float:
-    """Integrate the cube of full waterline breadth divided by twelve, in m⁴."""
-    exponent = _waterplane_exponent(length, beam, taper, breadth_exponent)
-    return beam**3 * length / 12.0 * taper_integral(3.0 * exponent)
 
 
 def _resolve_parameters(parameters: Any) -> tuple[float, float, float, float]:
@@ -388,95 +333,121 @@ def _wetted_area(
 
 
 def analytic_hydrostatics(
-    length: Any = None,
-    beam: float | None = None,
-    draft: float | None = None,
-    water_density: float | None = None,
-    *,
     parameters: Any = None,
-    fore_exponent: float | None = None,
-    aft_exponent: float | None = None,
-    breadth_exponent: float | None = None,
+    *,
+    breadth_exponent: float = BREADTH_EXPONENT,
     quadrature_levels: int = 6,
+    water_density: float | None = None,
 ) -> AnalyticHydrostatics:
-    """Integrate the analytic sine-family hull at the specified physical dimensions.
+    """Exact hydrostatics of the analytic surface the sampled hull approximates.
 
-    Supply three dimensions, a HullParameters instance, a dimension triple or
-    no dimensions for the default hull. Each half uses its own taper exponent.
+    ``parameters`` is a :class:`tensorcad.hull.HullParameters` (or anything with
+    ``length``/``beam``/``draft``), an ``(L, B, T)`` triple, or ``None`` for the
+    defaults. ``nx``/``nz`` are ignored: the reference describes the surface, not
+    the sampling of it, which is the whole point of having it. ``water_density``
+    overrides the density that would otherwise come from ``parameters``.
     """
-    from .hull import analytic_longitudinal_centre
+    length, beam, draft, density = _resolve_parameters(parameters)
+    if water_density is not None:
+        density = float(water_density)
+    _check_positive("length", length)
+    _check_positive("beam", beam)
+    _check_positive("draft", draft)
+    _check_positive("water_density", density)
 
-    if parameters is not None:
-        if length is not None or beam is not None or draft is not None:
-            raise TypeError("choose dimensions or HullParameters")
-        length = parameters
-    if beam is None and draft is None:
-        params = length
-        length, beam, draft, density = _resolve_parameters(params)
-    elif length is None or beam is None or draft is None:
-        raise TypeError("supply length, beam and draft together")
-    else:
-        params, density = None, 1025.0
-    length = _check_positive("length", length)
-    beam = _check_positive("beam", beam)
-    draft = _check_positive("draft", draft)
-    water_density = _check_positive("water_density", density if water_density is None else water_density)
-    if breadth_exponent is not None:
-        if fore_exponent is not None or aft_exponent is not None:
-            raise ValueError("choose a common exponent or separate fore and aft exponents")
-        fore_exponent = aft_exponent = breadth_exponent
-    if fore_exponent is None:
-        fore_exponent = getattr(params, "fore_exponent", BREADTH_EXPONENT)
-    if aft_exponent is None:
-        aft_exponent = getattr(params, "aft_exponent", BREADTH_EXPONENT)
-    centre = analytic_longitudinal_centre(length, fore_exponent=fore_exponent, aft_exponent=aft_exponent)
-    if quadrature_levels < 2:
-        raise ValueError("quadrature_levels must be at least two")
-    taper = 0.5 * (taper_integral(fore_exponent) + taper_integral(aft_exponent))
+    taper = taper_integral(breadth_exponent)
+    volume = beam * length * draft * taper * (2.0 / 3.0)
     waterplane = beam * length * taper
-    volume = waterplane * draft * (2.0 / 3.0)
-    fore_wet, fore_delta = _wetted_area(length, beam, draft, fore_exponent, quadrature_levels)
-    aft_wet, aft_delta = _wetted_area(length, beam, draft, aft_exponent, quadrature_levels)
-    wetted_area = 0.5 * (fore_wet + aft_wet)
-    delta = 0.5 * (fore_delta + aft_delta)
-    max_section = 2.0 * beam * draft / 3.0
+    section_area = (2.0 / 3.0) * beam * draft
+    wetted, wetted_difference = _wetted_area(length, beam, draft, breadth_exponent, int(quadrature_levels))
     return AnalyticHydrostatics(
         length=length,
         beam=beam,
         draft=draft,
-        water_density=water_density,
-        breadth_exponent=fore_exponent,
+        water_density=density,
+        breadth_exponent=breadth_exponent,
         taper_integral=taper,
         displacement_volume=volume,
-        displacement_mass=volume * water_density,
+        displacement_mass=volume * density,
         waterplane_area=waterplane,
-        wetted_surface_area=wetted_area,
-        maximum_section_area=max_section,
-        station_of_maximum_section=length / 2.0,
-        longitudinal_centre_buoyancy=centre,
-        longitudinal_centre_flotation=centre,
+        wetted_surface_area=wetted,
+        maximum_section_area=section_area,
+        station_of_maximum_section=0.5 * length,
+        # sin(pi*x/L) is symmetric about L/2 and the section shape does not depend
+        # on x, so both centres sit exactly at midship -- no quadrature needed.
+        longitudinal_centre_buoyancy=0.5 * length,
+        longitudinal_centre_flotation=0.5 * length,
+        # z-weighted mean of zeta**(1/2) on [-T, 0]: (-4T/15) / (2/3) = -0.4*T.
         vertical_centre_buoyancy=-0.4 * draft,
-        block_coefficient=volume / (length * beam * draft),
+        block_coefficient=taper * (2.0 / 3.0),
         prismatic_coefficient=taper,
-        midship_coefficient=max_section / (beam * draft),
-        waterplane_coefficient=waterplane / (length * beam),
+        midship_coefficient=2.0 / 3.0,
+        waterplane_coefficient=taper,
         quadrature={
-            "wetted_area_levels": quadrature_levels,
-            "wetted_area_absolute_difference": delta,
-            "wetted_area_relative_difference": delta / wetted_area,
+            "wetted_area_levels": int(quadrature_levels),
+            "wetted_area_absolute_difference": wetted_difference,
+            "wetted_area_relative_difference": wetted_difference / wetted if wetted else float("nan"),
             "method": "tanh-sinh, nested (zeta = u**2 substitution for the keel edge)",
         },
-        aft_breadth_exponent=aft_exponent,
     )
 
 
-def analytic_hydrostatics_from_params(params: Any) -> AnalyticHydrostatics:
-    """Wrapper for :func:`analytic_hydrostatics` that accepts a :class:`HullParameters`-like object."""
-    return analytic_hydrostatics(
-        length=params.length,
-        beam=params.beam,
-        draft=params.draft,
-        water_density=params.water_density,
-        fore_exponent=params.fore_exponent,
-        aft_exponent=params.aft_exponent,
-    )
+def waterplane_inertia_transverse(
+    length: float, beam: float, *, breadth_exponent: float = BREADTH_EXPONENT
+) -> float:
+    """``I_T = int y**2 dA`` of the reference waterplane, in closed form.
+
+    The waterplane of the analytic surface is ``|y| <= (B/2) sin(pi x/L)**e``, so
+
+        I_T = int_0^L (2/3) (B/2 sin(pi x/L)**e)**3 dx
+            = (B**3 L / 12) * int_0^1 sin(pi u)**(3e) du
+            = (B**3 L / 12) * taper_integral(3e),
+
+    and ``taper_integral`` is a Beta integral evaluated through ``math.gamma``, so this
+    needs no quadrature at all. Note the exponent is ``3e``, not ``e``: the *half
+    breadth* tapers as ``sin**e`` and the moment integrates its cube. Getting that
+    wrong is a factor-of-two-sized error in ``BM`` that no mesh convergence study would
+    reveal, because both the mesh and the reference would be wrong in the same way --
+    which is why this is derived here and cross-checked against the mesh in
+    ``tests/test_stability.py`` rather than being copied from the mesh integrator.
+    """
+    _check_positive("length", length)
+    _check_positive("beam", beam)
+    return beam**3 * length / 12.0 * taper_integral(3.0 * breadth_exponent)
+
+
+def waterplane_inertia_longitudinal(
+    length: float,
+    beam: float,
+    *,
+    breadth_exponent: float = BREADTH_EXPONENT,
+    quadrature_levels: int = 8,
+) -> tuple[float, float]:
+    """``I_L`` about midship, plus the quadrature's self-convergence evidence.
+
+    Substituting ``u = x/L - 1/2`` (so ``sin(pi x/L) = cos(pi u)``) and using the
+    fore-aft symmetry of the reference form,
+
+        I_L = int_0^L (x - L/2)**2 * 2 y dx = 2 B L**3 int_0^{1/2} u**2 cos(pi u)**e du.
+
+    ``e = 0.7 < 1`` leaves a derivative singularity at ``u = 1/2`` (the waterline closes
+    to a point there) which is integrable but which no fixed-order rule handles well;
+    :func:`tanh_sinh_quadrature` is built for exactly this and its two successive
+    refinements are returned as the second element. Unlike ``I_T`` there is no elementary
+    closed form, so the returned error estimate -- not a promise -- is what the tests
+    hold this to.
+    """
+    _check_positive("length", length)
+    _check_positive("beam", beam)
+    if quadrature_levels < 2:
+        raise ValueError(f"quadrature_levels must be at least 2, got {quadrature_levels!r}")
+
+    def integrand(u: float) -> float:
+        # ``float ** float`` is annotated ``Any`` in typeshed (it can be complex), so
+        # the cast keeps the declared return type honest for the type checker.
+        return float(u * u * math.cos(math.pi * u) ** breadth_exponent)
+
+    fine = tanh_sinh_quadrature(integrand, 0.0, 0.5, levels=int(quadrature_levels))
+    coarse = tanh_sinh_quadrature(integrand, 0.0, 0.5, levels=int(quadrature_levels) - 1)
+    scale = 2.0 * beam * length**3
+    return scale * fine, abs(fine - coarse) * scale

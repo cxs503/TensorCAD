@@ -57,7 +57,7 @@ TensorCAD PR #41（分支 `agent/m3213`，旧 HEAD `5f46b63`「righting arms at 
     """`GZ=y_B cosφ+(z_B−z_G) sinφ`，`z_G=z_keel+KG`；闭式参照 `KB=1.0 m`、`BM=B²/12T=1.5 m`。
 
 ## ② 怎么做（方法/流程/工具链）
-1. 工作树：分支本体 `/srv/tensor/agent/work/m3213`；"""
+1. 工作树：分支本体 `/root/tp-agent/work/m3213`；"""
     f"""基线 `/tmp/pr41-base-clean`（detach `{ev['base']['sha'][:7]}`，36 测试文件，`git status` 干净）。
 2. `git merge origin/main` → 3 处内容冲突 + 2 处自动合并需人工复核。
 3. **逐文件语义并集**（不择边、不 overlay）：

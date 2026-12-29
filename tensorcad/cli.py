@@ -83,51 +83,7 @@ def _summary(model: Any) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    argv_list = list(sys.argv[1:] if argv is None else argv)
-    if argv_list and argv_list[0] == "volume-xval":
-        # Integration caller for XVAL-GEOM-VOLCROSS: the product console script reaches
-        # the cross-engine displacement-volume check, so an operator can ask for the
-        # second, code-independent volume opinion on a hull they already have.
-        from tensorcad.volume_xval_cli import main as volume_xval_main
-
-        return volume_xval_main(argv_list[1:])
-    if argv_list and argv_list[0] == "fairness":
-        # Integration caller for GAP-CAD-A3-CURVATURE-FAIRNESS: the package console
-        # script reaches the curvature-field / smoothing-energy entry, so the
-        # capability sits on a product entry point and not only on an import.
-        from tensorcad.fairness_cli import main as fairness_main
-
-        return fairness_main(argv_list[1:])
-    if argv_list and argv_list[0] == "series60":
-        # Integration caller for GAP-CAD-T2-PARAM-SERIES: the package console script
-        # reaches the Series 60 parent-form family (generate -> export -> gate), so the
-        # capability sits on a product entry point and not only on an import.
-        from tensorcad.series60_cli import main as series60_main
-
-        return series60_main(argv_list[1:])
-    if argv_list and argv_list[0] == "fleet":
-        # Integration caller for GAP-CAD-T1-BASELINE-FLEET: the package CLI reaches the
-        # baseline-fleet intake gate, so the gate is on a product entry point and not only
-        # on a module the tests happen to import.
-        from tensorcad.fleet.cli import main as fleet_main
-
-        return fleet_main(argv_list[1:])
-    if argv_list and argv_list[0] == "shipd-rebuild":
-        # Integration caller for GAP-CAD-C2-SHIPD-REBUILD: the package CLI reaches the
-        # ShipD rebuild pipeline (parameter vectors → hull mesh → quality gate → report),
-        # so the capability sits on a product entry point and not only on an import.
-        from tensorcad.shipd_rebuild import main as shipd_rebuild_main
-
-        return shipd_rebuild_main(argv_list[1:])
-    if argv_list and argv_list[0] == "mesh-matrix":
-        # Integration caller for GAP-CAD-B2-MESH-FORMAT-MATRIX: the package CLI reaches
-        # the six-format round-trip fidelity matrix (write->read in STL/OBJ/VTK/SU2/CGNS/
-        # Gmsh over 3 closed bodies), so the capability sits on a product entry point and
-        # not only on a module the tests happen to import.
-        from tensorcad.mesh_matrix_cli import main as mesh_matrix_main
-
-        return mesh_matrix_main(argv_list[1:])
-    args = build_parser().parse_args(argv_list)
+    args = build_parser().parse_args(argv)
     parameters = HullParameters(
         args.length,
         args.beam,

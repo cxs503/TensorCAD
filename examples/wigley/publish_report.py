@@ -8,7 +8,7 @@ import os
 import urllib.request
 from pathlib import Path
 
-ROOT = Path("/srv/tensor/agent/work/m2877")
+ROOT = Path("/root/tp-agent/work/m2877")
 BASE = os.environ["TENSOR_API_BASE"].rstrip("/")
 USER = os.environ["TENSOR_AGENT_USER"]
 PASS = os.environ["TENSOR_AGENT_PASS"]
