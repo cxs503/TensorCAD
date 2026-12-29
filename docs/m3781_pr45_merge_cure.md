@@ -21,7 +21,7 @@ non-zero if any of the four checks below fail.
 
 ## 2. Method
 
-Work tree `/srv/tensor/agent/work/m3781` on `agent/m3781`, base `origin/main` = `2ff80b2`
+Work tree `/root/tp-agent/work/m3781` on `agent/m3781`, base `origin/main` = `2ff80b2`
 (Merge #39), merged side `agent/m3391` = `164fc63`.
 
 1. Three-way merge `git merge --no-ff agent/m3391`; one textual conflict, in

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tensorcad"
-version = "0.25.0"
+version = "0.23.0"
 description = "Agent-callable parametric geometry foundation for the Tensor scientific-computing ecosystem"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -31,8 +31,6 @@ neural = ["torch>=2.2", "safetensors>=0.4", "numpy>=1.24"]
 # Optional kernel bridge (tensorcad/adapters/ocp.py). Nothing in the core may import
 # it; the FEM handoff (tensorcad/adapters/fem.py) needs no extra at all.
 ocp = ["cadquery-ocp>=7"]
-# Experimental backend; exact version must pass the dedicated integration gate.
-warp = ["warp-lang==1.9.1", "numpy>=1.24"]
 
 [project.urls]
 Homepage = "https://github.com/cxs503/TensorCAD"
@@ -40,10 +38,7 @@ Issues = "https://github.com/cxs503/TensorCAD/issues"
 
 [project.scripts]
 tensorcad-hull = "tensorcad.cli:main"
-tensorcad-parametric-hull = "tensorcad.parametric_hull_cli:main"
 tensorcad-neural = "tensorcad.cli_neural:main"
-tensorcad-dtmb5415 = "tensorcad.dtmb5415_cli:main"
-tensorcad-iges-pipe = "tensorcad.iges_pipe_cli:main"
 
 [tool.setuptools.packages.find]
 include = ["tensorcad*"]
@@ -81,9 +76,6 @@ ignore = [
 # like examples/*, so the import-order rule cannot apply to them either.
 "benchmarks/verified/*/run_benchmark.py" = ["E402"]
 "tools/pc6_contract.py" = ["E501"]
-# Same reason again: the m18229 report generator embeds a manuscript in an f-string,
-# and wrapping markdown tables at 110 columns makes the emitted report unreadable.
-"work/midsurface_ledger_report.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.10"
@@ -97,7 +89,7 @@ show_error_codes = true
 # installed, so `mypy` gives the same answer in the torch-free CI job and in an
 # environment with the `neural` extra. The alternative -- different results per
 # machine -- made the type check environment-dependent.
-module = ["torch", "torch.*", "safetensors", "safetensors.*", "warp", "warp.*"]
+module = ["torch", "torch.*", "safetensors", "safetensors.*"]
 ignore_missing_imports = true
 follow_imports = "skip"
 
@@ -114,10 +106,7 @@ branch = true
 # installs the extra and runs its own coverage gate.
 omit = [
   "tensorcad/neural/field.py",
-  "tensorcad/neural/tensor_sphere_reference.py",
-  "tensorcad/adapters/warp_queries.py",
   "tensorcad/neural/objects.py",
-  "tensorcad/neural/mesh_fit.py",
   "tensorcad/cli_neural.py",
 ]
 

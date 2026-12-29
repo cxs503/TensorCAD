@@ -68,7 +68,6 @@ import json
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
-from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -317,138 +316,6 @@ def spline_point(
     return tuple(
         sum(values[i] * points[base + i][c] for i in range(degree + 1)) for c in range(width)
     )
-
-
-def _dehomogenise(point: Sequence[float]) -> tuple[float, float, float]:
-    """3-D point of a homogeneous control point; a zero weight is an error, not a NaN."""
-    weight = point[3]
-    if weight == 0.0:
-        raise NURBSError("degree elevation produced a zero weight")
-    return (point[0] / weight, point[1] / weight, point[2] / weight)
-
-
-def _uniform_weight(points: Sequence[Sequence[float]]) -> float | None:
-    """The common weight if every homogeneous point carries the same one, else ``None``.
-
-    A net whose weights are all equal represents the same point set as the
-    non-rational net with unit weights (scaling every homogeneous coordinate by a
-    constant leaves the rational quotient unchanged). The elevation solve returns
-    that constant as ``w +/- 4e-16``, which would silently switch the result onto
-    the rational evaluation path -- so the caller restores the exact constant.
-    """
-    first = points[0][3]
-    return first if all(point[3] == first for point in points) else None
-
-
-def _rescale_to_uniform(points: Sequence[Sequence[float]], weight: float) -> list[list[float]]:
-    """Rescale homogeneous points so every one carries exactly ``weight``.
-
-    Homogeneous scaling (all four components by a common factor) does not move the
-    point, so this restores the exact constant that the solve returned as
-    ``weight +/- 4e-16`` without touching the geometry.
-    """
-    out: list[list[float]] = []
-    for point in points:
-        factor = weight / point[3]
-        out.append([value * factor for value in point])
-    return out
-
-
-def _elevate_homogeneous(
-    points: Sequence[Sequence[float]],
-    degree: int,
-    knots: Sequence[float],
-    times: int,
-    *,
-    label: str = "curve",
-) -> tuple[int, tuple[float, ...], tuple[tuple[float, ...], ...]]:
-    """Degree-elevate a **homogeneous** control polygon; shared by curves and surfaces.
-
-    ``points`` are 4-component homogeneous control points ``(w x, w y, w z, w)``.
-    The returned net spans the same geometry in the degree ``degree + times``
-    spline space, with every knot multiplicity grown by ``times`` (ISO 10303-42
-    / Piegl & Tiller A5.9), so the original continuity is preserved and the
-    representation grows by the minimum ``times * (#spans)`` points.
-
-    Working in homogeneous coordinates is what makes this exact for rational
-    geometry: elevating the 3-D net and carrying the old weights across is a
-    different, generally wrong curve. Collocating at the Greville abscissae of
-    the new knot vector gives a banded, totally positive system, so the
-    elimination needs no pivoting.
-    """
-    low = knots[degree]
-    high = knots[len(points)]
-    target = degree + times
-    unique = sorted({value for value in knots if low < value < high})
-    multiplicity = {value: sum(1 for knot in knots if knot == value) for value in unique}
-    disconnected = [value for value in unique if multiplicity[value] > degree]
-    if disconnected:
-        # A multiplicity of degree + 1 is not a C0 join but a break: the two sides
-        # share no control point, so the single-patch collocation matrix is
-        # singular by construction. Refuse with the fix instead of a generic
-        # singular-matrix message.
-        raise NURBSError(
-            f"degree elevation needs a C0-or-better {label}; knot "
-            f"{disconnected[0]!r} has multiplicity {multiplicity[disconnected[0]]} "
-            f"> degree {degree}, so the {label} is discontinuous there -- for a curve "
-            "use NURBSCurve.split_at_discontinuities(), or "
-            "NURBSCurve.elevate_degree_piecewise(times) which splits and elevates in "
-            "one step"
-        )
-
-    elevated_knots: list[float] = [low] * (target + 1)
-    for value in unique:
-        elevated_knots.extend([value] * (multiplicity[value] + times))
-    elevated_knots.extend([high] * (target + 1))
-    count = len(elevated_knots) - target - 1
-    greville = [sum(elevated_knots[i + 1 : i + target + 1]) / target for i in range(count)]
-
-    values = [spline_point(points, degree, knots, u) for u in greville]
-
-    matrix = [[0.0] * count for _ in range(count)]
-    for row, u in enumerate(greville):
-        span = find_span(elevated_knots, target, u)
-        basis = _basis_values(span, u, target, elevated_knots)
-        for offset, value in enumerate(basis):
-            matrix[row][span - target + offset] = value
-
-    # Solve the 4 homogeneous components with one elimination: same matrix, four
-    # right-hand sides. The collocation matrix at Greville points is totally
-    # positive, hence every leading principal minor is positive -- no pivoting.
-    solutions = [[values[row][axis] for row in range(count)] for axis in range(4)]
-    for pivot in range(count):
-        diagonal = matrix[pivot][pivot]
-        if diagonal == 0.0:
-            raise NURBSError(
-                "degree elevation failed: the Greville collocation matrix is singular"
-            )
-        for row in range(pivot + 1, count):
-            factor = matrix[row][pivot]
-            if factor == 0.0:
-                continue
-            factor /= diagonal
-            for column in range(pivot, count):
-                matrix[row][column] -= factor * matrix[pivot][column]
-            for axis in range(4):
-                solutions[axis][row] -= factor * solutions[axis][pivot]
-    coefficients = [[0.0] * count for _ in range(4)]
-    for pivot in range(count - 1, -1, -1):
-        for axis in range(4):
-            total = solutions[axis][pivot]
-            for column in range(pivot + 1, count):
-                total -= matrix[pivot][column] * coefficients[axis][column]
-            coefficients[axis][pivot] = total / matrix[pivot][pivot]
-
-    net = tuple(
-        (
-            coefficients[0][index],
-            coefficients[1][index],
-            coefficients[2][index],
-            coefficients[3][index],
-        )
-        for index in range(count)
-    )
-    return target, tuple(elevated_knots), net
 
 
 def spline_derivatives(
@@ -750,91 +617,91 @@ class NURBSCurve:
         if times == 0:
             return self
 
-        homogeneous = tuple(
+        degree = self.degree
+        target = degree + times
+        low, high = self.domain
+        unique = sorted({value for value in self.knots if low < value < high})
+        multiplicity = {value: sum(1 for knot in self.knots if knot == value) for value in unique}
+        disconnected = [value for value in unique if multiplicity[value] > degree]
+        if disconnected:
+            # A multiplicity of degree + 1 is not a C0 join but a break: the two sides
+            # share no control point, so the single-patch collocation matrix is
+            # singular by construction. Refuse with the fix instead of a generic
+            # singular-matrix message.
+            raise NURBSError(
+                "degree elevation needs a C0-or-better curve; knot "
+                f"{disconnected[0]!r} has multiplicity {multiplicity[disconnected[0]]} "
+                f"> degree {degree}, so the curve is discontinuous there -- split it "
+                "at that knot first"
+            )
+
+        knots: list[float] = [low] * (target + 1)
+        for value in unique:
+            knots.extend([value] * (multiplicity[value] + times))
+        knots.extend([high] * (target + 1))
+        count = len(knots) - target - 1
+        greville = [sum(knots[i + 1 : i + target + 1]) / target for i in range(count)]
+
+        homogeneous = [
             (weight * point[0], weight * point[1], weight * point[2], weight)
             for point, weight in zip(self.control_points, self.weights, strict=True)
-        )
-        target, knots, net = _elevate_homogeneous(homogeneous, self.degree, self.knots, times)
-        uniform = _uniform_weight(homogeneous)
-        weights = (
-            tuple(point[3] for point in net)
-            if uniform is None
-            else tuple(uniform for _ in net)
-        )
-        return NURBSCurve(
-            degree=target,
-            knots=knots,
-            control_points=tuple(_dehomogenise(point) for point in net),
-            weights=weights,
-        )
+        ]
+        values = [spline_point(homogeneous, degree, self.knots, u) for u in greville]
 
-    # -- piecewise (break-aware) operations ---------------------------------
-    def split_at_discontinuities(self) -> tuple[NURBSCurve, ...]:
-        """The maximal ``C0``-or-better pieces, split where the curve is broken.
+        matrix = [[0.0] * count for _ in range(count)]
+        for row, u in enumerate(greville):
+            span = find_span(knots, target, u)
+            basis = _basis_values(span, u, target, knots)
+            for offset, value in enumerate(basis):
+                matrix[row][span - target + offset] = value
 
-        An interior knot of multiplicity ``degree + 1`` is not a ``C0`` join: the two
-        sides share no control point, so a single-curve collocation matrix is singular
-        there and :meth:`elevate_degree` (rightly) refuses. This method is the
-        splitting step that refusal asks for; :meth:`elevate_degree_piecewise`
-        composes the two.
+        # Solve the 4 homogeneous components with one elimination: same matrix, four
+        # right-hand sides. The collocation matrix at Greville points is totally
+        # positive, hence every leading principal minor is positive -- no pivoting.
+        solutions = [[values[row][axis] for row in range(count)] for axis in range(4)]
+        for pivot in range(count):
+            diagonal = matrix[pivot][pivot]
+            if diagonal == 0.0:
+                raise NURBSError(
+                    "degree elevation failed: the Greville collocation matrix is singular"
+                )
+            for row in range(pivot + 1, count):
+                factor = matrix[row][pivot]
+                if factor == 0.0:
+                    continue
+                factor /= diagonal
+                for column in range(pivot, count):
+                    matrix[row][column] -= factor * matrix[pivot][column]
+                for axis in range(4):
+                    solutions[axis][row] -= factor * solutions[axis][pivot]
+        coefficients = [[0.0] * count for _ in range(4)]
+        for pivot in range(count - 1, -1, -1):
+            for axis in range(4):
+                total = solutions[axis][pivot]
+                for column in range(pivot + 1, count):
+                    total -= matrix[pivot][column] * coefficients[axis][column]
+                coefficients[axis][pivot] = total / matrix[pivot][pivot]
 
-        The pieces are exact, not refitted: because a break already carries
-        multiplicity ``degree + 1``, the curve is the direct sum of its pieces -- the
-        i-th piece's control points are a contiguous window of the original polygon and
-        its knots the corresponding sub-range of the original knot vector. Nothing is
-        inserted, removed or re-solved, so every interior knot (and therefore every
-        ``C0``/``C1`` join *inside* a piece) is preserved verbatim, parameters are
-        unchanged (the i-th piece is parameterised on the knot interval it came from),
-        and rational weights travel untouched. A curve with no break returns
-        ``(self,)``: the identity, not a copy.
-
-        Only true breaks (multiplicity ``degree + 1``) split the curve. Note that the
-        *whole* broken curve is point-evaluable but not differentiable across a break
-        (the derivative net divides by a zero-length knot interval), which is exactly
-        why ``arc_length`` and ``curvature`` need the pieces this method returns.
-        """
-        degree = self.degree
-        low, high = self.domain
-        interior = sorted({value for value in self.knots if low < value < high})
-        breaks = [value for value in interior if _multiplicity(self.knots, value) > degree]
-        if not breaks:
-            return (self,)
-
-        knots = self.knots
-        bounds = [low, *breaks, high]
-        pieces: list[NURBSCurve] = []
-        for left, right in pairwise(bounds):
-            last_left = max(index for index, value in enumerate(knots) if value == left)
-            piece_knots = [left] * (degree + 1)
-            piece_knots.extend(value for value in knots if left < value < right)
-            piece_knots.extend([right] * (degree + 1))
-            count = len(piece_knots) - degree - 1
-            start = last_left - degree
-            pieces.append(
-                NURBSCurve(
-                    degree=degree,
-                    knots=tuple(piece_knots),
-                    control_points=self.control_points[start : start + count],
-                    weights=self.weights[start : start + count],
+        points: list[Vec3] = []
+        weights: list[float] = []
+        for index in range(count):
+            weight = coefficients[3][index]
+            if weight == 0.0:
+                raise NURBSError("degree elevation produced a zero weight")
+            points.append(
+                (
+                    coefficients[0][index] / weight,
+                    coefficients[1][index] / weight,
+                    coefficients[2][index] / weight,
                 )
             )
-        return tuple(pieces)
-
-    def elevate_degree_piecewise(self, times: int = 1) -> tuple[NURBSCurve, ...]:
-        """Elevate every continuous piece of a curve that is allowed to have breaks.
-
-        The piecewise counterpart of :meth:`elevate_degree`: split at every
-        multiplicity ``degree + 1`` knot (:meth:`split_at_discontinuities`) and elevate
-        each piece. The result is a tuple of segments, because a break stays a break at
-        every degree -- no single spline of degree ``degree + times`` represents a
-        broken curve. Every segment is exact, so the union traces the original curve
-        point-for-point while each segment is now usable by operations that need one
-        connected control polygon (patch-degree alignment against a neighbour,
-        curvature, collocation).
-        """
-        if not isinstance(times, int) or isinstance(times, bool) or times < 0:
-            raise NURBSError(f"times must be a non-negative integer, got {times!r}")
-        return tuple(piece.elevate_degree(times) for piece in self.split_at_discontinuities())
+            weights.append(weight)
+        return NURBSCurve(
+            degree=target,
+            knots=tuple(knots),
+            control_points=tuple(points),
+            weights=tuple(weights),
+        )
 
     # -- continuity ---------------------------------------------------------
     def continuity(self, order: int = 2) -> dict[str, Any]:
@@ -1005,9 +872,6 @@ class NURBSSurface:
         object.__setattr__(self, "control_net", net)
         object.__setattr__(self, "weights", checked)
         object.__setattr__(self, "knots", (knots_u, knots_v))
-        # Derivative control nets are a function of the (immutable) control net and the
-        # knot vectors only, so they are built once per surface instead of per evaluation.
-        object.__setattr__(self, "_net_cache", {})
 
     # -- introspection ------------------------------------------------------
     @property
@@ -1029,58 +893,6 @@ class NURBSSurface:
         )
 
     # -- evaluation ---------------------------------------------------------
-    def _homogeneous_net(self) -> tuple:
-        """The 4-D control net ``(w x, w y, w z, w)``; built once."""
-        cache = self._net_cache
-        net = cache.get("h")
-        if net is None:
-            net = tuple(
-                tuple(
-                    (
-                        self.weights[i][j] * self.control_net[i][j][0],
-                        self.weights[i][j] * self.control_net[i][j][1],
-                        self.weights[i][j] * self.control_net[i][j][2],
-                        self.weights[i][j],
-                    )
-                    for j in range(len(self.control_net[i]))
-                )
-                for i in range(len(self.control_net))
-            )
-            cache["h"] = net
-        return net
-
-    def _levels_u(self, order: int) -> list:
-        """Control nets differentiated ``0..min(order, p)`` times along ``u``."""
-        limit = min(order, self.degree[0])
-        cache = self._net_cache
-        levels = cache.get(("u",))
-        if levels is None:
-            levels = [(self._homogeneous_net(), self.degree[0], tuple(self.knots[0]))]
-            cache[("u",)] = levels
-        while len(levels) <= limit:
-            reduced, degree, reduced_knots = _differentiate_axis(
-                levels[-1][0], 0, levels[-1][1], levels[-1][2]
-            )
-            levels.append((reduced, degree, reduced_knots))
-        return levels
-
-    def _levels_v(self, k: int, order: int) -> list:
-        """Control nets differentiated ``0..min(order-k, q)`` times along ``v`` for one ``u``-level."""
-        limit = min(order - k, self.degree[1])
-        cache = self._net_cache
-        key = ("v", k)
-        levels = cache.get(key)
-        if levels is None:
-            base_net = self._levels_u(k)[k][0]
-            levels = [(base_net, self.degree[1], tuple(self.knots[1]))]
-            cache[key] = levels
-        while len(levels) <= limit:
-            reduced, degree, reduced_knots = _differentiate_axis(
-                levels[-1][0], 1, levels[-1][1], levels[-1][2]
-            )
-            levels.append((reduced, degree, reduced_knots))
-        return levels
-
     def derivatives(
         self,
         u: float,
@@ -1099,7 +911,24 @@ class NURBSSurface:
         """
         p, q = self.degree
         span_u, span_v = spans if spans is not None else (None, None)
-        levels_u = self._levels_u(order)
+        net: tuple[tuple[tuple[float, ...], ...], ...] = tuple(
+            tuple(
+                (
+                    self.weights[i][j] * self.control_net[i][j][0],
+                    self.weights[i][j] * self.control_net[i][j][1],
+                    self.weights[i][j] * self.control_net[i][j][2],
+                    self.weights[i][j],
+                )
+                for j in range(len(self.control_net[i]))
+            )
+            for i in range(len(self.control_net))
+        )
+        levels_u: list[tuple[object, int, tuple[float, ...]]] = [(net, p, tuple(self.knots[0]))]
+        for _ in range(1, min(order, p) + 1):
+            reduced, degree, reduced_knots = _differentiate_axis(
+                levels_u[-1][0], 0, levels_u[-1][1], levels_u[-1][2]
+            )
+            levels_u.append((reduced, degree, reduced_knots))
         homogeneous: dict[tuple[int, int], tuple[float, float, float, float]] = {}
         for k in range(order + 1):
             if k > p:
@@ -1107,7 +936,14 @@ class NURBSSurface:
                     homogeneous[(k, l)] = (0.0, 0.0, 0.0, 0.0)
                 continue
             base_net, base_degree, base_knots = levels_u[k]
-            levels_v = self._levels_v(k, order)
+            levels_v: list[tuple[object, int, tuple[float, ...]]] = [
+                (base_net, q, tuple(self.knots[1]))
+            ]
+            for _ in range(1, min(order - k, q) + 1):
+                reduced, degree, reduced_knots = _differentiate_axis(
+                    levels_v[-1][0], 1, levels_v[-1][1], levels_v[-1][2]
+                )
+                levels_v.append((reduced, degree, reduced_knots))
             for l in range(order - k + 1):
                 if l > q:
                     homogeneous[(k, l)] = (0.0, 0.0, 0.0, 0.0)
@@ -1147,90 +983,6 @@ class NURBSSurface:
 
     def evaluate(self, u: float, v: float) -> Vec3:
         return self.derivatives(u, v, 0)[(0, 0)]
-
-    def elevate_degree(self, times_u: int = 0, times_v: int = 0) -> NURBSSurface:
-        """A surface of degree ``degree + (times_u, times_v)`` tracing the same patch.
-
-        The tensor-product counterpart of :meth:`NURBSCurve.elevate_degree`: each
-        fixed-``v`` column is a curve in ``u`` and each fixed-``u`` row is a curve
-        in ``v``, so the patch is elevated one direction at a time. Because the
-        operation is linear in homogeneous control points, elevating ``u`` then
-        ``v`` equals elevating ``v`` then ``u`` (asserted in
-        ``tests/test_nurbs_surface_degree_elevation.py``).
-
-        This is the surface-level half of patch-degree alignment: patches of an
-        assembly that disagree in degree cannot share one edge representation
-        without it. Trimming and stitching remain outside this module.
-
-        Everything the curve version promises carries over per direction: the
-        surfaces agree to round-off at the same ``(u, v)``, an interior knot of
-        multiplicity ``m`` becomes ``m + times`` (so a ``C1`` join stays ``C1``),
-        the control net grows by the minimum ``times * (#spans)`` points, and the
-        solve happens in homogeneous coordinates, so rational patches (the exact
-        cylinder and sphere anchors) stay exact.
-        """
-        for name, value in (("times_u", times_u), ("times_v", times_v)):
-            if not isinstance(value, int) or isinstance(value, bool):
-                raise NURBSError(f"{name} must be a non-negative integer, got {value!r}")
-            if value < 0:
-                raise NURBSError(f"{name} must be a non-negative integer, got {value!r}")
-        if times_u == 0 and times_v == 0:
-            return self
-
-        width = len(self.control_net[0])
-        net = [
-            [
-                (
-                    self.weights[i][j] * self.control_net[i][j][0],
-                    self.weights[i][j] * self.control_net[i][j][1],
-                    self.weights[i][j] * self.control_net[i][j][2],
-                    self.weights[i][j],
-                )
-                for j in range(width)
-            ]
-            for i in range(len(self.control_net))
-        ]
-        degree = [self.degree[0], self.degree[1]]
-        knots = [self.knots[0], self.knots[1]]
-        uniform = _uniform_weight([point for row in net for point in row])
-
-        if times_u:
-            columns = [[net[i][j] for i in range(len(net))] for j in range(width)]
-            elevated = [
-                _elevate_homogeneous(column, degree[0], knots[0], times_u, label="u-column")
-                for column in columns
-            ]
-            degree[0] = elevated[0][0]
-            knots[0] = elevated[0][1]
-            net = [
-                [elevated[j][2][i] for j in range(width)] for i in range(len(elevated[0][2]))
-            ]
-            if uniform is not None:
-                net = [_rescale_to_uniform(row, uniform) for row in net]
-
-        if times_v:
-            rows = [
-                _elevate_homogeneous(row, degree[1], knots[1], times_v, label="v-row")
-                for row in net
-            ]
-            degree[1] = rows[0][0]
-            knots[1] = rows[0][1]
-            net = [list(row[2]) for row in rows]
-            if uniform is not None:
-                net = [_rescale_to_uniform(row, uniform) for row in net]
-
-        control_net = tuple(tuple(_dehomogenise(point) for point in row) for row in net)
-        weights = (
-            tuple(tuple(point[3] for point in row) for row in net)
-            if uniform is None
-            else tuple(tuple(uniform for _ in row) for row in net)
-        )
-        return NURBSSurface(
-            degree=(degree[0], degree[1]),
-            knots=(knots[0], knots[1]),
-            control_net=control_net,
-            weights=weights,
-        )
 
     def jacobian(self, u: float, v: float) -> tuple[Vec3, Vec3, Vec3]:
         """``(S_u, S_v, S_u x S_v)``; the third entry is the normal density vector."""

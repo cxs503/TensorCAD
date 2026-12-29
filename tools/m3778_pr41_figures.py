@@ -17,7 +17,7 @@ Two figures, both generated from data rather than drawn by hand:
 
 Usage::
 
-    python3 tools/m3778_pr41_figures.py --tensorcad-root /srv/tensor/agent/work/m3213 \
+    python3 tools/m3778_pr41_figures.py --tensorcad-root /root/tp-agent/work/m3213 \
         --evidence artifacts/m3778/pr41_merge_evidence.json \
         --out artifacts/m3778
 """
